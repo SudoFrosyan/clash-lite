@@ -1,0 +1,143 @@
+=== Royale King ===
+
+“After nearly a decade in the Arena, the King is nothing if not flexible with his battle strategies.
+The madness of
+Merge Tactics
+will prove to be his greatest feat yet!”
+The Royale King is a
+Ruler
+that is already unlocked for the player. His
+Ruler Modifier
+involves giving 4
+to the player if they lost that turn. The Royale King takes the appearance of a man who has brown eyes, a black, thick, short boxed beard, imperial mustache, bushy hair, and eyebrows, and wears a golden crown with a large blue circlet and golden lozenge-shaped jewels, a blue cape with golden jewels, a gray shirt with dark gray cuffs, white leggings, dark gray shorts covered by a blue waistcoat, a brown belt with a golden crown symbol in the middle, and black shoes with a crown symbol on top of them. His animation when selected has him spinning 360º clockwise from the right side, bowing, dropping his crown, and picking it up with his right feet before going into his idle animations.
+Modifier: Royal Commission
+[
+]
+“Losing grants you +4-8 Elixir”
+Every turn the player loses, they get from 4 to 8
+Golden Elixir
+for the next turn. The amount given is random
+Quest
+[
+]
+“Lose 1/2/4 Rounds in one game”
+Strategy
+[
+]
+The player can purposefully lose the first turns to get the bonus
+Golden Elixir
+from Royale King's
+Ruler Modifier
+every turn. In the first turn, the player loses 3 HP maximum, then 4 HP in the second turn. This will leve the king with 3HP, while gaining up to +16 Golden Elixir and the first two orbs, which can be used to gain an edge.
+If you want to get the third orb, you need to loss at average 2 hitpoints per round. This will leave you with 2 hp, making you have a 1hp leeway.
+He also ensures the player gets a compensation reward for losing a turn not on purpose, allowing them to have more chances of victory after the loss.
+Avoid draws (both player loss the same anount of hp), as this will decrease his hp without gaining anything.
+Unlockables
+[
+]
+Level 1 unlocks the Royal Commission
+Ruler Modifier
+for the Royale King.
+Level 2 unlocks the Marble King Skin for the Royale King.
+Level 3 unlocks the Plasma Cannon Confetti for all
+Rulers
+.
+Level 4 unlocks the Velvet King Skin for the Royale King.
+Level 5 unlocks the Ghoul King Skin for the Royale King.
+Level 6 unlocks the Icy Impact Confetti for all Rulers.
+Ruler Skins
+[
+]
+Skin
+Description
+Default King
+He commands his Troops like no king has before.
+Marble King
+Despite many years in the Arena, he still has all his marbles...mostly.
+Velvet King
+He likes the finer things in life, like figs and the glory of battle.
+Ghoul King
+The King's tower fell so many moons ago, but he continues to haunt his enemies in the Arena.
+Santa King
+?
+Ruler Confetti
+[
+]
+Skin
+Description
+Cannonfire
+Fire in the hole!
+Plasma Cannon
+It's fire! It's lightning! It's...coming right at us!
+Icy Impact
+?
+Perilous Present
+?
+History
+[
+]
+2025
+The Royale King
+Ruler
+was added with
+Merge Tactics
+' launch in the
+2025 Quarter 2 Update
+on 30/6/2025, under the Royal Commission
+Ruler Modifier
+.
+On 19/9/2025, a
+maintenance break
+increased the Royale King's Hitpoints to 12 (from 10).
+On 29/9/2025, the
+2025 Quarter 3 Update
+added the Ghoul Skin cosmetic to the Royale King and added an animation to him when he's selected, making him enter from the right of the screen spinning, dropping his crown, and picking it up with his feet. It also increased the max level of all Rulers to 6 (from 4).
+On 24/11/2025, a
+Balance Update
+made Royal Commission grant from 4 to 8
+Golden Elixir
+randomly after a loss (from 4).
+2026
+On 26/5/2026, a
+Merge Tactics Update
+decreased the king hp to 10 (from 12)
+. This also added his ruler quest: Lose 2/3/4 rounds in one game
+.
+On 1/6/2026, a
+Balance Change
+decreased the first and second ruler quest to 1/2 (from 2/3)
+On 4/8/2026, a
+Balance Change
+increased the first and second ruler quest to 2/3 (from 1/2)
+On 8/9/2026, a
+Balanc Change
+decreased the first and second ruler quest to 1/2 (from 2/3).
+Gallery
+[
+]
+Royale King's podium. (removed)
+Royal Commission icon.
+Royale King full body.
+Trivia
+[
+]
+Royale King's name is a reference to his
+Squad Busters appearance
+.
+The Royale King is 1 of 3
+Rulers
+that are associated with nobility, with the others being
+Spirit Empress
+and the
+Goblin Queen
+.
+His animation when losing a battle is adjusting his crown. If you look closely, he looks sad. His second losing animation is touching his mustache.
+His animation when winning a battle is spinning and jumping, then striking a pose with his arm.
+Ironically, despite his podium was removed, lack of weapon and being an ordinary human, he still can shoots confetti compared to other rulers who either have superpowers or weapons or different beings.
+Spirit Empress had a sword that can shoot a blast.
+Goblin Queen used her staff to shoot glimmer.
+Elixir Loong is a dragon and able to shoot elixir weapon.
+Battle Machine (actually Master Builder) used his machine to shoot the missile.
+Echo Sage had psychic power that cast powerful palm.
+Dagger Duchess used her daggers as ranged weapon.
+Grand Warden used his staff to shoot laser beam.

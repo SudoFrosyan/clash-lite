@@ -1,0 +1,155 @@
+=== Super Ice Golem ===
+
+This section describes content that is only available in certain temporary Events. This content is currently
+unavailable
+.
+“He's tough, targets buildings and explodes when destroyed, slowing nearby enemies. Made entirely out of ice... or is he?! Yes.”
+The Super Ice Golem was a temporary
+Legendary
+card
+, only available in certain Events. It spawned a very slow, single-target,
+building
+-targeting, melee, ground
+troop
+with very high hitpoints and low damage. When defeated, the Super Ice Golem exploded, dealing damage, while additionally stunning anything for 4 seconds. The Ice Golem takes the appearance of a large creature made out of snow with glowing team-colored eyes and ice shards on his head, with his hands being mostly made of ice, and his nose and rocks on his spine being in the form of coal. A Super Ice Golem card cost 4
+Elixir
+to deploy.
+Strategy
+[
+]
+If your opponent defeats a Super Ice Golem, their
+King Tower
+will immediately activate from the freeze damage, and vice versa. This makes decks that revolve around cards such as
+Graveyard
+and
+Goblin Barrel
+much less effective, since the King's Tower will also be available to shoot at the spawned troops.
+However, timing the Graveyard after a Super Ice Golem freeze can be devastating, since it forces the opponent to react to it and will usually do huge damage, especially if the opponent does not have proper Graveyard counters. A similar strategy works for Goblin Barrel.
+Statistics
+Cost
+Hit Speed
+First Hit Speed
+Speed
+Deploy Time
+Range
+Target
+Count
+Transport
+Type
+Rarity
+4
+2.5 sec
+1 sec
+Very Slow (30)
+1 sec
+Melee: Short (0.75)
+Buildings
+x1
+Ground
+Troop
+Legendary
+Level
+Hitpoints
+Damage
+Damage per second
+Death Damage
+Crown Tower Death Damage
+9
+3,000
+100
+40
+72
+22
+10
+3,300
+110
+44
+79
+24
+11
+3,630
+121
+48
+87
+27
+12
+3,990
+133
+53
+95
+29
+13
+4,380
+146
+58
+105
+32
+14
+4,800
+160
+64
+115
+35
+15
+5,280
+176
+70
+126
+38
+History
+[
+]
+2023
+The Super Ice Golem
+card
+was made available in the
+Super Ice Golem Challenge
+on 9/1/2023.
+On 15/1/2023, the Super Ice Golem was removed from the game.
+On 10/4/2023, the Super Ice Golem was readded to the game in the Super Cards Triple Draft Event.
+On 18/4/2023, the Super Ice Golem was removed from the game.
+2024
+On 19/8/2024, the Super Ice Golem was readded to the game in the Super Cards Draft Event.
+On 26/8/2024, the Super Ice Golem was removed from the game.
+2025
+On 27/1/2025, the Super Ice Golem was readded to the game in the Super Cards Draft Event.
+On 3/2/2025, the Super Ice Golem was removed from the game.
+2026
+On 21/9/2026, the Super Ice Golem was readded to the game in the Roulette Royale Event.
+On 5/10/2026, the Super Ice Golem was removed from the game.
+Trivia
+[
+]
+The word "Golem" occurs once in the Bible in Psalm 139:16, which uses the word "
+golmi
+", that means "my light form", "raw" material, connoting the unfinished human being. A golem is an animated, anthropomorphic being in
+Jewish folklore
+, which is entirely created from inanimate matter, usually clay or mud. The most famous golem narrative involves
+Judah Loew ben Bezalel
+, the late 16th-century rabbi of Prague.
+The Super Ice Golem is 1 of 7
+cards
+associated with ice, with the others being
+Ice Spirit
+,
+Giant Snowball
+,
+Ice Golem
+,
+Freeze
+,
+Ice Wizard
+, and
+Wizard Trio
+.
+In the Finnish language setting of the game, the Ice Golem's name translates to "Super Freezing Golem".
+The Super Ice Golem has the lowest speed of all
+troops
+, with a speed of 30.
+Unlike the
+Golem
+, the Super Ice Golem attacks with both hands, whereas the Golem only punches with one hand. The
+Elixir Golem
+attacks with both hands, but the Elixir Golemites use one hand and the Elixir Blobs appear to bite.
+Unlike the Golem and Elixir Golem, the Super Ice Golem doesn't spawn his smaller versions upon death.
+The description of the Super Ice Golem incorrectly states that he slows nearby troops upon death. This is because the description is copied from the Ice Golem.

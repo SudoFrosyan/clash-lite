@@ -1,0 +1,197 @@
+=== Common Cards ===
+
+For key information about all cards in the game, see
+Card Overviews
+.
+Common
+is a
+card
+rarity in Clash Royale. It consists of 30 cards so far. Like all other cards,
+Common
+cards can be obtained through the
+Trophy Road
+, starting from
+Training Camp
+.
+Summary
+Common
+cards start at Level 1.
+Common
+cards do not have any special characteristics.
+Common
+Wild Cards can be used to upgrade them.
+Players can trade up to 250
+Common
+cards with a
+Common
+Trade Token.
+List of Common Cards
+Troops
+Minions
+Three fast, moderate-damage single-target ranged air troops. Unarmored but targeting both ground and air, they can be a high-damage support card or a quick defense against glass cannons at the cost of 3 Elixir. A bit vulnerable to splash damage, but it'll do the trick.
+Archers
+Two low-damage yet medium-ranged single-target troops with knowledge in hair coloring. Targeting both ground and air, and lightly armored, they are inexpensive support troops or a quick defense against small pushes while costing only 3 Elixir. They're weak to decent splash damage, though.
+For 2 Cycles, if their
+Evolution
+is active, they learn how to use the
+Power Shot
+, a skill that increases their range, sharpens their attacks, and improves their accuracy, showing results from the Archer Queen's training program, dishing out extra damage against far away units! They're still weak to the same splash damage, but their shot is indeed tough!
+Knight
+A moderate-damage single-target melee troop. The classic mini-tank. Despite only targeting ground, this jack-of-most-trades card can act as a great mini-tank and a fair defense against small troops with his moderate-high hitpoints and decent damage output. All for only 3 Elixir; good stats for his cost if you ask anyone!
+For 2 Cycles, if his
+Evolution
+is active, his face receives a glorious and shining mustache! But not only that, he learns how to use his
+Elbow Reflection
+shield! While he's not attacking, he receives 60% less damage from EVERY damage source, so make sure to tackle him when he is still distracted!
+If his
+Hero Form
+is active, his mustache becomes so stunning that it attracts everyone, because for 2 Elixir, you can use his
+Triumphant Taunt
+ability, which makes everyone (except building targeting troops) in a 6.5 tiles radius focus on him, even when the affected troops were attacking another unit, while gaining a tough shield for extra protection against paparazzi. Although the taunt lasts for less than a second, taunted troops and buildings will continue to reach for or attack him, until he’s defeated!
+Spear Goblins
+Three very fast, low-damage single-target ranged troops. Unarmored and targeting both ground and air, they are excellent against small single-target ground and air pushes like Minions and are dirt-cheap support units, costing only 2 Elixir.
+Goblins
+Four very fast, moderate damage, single-target melee troops. Unarmored and only targeting ground, they are nevertheless an excellent defense against glass cannons like the Mini P.E.K.K.A., and not to be ignored with a tank or mini-tank. All for only 2 Elixir! Just watch out for any gold that you might have, or they'll snatch it without you even noticing.
+If their
+Hero
+is active, the last Goblin defeated will leave a banner behind for 5 seconds, and for a dirt-cheap cost of 1 Elixir, you can use their
+Banner Brigade
+ability to summon 2 Brigade Goblins near the banner! Not only can these Goblins provide extra defense support, they are also threatening on offense as they can behave (nearly) like a mini Goblin Barrel if the banner is right next to your opponent’s Crown Tower. Just make sure the Goblins don’t spawn right into splash damage, or they'll quickly go back to where they came from.
+Bomber
+A 2 Elixir moderate-damage and medium-ranged splash troop. While fragile and only targeting ground, he is decent against medium to large swarms and can deal great damage behind a tank for his price.
+For 2 Cycles, if his
+Evolution
+is active, the Bomber learns the
+Bouncing Boom
+ability, which is exactly what it sounds like! Each of his attacks bounce twice after the initial throw! The bomb will pierce through enemies while dealing good splash damage and greatly increasing his chances of hitting the Crown Tower! However, it might activate the King Tower and cannot hit the same target more than once.
+Skeletons
+Three fast, low-damage single-target melee troops. They only target ground and are completely unarmored, but are very useful. They can distract enemies when timed right or just exist to cycle your deck for the dirt-cheap price of 1 Elixir! Think about the amount of value!
+For 2 Cycles, if their
+Evolution
+is active, their style finally get to shine, while their sword unlocks a new, spooky ability:
+Skele-Cloning
+! When they attack, another Evolved Skeleton with a fresh ushanka gets summoned through the arena, and so forth, meaning you need to tackle them before their numbers snowball significantly! There's a limit on how many Evolved Skeletons can be at the arena at the same time, though.
+Barbarians
+Five single-target melee troops with thoroughly average stats. Despite only targeting ground, they are a mighty collective force and can swiftly deal with a great variety of threats for 5 Elixir, but keep them away from powerful splash cards.
+For 1 Cycle, if their
+Evolution
+is active, their hair and moustache will drastically increase in length. And you better wish their enhanced swords never touch you, because if they do, their
+Blade Rage
+skill will allow them to enrage themselves and attack even faster! Troop destroying service incoming!
+Electro Spirit
+Costing a shockingly low 1 Elixir, the Electro Spirit shows his killer mustache to the table. Although his damage and stun duration don't match that of the Ice Spirit, his attack will chain onto up to nine units within four tiles of each other, allowing for some truly shocking effects that can stretch far across the arena, even all the way to your opponent's King Tower!
+Skeleton Dragons
+These two smaller, skeletal cousins of the Baby Dragon move just as fast while packing almost double the punch when together for only 4 Elixir! Although being brittle piles of bones resulted in them having noticeably less health and slower attack speed than their fleshed version, they can help defend both lanes, join split lane pushes, or play a mean rib cage xylophone duet.
+Fire Spirit
+One very fast, near-melee splash troop that packs a flaming hot punch for only 1 Elixir! He proves to be a good incinerating tool against tightly-packed swarms and glass cannons, and adds a second layer of offense to even the smallest pushes. However, he can be easily snuffed out due to his low hitpoints, so constantly look for opportunities to sneak him onto enemy troops - preferably melee units.
+Bats
+Five single-target melee units that offer good defensive and offensive value despite their very weak stats. Fragile but fast flying units, Bats can attack both ground and air units and their strong bites can easily deal with solo mini-tanks. At just 2 Elixir, Bats can fortify and cheapen your deck.
+For 2 Cycles, if their
+Evolution
+is active, these creatures of the night start repulsing thhe sun and garlic in exchange for gaining the
+Life Leech
+ability - Now, Bats heal whenever they attack! But what's healing going to do when they're literally as fragile as Skeletons? Well, they get a small health buff to compensate, and they can increase their health past their maximum, up to double of the original and triple of a normal Bat! Not even Zapping them would work!
+Royal Recruits
+Six fairly tough melee ground troops spread out in a horizontal formation across the arena. With the addition of a shield to absorb otherwise devastating strikes, they can distract and repel most enemies and act as a capable shield for other units across both lanes, though this is for a hefty 7 Elixir, so use them wisely, for they are weak to huge splash damage and split lane defenses.
+For 1 Cycle, if their
+Evolution
+is active, they will begin pretending they're their greatest idol: Dark Prince! When they walk enough tiles, they will activate their
+Charge Squad
+ability and begin charging through the arena with double speed and hit for double damage, just like other charging units! Those shields are heavy, however, so they can't charge with them still up.
+Royal Giant
+An infamous, hulking beast of a man. Costs 6 Elixir for a great single-target damage to buildings. High in health with somewhat good range, his powerful cannonballs plough through any building he decides to shoot. He's vulnerable to high damage dealers, but he doesn't care, he'll still land a few smacks anyways.
+For 1 Cycle, if his
+Evolution
+is active, he brings a larger cannon and upgrades his ammunition to fancy, giant golden cannon balls! Talk about luxury! It's so awesome, everytime he fires one of those giant cannon balls, the
+Royal Shockwave
+ability will activate and create a shockwave around the Royal Giant that knocks back fragile units near him, protecting himself from swarms and stalling slow units with each recoil. Keep in mind that his recoil doesn't work against air units!
+Ice Spirit
+This fast, 1 Elixir little snowball has excellent defensive and offensive capabilities due to his Ice Blast, which can reset channeled abilities, force enemies to retarget, or even freeze the opposition as potent support in a push. His cheap cost also makes him great to quickly shuffle through a player's deck.
+But what if 1 isn't enough? Well, for 2 Cycles, if his
+Evolution
+is active, he comes up with a new chilling ability: the
+Frost Blast
+! He will blast his targets one more time for more damage, freezing and stalling them for even longer!
+Berserker
+Her name is exactly what you're thinking! She won't hesitate to tear you apart for only 2 Elixir! She attacks very fast and is resistant to spells, though her damage is low, so she'll have to be supported accordingly in order to go berserk mode. Beware though, if her mom, Rune Giant, is around, the Berserker will be even more dangerous!
+If her
+Hero
+is active, you can spend 3 Elixir to use her
+Savage Survival
+ability. creating a strong connection with her spiritual bear. This will increase her movement speed, attack speed, and damage, while making her undestroyable! Her invincibility will allow her become an unbreakable obstacle and shred any and all ground units in her path, no matter if big or small, until the spiritual link runs out!
+Skeleton Barrel
+A 3 Elixir barrel packed with bones that drifts through the air looking for towers and trouble. It's a bit on the fragile side, but it soars quickly through the arena. When it makes contact with a building, or when the balloons get popped, it explodes and drops seven sword-swinging Skeletons ready to party!
+For 2 Cycles, if its
+Evolution
+is active, it will benefit from the
+Double Trouble
+Barrel and drop an extra barrel at 75% of its hitpoints (each Barrel has naturally more health)! Double the trouble, double the Skeletons!
+Goblin Gang
+Six fast though weak Goblins for 3 Elixir. Three have knives for powerful ground melee combat deployed in front, and three have spears for ranged attacks on both ground and air at the rear. Together, they can clear a multitude of units, but be wary of splash cards when using this Goblin Value Pack!
+Elite Barbarians
+A pair of upgraded Barbarians for 6 Elixir, notorious for their sheer combined speed and melee power. Together, they can wreck tanks, evaporate glass cannons and shred down building-targeting units, though they're easily distracted and are especially weak against large swarms. Brain? How about some brawn instead!
+For 1 Cycle, if their
+Evolution
+is active, they will learn a terrifying, brutal skill with their
+Elite Spears
+, which they can throw at any ground unit far ahead, dealing good damage and leaving behind a path of rage! With the spear and the rage path, they can get rid of pesky distraction cards, rush straight to the Crown Tower, and deal devastating damage! And if one spear isn't enough, they will get a new spear after a while! You can't get rid of their eternal anger!
+Minion Horde
+Gulp! A horde of 6 Minions for only 5 Elixir! This card has ridiculously high damage per second, allowing it to defeat tanks and pushes in the blink of an eye. But be cautious when using them, otherwise an area damage card may cause you to lose everything... in the blink of an eye.
+For 1 Cycle, if their
+Evolution
+is active, all 6 Minions will gain the
+Vanishing Point
+ability, making them invincible, invisiblem and protecting them from all sorts of damage and grant invisibility for 3 seconds! However, the ability only activates if the attack didn’t instantly kill the Horde, and the Minions will slow down on both moving and attacking while the invincibility is active.
+Firecracker
+This former Archer has turned rebellious, bringing a firework to cause havoc in the arena, just to lit up the showdowns! While frail for 3 Elixir, she'll push herself back with every attack, making it harder for enemy troops to reach her. Whenever her rocket hits a target, it will split into smaller sparks that deal damage to troops or buildings behind it. But be careful; a smart opponent can use her shrapnel to activate their King Tower!
+For 2 Cycles, if her
+Evolution
+is active, she gets fired up by her
+Sparkling Shrapnels
+! Both her initial attack and her shrapnel fires lands sparks which deal damage around an area, and even slows down the movement speed of opposing troops!
+Rascals
+A 5 Elixir value pack of a trio of trouble, with one boy and two girls. The boy absorbs damage from the front as mini-tank and melee attacker, while the high damage but low health girls fire from behind! With big health and big damage combined, this card is a complete wombo combo of a push by theirselves, but it's less wombo if one of their gum-slinging or sword-swinging engine(s) get(s) chopped off.
+Spells
+Arrows
+Shoot into the sky with a 3 Elixir rain of Arrows. Its moderately high damage and large radius makes clearing swarms and weak enemies a breeze, but is lackluster against higher health units like the Knight or Giant.
+Zap
+2 Elixir, instant effect and stunning. What's not to like in this bottle of voltage? The Zap is often the lifeline against swarms, with immediate low damage that can cripple or destroy small troops. Forces enemies to re-target, resets attacks or brings that slight extra damage to finish things off.
+For 2 Cycles, if its
+Evolution
+is active, the
+Short-Circuit
+ability increases the Zap's radius for another zap strike, dealing another burst of damage and stunning enemies for an extra half second!
+Giant Snowball
+Is a push too hot to handle? A giant, 2 Elixir snowball will make them slow down for 3 seconds and chill out. As a side note, squishier troops tend to go splat while all but the heaviest of troops get pushed back. The Giant Snowball excels as a cheap, versatile disrupter.
+For 2 Cycles, if its
+Evolution
+is active, it learns a new power:
+Snow Roll
+. It exchanges the knock back for a really cool snowball effect, forcing ALL troops in a 4 tile range to move with it (while being untargetable), making it great for either temporarily clear the path for your push, or push an opposing push back to buy extra time.
+Royal Delivery
+I'm sorry, did anyone order pure defensive destruction? Purchase this package for the low low price of 3 Elixir and it will be delivered with a 2 second delay, dropping from the sky, taking out air and ground swarms alike within its radius. Once it hits the ground, a Royal Recruit pops out to finish off the rest. It is perfect for defense, however not for offense, as it can't be placed on the opponent's side! You know what they say, 3 seconds or it's free!
+Buildings
+Cannon
+For 3 Elixir, you get a building which has moderate hitpoints, damage and range. Doesn't seem like much, does it? Well, when you see how much potential this building has for such a low cost, you'll reconsider and use it nearly every time.
+After 2 Cycles, if its
+Evolution
+is active, the Cannon learns a new skill from the Eagle Artillery:
+Barrage Carnage
+! When deployed, the Cannon shoots 9 barrage shots (5 far away and 4 close). Half of the shots hit the other side, and all of the shots knock back fragile units, making it great for offense and defense.
+Mortar
+It's quite hard to stop these explosive shells from hitting a tower and dealing quite a bit of damage thanks to its blind spot; any enemy troop that gets too close will be ignored. The ability to snipe towers, its moderate hitpoints, and the light cost of 4 Elixir make this building versatile, though its incredibly slow hit speed means it often needs additional support against any unit that isn't one shot by its attack.
+For 2 Cycles, if its
+Evolution
+is active, the
+Green Siege
+technique gives Mortar a new ammunition: Goblins! Whenever the Mortar fires a shot, a Goblin comes where it lands. Wouldn't you live inside a Mortar? I mean, the rent price is low, especially in this economy.
+Tesla
+Peek-a-boo! For 4 Elixir, it has moderate health and damage, pulling everything to itself, so that it can zap enemies, although it won't stun like most electric-based cards do. When nobody is near it, the Tesla hides underground, preventing any and all damage sources, except for an Earthquake. Vines and Freeze will also affect it, making it stuck on either the hidden or the revealed state.
+For 2 cycles, if its
+Evolution
+is active, the Tesla accumulates so much voltage that it taught itself the art of
+Pulsating Voltage
+, causing it to release all that it accumulated. When deployed, the Tesla will send a pulse of electricity to ground and air units, dealing low damage and stunning them for 0.5 seconds, making it good for dealing with any kind of pushes. Every time it reveals itself after hiding, another pulse is released, until it is destroyed.
+Tower Troops
+Tower Princess
+The King decides to guard his secondary towers with his trusted daughters, because family always comes first. High hitpoints and quick but low damage is always nice as a secondary means of defense.

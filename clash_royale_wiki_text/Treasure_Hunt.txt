@@ -1,0 +1,355 @@
+=== Treasure Hunt ===
+
+Treasure Hunt is a
+game mode
+which is currently only available to play in certain
+Special Event Challenges
+and as a rotating mode in Party Mode. In Treasure Hunt, there are
+Crown Towers
+, similar to normal 1v1
+battles
+. However, unlike in 1v1 battles, there is another
+building
+in the center of the
+Arena
+. This building does not belong to either side, and has two health bars, one for each side. Both sides race to deplete the health bars to get the treasure for their own side. Destroying the building before the opponent can grand various effects helpful for the player, allowing them to have an advantage over the opponent. These buildings will periodically spawn every few seconds for each player to claim again, should they fail to do that the first time. Winning in this mode is identical to regular 1v1 battles, requiring the player to destroy the
+King's Tower
+before the opponent or to destroy more
+Crown Towers
+than the opponent.
+Variations
+[
+]
+Dragon Hunt
+[
+]
+“Destroy the Elixir Egg to release a random Dragon that fights for you! The Dragon will fight for the player that releases it first.”
+The Treasure Building in the center is an Elixir Egg with 2,560 Hitpoints that spawns every 31.5 seconds. Destroying it will grant the player with either a
+Baby Dragon
+, an
+Electro Dragon
+, or an
+Inferno Dragon
+. Which of the three dragons will spawn is completely random.
+Elixir Capture
+[
+]
+“Destroy the central Elixir Storage to gain Elixir, and use troops to collect Elixir on the bridges! Use this to your advantage to win!”
+The Treasure Building in the center is an Elixir Storage with 2,560 Hitpoints that spawns every 31.5 seconds. Destroying it will grant the player with 2
+Elixir
+. Along with the Elixir Storage, 1 Elixir can be found in each of the two bridges for each player to claim. In order to claim this Elixir, it simply requires any
+troop
+to walk over it. This Elixir respawns every 21 seconds.
+Capture the Troop
+[
+]
+The Treasure Building in the center is a Statue with 2,560 Hitpoints. Destroying it will grant the player with the
+troop
+that it resembles. Currently, the troops that have been featured are the
+Sparky
+,
+Fisherman
+, and the
+Archer Queen
+. Each Statue has a different spawn time.
+Statistics
+Statue Spawn Speed
+Troop
+Spawn Speed
+Archer Queen
+22 sec
+Fisherman
+31.5 sec
+Sparky
+22 sec
+Capture the Mortar
+[
+]
+The Treasure Building in the center is a large non-attacking Mortar with 3,840 Hitpoints that spawns every 22 seconds. Destroying it will grant the player with a Super Mortar that only targets
+Crown Towers
+. Like a regular
+Mortar
+, the Super Mortar can deal area damage, allowing it to hit additional targets next to the Crown Towers.
+Statistics
+Super Mortar Attributes
+Hit Speed
+Deploy Time
+Lifetime
+Range
+Splash Radius
+Target
+Type
+5 sec
+1 sec
+20 sec
+20
+2
+Crown Towers
+Building
+Super Mortar Statistics
+Level
+Hitpoints
+Area Damage
+Damage per second
+Hitpoints lost per second
+1
+1,500
+104
+20
+75
+2
+1,650
+114
+22
+82.5
+3
+1,815
+125
+25
+90.75
+4
+1,995
+138
+27
+99.75
+5
+2,190
+151
+30
+109.5
+6
+2,400
+166
+33
+120
+7
+2,640
+183
+36
+132
+8
+2,895
+200
+40
+144.75
+9
+3,180
+220
+44
+159
+10
+3,495
+242
+48
+174.75
+11
+3,840
+266
+53
+192
+12
+4,215
+292
+58
+210.75
+13
+4,635
+321
+64
+231.75
+14
+5,085
+352
+70
+254.25
+Capture the Sparky
+[
+]
+The Treasure Building in the center is a large non-attacking Sparky with 3,000 Hitpoints that spawns every 22 seconds. Destroying it will grant the player with a Super Sparky that cannot move, acting more similar to a
+building
+. Unlike a regular
+Sparky
+, the Super Sparky will spawn with her first charge fully completed and stun effects cannot reset her charge.
+Statistics
+Super Sparky Attributes
+Hit Speed
+Deploy Time
+Lifetime
+Range
+Splash Radius
+Target
+Type
+4 sec
+0.1 sec
+20 sec
+5
+1.8
+Ground
+Building
+Super Sparky Statistics
+Level
+Hitpoints
+Area Damage
+Damage per second
+Hitpoints lost per second
+9
+2,480
+1,100
+275
+124
+10
+2,728
+1,210
+302
+136.4
+11
+3,000
+1,331
+332
+150
+12
+3,298
+1,463
+365
+164.9
+13
+3,620
+1,606
+401
+181
+14
+3,968
+1,760
+440
+198.4
+Spell Cauldron
+[
+]
+The Treasure Building in the center is a Spell Cauldron with 3,000 Hitpoints that spawns every 18 seconds. Destroying it will grant the player with a
+spell
+that affects the entire
+arena
+, like those of the
+Global Spell
+mode
+. These spells are
+Rage
+,
+Heal
+,
+Clone
+, Invisibility,
+Freeze
+, or
+Lightning
+. Which of the six spells will spawn is completely random.
+Holiday Feast
+[
+]
+The Treasure Building in the center is a Pancake with 1,500 Hitpoints that spawns every 12 seconds. Destroying it will grant the player with a
+spell
+that affects the entire
+arena
+, like those of the
+Global Spell
+mode
+. That spell increases the Level of all troops by 1, like the
+Royal Chef
+'s pancakes.
+Strategy
+[
+]
+Note that the Treasure Buildings are not considered
+Crown Towers
+. As such,
+spells
+and certain
+troops
+like the
+Miner
+will deal their full damage to them, and
+Earthquake
+will deal its
+building
+damage to them.
+It is generally a good idea to use high damage
+cards
+in Treasure Hunt. Their high damage means that they are more likely to claim the Treasure Building as opposed to low damage cards.
+The
+Royal Recruits
+are very effective in the Elixir Capture sub-mode. Their spawn formation allows them to claim the
+Elixir
+located at the bridges, while also attacking the Elixir Storage. This can partly refund 4 Elixir from using them and will still have most of their hitpoints for a push.
+Playing Spirit cards right when the Elixir appears at the bridge is a good way to pressure the opponent. The Elixir at the bridges will completely refund their Elixir cost, forcing the opponent to respond with a negative Elixir trade or take some chip on their
+Tower Princess
+. The
+Fire Spirit
+is especially effective at this due to its higher damage.
+In Dragon Hunt, it is a good idea to have cards that are good counters to all three dragons, such as the
+Tesla
+,
+Musketeer
+, and
+Hunter
+. This is better than using counters that specialize in some of the dragons. For example,
+Minions
+may work well against a spawned
+Inferno Dragon
+but not as well against a spawned
+Baby Dragon
+.
+History
+[
+]
+2019
+The Treasure Hunt
+mode
+was added in the
+April 2019 Update
+. The first Dragon Hunt event started on 19/4/2019.
+On 9/5/2019, the first Elixir Capture event started.
+On 1/7/2019, the
+July 2019 Update
+, added the Capture the Troop sub-mode. On the same day, the first Capture the Fisherman event started.
+2020
+Starting with the 4/5/2020
+Balance Update
+, Treasure Hunt would now appear in
+Collection Day
+in
+Clan Wars
+.
+On 28/5/2020, the
+Skeleton Dragons
+were added as a possible
+troop
+in Dragon Hunt. This was used exclusively in
+Party Mode
+.
+On 13/9/2020, the first Capture the Mortar event started.
+2021
+On 27/10/2021, the
+Champions Update
+, increased the hitpoints of all Treasure Buildings by 21%.
+2023
+On 27/2/2023, the
+Sparky
+was added as a possible troop in Capture the Troop.
+On 24/4/2023, the
+Archer Queen
+was added as a possible troop in Capture the Troop.
+On 28/8/2023, the first Capture the Sparky event started.
+2024
+On 20/5/2024, the first Spell Cauldron event started.
+On 23/12/2024, the first Holiday Feast event started.
+Trivia
+[
+]
+Dragon Hunt is a reference to the phrase "Easter Egg".
+In the Capture the Troop mode, it is possible for a player to have two
+Champion
+cards on the field at a time. Activating the ability will activate it for both the
+Archer Queen
+and the other
+Champion
+card.

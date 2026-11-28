@@ -1,0 +1,294 @@
+=== Evolved Cannon ===
+
+“When this Evolution is deployed, it barrages both sides of the Arena, dealing damage and knocking enemies back. Who doesn't love the smell of gunpowder in the morning?”
+The Cannon's Evolution is a
+Common
+card
+that is unlocked with 6 Evolution Shards. It spawns a Cannon with identical stats to the original. After deployment, the Cannon shoots 9 cannonballs in 2 rows, 5 on the top row and 4 on the bottom, which deals area damage and inflicts knockback. It appears as a large dark metal barrel mounted on a four-legged wooden mount with a purple metal plate, legs and supports reinforced with gold chains, with a purple muzzle, two team-colored ridges, one midway and the other at the rear, along with a
+Card Evolution
+symbol in between, and a metal wing attached to both sides. The Cannon's Evolution costs 3
+Elixir
+and requires 2 cycles to deploy.
+Strategy
+[
+]
+The Evolved Cannon can be used offensively to snipe buildings and troops on the opponents side of the
+Arena
+.
+The knock back can push units towards the Cannon, making it great on defense.
+When a tower is down, placing the Cannon on the opponent's side would actually hit the other towers (however, it does reduced damage to them, but this is still beneficial, especially during Sudden Death).
+Against the
+Evolved Goblin Barrel
+, the Evolved Cannon can prevent all but one hit on either
+Crown Tower
+when using the
+Tower Princess
+. However, it has to be placed in front of the
+King Tower
+to do this, which will prevent it from distracting any other incoming troop, either from the Evolved Goblin Barrel push or from follow-up attacks.
+Statistics
+Cost
+Hit Speed
+First Hit Speed
+Deploy Time
+Lifetime
+Range
+Projectile Speed
+Target
+Type
+Rarity
+3
+1 sec
+1 sec
+1 sec
+30 sec
+5.5
+1000
+Ground
+Building
+Common
+Evolution Attributes
+Cycles
+Barrage Radius
+Barrage Count
+2
+2
+9
+Level
+Hitpoints
+Hitpoints lost per second
+Damage
+Damage Per Second
+Barrage Damage
+Barrage Crown Tower Damage
+1
+318
+10.6
+82
+82
+117
+34
+2
+349
+11.6
+90
+90
+129
+38
+3
+384
+12.8
+99
+99
+142
+42
+4
+423
+14.1
+109
+109
+156
+46
+5
+465
+15.5
+120
+120
+172
+50
+6
+512
+17.1
+132
+132
+189
+55
+7
+563
+18.8
+145
+145
+208
+61
+8
+619
+20.6
+159
+159
+228
+67
+9
+681
+22.7
+175
+175
+251
+74
+10
+749
+25
+193
+193
+276
+81
+11
+824
+27.5
+212
+212
+304
+89
+12
+906
+30.2
+233
+233
+334
+98
+13
+997
+33.2
+257
+257
+368
+108
+14
+1097
+36.6
+282
+282
+405
+118
+15
+1206
+40.2
+310
+310
+445
+130
+16
+1327
+44.2
+341
+341
+490
+143
+There will be rounding mistakes, as we have stats from level 11
+History
+[
+]
+2024
+The Cannon's Evolution
+card
+was added to the game on 15/11/2024.
+On 14/11/2024, a
+Balance Update
+, decreased the Evolved Cannon's Barrage Tower damage by 75%.
+2025
+On 8/1/2025, a
+Balance Update
+, increased the Evolved Cannon's Barrage damage by 10%.
+On 4/3/2025, a
+Balance Update
+, increased the Evolved Cannon's attack time interval to 1 second (from 0.9 second).
+On 5/5/2025, the
+May 2025 Update
+, decreased the Evolved Cannon's Barrage radius to 2 tiles (from 2.5 tiles).
+On 6/10/2025, a
+Balance Update
+, decreased the Evolved Cannon's Barrage damage by 14%.
+On 1/12/2025, the
+December 2025 Update
+, decreased the Evolved Cannon's Barrage damage by 8%.
+2026
+On 6/4/2026, a Balance Update, decreased the Evolved Cannon's damage by 5%
+Gallery
+[
+]
+Current card render.
+Current card preview
+Evolution Shard
+Evolved Cannon
+Trivia
+[
+]
+The word "
+Cannon
+" comes from the Akkadian word "
+𒄀
+" (
+qanû
+), meaning reed. Cannons were invented in China during the twelfth century. It was most likely developed in parallel or as an evolution of an earlier gunpowder weapon called the fire lance. Cannons were used for warfare by the late thirteenth century in the Yuan dynasty and spread throughout Eurasia in the fourteenth century. During the late Middle Ages, large and small cannons were developed for siege and field battles. The cannon replaced prior siege weapons such as the trebuchet. After the late Middle Ages, most large cannons were abandoned in favor of greater numbers of lighter, more maneuverable field artillery.
+The Evolved Cannon's ability is inspired by the Eagle Artillery from Clash of Clans, similarly to its wings.
+Among all evolved
+buildings
+that can attack, the Evolved Cannon is tied with
+Tesla
+for the shortest range of all buildings, with a range of 5.5 tiles.
+Although Cannons themselves can only target ground
+troops
+, the
+King Tower
+'s cannon can target both air and ground troops. This might be because the cannon is elevated on the tower.
+The Cannon is unavailable in multiple
+special game modes
+. More specifically:
+It is 1 of 20 cards that is unavailable in
+Mirror
+mode, the others being
+Minions
+,
+Mortar
+,
+Tesla
+,
+Goblin Hut
+,
+Tombstone
+,
+Bomb Tower
+,
+Inferno Tower
+,
+Barbarian Hut
+,
+Furnace
+,
+Elixir Collector
+,
+Freeze
+,
+Clone
+,
+X-Bow
+,
+Golden Knight
+,
+Skeleton King
+,
+Archer Queen
+,
+Mighty Miner
+,
+Little Prince
+, and the
+Monk
+.
+It is unavailable in
+The Floor is Healing
+sub-
+mode
+of the Global Spell game mode, much like other building cards, as well as the
+Cannon Cart
+.
+The Cannon’s Evolution is the subject of an
+Emote
+.
+The initial balance change for Evolved Cannon on the
+4/3/2025 balance changes
+was a 6% damage decrease, but it was changed to an attack time interval increase to 1 second (from 0.9 seconds)
+last minute
+.
+Before the Cannon Evolution's release, it was made it so that the Evolved Cannon's barrage damage would only deal 25% of its full damage to
+Crown Towers
+.

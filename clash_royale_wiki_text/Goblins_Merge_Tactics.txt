@@ -1,0 +1,504 @@
+=== Goblin (Merge Tactics) ===
+
+This section describes content that has been replaced or removed from the game. This information is kept here for historical purposes.
+“Goblin speed and melee skills eliminate the need for that pesky armor”
+The Goblin is a
+card
+that belongs in the
+Goblin
+trait
+. It spawns a single-target melee
+troop
+with very low hitpoints, moderate damage, and very high attack speed. The Goblin takes the appearance of a small, green creature with pointy ears, green eyes, dark green eyebrows, amber sclerae, and a large peach nose, while carrying a dagger and wearing red suspenders and wristbands, brown pants, and shoes. A Goblin card costs 2
+to deploy.
+Strategy
+[
+]
+A Goblin is fast, but pretty weak. As such, when properly defended or on a high merge level, he's able to quickly defeat an opponent. This allows him to benefit on environments where high attack speed (and therefore damage output) is more beneficial.
+Being a
+2-Golden Elixir
+troop
+, he and
+spear Goblin
+are a cheap way to activate the
+Goblin
+trait
+, which gives more copies of him, Dart spear, or
+Dart Goblin
+or
+Goblin Demolisher
+. If a merge is successful, the player is granted x3
+Golden Elixir
+that could be used for getting other great troops.
+Sometimes, it may be better to use only 3 or even 2
+Goblin
+troops, with Goblin and Spear Goblin always required. That way, the odds of getting only them increase, leading the player to have more chances of successfully Merging them to higher Star levels, giving them an edge at winning.
+With
+Spirit Empress
+,
+Goblin
+'s effectiveness increases. This is because, with the
+Goblin
+trait active with Goblin and Spear Goblin, the player can make more Merges, which now give double the amount of Golden Elixir. This means that the player can get a Goblin/Spear Goblin for free and +2 Elixir from a 2-Star Merge, +4 from a 3-Star Merge, and +6 from a 4-Star Merge, giving the player lots of Elixir to purchase and Merge other strong units. If the
+Goblin
+trait's ability is used as a means to get free Golden Elixir instead of the troops being used in battle, then the player can get the troop from the
+Goblin
+trait and try to purchase more from the Shop, giving the player even more Golden Elixir. The latter strategy is used more on
+Dart Goblin
++
+Goblin Machine
+setups.
+Statistics
+Cost
+Attack Period
+Speed
+Range
+Critical Chance
+2
+1.00 seconds
+Medium
+1
+15%
+Level
+Hitpoints
+(1★)
+Damage
+(1★)
+Damage Per Second
+(1★)
+Hitpoints
+(2★)
+Damage
+(2★)
+Damage Per Second
+(2★)
+Hitpoints
+(3★)
+Damage
+(3★)
+Damage Per Second
+(3★)
+Hitpoints
+(4★)
+Damage
+(4★)
+Damage Per Second
+(4★)
+1
+338
+87
+87
+541
+113
+113
+862
+165
+165
+1044
+237
+237
+2
+345
+89
+89
+552
+116
+116
+880
+169
+169
+1066
+242
+242
+3
+352
+90
+90
+563
+117
+117
+898
+171
+171
+1088
+245
+245
+4
+359
+92
+92
+574
+120
+120
+915
+175
+175
+1109
+250
+250
+5
+366
+94
+94
+586
+122
+122
+933
+179
+179
+1131
+256
+256
+6
+373
+96
+96
+597
+125
+125
+951
+182
+182
+1153
+261
+261
+7
+381
+98
+98
+610
+127
+127
+972
+186
+186
+1177
+267
+267
+8
+388
+100
+100
+621
+130
+130
+989
+190
+190
+1199
+272
+272
+9
+396
+102
+102
+634
+133
+133
+1010
+194
+194
+1224
+277
+277
+10
+404
+104
+104
+646
+135
+135
+1030
+198
+198
+1248
+283
+283
+11
+412
+106
+106
+659
+138
+138
+1051
+201
+201
+1273
+288
+288
+12
+420
+108
+108
+672
+140
+140
+1071
+205
+205
+1298
+294
+294
+13
+429
+110
+110
+686
+143
+143
+1094
+209
+209
+1326
+299
+299
+14
+437
+112
+112
+699
+146
+146
+1114
+213
+213
+1350
+305
+305
+15
+446
+115
+115
+714
+150
+150
+1137
+219
+219
+1378
+313
+313
+16
+455
+117
+117
+728
+152
+152
+1160
+222
+222
+1406
+318
+318
+There will be rounding mistakes, as we have stats from level 16
+History
+[
+]
+2025
+The Goblin
+troop
+was added with
+Merge Tactics
+' launch in the
+2025 Quarter 2 Update
+on 30/6/2025, belonging to the
+Goblin
+and
+Assassin
+traits
+.
+On 31/7/2025, a
+Balance Update
+increased the Goblin's Damage by 12%
+, decreased Goblin's Hitpoints by 7%
+, and his Attack Period to 0.66 seconds (from 0.71 seconds)
+.
+On 29/9/2025, the
+2025 Quarter 3 Update
+increased the Goblin's Damage by 3.45%
+and his Hitpoints by 3.12%
+. It also made
+Assassin
+have bonus effects for 2 and 4
+Assassin
+troops
+.
+On 15/10/2025, a
+Balance Update
+increased the 4/4
+Goblin
+3 or 4-Elixir Goblin Chance to 100% (from 60%)
+, and added a chance to get a 3-Elixir
+Goblin
+at 2/4
+. It also decreased the 4/4
+Assassin
+Critical Chance and Critical Damage to 45% (from 50%)
+.
+On 3/11/2025, a
+Balance Update
+decreased the Goblin's Hitpoints by 16.67%
+.
+2026
+On 2/1/2026, a
+Balance Update
+increased the
+Assassin
+crit chance and damage to 30/60 (from 25/45)
+.
+On 13/4/2026, a
+Seasonal Update
+changed
+Assassin
+to now gain a hit speed bonus (from crit chance and damage)
+, while gaining a 4 bonus: +60% Hit Speed for 3s upon enemy's defeat
+.
+On 26/5/2026, the
+2026 Q2 Update
+removed him from the
+Assassin
+trait, making him only have
+Goblin
+. This also added the 6/6 bonus to
+Goblin
+trait: gaining a 2, 3 and 4 elixir goblin
+.
+On 1/9/2026, a
+Seasonal Update
+removed the Goblin.
+Gallery
+[
+]
+Current card render.
+Trivia
+[
+]
+Goblins are small, grotesque, monstrous creatures that appear in the folklore of multiple European cultures. First attested in stories from the Middle Ages, they are ascribed conflicting abilities, temperaments, and appearances depending on the story and country of origin, ranging from mischievous household spirits to malicious, bestial thieves. They often have magical abilities similar to a fairy or demon, such as the ability to shapeshift. Similar creatures include
+duendes
+,
+kobolds
+,
+leprechauns
+, and
+ghouls
+.
+In the German and Dutch language setting of the game, the Goblins' name translates to "Kobolds". In the Spanish, Arabic, and Vietnamese language setting of the game, the Goblins' name translates to "Duendes", "Ghouls", and "Leprechauns" respectively.
+The Goblin is 1 of 8
+Merge Tactics
+troops
+who first existed in Clash of Clans, with the others being
+Archer
+,
+Skeleton
+,
+Barbarian
+,
+Valkyrie
+,
+Wizard
+,
+Witch
+,
+P.E.K.K.A.
+, and the
+Archer Queen
+.
+Despite originating from Clash of Clans, the Goblin is not a
+Clan
+troop, likely due to already having
+Goblin
+as his primary
+trait
+.
+The Goblin is tied with
+Knight
+,
+Skeleton
+, Barbarian,
+Mini P.E.K.K.A.
+, Valkyrie, P.E.K.K.A.,
+Prince
+,
+Giant Skeleton
+,
+Electro Giant
+,
+Mega Knight
+,
+Royal Ghost
+,
+Bandit
+,
+Goblin Machine
+,
+Golden Knight
+,
+Skeleton King
+, and the
+Monk
+for the shortest range out of all Merge Tactics troops, with a range of 1 hex.
+The Goblin is one of the first Merge Tactics troops to be featured in Clash-A-Rama, alongside the Barbarian.
+The Goblin is one of the first Merge Tactics troops to be featured in a
+Loading Screen
+, alongside the Knight, Skeleton, and Prince.
+Goblins are similar to Spear Goblins. However, take note they are not ranged and have to run up to a target to melee. Goblins also have significantly more health and damage than Spear Goblins, despite not looking muscular, like the Spear Goblins do.
+The Goblin is featured in non-Clash games. More specifically:
+The Goblin, along with the Archer, Barbarian, and P.E.K.K.A., was featured as a
+monster
+in
+Puzzles and Dragons
+, in a
+dungeon
+called
+Clash of Clans Dungeon
+.
+The Goblin, along with the Barbarian, Valkyrie, Wizard, Witch, P.E.K.K.A., and the Archer Queen, was featured as a non-playable opponent in
+Chess
+. Also along with the Archer Queen, it was also featured as a character skin for the Pawn in Chess.
+The Goblin, along with the Archer, Barbarian, Musketeer, Wizard, Witch, and Bandit, are featured as a
+Squaddie
+in
+Squad Busters
+.
+The Goblin is featured as
+a pin in Brawl Stars
+, resembling the
+Goblin This is Fine
+Emote
+.
+The Goblin, along with the Archer, Barbarian, Mini P.E.K.K.A,
+Musketeer
+, Wizard, Witch, and Prince, is featured as a sticker in
+iMessage
+, in a sticker pack called
+Clash Theater
+. Also, along with the Archer, Skeleton, Barbarian, Mini P.E.K.K.A, Musketeer, Wizard, Witch, Prince, and
+Princess
+, it are also featured in the
+Clash-A-Rama
+sticker pack.
+Before 13/12/2023, when visiting the
+Shop
+, an elderly Goblin with white hair, a brown jacket, and glasses appears as the shopkeeper, holding a Fortune
+Chest
+.
+Prior to 12/12/2017, he was holding a Magical Chest; even earlier, prior to 12/6/2017, he was holding a golden chained watch.
+This Goblin is featured in the Clash Royale
+Back in my Day commercial
+.
+In
+Fisherman's Float
+, Shipwreck Island, Goblin-gendary Arena, and Island Arena, Goblins can be seen sitting in the audience.
+In
+Touchdown
+mode
+, a Goblin blowing a whistle acts as referee. This Goblin can be defeated before it runs off-screen with fast spells like the
+Arrows
+if the player is quick enough.
+During the 1st Anniversary Offer, when the free Magical Chest is opened, a right-facing Goblin was there trying to blow out a candle. The candle would appear on a Miner's helmet if the
+Gold
+and
+Gem
+pack in the middle is purchased, and a left-facing Goblin will appear if the Gold and Super Magical Chest pack on the right is purchased.

@@ -1,0 +1,370 @@
+=== Card Mastery ===
+
+“Complete a card's first Mastery Task to unlock its Card Mastery... ...and find new Mastery Tasks and rewards to unlock!”
+Card Mastery is a feature in Clash Royale that rewards players for completing certain actions with
+Cards
+in Battle. It functions similarly to the former
+Quests
+and
+Achievements
+features. All the task has gold as the reward
+Gold
+. Upon unlocking a Card's Mastery, or completing a Mastery Task, a special badge is displayed on the player's
+profile
+, with different appearances depending on the number of Mastery Tasks that have been completed for the card. Card Mastery is unlocked upon reaching
+Arena
+4. Card Mastery tasks cannot be completed in the
+Training Camp
+,
+Friendly Battles
+,
+Merge Tactics
+, or
+Private Tournaments
+under any circumstances.
+Card Mastery Tasks
+To unlock Card Mastery Tasks, one must first win 3
+battles
+with the
+Card
+in question and have the card at a certain Level, depending on its rarity. New sets of tasks are unlocked at card levels 7/10/14. Generally speaking, subsequent sets of tasks have higher or more specific completion requirements. Each task set has three tasks.
+Task Type
+Note: "X" denotes a numerical value and "
+KK
+" denotes a particular troop.
+Task Set
+Task Name
+Objective
+Remarks
+At the beginning
+Win Battles
+Use this card to win 5 battles
+Required for unlocking tasks, it will not count if used in tournaments or other events without possessing it. Unlike the formerly available Quests, if you win a battle with a deck containing this card but did not use it even once, it does not count.
+1
+Card Expert
+Play this card a total of X times
+Elixir Collector Exclusive.
+1
+Magnificent, Aren't They?
+Clone a total of X friendly Troops
+Clone Exclusive.
+1, 2
+Punching Bag
+Receive a total of X hits from enemy Troops
+1, 2
+Rage of Empires
+Affect a total of X Troops with Rage
+1, 2
+Spawner
+Spawn a total of X Troops
+1, 2
+Greatest Hits
+Hit Troops or buildings a total of X times
+1, 2
+Damage Dealer
+Deal a total of X Damage to enemy Troops or buildings
+2
+Deal a total of X Damage to enemy Troops or buildings with spawned
+KK
+2
+All the Rage
+Deal a total of X Damage with friendly 'Raged' Troops
+Rage Exclusive.
+2
+Arena Destroyer
+Destroy X enemy Troops or buildings
+2
+Big Spender
+Spend a total of X Elixir playing this card
+Mirror Exclusive.
+2
+Breaking The Ice
+Hit frozen Troops or buildings a total of X times
+Freeze Exclusive.
+2
+Building Basher
+Hit enemy buildings a total of X times
+2
+Collateral Damage
+Hit enemy Troops a total of X times with Death Damage
+Ice Golem Exclusive.
+2
+Crash Landing
+Hit X enemy Troops with Spawn Damage
+2
+Drill Master
+Hit Troops or buildings a total of X times with a fully charged drill attack
+Mighty Miner Exclusive.
+2
+Get Over Here!
+Pull a total of X Troops with this card's Ranged Attack
+Fisherman Exclusive.
+2
+Healer
+Heal a total of X friendly Troops' Hitpoints
+Battle Healer Exclusive.
+2
+Hit Maker
+Hit enemy Troops a total of X times
+2
+Inferno Master
+Hit Troops a total of X times with a fully charged Inferno beam
+2
+Keep Your Distance
+Knock back enemy Troops a total of X times
+Any attack that successfully knocks back an opponent but results in a kill will not be counted.
+2
+Line 'em Up!
+Hit X enemies with Lighting Link
+Goblinstein Exclusive
+2
+Low Blow
+Hit ground Troops a total of X times
+Bats Exclusive.
+2
+Medic
+Heal a total of X Troops
+Heal Spirit Exclusive.
+2
+Pain's An Old Friend
+Receive a total of X Damage from enemy Troops or buildings
+Guards Exclusive.
+2
+Pincushion
+Receive a total of X hits from enemy Towers
+2
+Pump It Up!
+Generate X Elixir in battle
+Elixir Collector Exclusive.
+2
+Royal Rescue
+Hit a total of X Troops or buildings with Guardian's Charge Damage
+Little Prince Exclusive.
+2
+Shocking
+Zap a total of X enemy Troops
+Zappies Exclusive.
+2
+Speed Limit
+Slow enemy Troops a total of X times
+2
+Such Stealth!
+Hit Troops a total of X times whilst invisible
+Royal Ghost Exclusive.
+2
+Tower Tapper
+Hit enemy Crown Towers a total of X times
+2
+Troop Destroyer
+Destroy X enemy Troops
+2, 3
+CHARGE!!!
+Hit a total of X Troops or buildings with the Charge ability
+3
+Armor Breaker
+Land hits for the full Damage amount X times
+3
+Assassin's Greed
+Destroy X enemy Troops with a single deploy a total of X times
+Wizard Exclusive.
+3
+Debilitator
+Debuff X enemy Troops with a single deploy a total of X times
+Electro Wizard Exclusive.
+3
+Demolition Expert
+Hit buildings at least X times within a single battle a total of X times
+Earthquake Exclusive.
+3
+Efficient Attacker
+Land X attacks with a single deploy a total of X times!
+3
+I'm Throwing Rocks Tonight!
+Push back X or more units with a single deploy a total of X times
+Bowler Exclusive.
+3
+No Escape
+Hit X Troops with a single deploy a total of X times
+Deal Area Damage to at least one Troop a total of X times
+Wall Breakers Exclusive.
+3
+Shocking Behavior
+Zap X targets with a single deploy a total of X times
+Electro Spirit Exclusive.
+3
+Siege Weapon
+Hit towers at least X times within a single battle a total of X times
+3
+Steamroller
+Push back X or more units with a single deploy a total of X times
+The Log Exclusive.
+3
+Superhero Landing
+Push back X or more units with a single deploy a total of X times
+Mega Knight Exclusive.
+3
+Walk It Off
+Deal a total of X Damage with Troops while they are being healed!
+Battle Healer Exclusive.
+Task Rewards
+1st Task Set
+The first set of tasks consists of simple requirements, such as dealing a certain amount of damage, or in the case of spawner
+buildings
+, spawning a certain amount of
+troops
+. The reward is 4,000
+2nd Task Set
+The second set of tasks consists of more complex requirements, such as destroying a certain number of
+troops
+or hitting the
+Crown Towers
+a certain number of times. The reward is 6,000
+3rd Task Set
+The third set of tasks consists of very complex requirements, such as attacking a certain amount of times per deployment or
+battle
+or hitting a certain number of enemies in a single attack. The reward is 15,000
+Currently these are the cards that have a 3rd Card Mastery Task:
+Common
+Rare
+Epic
+Legendary
+Champion
+Arrows
+Electro Spirit
+Fire Spirit
+Firecracker
+Mortar
+Royal Giant
+Battle Healer
+Battle Ram
+Dart Goblin
+Earthquake
+Flying Machine
+Hog Rider
+Mini P.E.K.K.A.
+Musketeer
+Valkyrie
+Wizard
+Baby Dragon
+Balloon
+Bowler
+P.E.K.K.A.
+Wall Breakers
+Electro Wizard
+Graveyard
+Mega Knight
+Princess
+The Log
+N/A
+Gallery
+Card Mastery Icon
+History
+2022
+Card Mastery was added to the game on 30/3/2022, in the
+Miner Update
+.
+On 1/4/2022, an
+Optional Update
+, fixed a visual bug showing the wrong amount of
+Gold
+after completing a Mastery Task.
+On 27/6/2022, the
+Summer 2022 Update
+, added new Card Mastery tasks for certain
+cards
+and made it so that the progress on Card Mastery tasks after
+battle
+would fade quicker
+. It also fixed a bug where Mastery progress notifications canceled
+Tournament
+matchmaking
+.
+On 26/10/2022, the
+2022 Quarter 3 Update
+, added new Card Mastery tasks for certain cards.
+2023
+On 19/6/2023, the
+Card Evolution Update
+, added new Card Mastery tasks for certain cards
+. It also changed the reward of the third Level of the second task to award Gold instead of
+Gems
+.
+On 13/12/2023, the
+Tower Troop Update
+, fixed a crash caused by claiming multiple Card Masteries.
+2025
+On 31/3/2025, the
+2025 Quarter 1 Update
+, changed the rewards of the 3rd task set from 100/125/150
+banner tokens
+to 6,000/8,000/10,000
+gold
+respectively.
+On 30/6/2025, the
+2025 Quarter 2 Update
+, changed the rewards of the 1st task set from 150
+Gems
+to 100
+. It also changed champions 2nd task set from 300 Gems to 150
+.
+2026
+On 26/5/2025, the
+2026 Q2 Update
+, decreased the requerment for all task
+, but made every reward give only gold (1.000, 4.000, 6.000 and 15.000)
+. This also made the levels standart for all rarities (7, 10 and 14)
+, while latter on adding the claim all button for masteries
+. This also changed the unlock to arena 4 (instead of level 7)
+.
+Trivia
+Many of the Card Mastery tasks' names are references to pop culture.
+"Rage of Empires" and "Assassin's Greed" are references to the
+Age of Empires
+and
+Assassin's Creed
+games series respectively.
+"Magnificent, Aren't They?" is a reference to a quote mentioned in
+Star Wars Attack of the Clones,
+when
+Obi-Wan Kenobi
+was inspecting the mysterious clone army.
+"Get Over Here!" is a reference to a quote mentioned by
+Scorpion
+in
+Mortal Kombat
+.
+"Pain's An Old Friend" is a reference to a quote mentioned by
+Dr. Strange
+.
+"I'm Throwing Rocks Tonight!" is a reference to a quote from
+The Big Lebowski
+.
+The icon of the "Healer" Card Mastery task resembles the
+Heal
+spell
+.
+Despite the
+Ice Spirit
+'s Card Mastery task being "Speed Limit", it does not slow down enemies, instead it stuns them.
+Certain Card Mastery tasks incorrectly state that some
+cards
+can progress their objectives. These are likely due to being taken from other cards who have these tasks and can progress them. More specifically:
+The
+Royal Giant
+,
+Giant
+,
+Hog Rider
+,
+Royal Hogs
+, and
+Elixir Golem
+, cannot progress the Damage Dealer task by dealing damage to
+troops
+due to them only targeting buildings.
+The
+Battle Ram
+and
+Ram Rider
+cannot progress the CHARGE!!! task by hitting troops with their charge.
+As of September 2026 you can get: 126000 gold from the starter, 1512000 gold from set 1, 2268000 gold from set 2 and 1170000 gold from set 3. This makes a total of 5076000 gold.

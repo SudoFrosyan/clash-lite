@@ -1,0 +1,9 @@
+bg-commons.png
+bg-epic.png
+bg-legendary.png
+bg-rare.png
+card-legendary-frame.png
+frame-card.png
+frame-legendary.png
+mask-card.png
+mask-legendary.png

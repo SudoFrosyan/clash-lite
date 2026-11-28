@@ -1,0 +1,215 @@
+=== Clan Chest ===
+
+This page describes content that has been replaced or removed from the game. This information is kept here for historical purposes.
+The Clan Chest rewarded
+Clans
+for gathering as many Crowns as possible during a three-day period. As the Clan earned more crowns, higher tiers of the Clan Chest would be unlocked which would award more
+Gold
+and
+Cards
+.
+Clan Chest
+The Clan Chest was a type of
+Chest
+belonging to a
+Clan
+. It was similar to a Crown Chest in the sense that players would need to collect Crowns in order to open it.
+Starting every Friday, all players in a Clan at the time would have the opportunity to gather Crowns for the Clan Chest.
+The players would be able to gather Crowns for three days and attempt to gather as many Crowns as possible in order to maximize the rewards for the Clan Chest.
+Like a Crown Chest, only Crowns earned from multiplayer (i.e., ladder &
+2v2
+) matches and
+Victory Challenge
+matches would count towards the Clan Chest. Crowns earned from Custom Tournaments,
+Friendly Battles
+or
+Training Battles
+would not count towards the Clan Chest.
+Once the players had gathered enough Crowns for the maximum reward, or the three-day Clan Chest Event had elapsed, the Clan Chest would be available for opening. The amount of
+Gold
+and
+cards
+offered did not differ between players, but its contents would differ depending on the
+Arena
+the player was in. For example, a player in Arena 7 would not be able to obtain cards from Arena 8 through the Clan Chest.
+To earn the rewards from the Clan Chest, a player had to remain in the Clan for the duration of the three days and contribute at least one Crown to the chest. A player that had just joined the Clan had to wait until the next Clan Chest would become available, regardless of any previous contributions.
+History
+2016
+The Clan Chest was added to the game in the
+December 2016 Update
+, and the first Clan Chest rotation began on 19/12/2016 at 5:15 AM GMT.
+On 20/12/2016, a
+maintenance break
+, fixed an issue where the Clan Chest would only award
+cards
+from the
+Training Camp
+. Players who had already opened the Clan Chest were compensated with
+Gems
+.
+2017
+On 13/1/2017, a
+maintenance break
+, overhauled the Clan Chest:
+The Clan Chest rotation would begin once a week starting on Mondays, the first being on 16/1/2017 (formerly once every two weeks)
+It lasted for 3 days (formerly 7 days)
+It required 1,600 Crowns to reach the maximum reward (formerly 3,250)
+It contained 1,620
+Gold
+and 270
+Cards
+at the 10th tier (formerly 3,150 Gold and 525 Cards)
+On 16/1/2017, a
+maintenance break
+, corrected the duration of the Clan Chest to 3 days.
+On 10/3/2017, a
+maintenance break
+, changed the Clan Chest rotation to begin on Fridays and alternate with
+Clan Battle
+Chests, the first being on 17/3/2017.
+On 13/3/2017, the
+March 2017 Update
+, allowed Crowns from
+Challenges
+to contribute to the Clan Chest.
+On 12/6/2017, the
+June 2017 Update
+, unified the Clan Chest and the Clan Battle Chest, as both ladder matches and 2v2 matches would contribute Crowns to the Chest. If two players from the same clan paired up, the crowns they gained counted for both players, resulting in double contribution.
+2018
+On 25/4/2018, the
+Clan Wars Update
+, removed the Clan Chest and added
+Clan War
+. The last Clan Chest rotation ended on 23/4/2018 at about 7:25 AM GMT.
+Trivia
+Similar to a
+Challenge
+Chest
+and a boosted Crown Chest, every 10th
+card
+was a
+Rare
+card and every 100th card was an
+Epic
+card.
+The "n"-nth tier of Clan Chest required
+10
+n
+(
+n
++
+6
+)
+{\displaystyle 10n(n+6)}
+Crowns total and rewarded
+6
+n
+(
+n
++
+17
+)
+{\displaystyle 6n(n+17)}
+Gold
+and
+n
+(
+n
++
+17
+)
+{\displaystyle n(n+17)}
+cards.
+Statistics
+Chest
+Tier
+Crowns Required
+Total Prize
+Guaranteed
+Cards
+Increase from Previous Tier
+Cumulative Total
+Gold
+Cards
+1
+70
+70
+108
+18
+1
+Rare
+2
+90
+160
+228
+38
+3
+Rare
+3
+110
+270
+360
+60
+6
+Rare
+4
+130
+400
+504
+84
+8
+Rare
+5
+150
+550
+660
+110
+11
+Rare
++ 1
+Epic
+6
+170
+720
+828
+138
+13
+Rare
++ 1
+Epic
+7
+190
+910
+1,008
+168
+16
+Rare
++ 1
+Epic
+8
+210
+1,120
+1,200
+200
+20
+Rare
++ 2
+Epic
+9
+230
+1,350
+1,404
+234
+23
+Rare
++ 2
+Epic
+10
+250
+1,600
+1,620
+270
+27
+Rare
++ 2
+Epic

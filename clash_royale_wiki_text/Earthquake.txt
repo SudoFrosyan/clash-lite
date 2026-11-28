@@ -1,0 +1,440 @@
+=== Earthquake ===
+
+“Deals Damage per second to Troops and Crown Towers. Deals huge Building Damage! Does not affect flying units (it is an EARTHquake, after all).”
+The Earthquake is a
+Rare
+card
+that is unlocked from the
+Spooky Town (Arena 12)
+. It is an area-damage, ground-targeting
+spell
+with a medium radius and low damage, also doing 3.5 times damage to
+buildings
+, that is dealt every second for 3 seconds. It also decreases movement speed of enemy
+troops
+by 50%. It is a murky brown liquid encased in a small oblong vial. An Earthquake card costs 3
+Elixir
+to deploy.
+Modifiers
+[
+]
+Common: Tornado 2.0
+[
+]
+“Also pulls in units like Tornado”
+Applies a
+Tornado
+effect.
+Rare: YOU SHALL NOT PASS
+[
+]
+“+50% damage & area becomes impassable for 8s”
+Earthquake's deals 50% increased damage and pushes enemies from the spell's effect for the entire duration.
+Epic: Fault Line
+[
+]
+“Earthquake travels to nearest enemy tower”
+Sets up Earthquakes across its path, traversing through the nearest enemy
+Crown Tower
+.
+Strategy
+[
+]
+For
+Battle Decks
+with this
+card
+, click
+here
+.
+Since the Earthquake does massive damage to most
+buildings
+, it can be a good
+Elixir
+trade against structures such as the
+Elixir Collector
+and spawner buildings like the
+Goblin Hut
+, as it is more cost-effective than a
+Fireball
+or
+Rocket
+.
+A lone Earthquake will fully stop a
+Tombstone
+by itself for a neutral Elixir trade. The first two ticks will destroy the Tombstone itself, while the third tick will kill the
+Skeletons
+that spawn after death. Use this in case you want to allow a building-targeting
+troop
+to continue proceeding towards the
+Crown Towers
+without having to worry about the Skeletons.
+It may be a good idea to utilize both Earthquake and Fireball in a
+deck
+in case of bait decks. Earthquake will handle those buildings while Fireball is saved for an attacking troop like the
+Three Musketeers
+or
+Wizard
+.
+The Earthquake deals slightly less Crown Tower damage than a Rocket and equal as much to
+Poison
+, but compensates for its lower cost, making it good to use in
+spell
+cycle decks.
+It is generally not a good idea to use it on defense due to its low
+troop
+damage, but in a pinch the 50% slowdown effect can prevent the opponent's push from decimating the Tower. The 50% slow effect does not stack with the slow from the
+Ice Wizard
+,
+Ice Golem
+, and the
+Giant Snowball
+.
+Against the
+Inferno Tower
+, Earthquake combined with a
+Zap
+can severely cripple, if not take out the defensive building entirely. This is a great alternative to
+Lightning
+, for 1 less Elixir. A lone Earthquake is not worth using on an Inferno Tower though, as the Inferno Tower will be able to kill any incoming tank before Earthquake destroys it.
+It is also a great blanket counter to offensive building
+cards
+like
+X-Bow
+and
+Mortar
+, though you will need something else to take them out fully or distract their targeting.
+An Earthquake is able to damage a
+Tesla
+even if it has been concealed, making it one of the most efficient ways to eliminate the building at a positive Elixir trade.
+The Earthquake does enough damage to destroy a
+Goblin Cage
+by itself and release the Goblin Brawler.
+Against a
+Goblin Barrel
+, place the Earthquake when the Goblin Barrel's shadow is 4 tiles from the river. This will prevent the most damage from the spell for a neutral Elixir trade.
+It pairs best with the
+Hog Rider
+and the
+Royal Hogs
+. Both are fast moving troops that appreciate being able to take down buildings relatively quickly. The spell also does enough damage to OHKO
+Skeletons
+in one tick and to completely destroy
+Goblins
+with all three ticks, making trying to support the building with cheap follow up troops difficult.
+Using the same principle, the
+Miner
+can pair well with Earthquake. The spell's 3 second duration gives it an area denial effect, and can clear away many of the swarms typically used to counter a Miner while dealing considerable Crown Tower damage. However, compared to Poison, Earthquake can't fully defeat troops like the
+Dart Goblin
+,
+Princess
+,
+Archers
+,
+Firecracker
+,
+Bomber
+, or the
+Rascal Girls
+, nor can it target aerial troops such as
+Bats
+or
+Minions
+.
+When attacking a passive building with a Miner, it may be a good idea to feign the attack on the building (i.e. aiming for the Crown Tower instead) in order to make the opponent waste Elixir, which can allowing for Earthquake to deal damage on their unit, the Crown Tower, and the building.
+It can also work well with large tanks like the
+Giant
+,
+Electro Giant
+,
+Goblin Giant
+,
+Elixir Golem
+, and
+Golem
+. Due to all of them being weak to buildings, Earthquake will assist them in breaking through, to allow them to proceed to the Crown Tower instead.
+A full Earthquake eliminates Goblins up to 1 Level higher, and all Spirit cards of the same Level. Two ticks eliminate
+Spear Goblins
+, while a single tick is enough to take out Skeletons.
+The Earthquake can be combined with
+The Log
+, in a similar way to other spell combinations in order to fully defeat certain troops. Together, the two spells are able to defeat anything up to an
+Elixir Blob
+. However, they are a negative Elixir trade, so try to use them when you hit other troops as well.
+Since the Earthquake does its damage in 3 ticks, it can be a semi-decent counter to
+Graveyard
+. You must place the Earthquake after 2 waves of Skeletons spawn from the Graveyard in order to get its full effect.
+When using the Earthquake against the
+Cannon Cart
+, always wait for its shield to be destroyed first before deploying the Earthquake. This will allow the spell to deal its full damage to it, saving more of your attacking units' hitpoints.
+Statistics
+Cost
+Radius
+Duration
+Slowdown
+Target
+Type
+Rarity
+3
+3.5
+3 sec
+-50%
+Ground
+Spell
+Rare
+Level
+Area Damage
+Crown Tower Damage
+Building Damage
+3
+39 x3 (117)
+25 x3 (75)
+134 x3 (402)
+4
+43 x3 (129)
+27 x3 (81)
+147 x3 (441)
+5
+47 x3 (141)
+30 x3 (90)
+162 x3 (486)
+6
+52 x3 (156)
+33 x3 (99)
+178 x3 (534)
+7
+57 x3 (171)
+36 x3 (108)
+196 x3 (588)
+8
+63 x3 (189)
+40 x3 (120)
+216 x3 (648)
+9
+**
+x3 (207)
+44 x3 (132)
+237 x3 (711)
+10
+76 x3 (228)
+48 x3 (144)
+261 x3 (783)
+11
+84 x3 (252)
+53 x3 (159)
+287 x3 (861)
+12
+92 x3 (276)
+58 x3 (174)
+316 x3 (948)
+13
+102 x3 (306)
+64 x3 (192)
+347 x3 (1041)
+14
+112 x3 (336)
+71 x3 (213)
+382 x3 (1146)
+15
+123 x3 (369)
+78 x3 (234)
+420 x3 (1260)
+16
+135 x3 (405)
+85 x3 (255)
+462 x3 (1386)
+There will be rounding mistakes, as we have stats from level 11
+Card Mastery
+Type
+Level/Tier
+Objective
+Rewards
+Damage Dealer
+1
+Deal a total of 39,000 Damage to enemy
+Troops
+or
+buildings
+100 Earthquake cards
+50
+2
+Deal a total of 115,000 Damage to enemy Troops or buildings
+4,000
+50
+3
+Deal a total of 195,000 Damage to enemy Troops or buildings
+100
+50
+Buidling Basher
+1
+Hit enemy buildings a total of 1,050 times
+6,000
+125
+2
+Hit enemy buildings a total of 3,000 times
+100
+125
+3
+Hit enemy buildings a total of 5,250 times
+9,000
+125
+Demolition Expert
+1
+Hit buildings at least 18 times within a single
+battle
+a total of 50 times
+6,000
+175
+2
+Hit buildings at least 18 times within a single battle a total of 150 times
+8,000
+175
+3
+Hit buildings at least 18 times within a single battle a total of 300 times
+10,000
+175
+History
+[
+]
+2019
+The Earthquake
+card
+was added to the game on 15/4/2019, in the
+April 2019 Update
+.
+On 3/6/2019, a
+Balance Update
+, made it so that the Earthquake would appear more often in
+Clan Wars
+. It also added the the Earthquake as a
+Trophy Road
+reward, in
+Draft
+and in Mini Collection.
+2020
+On 3/3/2020, a
+Balance Update
+, allowed the Earthquake to affect the
+Tesla
+even if it is hidden.
+On 5/5/2020, a
+Balance Update
+, increased the Earthquake's damage by 11%, but decreased its
+building
+damage to 200% of its
+troop
+damage (from 300%).
+On 2/6/2020, a
+Balance Update
+, increased the Earthquake's movement speed debuff to 50% (from 35%), but removed its attack speed and spawn speed debuffs.
+On 31/8/2020, the
+Clan Wars II Update
+, added the Slowdown statistic on the Earthquake's card info screen.
+2021
+On 11/2/2021, a
+maintenance break
+, made it so that the Earthquake would only deal 85% of its full troop damage to
+Crown Towers
+, but increased its building damage to 250% of its full troop damage (from 200%).
+On 7/6/2021, the
+Summer 2021 Update
+, moved the
+Arena
+to unlock the Earthquake from Jungle Arena to Spooky Town.
+On 27/10/2021, the
+Champions Update
+, increased the Level cap of all cards to 14 (from 13).
+2022
+On 8/4/2022, a
+maintenance break
+, decreased the Earthquake's Crown Tower damage to 65% of the full troop damage (from 85%).
+On 28/4/2022, a maintenance break, added a card render to the Earthquake's card info screen.
+2023
+On 19/6/2023, the
+Card Evolution Update
+, increased the Level cap of all cards to 15 (from 14).
+2024
+On 2/10/2024, the
+Lucky Drops 2.0 Update
+, made it so that hovering troops would no longer be immune to Earthquake.
+2025
+On 4/2/2025, a
+Balance Update
+, made it so that
+Lumberjack Ghost
+is immune to Earthquake.
+On 31/3/2024, the
+2025 Quarter 1 Update
+, increased the Earthquake's damage by 2.43%.
+2026
+On 1/6/2026, a Balance Update, decreased the Earthquake's Crown Tower damage to 58% of the full troop damage (from 65%)
+Gallery
+[
+]
+Current card render.
+Current card preview
+Earthquake
+Trivia
+[
+]
+The Earthquake is 1 of 7
+spells
+which first existed in Clash of Clans, the others being
+Heal
+,
+Lightning
+,
+Freeze
+,
+Poison
+,
+Rage
+, and
+Clone
+.
+In Clash of Clans, the container for Earthquake resemble spells that take up 1 housing space, which is similar to its Clash Royale counterpart.
+Unlike its
+Clash of Clans counterpart
+, the Earthquake in Clash Royale is able to damage ground
+troops
+, hits its targets for a specified value, has no damage penalty or bonuses with repeated uses, can affect
+Teslas
+that are underground, and slows all affected targets.
+The Earthquake is 1 of 4
+cards
+associated with subterranea, with the others being
+Goblin Drill
+,
+Miner
+, and the
+Mighty Miner
+.
+In the Korean, Chinese, and Finnish language settings of the game, the Earthquake's name translates to "Earthquake Magic", "Earthquake Spell", and "Tremor" respectively.
+The Earthquake is 1 of 4 damaging spell cards that does not contain the phrase "
+Reduced damage to Crown Towers.
+" in its description despite dealing reduced damage to
+Crown Towers
+, with the others being Goblin Curse, Rage, and
+Tornado
+.
+The Earthquake is 1 of 7 spells which have team-colored rings on their radius, the others are Freeze, Poison, Rage, Clone, Tornado, and
+Graveyard
+.
+A
+Barbarian
+is featured on the Earthquake's card render.
+It is 1 of 12 cards that is unavailable in
+Chess Royale
+, the others being
+Royal Recruits
+,
+Rocket
+, Lightning, Poison, Goblin Drill, Miner,
+Golden Knight
+,
+Skeleton King
+,
+Archer Queen
+, Mighty Miner, and the
+Monk
+.

@@ -1,0 +1,9 @@
+ui_arena_sprite_073.png
+ui_arena_sprite_074.png
+ui_arena_sprite_075.png
+ui_arena_sprite_076.png
+ui_arena_sprite_077.png
+ui_arena_sprite_078.png
+ui_arena_sprite_079.png
+ui_arena_sprite_080.png
+ui_arena_sprite_081.png

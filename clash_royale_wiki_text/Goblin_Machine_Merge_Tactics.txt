@@ -1,0 +1,325 @@
+=== Goblin Machine (Merge Tactics) ===
+
+“Combat Start: Fires a rocket at the farthest enemy after certain hits, dealing 100% bonus Damage”
+The Goblin Machine is a
+card
+that belongs in the
+Goblin
+and
+Superstar
+traits
+. It spawns a single-target melee
+troop
+with high hitpoints, low damage, and very high attack speed. Every few hits, he fires one rocket to one or more of the farthest enemy units, dealing twice the Goblin Machine's damage. The Goblin Machine takes the appearance of a
+Baby Goblin
+that has a magenta mohawk, carries a small hammer on his back, and wears light brown gloves, while controlling a wood mech with purple zig zag lines, steel with spikes on the edges, a
+Goblin
+emblem in the center, and a purple rocket launcher on its back that has a striped purple and golden rocket. A Goblin Machine card costs 4
+to deploy.
+Strategy
+[
+]
+The Goblin Machine is very dangerous, given that he fires a notable amount of rockets every few seconds, especially due to his very high attack speed, while his high hitpoints make sure that he survives for a long time. On higher merge levels, he targets more enemy
+troops
+and requires less hits to fire rockets, with 3 or 4 Star upgrades requiring only one hit to fire rockets. As such, he's excellent as a crowd control troop because he's easily able to greatly damage loads of enemies with his constant fire of rockets.
+With Goblin Machine's
+Goblin
+trait
+, the player can get a
+Goblin
+or a
+Spear Goblin
+for free, which can either be used to fight as part of a team, or to get free
+Elixir
+by merging those free troops, which is especially effective with
+Spirit Empress
+. A fully active
+Goblin
+trait may also give more copies of Goblin Machine, allowing the player to make him stronger.
+Goblin Queen
+can also benefit from
+Goblin
+since she has a chance of creating a Goblin Machine copy for every unit the player defeats, permitting him to be upgraded with more efficiency.
+Statistics
+Cost
+Attack Period
+Speed
+Range
+Critical Chance
+4
+1 second
+Medium
+1
+15%
+Star Level
+Hit Requirement
+Rockets Fired
+Rocket Bonus Damage
+★
+3
+1
++100%
+★★
+2
+2
+★★★
+1
+3
+★★★★
+1
+6
+Level
+Hitpoints (★)
+Damage (★)
+Damage Per Second (★)
+Hitpoints (★★)
+Damage (★★)
+Damage Per Second (★★)
+Hitpoints (★★★)
+Damage (★★★)
+Damage Per Second (★★★)
+Hitpoints (★★★★)
+Damage (★★★★)
+Damage Per Second (★★★★)
+9
+1,099
+80
+80
+1,978
+111
+111
+3,561
+155
+155
+6,410
+216
+216
+10
+1,118
+81
+81
+2,013
+113
+113
+3,622
+158
+158
+6,520
+220
+220
+11
+1,137
+82
+82
+2,047
+115
+115
+3,684
+160
+160
+6,631
+224
+224
+12
+1,156
+84
+84
+2,081
+117
+117
+3,745
+163
+163
+6,741
+228
+228
+13
+1,175
+85
+85
+2,115
+119
+119
+3,806
+166
+166
+6,852
+231
+231
+14
+1,194
+86
+86
+2,149
+120
+120
+3,868
+168
+168
+6,962
+235
+235
+15
+1,213
+88
+88
+2,183
+122
+122
+3,929
+171
+171
+7,073
+239
+239
+16
+1,232
+89
+89
+2,217
+124
+124
+3,991
+174
+174
+7,183
+243
+243
+History
+[
+]
+2025
+The Goblin Machine
+troop
+was added with
+Merge Tactics
+' launch in the
+2025 Quarter 2 Update
+on 30/6/2025, belonging to the
+Goblin
+and
+Juggernaut
+traits
+.
+On 31/7/2025, a
+Balance Update
+decreased the
+Juggernaut
+Shield to
+Juggernaut
+troops
+to 20%/40% of the troop's Max Hitpoints (from 30%/60%) and increased the
+Juggernaut
+Shield to non-
+Juggernaut
+troops to 20%/40% of the troop's Max Hitpoints (from 15%/30%).
+On 13/8/2025, a
+maintenance break
+increased the
+Juggernaut
+Shield to 30%/60% of the troop's Max Hitpoints (from 20%/40%) and increased its Duration to 12 seconds (from 8 seconds).
+On 29/9/2025, the
+2025 Quarter 3 Update
+increased the Goblin Machine's Damage by 2.56% and his Hitpoints by 1.38%. It also added a Control Immunity effect to the
+Juggernaut
+Shield. On the same day, a
+Balance Update
+decreased the
+Juggernaut
+Shield duration to 11 seconds (from 12 seconds) and the 4/4
+Juggernaut
+Shield to 50% of a troop's Max Hitpoints (from 60%).
+On 15/10/2025, a
+Balance Update
+increased the 4/4
+Goblin
+3 or 4-Elixir Goblin Chance increased to 100% (from 60%), and added a chance to get a 3-Elixir
+Goblin
+at 2/4.
+On 3/11/2025, a
+Balance Update
+increased the Goblin Machine's Rocket Bonus Damage to 100% (from 50%), but removed the Rocket Stun. It also decreased the
+Juggernaut
+Shield duration to 10 seconds (from 11 seconds) and the
+Juggernaut
+Shield to 20%/40% of a troop's Max Hitpoints (from 30%/50%).
+On 24/11/2025, a
+Seasonal Update
+changed the Goblin Machine's secondary trait to
+Brutalist
+(from
+Juggernaut
+).
+2026
+On 23/2/2026, a Seasonal Update changed the Goblin Machine's secondary trait to
+Superstar
+(from
+Brutalist
+).
+Gallery
+[
+]
+Current card render.
+Trivia
+[
+]
+Goblins are small, grotesque, monstrous creatures that appear in the folklore of multiple European cultures. First attested in stories from the Middle Ages, they are ascribed conflicting abilities, temperaments, and appearances depending on the story and country of origin, ranging from mischievous household spirits to malicious, bestial thieves. They often have magical abilities similar to a fairy or demon, such as the ability to shapeshift. Similar creatures include
+duendes
+,
+kobolds
+,
+leprechauns
+, and
+ghouls
+.
+In the German and Dutch language setting of the game, the Goblin Machine's name translates to "Kobold Machine". In the Spanish, Arabic, and Vietnamese language setting of the game, the Goblin Machine's name translates to "Duende Machine", "Ghoul Machine", and "Leprechaun Machine" respectively.
+The Goblin Machine is 1 of 4
+Merge Tactics
+troops
+associated with
+Goblins
+, with the others being
+Spear Goblin
+, and the
+Dart Goblin
+, and of course,
+Goblin
+.
+The first use of rockets happened in 1232, when reports appeared describing fire arrows and 'iron pots' that could be heard up to 25 kilometers away when they exploded upon impact, causing devastation in a radius of 600 meters, apparently due to shrapnel. A "flying fire-lance" that had reusable barrels was also mentioned to have been used by the Jin dynasty. Rockets are recorded to have been used by the Song navy in a military exercise dated 1245. Rockets are still used to this day for multiple purposes, whether that is military, science, or entertainment.
+The Goblin Machine is tied with
+Mini P.E.K.K.A.
+,
+Goblin
+,
+Barbarian
+,
+Valkyrie
+,
+P.E.K.K.A.
+,
+Prince
+,
+Giant Skeleton
+,
+Electro Giant
+,
+Mega Knight
+,
+Royal Ghost
+,
+Bandit
+,
+Golden Knight
+,
+Skeleton King
+,
+Monk
+, and the
+Skeleton
+for the shortest range out of all Merge Tactics troops, with a range of 1 hex.
+Despite the
+Goblin Queen
+'s description stating that
+Baby Goblins
+are not in the Merge Tactics' battlefield, a Baby Goblin can be seen controlling the Goblin Machine.
+The Goblin Machine's card render is identical to his card image.

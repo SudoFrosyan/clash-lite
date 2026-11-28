@@ -1,0 +1,3 @@
+cropsrcimg.sh
+psd2png.sh
+rename_spells.py

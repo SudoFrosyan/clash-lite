@@ -1,0 +1,153 @@
+=== Evolved Giant ===
+
+This article is a
+stub
+. You can help the Clash Royale Wiki by
+expanding it
+.
+“Giant has had enough of all the "gentle Giant, couldn't hurt a fly" NONSENSE! When his health is low enough, he becomes ENRAGED and leaves a trail of it behind him that grows BIGGER with EVERY ATTACK!”
+The Giant's Evolution is a
+Rare
+card
+that is unlocked with 6 Evolution Shards. It spawns a Giant with identical stats to the original. When he reaches 50% health, he leaves behind a new
+Rage
+trail every 1.433 seconds that has a duration of 1.5 seconds in a 2 unit radius, being able to affect support Cards behind him in the effect. The rage's radius increases by 0.5 units with every attack, up to a radius of 3.5 units (reached with 3 attacks). Appearance-wise, the evolved Giant has added spiked knuckle dusters with a golden margin around the spikes. He is no longer bald and has locks of hair that are side-swept without any bangs. He has a tattered purple shirt with the right half torn off diagonally revealing a part of his chest and a blue belt with a gold rim as well as 2 smaller spikes protruding adjacent to a large purple spike. The Giant's Evolution costs 5
+and requires 1
+to deploy.
+Strategy
+[
+]
+Statistics
+Evolved Giant Attributes
+Cost
+Hit Speed
+First Hit Speed
+Speed
+Deploy Time
+Range
+Target
+Count
+Transport
+Type
+Rarity
+5
+1.5 sec
+0.5 sec
+Slow (45)
+1 sec
+Melee: Medium (1.2)
+Buildings
+x1
+Ground
+Troop
+Rare
+Evolution Attributes
+Cycles
+Activation
+Rage Duration
+Rage Radius
+1
+50%
+1.5sec
+2-3.5
+Level
+Hitpoints
+Damage
+Damage Per Second
+1
+1530
+98
+65
+2
+1683
+107
+71
+3
+1851
+118
+78
+4
+2036
+130
+86
+5
+2240
+143
+95
+6
+2464
+157
+104
+7
+2710
+173
+115
+8
+2981
+190
+126
+9
+3279
+209
+139
+10
+3607
+230
+153
+11
+3968
+253
+168
+12
+4365
+278
+185
+13
+4801
+306
+204
+14
+5281
+337
+224
+15
+5810
+370
+246
+16
+6391
+407
+271
+There will be rounding mistakes, as we have stats from level 11
+History
+[
+]
+2026
+The Giant's Evolution
+card
+was added to the game with the
+November 2026 Update
+on 2/11/2026
+.
+Gallery
+[
+]
+Evolution Shard
+Evolved Giant
+Evolved Giant punching
+Trivia
+[
+]
+While the Evolved Giant normally attacks using his right hand, upon activating his ability, he will begin to alternate between punching with both his right and left hands. Additionally, when the Evolved Giant is about to destroy a building, he will slam both hands into it.
+The Evolved Giant, along with the
+Berserker
+, are one of the very few troops whose attack animations changes upon reaching certain requirements.
+The Giant's Evolution resembles the
+Super Giant
+from Clash of Clans.
+The Evolved Giant is featured on the
+Evolved Mirror
+'s card render, a card Evolution released in the same season as the Evolved Giant.
+The Evolved Giant shares both his walking and attack animations with the
+Evolved Electro Giant
+.

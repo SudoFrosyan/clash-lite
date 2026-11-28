@@ -1,0 +1,214 @@
+=== Merge Tactics Card Overviews ===
+
+Table of Contents
+Troops
+(
+2 Elixir
+•
+3 Elixir
+•
+4 Elixir
+•
+5 Elixir
+•
+Spawnable (0 Elixir)
+)
+Buildings
+Rulers
+Troops
+[
+]
+2 Golden Elixir
+‌
+[
+]
+Knight
+This
+Royal
+Knight swings his blade at his enemies for okay damage, bur attacks somewhat slowly. Hey, maneuvering a sword like this is pretty difficult! But he does have nice armor which grants him a lot of hitpoints, as well as an ability to taunt enemies nearby every few seconds with his stunning mustache.
+Archers
+With the typical skills of a archery as a member of the
+Clan
+, Archer fires one arrow at a time, attacking quickly but dealing low damage. But she will deal bonus damage after a certion amount of hits. Such swift and powered shots are unmatched!
+Spear Goblins
+This ranged
+Goblin
+can throw high damage spears, making him a good early game backline. Though he has low health, below average range and a slow attack speed, at least he gives you bonus elixir when sold.
+Bomber
+Troops better not clump up against this
+Undead
+explosion artist! He can throw bombs that deal good splash damage within 2-hex radius, but that’s not all! He can throw a special bomb every few attacks, which bounces forward and deal splash damage in a bigger area!
+Barbarians
+Member of the
+Clan
+, Barbarian takes care of his mustache by attacking enemies with his sword pretty quickly for notable damage! But after some hits, he will be even more agry: attacking and moving quicker. Don't ask how this makes his mustache healthier, it just works, okay?
+Dart Goblin
+Dart Goblin has been practicing his
+Goblin
+didgeridoo for a long time to master his gun-chewing skills. This makes him attack very quickly, despite being fragile and weak, typical of a sharpshooter. He doesn’t have infinite gum, though, which results in him beginning firing poisonous darts that deal damage based on max hp after some attacks!
+Princess
+As the next-in-line of the
+Royal
+family, Princess must prove her worth in the arena of Merge Tactics. Using her fiery arrows, she attacks the farthest troop to deal good splash damage. She's also quite cautious, so she attacks slowly to not burn herself. But her trip to the frozen peaks did pay off, because for every few hits, she will fire iced arrows, making enemies attack and move slower for 3 seconds, making her even better against backlines!
+Firecracker
+The rebellion archer (now in the
+Forest
+) fires a firework rocket every few shots, dealing damage to troops behind. The shoot will even send her back, making her even more annoying to deal with, though she attacks way slower than Archers.
+Royal Ghost
+This spooky ghost can use his
+Undead
+spirit to go invisible and untargetable for 3 seconds, allowing him to sneak up to his enemies and (almost) safely cripple down their health. His invisibility cooldown decreases with every merge level.
+Magic Archer
+This magical archer, in the magical
+Forest
+, with a magical bow and arrow, can fire a magical arrow will magically ricochet from target to target every few shots, making sure that he will hit as much enemies as possible with his magical style. He does need quite some unmagical time to fire a ricochet arrow, though.
+3 Golden Elixir
+‌
+[
+]
+Giant
+Packing a mighty punch, this
+Clan
+troop can quickly become a serious threat on the arena floor with his totally stunning ability to throw enemies! With every merge level, his throw attack deals a greater percentage of the enemy's HP as damage!
+Musketeer
+Don't get close to her! This
+Royal
+lady uses her good old boomstick to shoot at enemies slowly but surely like a gunman. At the start of the match, she will snipe the farthest enemies in a 6-hex range 3 times. A blast from the past!
+Goblin Cage
+This
+Goblin
+is locked in a cage for his mean actions with a vengeful spirit. If any enemy dares getting close, he will pull it into the cage with him, dealing continuous damage to both the enemy and the cage. Once the cage is broken, he (and the caged enemy) will come out with freedom of moving and attacking again, though these mean actions will later be an excuse of caging him once again.
+Valkyrie
+As a member of the
+Clan
+, Valkyrie boasts high health. With her axe, she also converts rage into splash damage, damaging anyone nearby! And after some hits, she will spin like a tornade; dealing damage quicker in a biger radius.
+Witch
+Witch dedicated her time and skills for necromancy, bearing
+Undead
+-raising powers to conjure Skeletons, and this never paid off more than here. Every 5 seconds, this sorceress spawns a variable number of Skeletons, taking 1 second to go back into cooldown. Her merge level indicates how many Skeletons she will spawn.
+Baby Dragon
+This
+Forest
+dragon is ready to burn down any enemy in sight! He can slowly but surely fire fireballs, with a massive splash radius to compensate for his short range. His flapping wings will even create helpful gust, speeding up both attack and moving speed of nearby allies! He surely can turn the tide into his favor!
+Royal Giant
+This slow and steady
+Royal
+Giant only has eyes for taking care of his handsome beard, mustache, eyebrows, and appearance. And he is so awesome and big, that every few hits will knock back surrounding enemies. So why is he fighting? To show his skills off, of course!
+Giant Skeleton
+This spooky, scary
+Undead
+skeleton sends shivers down the enemy's spine with his bomb that drops on his death and explodes after 1.5 seconds, dealing a lot of damage, stunning anyone nearby for 2 seconds, and affecting a number of hexes, increased by his merge level. He himself is not that impressive, however. Still has calcium in his bones, making taking him down lengthy.
+Goblin Demolisher
+A
+Goblin
+pyromaniac that loves dynamites as much as Goblins love gold. He can throw dynamites quickly to nearby enemies, and once he drop below 50% HP, he will speed up with a desire to explode, and come off with a BANG once he gets next to the lowest HP enemy, or if he was defeated in arena.
+Bandit
+The dashing
+Forest
+Bandit utilizes her wooden club to dash through enemies, taking a few hits to charge, with the amount of hits required decreasing with each merge level. Of course, her dash isn't as stealthy as a true bandit}, but it does deal bonus damage the higher her merge level is.
+4 Golden Elixir
+‌
+[
+]
+Goblin Machine
+What could go wrong with a smart baby
+Goblin
+that operates a machine? Well, it depends if you're using it or facing it. A high attack speed allows Goblin Machine to fire rockets every few hits to a variable number of the furthest enemy troops, allowing him to cripple down backlines with ease. The amount of rockets increases and the hit requirement decreases with every merge level.
+Skeleton King
+Doing justice to his King of the
+Undead
+title, this Skeleton King might swing his club slowly, but his damage and splash damage make him worth the investment. Every troop hit by him will be cursed, and when they get defeated, a little Skeleton will be spawned as a small melee support. His merge level is also the spawned Skeletons' merge level.
+Golden Knight
+This gold-armored
+Noble
+likes to look at his own reflection with each quick swing of his blade. The utility of his sword is not only for boosting his own image; after defeating an enemy, Golden Knight also dashes to the enemy with the lowest hitpoints, dealing bonus damage that increases with each merge level! He needs some time to catch his breath after finishing a dash, though.
+Archer Queen
+The leader of the Archer
+Clan
+has been granted that tile for being such a powerful queen with her dangerous, multi-target arrows. You can’t be a queen without getting away with troubles, though, so she can, and will shroud herself in temporary invisibility by attacking. The amount of targets she hits increases with each merge level, and the amount of shots she needs to become invisible decreases with each merge level.
+Boss Bandit
+The boss of the
+Forest
+gang dashes to enemies, dealing high damage. Every few hits, she will move back with a getaway grenade, getting enough distance for her to dash in again. Pay attention to her movement, or perish as she charges towards you out of nowhere.
+5 Elixir
+‌
+[
+]
+Hog Rider
+This hog
+Rider
+(duh) will jump forward at the start of a combat; making an earthquake when he lands. The earthquake will slow down movement and attack speed of every enemy inside, but only lasts for 3 seconds, unless he gets to 4-★ for some reason. In this case, the earthquake never ends!
+Prince
+This horse
+Rider
+will charge straight towards the closest enemy at the start of a combat, dealing bonus damage while pushing the target back. If he reaches 4-★, his charge will be so powerful that it can knock the target out of the arena!
+Dark Prince
+This dark
+Rider
+will charge at the closest enemy at the start of a combat, dealing double damage while stunning enemies in a cone shaped area, then he will continue attacking in a cone shaped area. He also starts with a shield that absorbs damage and granting control immunity at the start of a combat, and at 4-★ it can reflect damage back!
+Ram Rider
+This ram
+Rider
+(duh) will charge straight towards the back line of the opponent, dealing damage and knock back everything in her way. Then she will target troops within 2 range, inflicting damage and a movement speed decrement to her target. If she gets to 4-★, her attacks will be enhanced so anything hit will he trapped and cannot do anything!
+Buildings
+[
+]
+Inferno Tower
+Ever wondered how a meltdown looks like? Then this is the building for you! When attacking, it deals more and more damage as its fire gets more and more concentrated, until the target is defeated, causing its damage to reset.
+Mortar
+This building prefers to handle stuff placed in the backline, which is a good strategy, not gonna lie. Mortar targets the farthest troop in its range, but because its projectile is slow, it can miss if the troop suddenly moves. The building also attacks slowly.
+Tesla
+Be gentle to the Tesla, for it is very timid. Hiding itself and becoming untargetable when a troop is out of its sights, the Tesla only surges when something gets in its range to attack it, retaliating with slight shock waves. It may also just need a little stretch because mornings can be very lazy. The amount of targets the Tesla hits increases with each merge level.
+X-Bow
+Wait for it…waaaait for it…aaaand there you go. Your entire team is gone in the blink of an eye. Why's that? This long-ranged (and I mean it!) building takes 12 whole seconds to charge, but once it does, it fires very quickly and deals a lot of damage, shredding whatever enemy THOUGHT of harming you and your team. Slow and steady wins the race!
+Elixir Collector
+Supporting the team by extracting Golden Elixir directly from its source. Its Golden Elixir pumping rate increases at each merge level, making you richer and richer. Watch out for Elixir Loong, however; he doesn't like when his Golden Elixir is explored illegally. Or legally. He's the Golden Elixir guardian, after all.
+Rulers
+[
+]
+Royale King
+He's old, but always gold. His Ruler Modifier,
+Royal Commission
+, grants you +4 to 8 Elixir when you get defeated in a round, because even losers are winners, especially if you can only get orbs by losing!
+Spirit Empress
+The Empress of all Spirits has come to Merge Tactics to fuse, foresee, and win! Her Ruler Modifier,
+Fusion Foresight
+, allows you to get an extra Golden Elixir per merge. Snowball Elixir and build up an army so strong that everyone else won’t stand a chance! And you will definitely want that snowball if you want to get those orbs from the quest.
+Goblin Queen
+Her desire to overthrow the King has brought this 12 hp queen from her remote island to the Arena of Merge Tactics, just to show her Goblin power! Her Ruler Modifier,
+Greener Grin
+, brings a 33% chance for defeated enemy troops to give you a
+Goblin
+, while also being a
+Goblin
+herself. Green is good for the environment, so the more green there are, the better for the Goblin Queen! Especially if you want to get those orbs from the quest.
+Elixir Loong
+The guardian of the Golden Elixir wakes up from his slumber to bless anyone who fights by his side. His Ruler Modifier,
+Endless Spring
+, makes you get +1 Golden Elixir per turn and +1 Troop in your team. Talk about superiority! And you will need these bonus to get wins endlessly, and be rewarded with quest orbs, to snowball your opponents out of your way.
+Battle Machine
+The Master Builder has joined the crazy shenanigans of Merge Tactics, and with him comes his even crazier machinery! His Ruler Modifier,
+Building Master
+, while not so creative in name, is very inventive! On turns 1, 3, 5, and 8, he will summon a random 1-Star, 2-Star, 3-Star, and 4-Star building respectively. These buildings need to destroy troops, if you want orbs from your quest. However, with such massive buildings, he has limited troop space, and as such, cannot get his 6th troop space when other rulers could. Unemployment rates are skyrocketing…
+Echo Sage
+Cultivating the power of Echo-summoning might take centuries, centuries of perhaps even more defeat than victory, but all that time was clearly worth it for this heroic hermit. With Echo Sage’s Ruler Modifier,
+Striking Clone
+, The Echo will join the battle, and after a few seconds, will start their one and only attack in one round of combat, knocking the closest enemies right off the arena for the rest of the round with their powerful palm, as well as getting progress to earn quest orbs. One shudders to imagine a mightier opponent!
+Dagger Duchess
+Princess practices, but Duchess dominates. With her Ruler Modifier,
+Dagger Donation
+, she will kindly donate one of her 8 daggers to one of her fellow troops, increasing their attack range by 1, there damage by 20% and attack speed by 180% for 8 attacks. And her troops will need it if she wants a chance to win fast for the orbs from the quest, before everything inflates in stats. She still has 7 daggers though, so don’t make the mistake of calling her a Princess.
+Grand Warden
+This knowledgeable man is ready to help in the action. His Ruler Modifier,
+Shield Sponsor
+, gives two shields to the lowest-HP% ally automatically during combat, one at 5 seconds, and one at 15 seconds. Make sure the shields are affecting troops to get orbs from the quest, though you don’t have permission to determine the type of the shields generated.
+Tomb Queen
+Challenging the Goblin Queen, she is ready for some action. Her Ruler Modifier,
+Regal Revival
+addes a tombstone at the start of them game. Spawning skeletons, while being apart of the
+Undead
+. It levels up by spawning skeletons, and these skeletons are also important for her to get quest orbs, so don’t place it too close to the opponent’s side. But not all hope is lost when it gets destroyed, as she herself joins the fight by crawling out of the tomb, being a regal model on how to be a queen and fight!
+Ronin
+This lonely samurai has wanderd, but now is ready for some action. His Ruler Modifier,
+Double Edge
+, allows you to place a bamboo marker that can be moved anywhere on your side (can even stack on your own troops!). When the marker is stepped on by one of your opponent’s troops, Ronin will do a X-slash, dealing damage based on their maximum HP. As the marker stays on the arena, Ronin will have time to sharpen his katana, dealing more damage in a bigger area, and he will need the increased damage to hopefully get kills for those quest orbs.

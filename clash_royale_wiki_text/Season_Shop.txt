@@ -1,0 +1,199 @@
+=== Season Shop ===
+
+The first edition of the Season Shop, beginning in season 45.
+The Season Shop is a feature in Clash Royale. It offers
+Cards
+,
+Gold
+,
+Magic Items
+,
+Battle Banners
+,
+Emotes
+, and Tower Skins. The first edition also offered
+Evolution Shards
+,
+Wild Shards
+and then-available Books of Cards. In the Season Shop, these could be purchased for Season Tokens.
+Items from the Season Shop did not stack if the limit for the certain Magic Item you bought was surpassed, unlike special offers in the regular
+Shop
+.
+Season Tokens
+Season Tokens are the currency used to purchase items in the Season Shop.
+In the first edition:
+Season Tokens could be obtained by playing in Events or from the
+Pass Royale
+. The Season Tokens gathered from Events were dependent on the player's performance in
+battles
+. For every
+Crown Tower
+that the player destroyed, they would gain 100 Season Tokens, and for every Crown Tower of the player that was not destroyed, they would gain 50 Season Tokens. The player would also receive 1 Season Token for every drop of
+Elixir
+that they've spent during the battle. In addition, all Season Tokens would be multiplied by 1.5x if the player's battle resulted in a victory. A player was able to gain 1.000 Season Tokens per day from events. This could be extended by an additional 1,000 Season Tokens by paying 50
+Gems
+. There was no limit to how many times it could be extended. The Gem price increased by 50 every time you boosted it that day.
+Special Challenges awarded the players a certain amount of Season Tokens per victory. Usually, the first and second wins awarded the player 600 Season Tokens, the third win awarded 800, the fourth, fifth and sixth wins awarded 1.000, the seventh and eight wins awarded 1.500, and the ninth win awarded 2.000, for a total of 10.000 Season Tokens. However, sometimes, the sixth win could award a Battle Banner item, leaving the player with only 9.000 Season Tokens at the end of the challenge.
+Pass Royale would award the player with 6.000 Season Tokens in the free side (3.000 in the 5th step and another 3.000 in the 35th step) and 9.000 Season Tokens on the 35th step of the paid side.
+At the end of the Season, each Season Token would be converted to
+Gold
+. 2 Season Tokens were converted to 1 Gold, which was a very low return.
+In the second edition, Season Tokens are obtained by Crown Chase events. They also have season-specific names and appearances.
+Rewards
+Every Season has a specific assortment of rewards. The types of rewards can vary from Season to Season, but have similar prices in the same edition.
+The first edition had the following rewards:
+100
+Common
+, 25
+Rare
+, and 5
+Epic
+Cards could be purchased 5 times each for 500 Season Tokens, then 5 more times each for 1,000 Season Tokens. 1
+Legendary
+Card could be purchased 3 times for 1,500 Season Tokens. 1
+Champion
+Card could be purchased once for 35,000 Season Tokens.
+2,000 Gold can be purchased 10 times for 400 Season Tokens. After that, 10 more offers are available for 800 Season Tokens, and after that 10 more offers are available for 1,200 Season Tokens.
+100
+Common
+, 25
+Rare
+, and 5
+Epic
+Wild Cards could be purchased 3 times for 600 Season Tokens. After that, 3 more offers were available for 1,000 Season Tokens, and after that 3 more offers were available for 1,400 Season Tokens. 1
+Legendary
+Wild Card could be purchased 3 times for 1,500 Season Tokens.
+A
+Common
+,
+Rare
+,
+Epic
+, or a
+Legendary
+Book of Cards could be purchased once for 10,000 Season Tokens.
+An Evolution Shard could be purchased 3 times for 5,000, 10,000, and 15,000 Season Tokens respectively.
+A Wild Shard could be purchased once for 6,000 Season Tokens.
+100 Banner Tokens could be purchased 6 times for 1,000 Season Tokens.
+An Emote could be purchased once for a variable number of Season Tokens.
+A Battle Banner could be purchased once for a variable number of Season Tokens.
+In the second edition, the rewards are divided into phases. Players must spend enough Season Tokens in previous phases to unlock a new phase.
+Item
+Price per single item in Season Tokens
+Common
+card
+0.4
+Rare
+card
+2~2.5
+Epic
+card
+20
+Common
+Wild Card
+1.33~2
+Rare
+Wild Card
+6~6.67
+Epic
+Wild Card
+60
+Gem
+2.67~3
+Gold Crate
+100
+Plentiful Gold Crate
+200
+1-star Common Lucky Chest
+100
+1-star Magic Lucky Chest
+200
+2-star Magic Lucky Chest
+300
+5-star Magic Lucky Chest
+500
+Evolution Box
+500
+Battle Banner
+500
+Emote
+500
+Tower Skin
+500
+Hero of the Season
+1000
+History
+2023
+The Season Shop was added to the game on 27/3/2023, in the
+Losers Update
+.
+On 3/4/2023, the
+April 2023 Update
+, added
+Champion
+Cards
+,
+Legendary
+Wild Cards
+,
+Epic
+Book of Cards, and
+Battle Banners
+as options to purchase in the Season Shop.
+On 1/5/2023, the
+May 2023 Update
+, added
+Legendary
+Cards and
+Common
+Book of Cards as options to purchase in the Season Shop.
+On 2/6/2023, a
+maintenance break
+, fixed an issue where the Season Shop would not reset for some players.
+On 5/6/2023, the
+June 2023 Update
+, added
+Rare
+Book of Cards as an option to purchase in the Season Shop.
+On 3/7/2023, the
+July 2023 Update
+, added Evolution Shards and Wild Shards as options to purchase in the Season Shop. It also decreased the cost of
+Epic
+Book of Cards to 10,000 Season Tokens (from 15,000 Season Tokens), and standardized the cost of all
+Emotes
+to 10,000 Season Tokens.
+On 4/9/2023, the
+September 2023 Update
+, increased the cost of
+Legendary
+Cards to 1,500 Season Tokens (from 1,000 Season Tokens) and decreased the purchase amount of
+Legendary
+Cards to 3 (from 5).
+On 4/12/2023, the
+December 2023 Update
+, added
+Legendary
+Book of Cards as an option to purchase in the Season Shop.
+2024
+On 1/4/2024, the
+April 2024 Update
+, decreased the purchase amount of
+Common
+,
+Rare
+, and
+Epic
+Cards to 5 (from 10), decreased the purchase amount of Banner Tokens to 4 (from 5), increased the cost of Banner Tokens to 1,000 Season Tokens (from 500 Season Tokens), and increased the Banner Tokens in each purchase attempt to 100 (from 50).
+On 12/11/2024,
+Common
+,
+Rare
+,
+Epic
+, and
+Legendary
+Trade Tokens were added as an option to purchase in the Season Shop.
+2025
+On 7/4/2025, in the April 2025 Update, the first edition of the Season Shop was removed from the game.
+2026
+On 6/4/2026, a second edition of the Season Shop was added to the game under various names. It appears in some seasons.

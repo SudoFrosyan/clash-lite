@@ -1,0 +1,320 @@
+=== Magic Items ===
+
+Magic Items are a currency that allows players to more quickly upgrade and obtain
+Cards
+. Magic Items can give the player particular cards, boost cards, and purchase
+Emotes
+. Magic Items can be found in Chests, as a
+Trophy Road
+reward, from special offers in the
+Shop
+, from the
+Season Shop
+, as a reward from
+Special Challenges
+, from
+Lucky Drops
+, and from
+Pass Royale
+. The player can see what Magic Items they currently have by clicking the "Magic Items" tab under the "Cards" section. Any player at or above
+Arena
+2 can use Magic Items. They can be obtained by players who are under Arena 2, but they cannot be used.
+Magic Items each have an inventory limit, which may vary depending on the player's King Level. If a Magic Item is obtained via purchasing a Shop offer, the player will be allowed to exceed the inventory limit. Some Magic Items can also exceed this limit if they've been obtained by Lucky Drops.
+Types of Magic Items
+[
+]
+Wild Card
+[
+]
+Wild Cards can be converted into any
+card
+of their corresponding rarity that the player has unlocked. As such, Wild Cards can come in each of the five rarities:
+Common
+,
+Rare
+,
+Epic
+,
+Legendary
+, and
+Champion
+. For example, if any card has 9/10 cards for the next upgrade, one Wild Card can be used to fill in the 10th card, therefore allowing the card to be upgraded. This makes them useful for filling in the last few required cards for the next upgrade. Wild Cards can be obtained from
+Chests
+,
+Lucky Chests
+, the
+Trophy Road
+,
+Special Challenges
+,
+Ranked
+,
+Shop
+offers,
+Card Masteries
+, and both sides of
+Pass Royale
+. Every card obtained from a Chest above
+Arena
+4 has a 5% chance to become a Wild Card of that rarity, with the odds increasing the higher the Chest's Arena is. King's Chests and Legendary King's Chests are guaranteed to give
+Common
+,
+Rare
+, and
+Epic
+Wild Cards, with a guaranteed
+Legendary
+Wild Card starting from Arena 11 and higher. This is also true for Royal Wild Chests. Wild Cards cannot be manually used on cards with a full upgrade meter, or if the player hasn't unlocked it yet. When Wild Cards are used, they deplete from the player's inventory until they either run out or until the selected card reaches its maximum inventory; specifying a certain amount of Wild Cards to use is impossible.
+Wild Cards have an inventory limit separated by rarity, which also depends on the player's
+King Level
+. If a player would be put over their limit by receiving Wild Cards, they will be able to keep all the Wild Cards and go over their limit. If their Wild Card limit is already full, accepting more Wild Cards will cause them to be converted into a random card of that rarity. If said card is at the max level, has a full inventory, or the player does not own any card of said rarity, the player will receive CRystals and
+Star Points
+instead. Inventory limits are also bypassed by Wild Cards gained from Shop offers.
+Wild Card Statistics
+Inventory Limits
+King Level
+Common Wild Card
+Rare Wild Card
+Epic Wild Card
+Legendary Wild Card
+Champion Wild Card
+King Level 1–6
+50
+20
+2
+1
+1
+King Level 7–9
+4
+King Level 10–13
+King Level 14–17
+100
+10
+King Level 18–21
+200
+50
+King Level 22–25
+400
+100
+King Level 26–29
+800
+200
+20
+2
+King Level 30–33
+1000
+400
+50
+4
+King Level 34–37
+2000
+800
+100
+10
+2
+King Level 38–41
+7500
+1000
+200
+20
+8
+King Level 42–90
+1400
+20
+Book of Cards
+[
+]
+This section describes content that has been replaced or removed from the game. This information is kept here for historical purposes.
+Books of Cards would give the player the remaining amount of
+cards
+needed to level up a card of a particular rarity to its next level, except for level 15. They could be considered more powerful versions of Wild Cards, with one Book being able to supply any number of cards. Unlike Wild Cards, Books of Cards came in four card rarities, and they could not be used on cards with a full upgrade meter. However, there was also a fifth type of book called "Book of Books" which was functionally identical to Books of Cards, except that it could be used for any card rarity, including
+Champion
+cards. Books of Cards were available via
+Shop
+offers and one type of Book of Cards would always be available in Crown Chase events every season. They were also available in 5-Star Lucky Chests. A Book of Books could be obtained via Shop offers and 5-Star Lucky Drops.
+A Book of Cards would not compensate the player for any "extra" cards. For example, if a player used a Book of Books on a Level 13
+Archer Queen
+currently at 10/20 cards, they would only receive 10 Archer Queen cards, despite the book being able to reward up to 20
+Champion
+Cards. So for maximum value, one should ideally have used a book when they had very little to no cards for the upgrade.
+Up to one copy of each Book could be held at a time. The limit did not change with
+King Level
+. If a player tried to accept a book while their inventory was full, they would receive a warning. Proceeding will convert the accepted Book into 100
+Gems
+, regardless of its rarity. Inventory limits are bypassed by Books gained from Shop Offers and Lucky Drops.
+Magic Coin
+[
+]
+This section describes content that has been replaced or removed from the game. This information is kept here for historical purposes.
+Magic Coins allowed a
+card
+upgrade without using
+Gold
+if there were enough cards for the upgrade. Magic Coins could only be obtained from
+Shop
+offers. In order to reap its maximum value, a player should have used the Magic Coin to upgrade a card from Level 13 to Level 14, as it wass the final and costliest upgrade level that required Gold (100,000 Gold).
+Magic Coins had a maximum inventory limit of 1. The limit did not change with
+King Level
+. If the player tried to claim a Magic Coin when their inventory was full, the Magic Coin would be converted into 100
+Gems
+. Inventory limits were bypassed by Magic Coins gained from Shop Offers.
+Chest Key
+[
+]
+This section describes content that has been replaced or removed from the game. This information is kept here for historical purposes.
+Chest Keys skipped a
+Chest
+'s unlock timer immediately for free. Chest Keys could be obtained from
+Special Challenges
+,
+Shop
+offers, and on the free side of
+Pass Royale
+. In order to reap their maximum value and save the most time, the player should have optimally used Chest Keys on Legendary Chests, Mega Lightning Chests, and Royal Wild Chests immediately, which had the longest unlock timers at 24 hours. However, due to these Chests only appearing once every 500 Chests the player obtains, it was very likely that they woyld surpass the maximum Chest Key inventory over their playtime if they exclusively saved their Chest Keys for them, even if they earned little keys over time. Additionally, Chest Keys had a very low return when the inventory overflowed, only rewarding the player with 100 Gold. Therefore, if the player's inventory was full or close to full, it was recommended for them to spend Chest Keys on whatever locked Chests they currently owned, starting from those with the longest unlock timers.
+Chest Keys had a maximum inventory limit starting at 5, going up to as much as 10 at
+King Level
+38.
+Chest Key Inventory Limits
+King Level
+Chest Keys
+King Level 5–21
+5
+King Level 22–25
+6
+King Level 26–29
+7
+King Level 30–33
+8
+King Level 34–37
+9
+King Level 38–70
+10
+Card Boost Potion
+[
+]
+Card Boost Potions boost the Level of a
+card
+temporarily for 3 hours to match the player's
+King Tower
+Level, similarly to the Level Boost of each Season. Card Boost Potions can be obtained from
+Pass Royale
+. It is most recommended to use this when the player is going to do multiple matches a card of their choice. Card Boost Potions have a very low return when the inventory overflows, only rewarding the player with 500
+Gold
+, as well as lasting only for 3 hours.
+Card Boost Potions have a maximum inventory limit of 8.
+Wild Shard
+[
+]
+Wild Shards can be used to unlock an Evolution for
+cards
+that have a
+Card Evolution
+available, similarly to Wild Cards. Wild Shards can be used to add evolution shards to any card. Wild Shards can be obtained from
+Shop
+offers, the free side of
+Pass Royale
+, and 4-Star Lucky Chests. Only one Shard is used at a time, as opposed to Wild Cards, which fill the entire required amount of cards at once.
+Wild Shards have a maximum inventory limit of 6.
+Elite Wild Card
+[
+]
+This section describes content that has been replaced or removed from the game. This information is kept here for historical purposes.
+Elite Wild Cards were used to get
+cards
+from Level 14 to Level 15. Elite Wild Cards worked on any rarity if the card was on Level 14. Elite Wild Cards could be obtained through overflowing Level 14 cards,
+Shop
+offers,
+Ranked
+,
+Special Event Challenges
+, and 4-Star and 5-Star Lucky Chests.
+The number of Elite Wild Cards obtained through the Level 14 card overflow depended on the card's rarity. Each
+Common
+card converted to 1 Elite Wild Card, each
+Rare
+card converted to 5 Elite Wild Cards, each
+Epic
+card converted to 20 Elite Wild Cards, each
+Legendary
+card converted to 1,500 Elite Wild Cards, and each
+Champion
+card converted to 4,000 Elite Wild Cards. All Books of Cards converted to 5,000 Elite Wild Cards if the user’s card collection was entirely at level 14.
+Elite Wild Cards had a maximum Inventory limit of 400,000. A card could be upgraded from level 14 to level 15 by using 50,000 Elite Wild Cards. Unlike other upgrades, upgrading a card to level 15 didn't require gold.
+Crystal
+[
+]
+Crystals are used to purchase
+Emotes
+from the
+Shop
+'s Crystal Market. They can be obtained through overflowing Level 16
+cards
+.
+There is no limit on how much Crystals the player can hold at once.
+Hero Coin
+[
+]
+Hero Coins can be used to unlock an
+Hero form
+for
+cards
+that have it available, similarly to Wild Shards for Evolutions. Hero Coins can be used to unlock the Hero version of any card. Hero Coins can be obtained from the free side of
+Pass Royale
+. Like Wild Cards, Hero Coins can fill the entire required amount at once.
+Hero Coins have a maximum inventory limit of 200.
+History
+[
+]
+2021
+Magic Items were added to the game on 30/3/2021, in the
+2021 Quarter 1 Update
+. For one week after the update, a free offer containing an Epic Book of Cards and a Magic Coin was available in the
+Shop
+.
+On 7/6/2021, the
+Summer 2021 Update
+fixed a bug related to the Magic Coin and
+trades
+.
+2022
+On 26/10/2022, the
+2022 Quarter 3 Update
+added the Champion Wild Card.
+On 12/12/2022, the
+Clashmas Update
+added the Card Boost Potion.
+2023
+On 19/6/2023, the
+Card Evolution Update
+added the Elite Wild Card and the Wild Shard.
+On 23/10/2023, the
+End of October 2023 Update
+made it so that Wild Cards would not convert to Elite Wild Cards when Elite Wild Cards were at the maximum limit.
+2025
+On 31/3/2025, the
+2025 Quarter 1 Update
+removed the Chest Key.
+On 24/11/2025, the
+2025 Quarter 1 Update
+removed the Elite Wild Card, Books of Cards, Book of Books, and the Magic Coin. It also added Crystals and added a feature that allows players to check how many
+Evolutions
+they have and how to use them.
+On 1/12/2025, the
+December 2025 Update
+made Magic Items unlockable at
+Arena
+2.
+Trivia
+[
+]
+The Wild Card was a
+suggestion
+by a user named V-Man776 on Clash Royale subreddit.
+The inventory limit for Wild Cards of all rarities at King Level 42 or higher is the same amount of cards required for a
+Common
+,
+Rare
+, and
+Legendary
+Card
+to upgrade from level 15 to level 16.

@@ -1,0 +1,93 @@
+=== Obstacle Course ===
+
+Obstacle Course is a
+game mode
+which is currently only available to play in certain
+Special Event Challenges
+and as a rotating mode in Party Mode. In Obstacle Course, there are
+Crown Towers
+, similar to normal 1v1
+battles
+. However, unlike in 1v1 battles, there is an additional unit in the center of the
+Arena
+. This unit does not belong to either side, and cannot be targeted by anything from the players. These units can cause various effects to the players'
+troops
+and
+buildings
+. Winning in this mode is identical to regular 1v1 battles, requiring the player to destroy the
+King's Tower
+before the opponent or to destroy more
+Crown Towers
+than the opponent.
+Variations
+[
+]
+Wild Fisherman
+[
+]
+“A Fisherman guards the river, pulling nearby troops to his boat!”
+The Obstacle in the center is a neutral Fisherman. Like a regular
+Fisherman
+, he pulls troops towards him and slows them down, however, he will not deal any damage to them afterwards.
+Statistics
+Neutral Fisherman Attributes
+Hook Time
+Hook Range
+Slowdown
+Target
+1 sec
+1-8
+-35%
+Ground (Troops only)
+Rock Barbarian
+[
+]
+The Obstacle in the center is a Rock Barbarian. He rages up to 3
+troops
+or
+buildings
+in total from either side. The Rage effect acts identically to the
+Rage
+card
+, increasing the speed and hit speed of all units by 35%, and it lasts for 6 seconds. The boost from the Rock Barbarian's Rage can stack with the Rage card as well as the
+Lumberjack
+'s death Rage additively, allowing affected units to move and attack 70% faster.
+Statistics
+Rock Barbarian Attributes
+Hit Speed
+Range
+Duration
+Boost
+Target
+4 sec
+8
+6 sec
++35%
+Air & Ground
+Strategy
+[
+]
+The Neutral Fisherman can only target ground
+troops
+, meaning that he can be largely bypassed by air troops, making them great choices in the
+mode
+.
+History
+[
+]
+2019
+The Obstacle Course
+mode
+was added in the
+July 2019 Update
+. The first Wild Fisherman event started on 16/7/2019.
+2023
+On 5/6/2023, the first Rock Barbarian event started.
+Trivia
+[
+]
+There used to be a glitch where if the Neutral Fisherman targeted an unshielded
+Cannon Cart
+, he would move away from the center towards the Cannon Cart and staying there until the
+battle
+ended or he moved towards another unshielded Cannon Cart.

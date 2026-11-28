@@ -1,0 +1,234 @@
+=== Heist ===
+
+“Towers are replaced with a lone defenseless safe. Destroy the safe to win!”
+Heist is a game
+mode
+that can only be played in
+Special Event Challenges
+, and Private
+Tournaments
+. It was added to the game in celebration of the global release of another game by Supercell, Brawl Stars, which features a similar mode. Instead of
+King's Tower
+and
+Crown Towers
+, one non-defensive tower, the Safe, lies where the King's Tower normally is. To win the battle, players have to destroy the opponent's Safe before they destroy theirs.
+Strategy
+The Safe counts as a
+Crown Tower
+. This means it can be targeted by
+building
+-targeting
+troops
+, and takes reduced damage from certain cards. More specifically:
+The
+Evolved Firecracker
+'s Sparks will deal 6-7% of their full damage to Crown Towers.
+The
+Hero Ballon
+ability will deal 10-11% of their full damage.
+The Log
+and
+Void
+'s single target will deal 13-14% of their full damage.
+Void
+'s 2-4 targets beams will deal 17-18% of their full damage.
+The
+Miner
+and
+Arrows
+will deal 20-21% of their full damage.
+Void's 5+ targets beam,
+Poison
+and
+Vines
+will deal 22-23% of their full damage.
+Rocket
+and
+Fireball
+will deal 23-24% of their full damage.
+Evolved Dart Goblin
+'s Minimum Poison Damage and
+Hero Berserker
+ability will also deal 23-24% of their full damage.
+The
+Goblinstein
+'s ability and
+Evolved Dart Goblin
+'s Maximum Poison Damage damage will deal 24-25% of their full damage.
+Zap
+,
+Giant Snowball
+,
+Rage
+,
+Freeze
+and
+Lightning
+will deal 25-26% of their full damage.
+Due to spawning a Rage after death, the
+Lumberjack
+'s death Rage will also deal 25-26% of its full damage to Crown Towers.
+The
+Evolved Cannon
+'s Barrage Damage will also deal 25-26% of their full damage.
+The
+Goblin Curse
+will deal 28-29% of its full damage.
+The
+Tornado
+will deal 29-30% of its full damage.
+The
+Goblin Machine
+'s Rocket and
+Hero Wizard
+ability will deal 33-34% of its full damage.
+The
+Evolved Valkyrie
+'s Tornado will deal 44% of its full damage.
+The
+Hero Valkyrie
+Ability will deal 49-50% of their full damage.
+The
+Electro Giant
+'s Reflected Damage and
+Hero Barbarian Barrel
+ability will deal 50-51% of their full damage.
+The
+Earthquake
+will deal 60-61% of its full troop damage.
+Spawner
+cards
+like the
+Witch
+,
+Night Witch
+,
+Tombstone
+and
+Barbarian Hut
+are more useful in this
+mode
+. As there are no defensive Crown Towers, every single troop must be dealt with. For example, the
+Graveyard
+, even without being accompanied by the
+Freeze
+, can destroy the Safe in seconds if not effectively countered.
+Air units, such as the
+Minions
+and
+Bats
+, are especially useful due to the fact that there are no Crown Towers to defeat them, and if the opponent has no air targeting cards in their hand, they can cause massive damage to enemy units or the Safe before they are killed.
+When using spells, it is important to pick those spells that are enough to defeat certain units. For example, using
+Zap
+or
+Giant Snowball
+on
+Goblins
+or Minions are less effective as there are no Crown Towers that can finish off the Goblins/Minions.
+Arrows
+or
+The Log
+are more effective in this situation as the player will not have to commit more
+Elixir
+to defeat them.
+Unlike other game modes, there are no ways to expand the spawn area of cards like by defeating a Crown Tower. Because of this,
+X-Bows
+and
+Mortars
+do not have enough range to reach the Safe. As such, they have to be used defensively, which are not very effective at doing on their own.
+The Log cannot roll far enough to damage the Safe.
+Using
+Freeze
+against the Safe is a waste because it cannot attack. This can allow the user to deploy their Freeze directly on the defending troops instead, without worrying about missing the Safe.
+History
+2018
+The Heist
+mode
+was added in the
+December 2018 Update
+. The first Heist event started on 13/12/2018.
+2019
+Starting with the 3/6/2019
+Balance Update
+, Heist would now appear in
+Collection Day
+in
+Clan Wars
+.
+2021
+On 27/10/2021, the
+Champions Update
+, increased the Safe Level cap to 14 (from 13).
+2023
+On 19/6/2023, the
+Card Evolution Update
+, increased the Safe Level cap to 15 (from 14).
+2025
+On 24/11/2025, the
+Level 16 Update
+, increased the Safe Level cap to 16 (from 15).
+Trivia
+The Safe has the highest hitpoints of any
+building
+in the game, with 19400 hitpoints at maximum level.
+During the global release of Brawl Stars celebration, the
+Hunter
+and
+Magic Archer
+were reskinned as
+Shelly
+and
+Bo
+respectively in this
+mode
+.
+Even though the Safe is a single building, destroying the opponent's Safe counts as 3 Crowns for
+Pass Royale
+.
+When a Safe is destroyed, there is a visual effect where
+Gold
+falls out from it. Although this visual effect is directly taken from the Gold Rush
+Event
+, no Gold is awarded however.
+Oddly enough, in Heist,
+spells
+arrive from the Safe. Because of this, when used against an
+Electro Giant
+, he will deal a little damage and stun the Safe, even though it has no effect.
+Statistics
+Safe
+Level
+Hitpoints
+1
+4650
+2
+5115
+3
+5626
+4
+6189
+5
+6808
+6
+7488
+7
+8237
+8
+9061
+9
+9967
+10
+10964
+11
+12060
+12
+13266
+13
+14593
+14
+16052
+15
+17657
+16
+19423
+There will be rounding mistakes, as we have stats from level 11

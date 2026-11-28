@@ -1,0 +1,201 @@
+=== Assassin Cards ===
+
+This section describes content that has been replaced or removed from the game. This information is kept here for historical purposes.
+Assassin
+is a secondary
+trait
+in
+Merge Tactics
+. When multiple
+Assassin
+troops
+are on the field, they will jump to the enemy side's backline. The troops will also have increased hit speeds after an enemy is defeated.
+Effects
+[
+]
+“Combat Start: Assassins leap to enemy backline”
+At the start of each round, all
+troops
+with the
+Assassin
+trait will jump to enemies located in the two last rows of hexes.
+“[2] +30% Hit Speed for 3s upon enemy's defeat”
+When 2
+Assassin
+troops are on the field, their hit speed increases by +30% for 3 seconds when an enemy is defeated.
+“[4] +60% Hit Speed for 3s upon enemy's defeat”
+When 4
+Assassin
+troops are on the field, their hit speed increases by +60% for 3 seconds when an enemy is defeated.
+Strategy
+[
+]
+Assassin
+is a counter to decks which utilize backline units as the main source of damage, which includes
+Dragon
+,
+Fire
+,
+Hinder
+, and
+Marksman
+, whether one or more of these traits are used at once. Due to his high hit speed,
+Goblin
+will quickly defeat backline
+troops
+, while
+Bandit
+dashes after every few hits.
+Golden Knight
+has both a high hit speed and the ability to dash after defeating units.
+The critical chance and critical damage buffs are also an important factor on defeating backline units, so that
+Assassin
+troops can defeat those quicker, preventing important backline troops to get too dangerous with their respective traits active.
+Since Goblin and Golden Knight have a high attack speed, they'll have more chances to deal critical damage. Meanwhile, Bandit and Golden Knight will benefit from the critical chance and damage buffs by their already damage-boosted dashes having a high chance of dealing critical damage.
+Assassin
+also serves to keep
+Mortar
+,
+X-Bow
+, and
+Elixir Collector
+in check, as well as bypass a
+Tesla
+without much trouble.
+Clan
+troops are tricky for
+Assassin
+troops, as the whole team will have bonus HP and the
+Clan
+troops will have double the bonus HP.
+Archer Queen
+can also go invisible, which makes defeating her even harder, while she herself has high chances of defeating
+Assassin
+troops. However,
+Archer
+is vulnerable to
+Assassin
+troops.
+Playing the player's troops on a corner can mitigate
+Assassin
+, as the troops will stop the enemy units from damaging the frailer troops, leaving them exposed, especially to troops that deal splash damage.
+As the Royal Ghost goes invisible every 3 attacks, his survivability on the enemy's backline drastically increases, permitting him to attack more often and defeat those troops. It will also cause enemies to retarget to a healthier troop. The same can be applied to Bandit and her dashes stunning enemies.
+The
+Assassin
+trait
+can also be combined with other traits to give the player a bigger advantage:
+With Goblin's
+Goblin
+trait, the player can get free troops so they can get a higher merge level Goblin,
+Dart Goblin
+, and
+Goblin Demolisher
+, whether or not the latter two are used for the battlefield or just be sold for
+Golden Elixir
+. A higher merge level Goblin will shred enemies on the backline more often. Merging them will also cause the player to get a lot of Elixir, especially with
+Spirit Empress
+.
+Goblin Queen
+further increases the chances of a successful merge.
+With Royal Ghost's
+Undead
+trait, he and other
+Undead
+troops will cause the 2/3/6 enemies with the highest health get less HP by -25%/-50%/-80%. This can make it easier for the
+Assassin
+troops to kill any cursed backline troops.
+With Bandit's
+Ace
+trait, the
+Ace
+troop with the highest merge level (the captain) will deal +40%/+100% bonus damage and heal +50% HP of the damage they deal to an enemy troop. If the Bandit is the captain, she becomes more likely to successfully kill backline troops.
+With Golden Knight's
+Noble
+trait, he should be positioned next to another
+Noble
+troop so that the
+Noble
+troops take -10%/-25%/-60% less damage and deal +30%/+50%/+150% more damage.
+History
+[
+]
+2025
+The
+Assassin
+trait
+was added to the game with
+Merge Tactics
+' launch in the
+2025 Quarter 2 Update
+on 30/6/2025, with 3
+troops
+available, those being
+Goblin
+,
+Royal Ghost
+, and
+Golden Knight
+.
+On 29/9/2025, the
+2025 Quarter 3 Update
+added
+Bandit
+to
+Assassin
+. It also made
+Assassin
+have bonus effects for 2 and 4
+Assassin
+troops
+.
+On 15/10/2025, a
+Balance Update
+decreased the 4/4
+Assassin
+Critical Chance and Critical Damage to 45% (from 50%)
+.
+2026
+On 2/1/2026, a
+Balance Update
+increased the crit chance and damage to 30/60 (from 25/45)
+.
+On 23/2/2026, the
+2026 Q1 Update
+removed
+Bandit
+and
+Royal Ghost
+.
+On 13/4/2026, a
+Seasonal Update
+added
+Bandit/Merge Tactics
+and
+Royal Ghost
+. This changed
+Assassin
+to now gain a hit speed bonus (from crit chance and damage)
+, while gaining a 4 bonus: +60% Hit Speed for 3s upon enemy's defeat
+.
+On 26/5/2026, the
+2026 Q2 Update
+removed the
+Assassin
+trait
+.
+Trivia
+[
+]
+The word "
+Assassin
+" comes from the Arabic "
+أَسَاسِيِّين
+" (
+asāsiyyīn
+), meaning fundamentalist. Most fundamentalists go to great extents to achieve their goals, sometimes including killing an important person under a plan. Usually those actions are done quickly, which is referenced by the fact that
+Assassin
+troops
+are among the fastest hitters in the game.
+Assassins are also portrayed carrying daggers to stab people, which is referenced by
+Goblin
+wielding a dagger to stab enemy troops.

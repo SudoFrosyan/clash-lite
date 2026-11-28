@@ -1,0 +1,58 @@
+=== 1-Elixir Cards ===
+
+For key information about all cards in the game, see
+Card Overviews
+.
+These are all the
+cards
+that cost 1
+Elixir
+to deploy.
+History
+2016
+1
+card
+costed 1
+Elixir
+on
+Clash Royale's game launch
+on 4/1/2016, that being
+Skeletons
+.
+On 4/7/2016, the
+Tournaments Update
+added the
+Ice Spirit
+as a 1-Elixir card.
+2019
+On 7/1/2019, a
+Balance Update
+decreased the
+Heal
+’s Cost to 1 Elixir (from 3).
+2020
+On 2/4/2020, a
+maintenance break
+removed the Heal from the game and added the
+Heal Spirit
+as a 1-Elixir card.
+On 14/10/2020 the
+Electro Spirit
+was added as a 1-Elixir card.
+2021
+On 7/6/2021, the
+Summer 2021 Update
+decreased the
+Fire Spirit
+’s Cost to 1
+Elixir
+(from 2).
+2023
+On 19/6/2023, the
+Card Evolution Update
+allowed 1-Elixir cards to
+evolve
+, improving their stats and giving them new abilities.
+Starting from 11/12/2023, new temporary 1-Elixir cards can appear in
+Special Challenges
+.

@@ -1,0 +1,309 @@
+=== Void ===
+
+“You shall not pass! Unless there are lot of you...Creates a field of dark magic damaging all enemy troop and buildings within. More damage is dealt when fewer targets are on its area. Reduced damage to Crown Towers.”
+The Void is an
+Epic
+card
+that is unlocked from the
+Miner's Mine (Arena 15)
+. It is a multi-damage, air-targeting
+spell
+with a medium radius and various damage stages. The Void targets all
+troops
+inside its radius, dealing more damage to them the fewer there are inside its radius. It appears as a deep orange-amber liquid in a large vial, with dark purple decals around the corners and a cap on top. A Void card costs 5
+Elixir
+to deploy.
+Strategy
+[
+]
+For
+Battle Decks
+with this
+card
+, click
+here
+.
+The Void is best utilized when one or four targets are in its radius. This will do the most damage for the Elixir cost and in turn, give the most value to the player.
+The Void is very effective against troops with moderately high hitpoints, such as the
+Electro Dragon
+,
+Bandit
+,
+Archer Queen
+,
+Goblin Brawler
+,
+Phoenix
+,
+Baby Dragon
+,
+Night Witch
+, and the
+Inferno Dragon
+as each attack will deal a large amount of damage as long as it's the only troop in its radius, destroying or heavily crippling the troop.
+Unlike most spells, it is advised to rarely try hitting the
+Crown Towers
+with the Void with another troop next to it. Doing so will greatly reduce its damage to the troop, potentially leaving it in a healthy state.
+If the Void is misplaced, distraction cards like
+Goblins
+,
+Skeletons
+, Minions, Guards, Spear Goblins, or
+Bats
+in combination with a tank, such as a
+Goblin Giant
+, Ice Golem, or
+Royal Giant
+, can greatly reduce the damage dealt to the tank. This drastic rise of targets in the Void’s radius will heavily decrease it’s damage output, essentially wasting the opponent’s Void spell and keeping your offense potent.
+If the opponent deploys a troop behind the
+King's Tower
+, it may be a good idea to try to use the Void on that troop without hitting the Crown Tower, to ensure that the troop is defeated in the process. However, against swarms split behind the King's Tower, it’s recommended to hit the Crown Tower as well for the extra damage, as adding an additional target would not decrease Void's damage.
+The Void is very effective against defensive
+buildings
+. Since they’re usually placed far away from the Crown Towers, they’ll be hit by the spell for maximum damage, effectively destroying them over its duration. However, this is ineffective when another troop is placed in front of them, as in this case, the damage of the Void will decrease drastically.
+When countering spawner buildings like
+Barbarian Hut
+and
+Goblin Hut
+, deploying the Void away from where troops spawn can be much more effective; this will likely prevent the Void from attacking more units and allow it to fully take out the building.
+The Void is an excellent counter to the
+Elixir Collector
+, being able to almost destroy it for a bit less than the cost of a
+Rocket
+. The placement must be very precise, as even 1 additional target can negate most of the damage. As such, it’s advised to place it at the very edge of the collector, making sure to avoid the opponent's Crown Tower.
+In a similar case, the Void can also nearly take out a lone
+Sparky
+for a positive 1 Elixir trade. This can be risky to do more than once though, as your opponent will likely catch on and ensure sure the Sparky always has units surrounding it. If using this tactic offensively, do be warned that the Sparky will be able to fire once before being destroyed by the Crown Tower.
+The Void’s attacks do not count as projectiles. This allows the Void to deal damage to the
+Monk
+without being deflected back at the Crown Tower.
+When countering
+X-Bow
+, it’s recommended to deploy a cheaper distraction card, such as a
+Knight
+,
+Spear Goblins
+, Skeletons,
+Ice Golem
+,
+Guards
+, Minions, Bats, or Goblins, to block the X-Bow's chip damage while the Void finishes it off. The Void should be placed where it’s only targeting the X-Bow, any other troops in the Void’s radius will allow the X-Bow to survive the Void.
+If timed and placed correctly, the Void can fully counter a
+Goblin Barrel
+with the assistance of the any tower troop. It is not recommended other than in an emergency because it is a -2 elixir trade.
+The Void is a viable substitution for the
+Fireball
+in certain decks. For one more Elixir, the Void has the capability to do 3x the damage of the Fireball with the same radius. However, unlike the Fireball, the Void is much worse against large offensive pushes and deals less damage to the Crown Tower. This can result in inconsistent utility. If the void is hitting 2-4 targets it still deals considerably more damage than fireball so if youre killing something like a wizard, try hitting the crown tower as well.
+Void is now a good counter by itself to cards like
+Bowler
+and other cards with similar health.
+Statistics
+Cost
+Radius
+Duration
+Target
+Type
+Rarity
+5
+2.5
+4 sec
+Air & Ground
+Spell
+Epic
+Level
+Single Target Damage
+Single Target Crown Tower Damage
+2-4 Targets Damage
+2-4 Targets Crown Tower Damage
+5 Or More Targets Damage
+5 Or More Targets Crown Tower Damage
+6
+432 x3 (1296)
+60 x3 (180)
+191 x3 (573)
+32 x3 (96)
+95 x3 (285)
+22 x3 (66)
+7
+475 x3 (1425)
+66 x3 (198)
+210 x3 (630)
+35 x3 (105)
+105 x3 (315)
+24 x3 (72)
+8
+523 x3 (1569)
+73 x3 (219)
+231 x3 (693)
+38 x3 (114)
+115 x3 (345)
+26 x3 (78)
+9
+575 x3 (1725)
+80 x3 (240)
+254 x3 (762)
+42 x3 (126)
+126 x3 (378)
+29 x3 (87)
+10
+633 x3 (1899)
+88 x3 (264)
+279 x3 (837)
+46 x3 (138)
+139 x3 (417)
+32 x3 (96)
+11
+696 x3 (2088)
+97 x3 (291)
+307 x3 (921)
+51 x3 (153)
+153 x3 (459)
+35 x3 (105)
+12
+766 x3 (2298)
+107 x3 (321)
+338 x3 (1014)
+56 x3 (168)
+168 x3 (504)
+39 x3 (117)
+13
+842 x3 (2526)
+117 x3 (351)
+371 x3 (1113)
+62 x3 (186)
+185 x3 (555)
+42 x3 (126)
+14
+926 x3 (2778)
+129 x3 (387)
+409 x3 (1227)
+68 x3 (204)
+204 x3 (612)
+47 x3 (141)
+15
+1019 x3 (3057)
+142 x3 (426)
+449 x3 (1347)
+75 x3 (225)
+224 x3 (672)
+51 x3 (153)
+16
+1121 x3 (3363)
+156 x3 (468)
+494 x3 (1482)
+82 x3 (246)
+246 x3 (738)
+56 x3 (168)
+There will be rounding mistakes, as we have stats from level 11 (Level 12 should be 764 x3 and 106 x3 for single target)
+Card Mastery
+Type
+Level/Tier
+Objective
+Reward
+Damage Dealer
+1
+Deal a total of 70,000 Damage to enemy
+Troops
+or
+buildings
+20 Void cards
+75
+2
+Deal a total of 200,000 Damage to enemy Troops or buildings
+6,000
+75
+3
+Deal a total of 335,000 Damage to enemy Troops or buildings
+100
+75
+Troop Destroyer
+1
+Destroy 385 enemy Troops
+9,000
+125
+2
+Destroy 1,100 enemy Troops
+20
+125
+3
+Destroy 1,900 enemy Troops
+15,000
+125
+History
+[
+]
+2024
+The Void
+card
+was added to the game on 6/5/2024, in the
+May 2024 Update
+.
+On 17/6/2024, the
+Goblin World Update
+, decreased the Void's strike interval to 1.3 seconds (from 1.5 seconds), but increased the Void's first strike interval to 1 second (from 0.5 seconds).
+On 2/7/2024, a
+Balance Update
+, increased the Void's area radius to 2.6 tiles (from 2.5 tiles).
+On 6/8/2024, a
+Balance Update
+, decreased the Void's Single Target damage by 13.2%, but increased the 5 or More Targets damage by 58.4%.
+On 2/10/2024, the
+Lucky Drops 2.0 Update
+, decreased the Void's area radius to 2.5 tiles (from 2.6 tiles).
+On 8/10/2024, a
+Balance Update
+, decreased the Void's Single Target damage by 32%.
+2025
+On 4/2/2025, a
+Balance Update
+, made it so that
+Lumberjack Ghost
+is immune to Void.
+On 4/3/2025, a
+Balance Update
+, decreased the Void's strike interval to 1 second (from 1.3 seconds).
+On 1/12/2025, a Balance Update, increased the Void's Single Target damage by 6%.
+2026
+On 4/8/2026, a Balance Update, increased the Void's elixir cost to 5 elixir (from 3), increased its hit speed to 1.2 seconds (from 1 second), increased the single target damage by 105%, increased the 2-4 unit target damage by 83%, and increased the 5 or more target damage by 101%
+Gallery
+[
+]
+Current card render.
+Void’s card render in the Chinese version of the game.
+Current card preview
+Trivia
+[
+]
+The word "
+Void
+" comes from the Latin "
+vacuus
+", meaning empty.
+In the Italian language settings of the game, the void's name is "Nihil", meaning "nothing" in Latin.
+The Void is the only
+spell
+that deals less damage the more
+troops
+are inside its radius.
+An
+Evolved Wizard
+is featured on the Void's
+card
+render.
+The Evolved Wizard,
+Ice Wizard
+, and
+Electro Wizard
+are responsible for creating the Void, according to the Clash Royale
+Void intro video
+.
+In the card's description, the "
+You shall not pass!
+" line is a reference to a quote mentioned by
+Gandalf
+in
+The Lord of the Rings
+.
+The Void is the subject of 2
+Emotes
+.

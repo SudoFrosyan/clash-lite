@@ -1,0 +1,425 @@
+=== Clans ===
+
+“Clans are an integral part of the game. Join one to get in on the fun!”
+Clans are a feature where players can congregate and try to push themselves to their best potential while receiving and giving help from friends and competing with other Clans, to prove their skill in Clash Royale. Clanmates can donate
+cards
+to each other and work together to fight
+Clan Wars
+. Once the player has completed the
+tutorial
+, they are allowed to join or create a Clan. However, the player must be at least
+King Level
+3 to request cards. The player can initiate
+Friendly Battles
+in a Clan. One will not get any rewards from them, nor will they lose or gain
+Trophies
+. In a Clan, players are able to share replays from both their own
+battle
+log and
+TV Royale
+. Clans can have up to 50 members.
+Starting a Clan
+[
+]
+To create a brand-new clan, the player has to complete the
+tutorial
+.
+They must also pay 1,000
+Gold
+to create a clan.
+When these requirements are met, the player can choose the name of their clan, tweak the badge, description, and settings to their liking, and at last create the clan. Everything, but the name, can be changed by the Leader or a Co-Leader later.
+Once the clan is created, the creator of the clan automatically becomes the Leader of the clan.
+Donations and Requests
+[
+]
+While in a Clan, players are able to donate and request
+cards
+to clanmates.
+Players can request every 7 hours for cards of their choosing. They are allowed to request for any
+Common
+or
+Rare
+card they have unlocked. Players in higher
+Arenas
+can both receive and donate more cards.
+They can decide to speed up the request cooldown using
+Gems
+at the rate of 1 gem per 10 minutes, the same as instantly opening
+Chests
+.
+On Epic Sundays, players are allowed to request
+Epic
+cards once. The number of
+Epic
+cards they can request at one time is equal to the number of
+Rare
+cards they can request.
+Legendary
+and
+Champion
+cards cannot be requested.
+Players can respond to any donation requests by donating cards of their own. They will receive 1
+XP
+/
+SP
+and 5
+Gold
+for each
+Common
+card donated or 10 XP/SP and 50 Gold for each
+Rare
+card donated. For every
+Epic
+card donated, they get 10 XP/SP and 500 Gold.
+In the case that their card is at the max Level, they can donate for free. In this case, the player will only get the XP/SP.
+Clan-wide donations are reset on a weekly basis at midnight GMT on Sunday.
+Arena
+Donations
+Requests
+Daily Donation Limit
+Name
+Number
+Goblin Stadium
+1
+1
+Common
+or 1
+Rare
+10
+Common
+or 1
+Rare
+90
+Bone Pit
+2
+2
+Common
+or 1
+Rare
+Barbarian Bowl
+3
+Spell Valley
+4
+4
+Common
+or 1
+Rare
+20
+Common
+or 2
+Rare
+180
+Builder's Workshop
+5
+P.E.K.K.A's Playhouse
+6
+Royal Arena
+7
+6
+Common
+or 1
+Rare
+30
+Common
+or 3
+Rare
+270
+Frozen Peak
+8
+Jungle Arena
+9
+Hog Mountain
+10
+8
+Common
+or 1
+Rare
+40
+Common
+or 4
+Rare
+360
+Electro Valley
+11
+Spooky Town
+12
+Rascal's Hideout
+13
+Serenity Peak
+14
+Miner's Mine
+15
+Executioner's Kitchen
+16
+Royal Crypt
+17
+Silent Sanctuary
+18
+Dragon Spa
+19
+Boot Camp
+20
+Clash Fest
+21
+PANCAKES!
+22
+Legendary Arena
+23
+Daily Donation Limit
+[
+]
+The Daily Donation Limit is a restriction that prevents the player from donating a virtually infinite amount of
+cards
+per day, which in turn prevents the player from earning large amounts of
+Gold
+and
+Experience
+per day. The Daily Donation Limit limits each player to donate a certain amount of cards a day. For example, if a player is in the Royal Arena, they are allowed to donate 270 cards, or 9 times the request capacity for Common cards in that Arena (30). As they enter higher Arenas, their donation limit will increase. As a result of this, a player can only earn a maximum of 1,800 Gold (except Epic Sundays) and 360 Experience/Star Points from donating cards per day.
+Donating a
+Common
+card counts as 1 card to this limit, and donating a
+Rare
+or
+Epic
+card counts as 10 cards to this limit.
+The Daily Donation Limit, as its name suggests, resets daily.
+Trading
+[
+]
+Main article:
+Trade Tokens
+While in a Clan, players with
+King Level
+8 or higher can trade
+cards
+with other members of the Clan.
+To do so, players need to use Trade Tokens to start a trade. Other players can accept the trade by spending a corresponding Trade Token of their own.
+Players can trade any rarity of card, except for
+Champion
+cards, and can even request a card they haven't unlocked if they could unlock it through other means in their
+Arena
+.
+Players can accept one trade every 15 minutes.
+Clan Score
+[
+]
+The clan score is calculated using the following weighting:
+Ranks
+Value (of the total)
+1-10
+50%
+11-20
+25%
+21-30
+12%
+31-40
+10%
+41-50
+3%
+Note that although this is commonly called “Clan Trophies”, it shouldn't be confused with the purple Clan Trophies that indicates the performance of a Clan in
+Clan Wars
+.
+Clan Settings
+[
+]
+Clan Leaders can choose between three settings for “type of clan” when starting, which can also be changed later:
+Open: Anyone can join, provided they have the minimum amount of
+Trophies
+required.
+Invite Only: Players can request to join (provided they have the minimum number of Trophies) and anyone invited can join regardless of the Trophy limit. Clan Elders, Co-Leaders and Leaders have the position of power to decline requests.
+Closed: The Clan does not accept new people joining unless they are invited.
+The Clan Name is set at the Clan's creation, and cannot be changed later.
+The Clan Badge can be set and changed whenever a Clan Leader wants to.
+Leaders and Co-leaders (see below) can change Clan Settings, including the required Trophy count and Clan location.
+It is important to note that clanmates will NOT be automatically kicked as a result of not having the minimum amount of Trophies.
+Clan Roles
+[
+]
+There are four different roles within a Clan: Member, Elder, Co-Leader and Leader.
+Members have no special privileges within a Clan. They cannot kick or promote, nor change the Clan Settings. This is the default role when players join a clan.
+Elders are the first level of promotion. They are able to kick Members once every 20 minutes and invite or accept players to the Clan, but are not able to change the Clan Settings.
+Co-Leaders are the second level of promotion. They can kick/promote/demote Members and Elders, recruit/accept players, and are able to change the Clan Settings. They can also send clan mail by clicking "Message" on the Clan's main menu. By tapping on a player's name, they can tap "Nudge" to send a automatic message to that player which reminds them to complete their attacks in
+Clan Wars
+. They can also promote Elders to Co-Leaders, but cannot demote Co-Leaders.
+The Leader is, for the most part, the player who created a Clan, but they can demote themselves while promoting someone else to the role of Leader. They have the same privileges as Co-Leaders, however, the Leader is the only player in the Clan who can kick and demote everyone, no matter the player's role. Transferring leadership of a clan will demote the transferring player's role to Co-Leader, and their desired player will take the Leader role. A Leader that has been inactive for more than 35 days can be demoted to a Co-Leader, with the longest serving Co-Leader taking the new spot.
+Friends
+[
+]
+One may access a friend list and their profiles through the home screen.
+This lists one's Facebook/Game Center friends and shows which of them are online. For Chinese players, QQ/WeChat friends can be accessed here.
+From this interface, the player may start a
+Friendly Battle
+with any friend even if they aren't in the same Clan, or they can spectate them in a battle.
+The player can also directly invite friends to join them in a
+2v2
+battle
+.
+History
+[
+]
+2016
+Clans were added with Clash Royale's game launch on 4/1/2016.
+On 29/2/2016, the
+March 2016 Update
+, increased the
+Experience
+received from donating
+Rare
+cards
+to 10 Experience (from 5 Experience).
+On 16/3/2016, a
+maintenance break
+, improved clan searching in Asian languages.
+On 3/5/2016, the
+May 2016 Update
+, increased the donations, requests and the daily donation limit based on the
+Arena
+the player is currently in. Also, it added a 20 minute cooldown time between kicking Members for Elders and lots of new badges.
+On 19/9/2016, the
+September 2016 Update
+, changed the Clan tab's name to the Social tab and modified the icon. It also allowed players to see whether their friends are online or offline and spectate their battles. In addition, it allowed players to challenge their Friends for a
+Friendly Battle
+from the friends list.
+On 1/11/2016, the
+November 2016 Update
+, decreased the card request time to 7 hours, and the required
+Trophy
+levels 3,200, 3,400, 3,600, 3,800, and 4,000 were added as options for clan settings. It also made it so that spectating a friend would have the
+Elixir
+bar of the opponent hidden.
+On 15/12/2016, the
+December 2016 Update
+allowed players to request for
+Epic
+cards every Sunday.
+On 16/12/2016, a
+maintenance break
+, fixed issues with messages in the Clan Chat.
+2017
+On 13/3/2017, the
+March 2017 Update
+, allowed players to spectate their Clanmates' matches, added options for required Trophy levels up to 4,600 and increased the daily donation limit to 260 cards. It also allowed to sort their Friends list by Status or Score.
+On 12/6/2017, the
+June 2017 Update
+, changed the level required to join a clan (from Level 3 to Level 1). It also added a Clan Chat profanity filter toggle (in Settings) and allowed players to report offensive language or players in Clan Chat. The same update also allowed players to invite their friends to their clan.
+On 13/6/2017, a
+maintenance break
+, fixed a few issues with Clan Chat filtering.
+2018
+On 25/4/2018, the
+Clan Wars Update
+, allowed players to share
+decks
+in their clan, and copy deck from their clan. It also changed it so that spectating somebody playing a
+Challenge
+would display their current progress within the Challenge.
+On 20/6/2018, the
+Summer 2018 Update
+, allowed Elders, Co-Leaders, and Leaders to send a message when they kick a Member.
+On 27/6/2018, an
+Optional Update
+, made it so that Clans will only appear in the recommended Clans list if they have recent donation activity.
+On 5/9/2018, the
+September 2018 Update
+, added the
+trading
+mechanic, allowed players to use
+Emotes
+in Clan Chat, and also added options for required Trophy levels up to 6,400.
+On 3/10/2018, a
+maintenance break
+, fixed an issue where the players could not access the Clan Chat.
+On 5/12/2018, the
+December 2018 Update
+, added the function to spend
+Gems
+to instantly request Cards, and raised the daily donation limit by about 50%. It also improved Clan recommendations. On the same day, a
+maintenance break
+, halved the
+Gold
+required to donate max Level cards.
+2019
+On 28/1/2019, the
+January 2019 Update
+, made it so that Private Tournaments created by a clanmate would now appear in the Clan chat and also added Clan recommendations. On the same day, a
+maintenance break
+, made some Clan recommendation refinements.
+On 15/4/2019, the
+April 2019 Update
+, added a "Last seen online" status to Clan members.
+On 3/6/2019, a
+Balance Update
+, added options for required Trophy levels up to 7,000.
+On 5/7/2019, an
+Optional Update
+, fixed a black line appearing under a player's name in the Clan chat messages.
+On 30/9/2019, the
+End of September 2019 Update
+, added the function to auto demote inactive leaders. It also fixed a crash that would happen after leaving a clan and quickly joining another one. On the same day, a
+maintenance break
+, fixed an issue where Clan Chat was unavailable.
+On 7/10/2019, a
+Balance Update
+, added Clan Gifts where players would collect Gold if a clanmate purchased
+Pass Royale
+.
+2020
+On 31/8/2020, the
+Clan Wars II Update
+, changed the Social tab's name back to Clan, and moved the Friends list to the home screen.
+On 10/9/2020, an
+Optional Update
+, enlarged the Clan Chat text and fixed a bug where a Clan could not be set to "Invite Only".
+On 18/11/2020, the
+Clan Wars Improvement Update
+, made it so that in the Clan menu each player's
+League
+division and donation count would now be displayed.
+2021
+On 11/2/2021, a
+maintenance break
+, fixed issues with the Clan chat filter.
+On 27/10/2021, the
+Champions Update
+, increased required Trophies in Clans to reflect changes to Trophy Road.
+On 29/10/2021, a
+maintenance break
+, made some improvements to Clan Chat filtering.
+2022
+On 30/3/2022, the
+Miner Update
+, fixed issues when viewing clan mates' cards in the Clan Chat.
+On 27/6/2022, the
+Summer 2022 Update
+, added a badge that showed the number of Donations that the player had done, removed the ability to upgrade your own cards when viewing a Clanmate's cards, and removed the ability to tap on the 'Clan' button in the
+Player Profile
+of a player who does not belong to a Clan. It also made it so that
+Star Levels
+are now hidden when viewing card info screens from the Clan UI.
+On 12/12/2022, the
+Clashmas Update
+, made changes to the way Clan Leaderboards were determined, now being based on Ranked Rating, Trophies, and League. It also added Clan Gifts to the
+Shop
+that the player can buy for their Clanmates to claim.
+2023
+On 4/1/2023, an
+Optional Update
+, fixed an issue where players were unable to join Clans.
+On 27/3/2023, the
+Losers Update
+, fixed an issue where the Challenger I badge appeared in the clan info screen for players that did not unlock Ranked.
+Trivia
+[
+]
+If the Leader leaves the clan without demoting themselves, or has not logged in for 35 days, leadership transfers to the longest serving Co-Leader. If there aren't any Co-Leaders, then the longest serving Elder takes the role of Leader, and if there are neither Co-Leaders nor Elders, then the longest serving Member is the new Leader.
+If you have
+notifications
+enabled, you will be notified when a
+battle
+from either you or your clanmate is featured in
+TV Royale
+.
+Some of the Clan Badges are national flags of some countries and are used by many clans of the corresponding countries.
+Every Trainer in the
+Training Camp
+is in the same non-existent Clan called "Royal Trainers".

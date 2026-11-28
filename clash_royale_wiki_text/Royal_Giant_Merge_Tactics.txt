@@ -1,0 +1,342 @@
+=== Royal Giant (Merge Tactics) ===
+
+“A slow, tanky ranger whose crown is heavier than his cannon”
+The Royal Giant is a
+card
+that belongs in the
+Noble
+trait
+, and can only be found in the second orb. It spawns a single-target ranged
+troop
+with high hitpoints, moderate damage, and moderate attack speed. The Royal Giant takes the appearance of a
+Giant
+, except that he sports a dark navy coat with red cuffs, has a mustache and bigger mutton chops, wears a crown and a chainmail, wields a
+Cannon
+with two gold ridges in the middle in one hand, and carries a cannonball in the other. A Royal Giant card costs 3
+to deploy.
+Strategy
+[
+]
+While he is a ranged
+troop
+, the Royal Giant has a notable amount of hitpoints, especially for his
+3-Golden Elixir
+cost. This allows him to be a tank in the earlier rounds, especially if the player's team has a lot of ranged units. The payback is that his attack speed is low, meaning that he won't hit enemies as often.
+Because of his high hitpoints, he can stall troops like
+Golden Knight
+long enough so that the player's other troops can take them down. The same logic can apply when facing a
+Mortar
+, making it distracted by the Royal Giant for long enough so that the player takes all of the opponent's troops and wins the round.
+Activating Royal Giant's
+Noble
+trait can makes him and his team deal alot more damge, while tanking more damage. This is thanks to him unlocking the 6/6
+Noble
+trait
+Statistics
+Cost
+Attack Period
+Speed
+Range
+Critical Chance
+2
+2.00 seconds
+Very Slow
+3
+15%
+Level
+Hitpoints
+(★)
+Damage
+(★)
+Damage Per Second
+(★)
+Hitpoints
+(★★)
+Damage
+(★★)
+Damage Per Second
+(★★)
+Hitpoints
+(★★★)
+Damage
+(★★★)
+Damage Per Second
+(★★★)
+Hitpoints
+(★★★★)
+Damage
+(★★★★)
+Damage Per Second
+(★★★★)
+1
+966
+97
+48
+1932
+155
+77
+3864
+247
+123
+7728
+396
+198
+2
+985
+99
+49
+1970
+158
+79
+3940
+252
+126
+7880
+404
+202
+3
+1005
+100
+50
+2010
+160
+80
+4020
+255
+127
+8040
+408
+204
+4
+1025
+103
+51
+2050
+165
+82
+4100
+263
+131
+8200
+420
+210
+5
+1046
+105
+52
+2092
+168
+84
+4184
+268
+134
+8368
+428
+214
+6
+1066
+107
+53
+2132
+171
+85
+4264
+273
+136
+8528
+437
+218
+7
+1088
+109
+54
+2176
+174
+87
+4352
+278
+139
+8704
+445
+222
+8
+1110
+111
+55
+2220
+178
+89
+4440
+283
+141
+8880
+453
+226
+9
+1132
+113
+56
+2264
+181
+90
+4528
+288
+144
+9056
+461
+230
+10
+1154
+115
+57
+2308
+184
+92
+4616
+293
+146
+9232
+469
+234
+11
+1177
+118
+59
+2354
+189
+94
+4708
+301
+150
+9416
+481
+240
+12
+1201
+120
+60
+2402
+192
+96
+4804
+306
+153
+9608
+490
+245
+13
+1225
+123
+61
+2450
+197
+98
+4900
+314
+157
+9800
+502
+251
+14
+1250
+125
+62
+2500
+200
+100
+5000
+319
+159
+10000
+510
+255
+15
+1275
+127
+63
+2550
+203
+101
+5100
+324
+162
+10200
+518
+259
+16
+1300
+130
+65
+2600
+208
+104
+5200
+332
+166
+10400
+530
+265
+History
+[
+]
+The Royal Giant
+troop
+was added to the game in a
+Seasonal Update
+on 24/11/2025, belonging to the
+Giant
+and
+Ranger
+traits
+.
+Gallery
+[
+]
+Current card render.
+Trivia
+[
+]
+Cannons were invented in China during the twelfth century. It was most likely developed in parallel or as an evolution of an earlier gunpowder weapon called the fire lance. Cannons were used for warfare by the late thirteenth century in the Yuan dynasty and spread throughout Eurasia in the fourteenth century. During the late Middle Ages, large and small cannons were developed for siege and field battles. The cannon replaced prior siege weapons such as the trebuchet. After the late Middle Ages, most large cannons were abandoned in favor of greater numbers of lighter, more maneuverable field artillery.
+The Royal Giant is the only
+Merge Tactics
+troop
+associated with cannonry.
+Oddly, the cannonball he holds is larger than the cannonball fired from his cannon. Even so, the Royal Giant can be seen loading this cannonball back into the cannon during the recoil animation after he fires.
+The Royal Giant is 1 of 9 Merge Tactics troops associated with nobility, with the others being
+Knight
+,
+Prince
+,
+Mega Knight
+,
+Princess
+,
+Royal Ghost
+,
+Golden Knight
+,
+Skeleton King
+, and the
+Archer Queen
+.
+In the Spanish and Finnish language settings of the game, the Royal Giant's name translates to "Noble Giant".
+Despite having "Royal" in the name, the Royal Giant is not a
+Noble
+troop, likely due to already having
+Giant
+as his primary
+trait
+.
+The Royal Giant's card render is identical to his card image, except that his cannon is closer to him and aims at a different angle.
+The Royal Giant was once very infamous among players for being overpowered due to his range and high hit points, meaning that he was harder to take down before landing a highly damaging shot. This is referenced in the game a few times:
+A
+Loading Screen Hint
+that reads “
+All cards are created equally… even Royal Giants.
+”.
+A post-
+battle
+2v2
+message that says “
+Nerf the Royal Giant
+”.

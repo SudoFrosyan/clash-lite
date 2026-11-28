@@ -1,0 +1,22 @@
+=== Goblin Demolisher/Merge Tactics ===
+
+“Rushes to lowest HP enemy and detonates below 50% HP with AoE damage”
+The Goblin Demolisher is a card that belongs to the
+Goblin
+and
+Warrior
+traits
+. It spawns a single target troop with moderate hitpoints, high damage and average attack speed. When his health falls under 50% of his max health, he will start moving very fast to the enemy with the lowest health and deal massive damage to them and any nearby enemies before self-destructing. If he is defeated early, he will still explode onto any nearby enemies. The Goblin Demolisher takes the appearance of a larger
+Goblin
+with a small blue feather on his head and ash marks on his skin, and wears stained brown goggles and a wooden barrel with straps filled with dynamite, while holding a dynamite in each hands. A Goblin Demolisher card costs 3
+to deploy.
+Strategy
+[
+]
+Since the Goblin Demolisher has a short attack range, it's recommended you place him in the front row so that he can immediately attack enemies.
+If the troops in the back are Archers or Dart Goblins, it's a great way to deal with them quickly.
+He synergizes well with the Prince since the Prince can knock back a troop and buy him enough time to deal damage onto him.
+It is a bad idea to place him in the back in normal circumstances since he will need to walk a few extra tiles before he can attack.
+If he's the last troop standing and defeats enemy troops with the death explosion, you don't take less damage at the end of the round no matter how many enemy troops are destroyed, and it always counts as a win for your opponent even if the death explosion destroys every enemy troop left.
+He has great synergy with Goblin Queen. Place him early in the game for a chance to get more Goblin Demolishers.
+The Witch can be a tricky opponent for a player using the Goblin Demolisher, as his death explosion may be wasted on a Skeleton spawned by her.

@@ -1,0 +1,9 @@
+league-challeger-1.png
+league-challenger-2.png
+league-challenger-3.png
+league-champion-1.png
+league-champion-grand.png
+league-champion-ultimate.png
+league-master-1.png
+league-master-2.png
+league-master-3.png

@@ -1,0 +1,129 @@
+=== Ruler Cards ===
+
+For key information about all cards in
+Merge Tactics
+, see
+Card Overviews/Merge Tactics
+.
+Rulers are a
+card
+type in
+Merge Tactics
+. They have special abilities that modify a player's playthrough of the mode.
+Summary
+[
+]
+Rulers typically have 10 hitpoints at all levels. They also deal 1 damage towards other Rulers.
+Rulers are selected at the start of each game.
+Rulers go from Level 1 to 6.
+Rulers do not require any amount of
+Gold
+to level up. Additionally, they require a different amount of
+cards
+to level: 5 cards to level 2, 6 cards to level 3, 8 cards to level 4, 20 cards to level 5 and 40 cards to level 6.
+Unlike other cards, who get their damage and hitpoints increased, Rulers grant Ruler Skins and Ruler Confetti that change their and their projectiles' appearance. Ruler Skins are granted when the Ruler reaches levels 2, 4 and 5, while a Ruler Confetti is given when the Ruler reaches level 3.
+Each Ruler has an unique Ruler Confetti, but Ruler Confetti obtained from other means can be used by all Rulers.
+Rulers have unique
+Ruler Modifiers
+that apply to each game. Those vary depending on the Ruler.
+History
+[
+]
+2 Ruler
+cards
+were present in
+Merge Tactics
+' launch in the
+2025 Quarter 2 Update
+on 30/6/2025, those being
+Royale King
+and
+Spirit Empress
+.
+On 29/9/2025, the
+2025 Quarter 3 Update
+added the
+Goblin Queen
+and
+Elixir Loong
+as Ruler cards. This also added level 5 and 6 to every ruler.
+On 24/11/2025, a
+Seasonal Update
+added the
+Battle Machine
+as a ruler card.
+2026
+On 5/1/2026, a
+Seasonal Update
+added the
+Echo Sage
+as a ruler card.
+On 23/2/2026, the
+2026 Q1 Update
+added the
+Dagger Duchess
+as a ruler card.
+On 13/4/2026, a
+Seasonal Update
+added the
+Grand Warden
+as a ruler card.
+On 26/5/2026, the
+2026 Q2 Update
+added the
+Tomb Queen
+as a ruler card.
+On 13/7/2026, a
+seasonal update
+added the
+Ronin
+as a Ruler card
+List of Rulers
+[
+]
+Royale King
+He's old, but always gold. His Ruler Modifier,
+Royal Commission
+, grants you +4 to 8 Elixir when you get defeated in a round, because even losers are winners, especially if you can only get orbs by losing!
+Spirit Empress
+The Empress of all Spirits has come to Merge Tactics to fuse, foresee, and win! Her Ruler Modifier,
+Fusion Foresight
+, allows you to get an extra Golden Elixir per merge. Snowball Elixir and build up an army so strong that everyone else won’t stand a chance! And you will definitely want that snowball if you want to get those orbs from the quest.
+Goblin Queen
+Her desire to overthrow the King has brought this 12 hp queen from her remote island to the Arena of Merge Tactics, just to show her Goblin power! Her Ruler Modifier,
+Greener Grin
+, brings a 33% chance for defeated enemy troops to give you a
+Goblin
+, while also being a
+Goblin
+herself. Green is good for the environment, so the more green there are, the better for the Goblin Queen! Especially if you want to get those orbs from the quest.
+Elixir Loong
+The guardian of the Golden Elixir wakes up from his slumber to bless anyone who fights by his side. His Ruler Modifier,
+Endless Spring
+, makes you get +1 Golden Elixir per turn and +1 Troop in your team. Talk about superiority! And you will need these bonus to get wins endlessly, and be rewarded with quest orbs, to snowball your opponents out of your way.
+Battle Machine
+The Master Builder has joined the crazy shenanigans of Merge Tactics, and with him comes his even crazier machinery! His Ruler Modifier,
+Building Master
+, while not so creative in name, is very inventive! On turns 1, 3, 5, and 8, he will summon a random 1-Star, 2-Star, 3-Star, and 4-Star building respectively. These buildings need to destroy troops, if you want orbs from your quest. However, with such massive buildings, he has limited troop space, and as such, cannot get his 6th troop space when other rulers could. Unemployment rates are skyrocketing…
+Echo Sage
+Cultivating the power of Echo-summoning might take centuries, centuries of perhaps even more defeat than victory, but all that time was clearly worth it for this heroic hermit. With Echo Sage’s Ruler Modifier,
+Striking Clone
+, The Echo will join the battle, and after a few seconds, will start their one and only attack in one round of combat, knocking the closest enemies right off the arena for the rest of the round with their powerful palm, as well as getting progress to earn quest orbs. One shudders to imagine a mightier opponent!
+Dagger Duchess
+Princess practices, but Duchess dominates. With her Ruler Modifier,
+Dagger Donation
+, she will kindly donate one of her 8 daggers to one of her fellow troops, increasing their attack range by 1, there damage by 20% and attack speed by 180% for 8 attacks. And her troops will need it if she wants a chance to win fast for the orbs from the quest, before everything inflates in stats. She still has 7 daggers though, so don’t make the mistake of calling her a Princess.
+Grand Warden
+This knowledgeable man is ready to help in the action. His Ruler Modifier,
+Shield Sponsor
+, gives two shields to the lowest-HP% ally automatically during combat, one at 5 seconds, and one at 15 seconds. Make sure the shields are affecting troops to get orbs from the quest, though you don’t have permission to determine the type of the shields generated.
+Tomb Queen
+Challenging the Goblin Queen, she is ready for some action. Her Ruler Modifier,
+Regal Revival
+addes a tombstone at the start of them game. Spawning skeletons, while being apart of the
+Undead
+. It levels up by spawning skeletons, and these skeletons are also important for her to get quest orbs, so don’t place it too close to the opponent’s side. But not all hope is lost when it gets destroyed, as she herself joins the fight by crawling out of the tomb, being a regal model on how to be a queen and fight!
+Ronin
+This lonely samurai has wanderd, but now is ready for some action. His Ruler Modifier,
+Double Edge
+, allows you to place a bamboo marker that can be moved anywhere on your side (can even stack on your own troops!). When the marker is stepped on by one of your opponent’s troops, Ronin will do a X-slash, dealing damage based on their maximum HP. As the marker stays on the arena, Ronin will have time to sharpen his katana, dealing more damage in a bigger area, and he will need the increased damage to hopefully get kills for those quest orbs.

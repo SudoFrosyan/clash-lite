@@ -1,0 +1,329 @@
+=== Skeleton King (Merge Tactics) ===
+
+“Deals Damage to enemies in a cone radius and summons a Skeleton for every enemy he defeats”
+The Skeleton King is a
+card
+that belongs in the
+Undead
+and
+Brutalist
+traits
+. It spawns an area-damage melee
+troop
+with very high hitpoints, very high damage, and low attack speed. He attacks by swinging his club on the ground, covering a cone-like shape area and damaging all units in that area. After defeating an unit, the Skelton King creates a
+Skeleton
+troop with low hitpoints, moderate damage, and moderate attack speed in the place of the fallen unit. The Skeleton King takes the appearance of a massive Skeleton wearing a large dark chestplate and gauntlets, a gray chain mail, a crown with blue jewels, a blue belt and cape, and brown sandals, while carrying a giant club. A Skeleton King card costs 5
+to deploy.
+Strategy
+[
+]
+The Skeleton King's ability only activates when he defeats enemy
+troops
+by himself. Because of this, it is a good idea to use him with damage-boosting effects, such as investing his own
+Undead
+trait
+, in order to get takedowns. The latter one will also boost his damage if he defeats a cursed unit.
+Since he deals splash damage, Skeleton King can turn multiple troops into
+Skeleton
+when positioned accordingly.
+Even if all units are defeated, a singular Skeleton might still allow the player to win a round, which can be game-defining. In comparison to his main game counterpart, a Skeleton has a decent amount of hitpoints and damage.
+Against
+Inferno Tower
+and
+X-Bow
+, the player should align Skeleton King in such a way that he spawns enough Skeletons to keep them distracted for enough time for the player to win.
+Activating Skeleton King's
+Undead
+trait significantly removes 2 or 3 troops' HP, letting the player's other units defeat enemies quicker. He will also benefit from the reduced enemy HP by being able to create Skeletons more easily, while also getting
+Undead
+'s damage boost if he defeats a cursed troop.
+Activating his
+Brutalist
+makes his attacks mark enemy units, reducing their hitpoints every 4 marks. The hitpoints reduction, especially when other
+Brutalist
+troops are helping him, paired with the attack speed boost, increases the Skeleton King's chance to create Skeletons. His slight splash area also allows him to mark multiple enemies at once.
+Statistics
+Cost
+Attack Period
+Speed
+Range
+Critical Chance
+5
+2 seconds
+Very Slow
+1
+15%
+Skeleton
+Attributes
+Attack Period
+Speed
+Range
+Critical Chance
+1.43 seconds
+Medium
+1
+15%
+Star Level
+Skeleton Star Level
+Skeleton Hitpoints (Level 11)
+Skeleton Damage (Level 11)
+Skeleton Damage per second (Level 11)
+★
+★
+600
+72
+50
+★★
+★★
+1,200
+108
+75
+★★★
+★★★
+2,400
+164
+114
+★★★★
+★★★★
+4,800
+242
+169
+Level
+Hitpoints (★)
+Damage (★)
+Damage Per Second (★)
+Hitpoints (★★)
+Damage (★★)
+Damage Per Second (★★)
+Hitpoints (★★★)
+Damage (★★★)
+Damage Per Second (★★★)
+Hitpoints (★★★★)
+Damage (★★★★)
+Damage Per Second (★★★★)
+11
+1,400
+180
+90
+2,800
+360
+180
+5,601
+720
+360
+11,203
+1,440
+720
+12
+1,423
+183
+91
+2,847
+361
+180
+5,694
+732
+366
+11,389
+1,464
+732
+13
+1,447
+186
+93
+2,894
+369
+184
+5,788
+744
+372
+11,576
+1,488
+744
+14
+1,470
+189
+94
+2,940
+376
+188
+5,881
+756
+378
+11,763
+1,512
+756
+15
+1,493
+192
+96
+2,987
+384
+192
+5,975
+768
+384
+11,950
+1,536
+768
+16
+1,517
+195
+97
+3,034
+390
+195
+6,068
+780
+390
+12,135
+1,580
+790
+History
+[
+]
+2025
+The Skeleton King
+troop
+was added with
+Merge Tactics
+' launch in the
+2025 Quarter 2 Update
+on 30/6/2025, belonging to the
+Undead
+and
+Juggernaut
+traits
+.
+On 31/7/2025, a
+Balance Update
+increased the Skeleton King's Attack Period to 2 seconds (from 1.66 seconds) and his Damage by 28%. It also increased the
+Undead
+Bonus Damage after defeating a cursed
+troop
+to 30% (from 20%) and decreased the
+Juggernaut
+Shield to
+Juggernaut
+troops
+to 20%/40% of the troop's Max Hitpoints (from 30%/60%), but increased the
+Juggernaut
+Shield to non-
+Juggernaut
+troops to 20%/40% of the troop's Max Hitpoints (from 15%/30%).
+On 13/8/2025, a
+maintenance break
+increased the
+Undead
+Cursed Unit Count to 2/3 (from 1/2). It also increased the
+Juggernaut
+Shield to 30%/60% of the troop's Max Hitpoints (from 20%/40%) and increased its Duration to 12 seconds (from 8 seconds).
+On 29/9/2025, the
+2025 Quarter 3 Update
+increased the Skeleton King's Damage by 1.
+**
+% and his Hitpoints by 1.67%, but decreased his
+Skeleton
+'s Damage by 1.37% and his Hitpoints by 1.64%. It also made
+Undead
+have bonus effects for 6 troops and added a Control Immunity effect to the
+Juggernaut
+shield. On the same day, a
+Balance Update
+decreased the
+Juggernaut
+Shield duration to 11 seconds (from 12 seconds) and the 4/4
+Juggernaut
+Shield to 50% of a troop's Max Hitpoints (from 60%).
+On 3/11/2025, a
+Balance Update
+decreased the
+Juggernaut
+Shield duration to 10 seconds (from 11 seconds) and the
+Juggernaut
+Shield to 20%/40% of a troop's Max Hitpoints (from 30%/50%).
+On 24/11/2025, a
+Seasonal Update
+changed the Skeleton King' secondary trait to
+Brutalist
+(from
+Juggernaut
+). On the same day, a
+Balance Update
+decreased the his Damage by 22.22%.
+Gallery
+[
+]
+Current card render.
+Trivia
+[
+]
+The word "
+Skeleton
+" comes from the Greek "
+σκελετός
+" ("
+skeletós
+"), meaning "dried up or withered".
+The Skeleton King is 1 of 6
+Merge Tactics
+troops
+associated with
+Skeletons
+, with the others being
+Bomber
+,
+Skeleton Dragons
+,
+Giant Skeleton
+,
+Witch
+, and of course,
+Skeleton
+.
+The Skeleton King is 1 of 3 Merge Tactics troops that spawn other troops, with the others being Skeleton Dragon and the Witch.
+The Skeleton King is 1 of 10 Merge Tactics troops associated with nobility, with the others being
+Knight
+,
+Musketeer
+,
+Royal Giant
+,
+Prince
+,
+Mega Knight
+,
+Princess
+,
+Royal Ghost
+,
+Golden Knight
+, and the
+Archer Queen
+.
+Despite bearing a title of nobility, the Skeleton King is not a
+Noble
+troop, likely due to already having
+Undead
+as his primary
+trait
+.
+The Skeleton King is tied with
+Mini P.E.K.K.A.
+,
+Goblin
+,
+Barbarian
+,
+Valkyrie
+,
+P.E.K.K.A.
+, Prince,
+Electro Giant
+, Mega Knight, Royal Ghost,
+Bandit
+,
+Goblin Machine
+, Golden Knight,
+Monk
+, and the Skeleton for the shortest range out of all Merge Tactics troops, with a range of 1 hex.

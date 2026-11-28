@@ -1,0 +1,1712 @@
+=== Lucky Chests ===
+
+Click on the image to jump to the corresponding section of the page.
+Magic Lucky Chest
+Common Lucky Chest
+Seasonal Lucky Chest
+Evolution Box
+Hero Box
+“Lucky Chests can contain Gold, Wild Cards, Books, and even Evolution Shards!”
+Lucky Chests are collectibles found in Clash Royale which give a specified table of random rewards. All Lucky Chests can use spins for a chance of upgrading it into a higher Star level, giving more rewards. Each Lucky Chest scales with your arena, up to 12,000
+.
+Types of Lucky Chests
+Magic Lucky Chest
+Magic Lucky Chests generally start off as a 1 Star (
+Common
+), but have a random chance to be upgraded up to a 5 Star (
+Champion
+) with each spin. Some Magic Lucky Chests start at a higher rarity (up to ★★★★★).
+★, ★★ and ★★★ chests have 4 spins, while ★★★★ and ★★★★★ chests only have one.
+Magic Lucky Chests can contain a varying amount of
+Gold
+,
+random Cards
+,
+Wild Cards
+,
+Elite Wild Cards
+,
+Books
+, Cosmetic items (
+emotes
+or
+battle banners
+), and
+Evolution Shards
+.
+Some rewards are unlocked at specific Arenas. Emotes and Battle Banner are unlocked at Arena 4,
+Epic
+cards, their Wild Card and Book of Cards counterparts at Arena 6,
+Legendary
+cards, their Wild Card and Book of Cards counterparts, the Book of Books, and full Evolutions at Arena 11, Elite Wild Cards at Arena 15, and
+Champion
+cards and their Wild Card counterpart at Arena 16.
+Besides Gold, which caps at 5,000,000, all rewards obtained from Magic Lucky Chests can surpass the inventory limits.
+Magic Lucky Chests can generally be unlocked in:
+The first 4 wins each day;
+The free side, paid side, and bonus bank in
+Pass Royale
+;
+Different events.
+The tables below contain additional information about the Magic Lucky Chests:
+Probability Of Getting Each Reward
+Loot Increase from Each Arena
+Chest Level
+Lowest Arena
+Loot Percentage
+New Reward
+1
+Goblin Stadium (Arena 1)
+100%
+2
+Bone Pit (Arena 2)
+150%
+3
+Barbarian Bowl (Arena 3)
+200%
+4
+Spell Valley (Arena 4)
+250%
+Banner
+Emotes
+5
+Builder's Workshop (Arena 5)
+300%
+6
+P.E.K.K.A.'s Playhouse (Arena 6)
+400%
+7
+Royal Arena (Arena 7)
+500%
+8
+Frozen Peak (Arena 8)
+650%
+9
+Jungle Arena (Arena 9)
+800%
+10
+Electro Valley (Arena 11)
+1000%
+11
+Rascal's Hideout (Arena 13)
+1200%
+12
+Executioner's Kitchen (Arena 16)
+1400%
+13
+Dragon Spa (Arena 19)
+1600%
+14
+PANCAKES! (Arena 22)
+1800%
+15
+Lumberlove Cabin (Arena 25)
+2000%
+16
+Summit of Heroes (Arena 28)
+2200%
+New look
+Rarity
+Loot
+Chance
+★
+Random
+Common
+card
+25.89%
+Random
+Rare
+card
+24.11%
+Gold
+50%
+★★
+Random
+Common
+card
+20.11%
+Random
+Rare
+card
+18.72%
+Random
+Epic
+card (Arena 6+)
+18.86%
+Gold
+38.46%
+Random
+Battle Banner
+(Arena 4+)
+3.85%
+★★★
+Random
+Common
+card
+18.75%
+Random
+Rare
+card
+17.46%
+Random
+Epic
+card (Arena 6+)
+17.59%
+Random
+Legendary
+card (Arena 11+)
+10.41%
+Random
+Champion
+card (Arena 16+)
+3.1%
+Gold
+28.85%
+Random Shop
+Emote
+(Arena 16+)
+3.85%
+★★★★
+Random
+Common
+card
+16.44%
+Random
+Rare
+card
+15.3%
+Random
+Epic
+card (Arena 6+)
+15.42%
+Random
+Legendary
+card (Arena 11+)
+9.12%
+Random
+Champion
+card (Arena 16+)
+2.72%
+Common
+Wild Card
+8%
+Rare
+Wild Card
+7.5%
+Epic
+Wild Card (Arena 6+)
+7%
+Legendary
+Wild Card (Arena 11+)
+6.5%
+Champion
+Wild Card (Arena 16+)
+6.5%
+Wild Shard
+5.5%
+★★★★★
+Random
+Common
+card
+16.02%
+Random
+Rare
+card
+14.91%
+Random
+Epic
+card (Arena 6+)
+15.02%
+Random
+Legendary
+card (Arena 11+)
+8.89%
+Random
+Champion
+card (Arena 16+)
+2.65%
+Common
+Wild Card
+9%
+Rare
+Wild Card
+8%
+Epic
+Wild Card (Arena 6+)
+6.5%
+Legendary
+Wild Card (Arena 11+)
+5.5%
+Champion
+Wild Card (Arena 16+)
+4%
+Random
+Evolution
+9.5%
+Probability Of Getting Each Magic Lucky Chest
+Starting Rarity
+★
+★★
+★★★
+★★★★
+★★★★★
+★
+31.64%
+43.04%
+20.25%
+4.06%
+1.01%
+★★
+---
+33.36%
+45.59%
+19.71%
+1.34%
+★★★
+---
+---
+40.96%
+56.97%
+2.07%
+★★★★
+---
+---
+---
+96%
+4%
+★★★★★
+---
+---
+---
+---
+100%
+★
+★★
+★★★
+★★★★
+★★★★★
+Chest Level
+1
+50
+2
+1
+2
+75
+2
+1
+3
+100
+3
+1
+4
+125
+4
+1
+5
+150
+5
+1
+6
+200
+6
+1
+7
+250
+8
+2
+8
+325
+10
+2
+9
+400
+13
+3
+10
+500
+16
+3
+11
+600
+19
+4
+12
+700
+22
+4
+13
+800
+25
+5
+14
+900
+28
+6
+15
+1,000
+31
+6
+16
+1,100
+34
+7
+Chest Level
+Banner
+1
+200
+6
+2
+2
+300
+9
+2
+3
+400
+12
+2
+4
+500
+16
+3
+5
+600
+1
+19
+4
+6
+800
+1
+25
+5
+1
+7
+1,000
+1
+31
+6
+1
+8
+1,300
+1
+40
+8
+1
+9
+1,600
+1
+50
+10
+1
+10
+2,000
+1
+62
+12
+2
+11
+2,400
+1
+75
+15
+2
+12
+2,800
+1
+88
+18
+2
+13
+3,200
+1
+100
+20
+3
+14
+3,600
+1
+112
+23
+3
+15
+4,000
+1
+125
+25
+3
+16
+4,400
+1
+138
+28
+3
+Chest Level
+Emotes
+1
+800
+25
+5
+2
+1,200
+38
+8
+3
+1,600
+50
+10
+4
+2,000
+63
+13
+5
+2,400
+1
+75
+15
+6
+3,200
+1
+100
+20
+2
+7
+4,000
+1
+125
+25
+3
+8
+5,200
+1
+163
+33
+4
+9
+6,400
+1
+200
+40
+5
+10
+8,000
+1
+250
+50
+6
+1
+11
+9,600
+1
+300
+60
+8
+1
+12
+11,200
+1
+350
+70
+9
+1
+1
+13
+12,800
+1
+400
+80
+10
+1
+1
+14
+14,400
+1
+450
+90
+11
+1
+1
+15
+16,000
+1
+500
+100
+13
+1
+1
+16
+17,600
+1
+550
+110
+14
+2
+1
+Chest Level
+1
+100
+20
+2
+50
+10
+150
+30
+3
+67
+13
+2
+200
+40
+4
+83
+17
+2
+250
+50
+5
+100
+20
+2
+300
+60
+6
+135
+27
+3
+2
+400
+80
+10
+7
+165
+33
+4
+2
+500
+100
+13
+8
+215
+43
+5
+2
+650
+130
+16
+9
+265
+53
+7
+2
+800
+160
+20
+10
+335
+67
+8
+1
+2
+1,000
+200
+25
+3
+11
+400
+80
+10
+1
+2
+1,200
+240
+30
+3
+12
+465
+93
+12
+1
+1
+2
+1,400
+280
+35
+4
+3
+13
+535
+107
+13
+1
+1
+2
+1,600
+320
+40
+4
+3
+14
+600
+120
+15
+2
+1
+2
+1,800
+360
+45
+5
+4
+15
+665
+133
+17
+2
+1
+2
+2,000
+400
+50
+5
+4
+16
+735
+147
+18
+2
+1
+2
+2,200
+440
+55
+6
+4
+Chest Level
+1
+300
+60
+2
+150
+30
+450
+90
+3
+200
+40
+6
+600
+120
+4
+250
+50
+6
+750
+150
+5
+300
+60
+6
+900
+180
+6
+400
+80
+10
+6
+1,200
+240
+30
+7
+500
+100
+13
+6
+1,500
+300
+38
+8
+650
+130
+16
+6
+1,950
+390
+48
+9
+800
+160
+20
+6
+2,400
+480
+60
+10
+1,000
+200
+25
+3
+6
+3,000
+600
+75
+8
+11
+1,200
+300
+30
+4
+6
+3,600
+720
+90
+10
+12
+1,500
+400
+50
+6
+3
+6
+4,200
+840
+105
+11
+8
+13
+2,500
+550
+70
+9
+5
+6
+4,800
+960
+120
+13
+10
+14
+3,500
+750
+100
+12
+8
+6
+5,400
+1,080
+135
+14
+11
+15
+5,500
+1,000
+130
+14
+11
+6
+6,000
+1,200
+150
+16
+12
+16
+7,500
+1,400
+180
+20
+15
+6
+7,500
+1,400
+180
+20
+15
+Common Lucky Chest
+Common Lucky Chests have 3 spins.
+Common Lucky Chests start off as a 1 Star (
+Common
+), but can be upgraded up to a 4 Star (
+Legendary
+).
+Common Lucky Chests can contain a varying amount of
+Gold
+, and random
+Cards
+.
+Gold caps at 5,000,000.
+Common Lucky Chests can generally be unlocked in:
+The Trophy Road;
+Different events.
+The tables below contain additional information about the Common Lucky Chests:
+Probability Of Getting Each Reward
+Rarity
+Loot
+Chance
+★
+Random
+Common
+card
+25.89%
+Random
+Rare
+card
+24.11%
+Gold
+50%
+★★
+Random
+Common
+card
+20.91%
+Random
+Rare
+card
+19.47%
+Random
+Epic
+card
+19.62%
+Gold
+40%
+★★★
+Random
+Common
+card
+19.50%
+Random
+Rare
+card
+18.16%
+Random
+Epic
+card
+18.29%
+Random
+Legendary
+card
+10.83%
+Random
+Champion
+card
+3.23%
+Gold
+30%
+★★★★
+Random
+Common
+card
+27.86%
+Random
+Rare
+card
+25.94%
+Random
+Epic
+card
+26.13%
+Random
+Legendary
+card
+15,47%
+Random
+Champion
+card
+4,61%
+Probability Of Getting Each Common Lucky Chest
+Starting Rarity
+★
+★★
+★★★
+★★★★
+★
+31.44%
+45.71%
+18.53%
+4.32%
+★
+★★
+★★★
+★★★★
+Chest Level
+1
+50
+2
+1
+2
+75
+2
+1
+3
+100
+3
+1
+4
+125
+4
+1
+5
+150
+5
+1
+6
+200
+6
+1
+7
+250
+8
+2
+8
+325
+10
+2
+9
+400
+13
+3
+10
+500
+16
+3
+11
+600
+19
+4
+12
+700
+22
+4
+13
+800
+25
+5
+14
+900
+28
+6
+15
+1,000
+31
+6
+16
+1,100
+34
+7
+Chest Level
+1
+200
+6
+2
+2
+300
+9
+2
+3
+400
+12
+2
+4
+500
+16
+3
+5
+600
+19
+4
+6
+800
+25
+5
+1
+7
+1,000
+31
+6
+1
+8
+1,300
+40
+8
+1
+9
+1,600
+50
+10
+1
+10
+2,000
+62
+12
+2
+11
+2,400
+75
+15
+2
+12
+2,800
+88
+18
+2
+13
+3,200
+100
+20
+3
+14
+3,600
+112
+23
+3
+15
+4,000
+125
+25
+3
+16
+4,400
+138
+28
+3
+Chest Level
+1
+800
+25
+5
+2
+1,200
+38
+8
+3
+1,600
+50
+10
+4
+2,000
+63
+13
+5
+2,400
+75
+15
+6
+3,200
+100
+20
+2
+7
+4,000
+125
+25
+3
+8
+5,200
+163
+33
+4
+9
+6,400
+200
+40
+5
+10
+8,000
+250
+50
+6
+1
+11
+9,600
+300
+60
+8
+1
+12
+11,200
+350
+70
+9
+1
+1
+13
+12,800
+400
+80
+10
+1
+1
+14
+14,400
+450
+90
+11
+1
+1
+15
+16,000
+500
+100
+13
+1
+1
+16
+17,600
+550
+110
+14
+2
+1
+Chest Level
+1
+100
+20
+2
+150
+30
+3
+200
+40
+4
+250
+50
+5
+300
+60
+6
+400
+80
+10
+7
+500
+100
+13
+8
+650
+130
+16
+9
+800
+160
+20
+10
+1,000
+200
+25
+3
+11
+1,200
+240
+30
+3
+12
+1,400
+280
+35
+4
+3
+13
+1,600
+320
+40
+4
+3
+14
+1,800
+360
+45
+5
+4
+15
+2,000
+400
+50
+5
+4
+16
+2,200
+440
+55
+6
+4
+Seasonal Lucky Chest
+Seasonal Lucky Chests have 4 spins.
+Seasonal Lucky Chests start off as a 1 Star (
+Common
+), but can be upgraded up to a 5 Star (
+Champion
+).
+After opening a different amount of Seasonal Lucky Chests, you will gain a bonus reward.
+Magic Lucky Chests can contain a varying amount of
+Gold
+,
+Cards
+, Cosmetic items (
+Emotes
+or
+Battle Banners
+), and
+Evolution Shards
+.
+Gold caps at 5,000,000.
+Cards, Emotes, Battle Banners, and Evolutions obtained depend on the current season's theme.
+The tables below contain additional information about the Seasonal Lucky Chests:
+Probability Of Getting Each Reward for Arena 1-10
+Rarity
+Loot
+Chance
+★
+Random
+Common
+card
+52.63%
+Random
+Rare
+card
+47.37%
+★★
+Random
+Common
+card
+28.57%
+Random
+Rare
+card
+25.71%
+Random
+Epic
+card
+22.86%
+Random Banner Decoration /
+Random Banner Frame
+22.86%
+★★★
+Random
+Common
+card
+32.26%
+Random
+Rare
+card
+29.03%
+Random
+Epic
+card
+25.81%
+Random Emote
+12.90%
+★★★★
+Random
+Common
+card
+37.04%
+Random
+Rare
+card
+33.33%
+Random
+Epic
+card
+29.63%
+★★★★★
+Random
+Common
+card
+37.04%
+Random
+Rare
+card
+33.33%
+Random
+Epic
+card
+29.63%
+Probability Of Getting Each Reward for Arena 11+
+Rarity
+Loot
+Chance
+★
+Random
+Common
+card
+52.63%
+Random
+Rare
+card
+47.37%
+★★
+Random
+Common
+card
+28.57%
+Random
+Rare
+card
+25.71%
+Random
+Epic
+card
+22.86%
+Random Banner Decoration /
+Random Banner Frame
+22.86%
+★★★
+Random
+Common
+card
+25.77%
+Random
+Rare
+card
+23.2%
+Random
+Epic
+card
+20.62%
+Random
+Legendary
+card
+10.82%
+Random
+Champion
+card
+9.28%
+Random Emote
+10.31%
+★★★★
+Random
+Common
+card
+26.46%
+Random
+Rare
+card
+23.81%
+Random
+Epic
+card
+21.16%
+Random
+Legendary
+card
+11.11%
+Random
+Champion
+card
+9.52%
+Random Evolution Shard
+7.94%
+★★★★★
+Random
+Common
+card
+26.46%
+Random
+Rare
+card
+23.81%
+Random
+Epic
+card
+21.16%
+Random
+Legendary
+card
+11.11%
+Random
+Champion
+card
+9.52%
+x6
+Random Full Evolution
+7.94%
+Probability Of Getting Each Magic Lucky Chest
+Starting Rarity
+★
+★★
+★★★
+★★★★
+★★★★★
+★
+31.64%
+43.04%
+20.25%
+4.06%
+1.01%
+★
+★★
+★★★
+★★★★
+★★★★★
+Arena
+1 - 10
+13
+3
+11 - 19
+25
+5
+20+
+35
+7
+Arena
+Banner
+1 - 10
+50
+10
+1
+1
+11 - 19
+100
+20
+2
+1
+20+
+140
+30
+3
+1
+Arena
+Emote
+1 - 10
+200
+40
+5
+1
+11 - 19
+400
+80
+10
+1
+1
+1
+20+
+550
+110
+14
+2
+1
+1
+Arena
+1 - 10
+800
+160
+20
+11 - 19
+1,600
+320
+40
+4
+3
+1
+20+
+2,200
+440
+55
+6
+4
+2
+Arena
+1 - 10
+2,400
+480
+60
+11 - 19
+4,800
+960
+120
+13
+10
+6
+20+
+7,500
+1,400
+180
+20
+15
+6
+Evolution Box
+Evolution Box have 4 spins.
+Evolution Box start off as a 3 Star, but can be upgraded up to a 5 Star.
+Evolution Box can only contain
+Evolution Shards
+.
+The tables below contain additional information about the Evolution Box:
+Probability Of Getting Each Evolution Box
+Starting Rarity
+★★★
+★★★★
+★★★★★
+★★★
+49.3%
+45.6%
+5.1%
+★★★★
+---
+79.2%
+20.8%
+★★★★★
+---
+---
+100%
+Star
+★★★
+1
+★★★★
+2
+★★★★★
+6
+Hero Box
+This page describes content that has been replaced or removed from the game. This information is kept here for historical purposes.
+Hero Box have 4 spins.
+Hero Box start off as a 2 Star, but can be upgraded up to a 5 Star.
+Hero Box can only contain
+Hero Fragments
+.
+The tables below contain additional information about the Evolution Box:
+Loot Increase from Each Arena
+Chest Level
+Lowest Arena
+Loot Percentage
+1
+Miner's Mine (Arena 15)
+100%
+2
+Boot Camp (Arena 20)
+150%
+3
+Legendary Camp (Arena 24)
+200%
+4
+Summit of Heroes (Arena 28)
+250%
+Probability Of Getting Each Hero Box
+Starting Rarity
+★★
+★★★
+★★★★
+★★★★★
+★★
+34.3%
+52.1%
+12.6%
+1%
+Chest Level
+★★
+★★★
+★★★★
+★★★★★
+1
+2
+4
+16
+200
+2
+3
+6
+24
+200
+3
+4
+8
+32
+200
+4
+5
+10
+40
+200
+Gallery
+Lucky Drop, the reward system before the
+October 2025 Update
+.
+Magic Lucky Chest.
+Magic Lucky Chest (Level 16).
+Common Lucky Chest.
+Haunted Lucky Chest (Season 76).
+Phantom Lucky Chest (Season 76).
+Triple Threat Lucky Chest (Season 77).
+Gingerbread Lucky Chest (Season 78).
+Frostfire Lucky Chest (Season 79).
+Valentines Lucky Chest (Season 80).
+Anniversary Lucky Chest (Season 81).
+Evolution Box.
+Hero Box.
+History
+2024
+Lucky Drops were added on 18/3/2024, in the
+Lucky Drops Update
+.
+The Lucky Drop upgrade probabilities were changed on 26/3/2024. This change increased the odds of getting
+Rare
+and
+Epic
+Lucky Drops, and decreased the odds of getting
+Common
+and
+Legendary
+Lucky Drops. This change was not mentioned in any change notes.
+On 17/6/2024, the
+Goblin World Update
+added an 11% chance for a
+Legendary
+Lucky Drop to reward a random
+Evolution
+.
+On 2/10/2024, the
+Lucky Drops 2.0 Update
+reworked Lucky Drops. They were given a star system and got decreased rewards, with 1 star being the lowest rarity and 5 stars being the highest rarity. Lucky Drops were also added to the bonus bank and both tiers of Pass Royale.
+On 16/12/2024, the
+2024 Quarter 4 Update
+added more
+Battle Banners
+and
+Emotes
+to Lucky Drops.
+2025
+On 31/3/2025, the
+2025 Quarter 1 Update
+changed the Lucky Drop upgrade probabilities, the chance of getting rewards within tiers, increased the chance of getting new
+cards
+, added tht chance of obtaining and
+tower troops
+, and made it open quicker. Players could also earn them with their first four wins of the day.
+On 29/9/2025, the
+2025 Quarter 3 Update
+renamed and redesigned the Lucky Drops into Magic Lucky Chests. It also added Common Lucky Chests.
+On 6/10/2025, the
+October 2025 Update
+added Haunted Lucky Chests (containing the
+Evolved Skeleton Army
+) and Phantom Lucky Chests (containing the
+Evolved Royal Ghost
+) as the first Seasonal Lucky Chests.
+On 3/11/2025, the
+November 2025 Update
+added Triple Threat Lucky Chests (containing
+Three Musketeers
+cards) as the When Hogs Fly season's Seasonal Lucky Chest.
+On 1/12/2025, the
+December 2025 Update
+added Evolution Boxes and Hero Boxes. It also made Magic Lucky Chests increase their loot drops at certain
+Arenas
+rather than every Arena, added a new look for Level 16 Magic Lucky Chests, and added Gingerbread Lucky Chests (containing Clashmas-related cards).
+2026
+On 23/2/2026, the
+February 2026 Update
+removed presence of Hero Boxes from the game, marking the removal of Hero Boxes.
+Trivia
+When they were released, Lucky Drops replaced nearly all
+Daily Task
+rewards.
+They may also have indirectly resulted in the subsequent removal of
+Wild Cards
+from the
+Season Shop
+.
+Each Lucky Chest tier has a unique sound effect when skipped. However, the ★★★★★ Lucky Chest uses the same sound as the ★.
+Magic and Seasonal Lucky Chests are currently the only repeatable way to get a Book of Books and an instant Evolution without spending real money on
+Shop Offers
+.
+Lucky Chests are probably inspired by Starr Drops from Brawl Stars, a different Supercell game.
+The player gets 3 Magic Lucky Chests as a reward for beating each
+Training Camp
+battle. However, the first one actually rewards a
+Wooden Chest
+.
+After beating the Training Camp, the player is able to get the daily 4 Magic Lucky Chests.

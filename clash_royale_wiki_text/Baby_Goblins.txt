@@ -1,0 +1,254 @@
+=== Baby Goblins ===
+
+This page describes content that has been replaced or removed from the game. This information is kept here for historical purposes.
+“The gold standard of masks. These Baby Goblins can defend against anything, one dart at a time.”
+The Baby Goblins was a temporary
+Common
+card
+that were unlocked from
+Goblin Mines (Goblins 1)
+. It was a single-target, air-targeting, long-ranged
+tower troop
+with high hitpoints and low damage. Additionally, it would give an ability to the
+Goblin Queen Tower
+. They appear as smaller versions of
+Goblins
+wearing goggles, a silver earring, and pale brown underpants, have khaki and orange hair, and carry daggers and slingshot leather pads.
+Strategy
+[
+]
+The Baby Goblins is a well-rounded tower troop as it can handle both many swarms and tanks decently well.
+The Baby Goblins is the tower troop tied with the
+Tower Princess
+for the most health. This will make it better against siege decks or spell cycle, since it can tank more hits.
+After a
+Crown Tower
+has already been destroyed, if a melee
+troop
+, such as
+Knight
+,
+Hog Rider
+,
+Royal Ghost
+,
+Valkyrie
+,
+Miner
+,
+Golem
+, or
+Giant
+, is attacking your
+Goblin Queen
+on the opposite side of your other Baby Goblin, your Baby Goblin will aid the Goblin Queen in taking out the threat.
+However, if the melee troop has a Long melee range (1.6 tiles) and is attacking the Goblin Queen from low on the opposite side, the remaining Baby Goblin will not help the Goblin Queen as the troop would be just out of range. This is important to keep in mind for high DPS units that could easily threaten your Goblin Queen, such as
+P.E.K.K.A
+,
+Three Musketeers
+,
+Inferno Dragon
+,
+Evolved Royal Recruits
+,
+Mighty Miner
+,
+Prince
+,
+Mini P.E.K.K.A
+,
+Elite Barbarians
+,
+Sparky
+, and
+Night Witch
+.
+The Baby Goblins has an attack range that is 0.5 tiles longer and a hit speed that is 0.2 seconds faster than the Goblin Queen, however, their projectiles are slightly slower.
+Against heavy tanks, such as
+Golem
+and
+Giant
+, defensive buildings that have a 3x3 deploy area should be placed in the 3-4 position. This will lure the Golem/Giant to the building instead of the Crown Towers while allowing for both of the Baby Goblins to target the Golem/Giant, destroying them much faster.
+Buildings that have a 2x2 deploy area, like
+Tesla
+, should be placed in the 3-3 position as 3-4 will usually not pull them to the building.
+Statistics
+Hit Speed
+First Hit Speed
+Range
+Target
+Type
+Rarity
+0.8 sec
+0.8 sec
+7.5
+Air & Ground
+Tower Troop
+Common
+Level
+Hitpoints
+Damage
+Damage per second
+1
+1,400
+50
+62
+2
+1,512
+54
+67
+3
+1,624
+58
+72
+4
+1,750
+62
+77
+5
+1,890
+67
+83
+6
+2,030
+72
+90
+7
+2,184
+78
+97
+8
+2,352
+84
+105
+9
+2,534
+90
+112
+10
+2,786
+99
+123
+11
+3,052
+109
+136
+12
+3,346
+119
+148
+13
+3,668
+131
+163
+14
+4,032
+144
+180
+15
+4,424
+158
+197
+History
+[
+]
+2024
+The Baby Goblins
+card
+was added to the game on 17/6/2024, in the
+Goblin World Update
+.
+On the 30/10/2024, the
+Removal of Goblin Queen's Journey
+, refunded all players who spent
+Gold
+and
+Elite Wild Cards
+spent to upgrade the Baby Goblins. Additionally, the card became unusable, since the
+Goblin Queen's Journey
+was removed.
+On 16/12/2024, the
+2024 Quarter 4 Update
+, removed the card entirely, and refunded all players who spent Gold and Elite Wild Cards spent to upgrade the Baby Goblins between the Removal of Goblin Queen's Journey update and this one.
+Gallery
+[
+]
+Current card render.
+Baby Goblin 1
+Baby Goblin 2
+Baby Goblin 3
+Baby Goblin 4
+Baby Goblin 5
+Baby Goblin 6
+Baby Goblin 7
+Baby Goblin 8
+Baby Goblin 9
+Baby Goblin 10
+With
+Goblin Queen
+.
+Baby Goblin Tower.
+Trivia
+[
+]
+Goblins are small, grotesque, monstrous creatures that appear in the folklore of multiple European cultures. First attested in stories from the Middle Ages, they are ascribed conflicting abilities, temperaments, and appearances depending on the story and country of origin, ranging from mischievous household spirits to malicious, bestial thieves. They often have magical abilities similar to a fairy or demon, such as the ability to shapeshift. Similar creatures include
+duendes
+,
+kobolds
+,
+leprechauns
+, and
+ghouls
+.
+The Baby Goblins is 1 of 17
+cards
+associated with
+Goblins
+, with the others being
+Spear Goblins
+,
+Goblin Gang
+,
+Dart Goblin
+,
+Goblin Demolisher
+,
+Suspicious Bush
+,
+Goblin Cage
+,
+Goblin Hut
+,
+Goblin Giant
+,
+Goblin Barrel
+,
+Goblin Curse
+,
+Goblin Drill
+,
+Goblin Machine
+,
+Party Rocket
+,
+Party Hut
+,
+Goblinstein
+, and of course, Goblins.
+It is the first
+tower troop
+card to be temporary.
+The youngest goblins are usually the smartest, and become less intelligent over time as seen in a
+short
+.
+The Baby Goblins are responsible for the creations of the
+Rocket
+,
+Goblin Drill
+and Goblin Machine.
+The
+Goblinstein
+, despite being older, is shown to be very intelligent.
+The Baby Goblins shares their card description with the
+Tower Princess
+, only replacing "Tower Troops" with "masks" and "arrow" with "dart".

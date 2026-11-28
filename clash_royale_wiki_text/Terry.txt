@@ -1,0 +1,203 @@
+=== Terry ===
+
+This section describes content that has been replaced or removed from the game. This information is kept here for historical purposes.
+“Terry and his trusty companion Pim Pim bring their unconventional Hog Riding skills to the Arena!”
+The Terry was a temporary
+Champion
+card
+, only available in certain Events. It spawned a very fast, single-target, building-targeting, melee, ground troop with high hitpoints and high damage. Being a Champion card, he would stay out of the player's card cycle and would only return once he was defeated. The Terry's ability caused him to jump high into the sky and slam back down onto the field, dealing damage to enemy units in a 360º area around him, and inflicting knockback, similar to the
+Mega Knight
+’s jump damage. A "Terry" card cost 4
+Elixir
+to deploy and his ability cost an additional 1 Elixir to activate.
+Ability: Hoggy Heights
+[
+]
+“Terry and Pim Pim launch themselves into the air to attack from above!”
+The "Terry" has a special ability, accessible from the rightmost side of the screen just above the player's
+card
+slots in
+battle
+. After a 1 second delay, the Terry jumps high, staying in the air for 2 seconds before crashing back down into the arena and dealing high damage and knockback to all troops in a 4-tile radius around his landing spot (similar to the
+Mega Knight
+’s jump and spawn damage). While in the air, he is immune to all forms of damage. The ability goes on a 7 second cooldown after the duration ends. The Hoggy Heights ability costs 1
+Elixir
+to activate.
+Strategy
+[
+]
+For the purposes of determining
+Elixir
+trades, the Terry and his activated Ability count as 5 Elixir, as the player must play the 4 Elixir Terry and then spend a further 1 on his Ability.
+The
+Lumberjack
+pairs quite well with Terry, being able to tank for, distract and demolish defensive
+troops
+for a substantial period of time, allowing Terry to head directly to the
+Crown Tower
+. Upon the Lumberjack’s defeat, the spilt bottle of Rage would further complement Terry, by boosting his hit speed and wiping out any cheap swarms played by the opponent in opposition.
+To counter this combination, simply pull the Lumberjack away with a cheap troop (eg.
+Ice Golem
+or
+Knight
+) before finishing off Terry (eg. by placing a building in front of your beleaguered tower).
+Rage
+can also be used as a lower-cost replacement for the Lumberjack. Despite having more control over the location of the spell, this combination is less advisable due to the removed benefits of having an additional pairing threat for the purpose of distracting and providing DPS.
+Statistics
+Terry Attributes
+Cost
+Hit Speed
+First Hit Speed
+Speed
+Deploy Time
+Range
+Target
+Count
+Transport
+Type
+Rarity
+4
+1.6 sec
+0.6 sec
+Very Fast (120)
+1 sec
+Melee: Short (0.8)
+Buildings
+x1
+Ground
+Troop
+Champion
+Hoggy Heights Attributes
+Cost
+Deploy Time
+Cast Time
+Ability Cooldown
+1
+1 sec
+0.766 sec
+7 sec
+Card Attributes
+Level
+Hitpoints
+Damage
+Damage per second
+Hoggy Heights Damage
+11
+2,300
+350
+218
+500
+12
+2,530
+385
+240
+550
+13
+2,783
+423
+264
+605
+14
+3,059
+465
+290
+665
+History
+[
+]
+2023
+The Terry
+card
+is released in the Super Champion Battle Event, which started on 1/5/2023.
+On 9/5/2023, the Terry was removed from the game.
+2026
+On 21/9/2026, the Terry was readded to the game in the Roulette Royale Event.
+On 5/10/2026, the Terry was removed from the game.
+Trivia
+[
+]
+The name "Terry" is a gender-neutral name of Middle English origins, meaning “
+power of the tribe
+”.
+The hog that he rides is most likely a "
+Phacochoerus africanus
+" (
+common warthog
+). Common warthogs are smaller than boars but more agile which might explain why Terry can move particularly fast. Warthogs also have tusks, which is like the Hog Rider's hog in Clash Royale.
+The Terry is inspired by a
+Hog Rider
+in
+Volume 1 of Books of Clash
+.
+Along with the
+Golden Knight
+,
+Boss Bandit
+,
+Archer Queen
+,
+Mighty Miner
+, and the
+Monk
+, the Terry has the cheapest ability, costing 1 Elixir.
+Also along with the Golden Knight and the Mighty Miner, he also has the cheapest combined Elixir cost of
+Champion
+and ability, costing 5 Elixir.
+The Terry is tied with Hog Rider,
+Royal Hogs
+,
+Princess
+,
+Cursed Hog
+, and
+Santa Hog Rider
+for the longest sight range of all
+troops
+, with a sight range of 9.5 tiles.
+The Terry is the only
+Champion
+card that only targets
+buildings
+.
+The Terry is the first
+Champion
+card to be temporary.
+When Terry is deployed, he will occasionally yell "
+Hog Riderrrrr!
+"
+The Terry is 1 of 24 troops that speak distinct words when on the field, the others being
+Mini P.E.K.K.A.
+,
+Mega Minion
+,
+Wizard
+, Hog Rider,
+P.E.K.K.A.
+,
+Dark Prince
+,
+Bowler
+,
+Ram Rider
+,
+Electro Wizard
+, Princess,
+Ice Wizard
+,
+Magic Archer
+,
+Lumberjack
+, Mother Witch,
+Fisherman
+,
+Goblin Machine
+,
+Super Mini P.E.K.K.A.
+, Santa Hog Rider,
+Super Magic Archer
+, Golden Knight, Boss Bandit, Archer Queen, and the
+Little Prince
+.
+The Terry is the subject of 2
+Emotes
+.

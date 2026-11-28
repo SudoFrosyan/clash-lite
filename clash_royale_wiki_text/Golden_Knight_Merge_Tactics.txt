@@ -1,0 +1,260 @@
+=== Golden Knight (Merge Tactics) ===
+
+“Dashes to the lowest HP enemy after defeating an enemy and deals bonus Damage”
+The Golden Knight is a
+card
+that belongs in the
+Noble
+and
+Assassin
+traits
+. It spawns a single-target melee
+troop
+with high hitpoints, damage, and attack speed. Upon defeating an enemy troop, he dashes to the troop with the lowest hitpoints, dealing bonus damage. The Golden Knight takes the appearance of a man who has blue eyes, golden hair and eyebrows, is outfitted in gilded breastplate, gauntlets, chainmail and a brown belt, and wields a large sword. A Golden Knight card costs 5
+to deploy.
+Strategy
+[
+]
+Golden Knight is a very deadly
+troop
+, as his dashes can easily shred a player's defenses due to it targeting the weakest troops first. At higher merge levels, his dash bonus damage scales exponentially, dealing extremely high damage at 3 or 4 stars. A chain dash attack occurs when the Golden Knight repeatedly defeats enemies with his dash.
+One way to counter the Golden Knight is to have him locked onto a tank, such as the
+Skeleton King
+, and defeat him quickly, mitigating his dash. Stun effects are also a good way of preventing him initiate his dash or stop his chain dash attack.
+Because of this, great ways to increase Golden Knight's performance include troops with stun attacks,
+Noble
+'s damage increase (the player must play him in the backline), and
+Undead
+'s enemy hitpoint reduction. The former also allows the player to access other
+traits
+that can benefit the player's team in another way.
+His
+Noble
+trait allows him to take less damage when placed in the frontline, increasing his survivability, or deal more damage when placed in the backline, increasing his chances of activating his dash, defeating an unit with his dash, and causing chain attacks with his dash.
+His
+Assassin
+trait allows him to target backline troops, which are usually frailer units, allowing him to use his dash effectively. The critical chance and critical damage increases also aid him in dashing more times, as well as defeating enemies with the dash to cause chain attacks. Due to this, he and other
+Assassin
+troops are great counters to set-ups who rely on backline troops as their main source of damage, as well as
+Elixir Collector
+and
+X-Bow
+.
+When both of those traits are active, the player can play Golden Knight in the backline to significantly increase his damage. However, he can also be played in the frontline to increase his survivability, as he'll take less damage.
+Statistics
+Cost
+Attack Period
+Speed
+Range
+Critical Chance
+5
+1.25 seconds
+Medium
+1
+15%
+Star Level
+Dash Bonus Damage
+Dash Troop Limit
+★
+50%
+3
+★★
+80%
+★★★
+150%
+★★★★
+500%
+Level
+Hitpoints (★)
+Damage (★)
+Damage Per Second (★)
+Hitpoints (★★)
+Damage (★★)
+Damage Per Second (★★)
+Hitpoints (★★★)
+Damage (★★★)
+Damage Per Second (★★★)
+Hitpoints (★★★★)
+Damage (★★★★)
+Damage Per Second (★★★★)
+11
+1,200
+140
+112
+2,400
+224
+179
+4,800
+358
+286
+9,600
+573
+458
+12
+1,220
+142
+113
+2,440
+228
+182
+4,880
+364
+291
+9,760
+583
+466
+13
+1,240
+145
+116
+2,480
+231
+184
+4,960
+370
+296
+9,920
+592
+473
+14
+1,260
+147
+117
+2,520
+235
+188
+5,040
+376
+300
+10,080
+602
+481
+15
+1,280
+149
+119
+2,560
+239
+191
+5,120
+382
+305
+10,240
+611
+488
+16
+1,300
+152
+121
+2,600
+243
+194
+5,200
+388
+310
+10,400
+621
+496
+History
+[
+]
+2025
+The Golden Knight
+troop
+was added with
+Merge Tactics
+' launch in the
+2025 Quarter 2 Update
+on 30/6/2025, belonging to the
+Noble
+and
+Assassin
+traits
+.
+On 29/9/2025, the
+2025 Quarter 3 Update
+increased the Golden Knight's Damage by 0.72% and his Hitpoints by 0.76%. It also made
+Assassin
+have bonus effects for 2 and 4
+Assassin
+troops and made
+Noble
+have bonus effects for 6
+Noble
+troops, but decreased the 4/4
+Noble
+Damage Reduction/Increase to 30% (from 40%) and removed
+Noble
+'s effects to non-
+Noble
+troops.
+On 15/10/2025, a
+Balance Update
+increased the
+Noble
+Damage Reduction/Increase to 25%/40%/60% (from 20%/30%/45%). It also decreased the 4/4
+Assassin
+Critical Chance and Critical Damage to 45% (from 50%).
+On 3/11/2025, a
+Balance Update
+made Golden Knight able to only dash to up to 3
+troops
+in one round.
+Gallery
+[
+]
+Current card render.
+Trivia
+[
+]
+The word "
+Knight
+" comes from the German "
+Knecht
+", meaning servant or vassal. Originally, knights were associated with mounted warriors, later being considered a class of lower nobility, until eventually, knighthood had become associated with the ideals of
+chivalry
+, a code of conduct for the perfect courtly Christian warrior. Often, a knight was a vassal who served as an elite fighter or a bodyguard for a lord, with payment in the form of land holdings.
+In the Vietnamese language settings of the game, the Golden Knight's name translates to "Golden Armored Knight".
+The Golden Knight is 1 of 10
+Merge Tactics
+troops
+associated with nobility, with the others being
+Knight
+,
+Musketeer
+,
+Royal Giant
+,
+Prince
+,
+Mega Knight
+,
+Princess
+,
+Royal Ghost
+,
+Skeleton King
+, and the
+Archer Queen
+.
+The Golden Knight is tied with
+Mini P.E.K.K.A.
+,
+Goblin
+,
+Barbarian
+,
+Valkyrie
+,
+P.E.K.K.A.
+, Prince,
+Electro Giant
+, Mega Knight, Royal Ghost,
+Bandit
+,
+Goblin Machine
+, Skeleton King,
+Monk
+, and the
+Skeleton
+for the shortest range out of all Merge Tactics troops, with a range of 1 hex.

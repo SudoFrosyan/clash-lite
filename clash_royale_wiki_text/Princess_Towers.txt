@@ -1,0 +1,294 @@
+=== Princess Towers ===
+
+This section describes content that has been replaced or removed from the game. This information is kept here for historical purposes.
+General Information
+[
+]
+The Princess Tower is a ranged
+Tower
+that attacks opposing
+troops
+and can attack both air and ground units.
+Princess Towers are classified as
+buildings
+and because of this, they will be directly targeted by troops like
+Giants
+,
+Hog Riders
+,
+Golems
+, and
+Wall Breakers
+.
+Each player has a pair of 3×3 size Princess Towers on their respective side of the map, one on the left and one on the right of the
+King's Tower
+.
+Destroying an opposing Princess Tower awards a player a Crown and grants the player additional territory across the river (commonly called a “pocket”) where
+cards
+can be cast upon (the
+Royal Recruits
+card needs both Princess Towers to be destroyed to be deployed in the pocket)
+There are certain
+cards
+that will deal reduced damage to Crown Towers. More specifically:
+Arrows
+,
+Zap
+,
+Giant Snowball
+,
+Fireball
+,
+Lightning
+,
+Freeze
+,
+Poison
+, and
+Rage
+will deal 30% of their full damage.
+Due to spawning a Rage after death, the
+Lumberjack
+'s death Rage will also deal 30% of its full damage Crown Towers.
+Goblin Drill
+will also deal 30% of their full damage to Crown Towers.
+The
+Phoenix
+'s Death Damage and the
+Evolved Firecracker
+'s Spark Damage will also deal 30% of their full damage to Crown Towers.
+Rocket will deal 25% of its full damage.
+Miner
+will also deal 25% of his full damage to Crown Towers.
+Tornado
+will deal 35% of its full damage.
+The Log
+will deal 20% of its full damage.
+Earthquake
+will deal 65% of its full troop damage.
+The
+Electro Giant
+'s reflected damage will deal 66% of its full damage.
+On the contrary, the
+Giant Skeleton
+'s death bomb will deal double damage to Crown Towers.
+The Princess Tower's hitpoints and damage are increased by roughly +8% per level when upgrading from level 1 to level 9 and roughly +10% per level from level 9 to level 13.
+Since cards' damage, hitpoints and healing increase by +10% per level, max level gameplay is practically identical to tournament standard gameplay. At lower levels, Princess Towers are slightly stronger compared to cards.
+For example, a Princess Tower will two-shot a certain same level
+Fire Spirit
+at Level 8 or below, but not at Level 9 or above. Also, a Level 3
+Rocket
+will take 17.2% of the health of a Level 3 Princess Tower while a maxed Rocket will take 19.5% of the health of a maxed Princess Tower.
+The Princess Towers' attack speed can be increased by a Rage
+spell
+like all other offensive buildings and troops.
+The Princess Towers have an attack range that is 0.5 tiles longer and a hit speed that is 0.2 seconds faster than the King's Tower, however, their projectiles are slightly slower.
+History
+[
+]
+2016
+The Arena Towers were added with Clash Royale's game launch on 4/1/2016.
+On 3/5/2016, the
+May 2016 Update
+, increased the Arena Tower Level cap to 13 (from 12) and made it so that the Arena Tower's hitpoints and damage would increase by 10% with each Level at Levels 9-12 (from 8%). The update also decreased the Arena Tower's range to 7.5 tiles (from 8.5 tiles), but its effective range was unchanged.
+On 1/11/2016, the
+November 2016 Update
+, slightly modified the shooting animation of the
+Princess
+atop the Princess Tower. The animation now appears smoother and the Princess now leans backward more clearly before shooting. The appearance also changed, so now it looks like a normal Princess.
+On 3/11/2016, Supercell released special offers for iOS only, known as the (HERO PACK)
+RED
+and (POUCH OF GEMS)
+RED
+. Players who purchased either of these offers would gain red decorations around their
+Crown Towers
+until 6/12/2016.
+2017
+On 16/3/2017, a
+maintenance break
+, increased the Arena Towers' projectile speed to 600 (from 400). This was done to fix some unexpected behaviour that the Arena Towers showed.
+On 12/6/2017, the
+June 2017 Update
+, renamed them to “Princess Towers”.
+On 9/10/2017, the
+Epic Quests Update
+, added a Crown Tower skin to make Crown Towers have the
+Elixir Collector
+'s producing animation. This skin is used in
+Special Event Challenges
+with higher
+Elixir
+producing rate. It also added 2 Crown Tower skins that would appear in the Gold Rush and Gem Rush
+Events
+respectively.
+On 12/12/2017, the
+Electrifying Update
+, changed their crowns from gold to silver.
+On 22/12/2017, a Crown Tower Skin was added that had holiday-themed decorations. This Crown Tower Skin would appear exclusively in the  Royal Ghost Mirror Challenge.
+2018
+On 5/12/2018, the
+December 2018 Update
+, added a new button in the
+Card
+tab which when tapped, shows the Princess Tower's stats.
+2019
+On 1/7/2019, the
+July 2019 Update
+, added Tower Skins unlockable through
+Pass Royale
+.
+On 7/10/2019, a
+maintenance break
+, made some animation fixed for an opposing Princess Tower's destruction.
+On 17/10/2019, an
+Optional Update
+, added correct destroyed Princess Tower effects.
+Starting with the 2/12/2019
+Balance Update
+, certain Tower Skins would now appear in the
+Shop
+.
+2021
+On 30/3/2021, the
+2021 Quarter 1 Update
+, moved the Tower skins to a new tab, alongside
+Emotes
+.
+On 7/6/2021, the
+Summer 2021 Update
+, allowed players to randomize their Princess Tower skin when entering a
+battle
+.
+On 27/10/2021, the
+Champions Update
+, increased the Princess Tower Level cap to 14 (from 13).
+2023
+On 19/6/2023, the
+Card Evolution Update
+, increased the Princess Tower Level cap to 15 (from 14).
+On 13/12/2023, the
+Tower Troop Update
+changed the Princess Tower into a
+tower troop
+(called
+Tower Princess
+)
+Trivia
+[
+]
+According to one of the
+Loading Screen Hints
+, the Princess Towers are guarded by the King's
+Princesses
+.
+However, they have decreased range versus a normal Princess, have a faster hit speed, deal less damage, and don't have splash damage as they don't appear to have multiple arrows when shot. It is possible that the Princesses on the Princess Towers deal less damage than normal Princesses because their arrows aren't on fire.
+Before the
+November 2016 Update
+, they had a different appearance than the Princess.
+Oddly, the
+King's Tower
+'s cannon did less damage than the Princess Towers' bows at all Levels except Level 1. However, this was fixed in the
+6/8/2018 balance changes
+.
+The first 3 Trainers in the
+Training Camp
+have reduced Princess Tower statistics. Trainers 1-3 have Princess Towers with 20%, 30%, and 40% of the hitpoints of a level 1 Princess Tower respectively.
+The Princess Tower resembles the Level 1
+Clan Castle
+from Clash of Clans.
+According to
+TV Royale
+, the number of Crown Towers that were destroyed in 2018 was 89 billion.
+The Princess Tower's hitpoints for all levels are divisible by 14.
+Statistics
+Hit Speed
+Range
+Target
+0.8 sec
+7.5
+Air & Ground
+Level
+Hitpoints
+Damage
+Damage per second
+Experience Level Required
+1
+1,400
+50
+62
+1
+2
+1,512
+54
+67
+2
+3
+1,624
+58
+72
+3
+4
+1,750
+62
+77
+5
+5
+1,890
+67
+83
+7
+6
+2,030
+72
+90
+10
+7
+2,184
+78
+97
+14
+8
+2,352
+84
+105
+18
+9
+2,534
+90
+112
+22
+10
+2,786
+99
+123
+26
+11
+3,052
+109
+136
+30
+12
+3,346
+119
+148
+34
+13
+3,668
+131
+163
+38
+14
+4,032
+144
+180
+42
+15
+4,424
+158
+197
+54
+16
+4,858
+173
+216
+75

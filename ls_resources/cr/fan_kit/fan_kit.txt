@@ -1,0 +1,10 @@
+appstore
+cards
+characters
+chests
+emotes
+icon
+logo
+social_media
+tournament
+ui

@@ -1,0 +1,7 @@
+card-png
+card-psd
+data-cards.csv
+data-legendary.csv
+scripts
+spells
+ui_spells_out

@@ -1,0 +1,29 @@
+=== Champions with 3-Elixir Abilities ===
+
+For key information about all cards in the game, see
+Card Overviews
+.
+These are all the
+Champion
+cards
+with abilities that cost 3
+Elixir
+to activate.
+History
+[
+]
+2021
+0
+Champion
+cards
+had abilities that costed 3
+Elixir
+in the
+Champions Update
+on 27/10/2021.
+2023
+On 2/11/2023, the
+Little Prince
+was added as a
+Champion
+card with a 3-Elixir Ability.

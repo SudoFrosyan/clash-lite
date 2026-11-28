@@ -1,0 +1,347 @@
+=== Musketeer (Merge Tactics) ===
+
+“A tanky gunner who pushes 3 enemies back every few hits”
+The Musketeer is a
+card
+that belongs in the
+Noble
+and
+Superstar
+traits
+. It spawns a single-target ranged
+troop
+with moderate hitpoints, high damage, and moderate attack speed. Every few attacks, she will fire a special bullet at a certain amount of enemies, dealing damage, stunning, and knocking them back 2 hexes. If a troop that was knocked back hits another troop that Musketeer didn't target, then that troop will also get knocked back, though without being stunned. The Musketeer takes the appearance of a woman with blue eyes and purple coiffed curly hair and eyebrows, and wears a steel blue tunic with a purple cloth on it, a purple cape, a metal helmet with a blue feather and a tiny crater on it, a belt, a metal shoulder pad, and brown boots, while carrying a blunderbuss-styled musket as her weapon with dark gray spheres as her ammunition. A Musketeer card costs 3
+to deploy.
+Strategy
+[
+]
+For 3
+Golden Elixir
+, Musketeer is a great support
+troop
+, given that her knockback might help the player's troops to position themselves in a favorable position. With the stun that she deals, the team will gain an edge over enemies.
+Musketeer is also surprisingly durable for a ranged unit, allowing her to survive for longer compared to other ranged troops. This is especially useful against
+Assassin
+decks, as she might survive enough to push them back into the frontline, making them target frontline troops instead. This becomes even better the higher merge level she's at, since she requires less hits to deal the stun and knockback.
+It is important to increase the Musketeer's merge level, as she'll be able to stun and knockback more troops at once, while requiring less hits to activate her ability.
+Activating Musketeer's
+Noble
+trait
+will allow her to deal more damage, both with her normal bullets and with her knockback bullets. This happens because she should generally be placed in the backline, where
+Noble
+can give her the damage buff. Other
+Noble
+troops will also tank for her if they're in the frontline, where they will get
+Noble
+'s damage reduction buff instead.
+Activating her
+Superstar
+trait allows her to have a portion of her ability already charged up. She'll also have a chance to be fully charged for another ability whenever she activates it, allowing her to be great at stunning troops and keeping them away from the player's defenses.
+Statistics
+Cost
+Attack Period
+Speed
+Range
+Critical Chance
+3
+1.66 seconds
+Medium
+3
+15%
+Star Level
+Knockback Hex Distance
+Hit Requirement
+Targets
+★
+2
+5
+1
+★★
+4
+2
+★★★
+3
+3
+★★★★
+2
+4
+Level
+Hitpoints (★)
+Damage (★)
+Damage Per Second (★)
+Hitpoints (★★)
+Damage (★★)
+Damage Per Second (★★)
+Hitpoints (★★★)
+Damage (★★★)
+Damage Per Second (★★★)
+Hitpoints (★★★★)
+Damage (★★★★)
+Damage Per Second (★★★★)
+3
+799
+119
+71
+1,599
+167
+100
+3,199
+234
+140
+6,398
+327
+196
+4
+815
+121
+72
+1,630
+170
+102
+3,260
+238
+143
+6,521
+333
+200
+5
+830
+124
+74
+1,661
+173
+104
+3,322
+243
+146
+6,644
+340
+204
+6
+845
+126
+75
+1,691
+177
+106
+3,383
+247
+148
+6,767
+346
+208
+7
+861
+128
+77
+1,722
+180
+108
+3,445
+252
+151
+6,890
+352
+212
+8
+876
+131
+78
+1,753
+183
+110
+3,506
+256
+154
+7,013
+359
+216
+9
+892
+133
+80
+1,784
+186
+112
+3,568
+261
+157
+7,136
+365
+219
+10
+907
+135
+81
+1,814
+189
+113
+3,629
+265
+159
+7,259
+371
+223
+11
+922
+138
+83
+1,845
+193
+116
+3,691
+270
+162
+7,382
+378
+227
+12
+938
+140
+84
+1,876
+196
+118
+3,752
+274
+165
+7,505
+384
+231
+13
+953
+142
+85
+1,907
+199
+119
+3,814
+279
+168
+7,628
+390
+234
+14
+968
+144
+86
+1,937
+202
+121
+3,875
+283
+170
+7,751
+396
+238
+15
+984
+147
+88
+1,968
+206
+124
+3,937
+288
+173
+7,874
+403
+242
+16
+999
+149
+89
+1,999
+209
+125
+3,998
+292
+175
+7,997
+409
+246
+History
+[
+]
+2025
+The Musketeer
+troop
+was added in the
+2025 Quarter 3 Update
+on 29/9/2025, under the
+Noble
+and
+Blaster
+traits. On the same day, a
+Balance Update
+decreased the 4/4
+Blaster
+Damage Per Hex to +15% (from +20%).
+On 15/10/2025, a
+Balance Update
+increased the
+Noble
+Damage Reduction/Increase to 25%/40%/60% (from 20%/30%/45%).
+On 24/11/2025, a
+Seasonal Update
+changed the Musketeer's secondary trait to
+Superstar
+(from
+Blaster
+).
+On 1/12/2025, a
+December 2025 Update
+increased the Musketeer's Damage by 50%, set her Ability Target Count to 1/2/3/4 (from 3), and increased her Ability Hit Requirement to 5/4/3/2 (from 4/3/2/1). It also added a Max Ability Re-Cast to
+Superstar
+.
+Gallery
+[
+]
+Current card render.
+Trivia
+[
+]
+The
+musket
+is a muzzle-loaded long gun that appeared as a smoothbore weapon in the early 16th century, at first as a heavier variant of the
+arquebus
+, capable of penetrating
+plate armour
+. By the mid-16th century, this type of musket gradually disappeared as the use of heavy armour declined, but muskets continued as the generic term for smoothbore long guns until the mid-19th century. In turn, this style of musket was retired in the 19th century when
+rifles
+became common.
+The Musketeer, along with the
+Archer
+,
+Goblin
+,
+Barbarian
+,
+Wizard
+,
+Witch
+, and
+Bandit
+, is featured as a
+Squaddie
+in
+Squad Busters
+.
+The Musketeer, along with the Archer, Goblin, Barbarian,
+Mini P.E.K.K.A
+., Giant, Wizard, Witch, and Prince, is featured as a sticker in
+iMessage
+, in a sticker pack called
+Clash Theater
+. Also, along with the Archer, Goblin, Skeleton, Barbarian, Mini P.E.K.K.A., Wizard, Witch, Prince, and
+Princess
+, she is also featured in the
+Clash-A-Rama
+sticker pack.
+Despite not bearing a title of nobility, the Musketeer is a
+Noble
+troop
+, likely because in the Arabic language setting of the game, the Musketeer is revealed to be a knight.
+The Musketeer's ability is inspired by her
+Clash Mini
+counterpart, except that she does not always target only one unit.

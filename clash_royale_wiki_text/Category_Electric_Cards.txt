@@ -1,0 +1,103 @@
+=== Electric Cards ===
+
+This section describes content that has been replaced or removed from the game. This information is kept here for historical purposes.
+Electric
+is a orb exclusive
+trait
+in
+Merge Tactics
+. When
+Electric
+troops
+are on the field, every enemy troop would get struck by lightning, dealing 20% of their max HP worth of damage. If the troop was stunned, then the lightning would strike that troop 3 times.
+Effects
+[
+]
+“After 6 seconds, lightning strikes all enemies once and stunned troops 3x”
+Every 6 seconds, enemy
+troops
+will get struck by lightning. They get struck three times if they are struck while stunned.
+“[1] Each strike deals 10% max HP damage”
+When 1
+Electric
+troop are on the field, the lightning deals 10% of the targeted troop's max HP worth of damage.
+“[2] Each strike deals 20% damage of max HP”
+When 2
+Electric
+troops are on the field, the lightning deals 20% of the targeted troop's max HP worth of damage.
+Strategy
+[
+]
+The
+Electric
+trait
+is useful if the player is using a lot of
+troops
+with stun-based attacks, like
+Giant Skeleton
+,
+Mega Knight
+,
+Bandit
+, and
+Goblin Machine
+, as the stuns are likely to happen close to when
+Electric
+'s effect activates, causing enemy units to be struck 3 times instead of the usual 1 strike.
+Given that
+Electro Giant
+'s electric field lasts for 5 seconds, it is very likely that one of his stuns will happen right when
+Electric
+'s effect activates, making the enemy's troops get struck by the 3 lightning strikes, further increasing the damage output.
+History
+[
+]
+2025
+The
+Electric
+trait
+was added to the game on 29/9/2025, in the
+2025 Quarter 3 Update
+, with 2
+cards
+available, those being
+Electro Giant
+and
+Electro Wizard
+.
+On 15/10/2025, a
+Balance Update
+increased the
+Electric
+Lightning Damage to 20% of the target's Max Hitpoints (from 15%).
+On 16/10/2025, a
+maintenance break
+fixed a bug where
+Electric
+'s Lightning Damage would deal 50% of the target's Max Hitpoints.
+On 24/11/2025, a
+Seasonal Update
+removed
+Electric
+from Merge Tactics.
+2026
+On 2/7/2026 a
+Balance Change
+unintentionally added the
+Electric
+trait along with Electro Giant and Electro Wizards in the orb. They where officialy added on 13/7/2026
+On 1/9/2026 a
+Seasonal Update
+removed the
+Electric
+trait from Merge Tactics
+Trivia
+[
+]
+The word "
+Electro
+" comes from the Greek word "
+ἤλεκτρον
+" (elektron), meaning amber, referring to its electrostatic capabilities. Electricity was first detected through electric fish from as far back as 2750 BCE where Ancient Egyptian texts described them as the "protectors" of all other fish. At around 600 BCE, Thales of Miletus made a series of observations on static electricity, from which he believed that friction rendered amber magnetic, in contrast to minerals such as magnetite, which needed no rubbing. Thales was incorrect in believing the attraction was due to a magnetic effect, but later science would prove a link between magnetism and electricity. Electricity would remain little more than an intellectual curiosity for millennia until 1600, when the English scientist William Gilbert wrote
+De Magnete
+, in which he made a careful study of electricity and magnetism, distinguishing the lodestone effect from static electricity produced by rubbing amber.

@@ -1,0 +1,52 @@
+=== Champions with 1-Elixir Abilities ===
+
+For key information about all cards in the game, see
+Card Overviews
+.
+These are all the
+Champion
+cards
+with abilities that cost 1
+Elixir
+to activate.
+History
+[
+]
+2021
+2
+Champion
+cards
+had abilities that costed 1
+Elixir
+in the
+Champions Update
+on 27/10/2021, those being
+Golden Knight
+and
+Archer Queen
+.
+2022
+On 8/4/2022, a
+maintenance break
+decreased the
+Mighty Miner
+'s Explosive Escape Cost to 1 Elixir (from 2).
+On 26/10/2022, the
+2022 Quarter 3 Update
+added the Monk as a
+Champion
+card with a 1-Elixir Ability.
+2023
+Starting from 1/5/2023, new temporary
+Champion
+cards with 1-Elixir Abilities can appear in
+Special Challenges
+.
+2025
+On 7/4/2025, the
+April 2025 Update
+added the
+Boss Bandit
+as a
+Champion
+card with a 1-Elixir Ability.

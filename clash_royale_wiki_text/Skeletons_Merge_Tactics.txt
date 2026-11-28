@@ -1,0 +1,228 @@
+=== Skeleton (Merge Tactics) ===
+
+“A small melee fighter who won't stop until he's been defeated...again”
+The Skeleton is a
+troop
+able to be spawned by
+Witch
+and
+Skeleton King
+, belonging to the
+Undead
+trait
+. It is a single-target melee troop with very low or low hitpoints, very low damage, and moderate attack speed. The Skeleton takes the appearance of a small undead creature with a skull that lacks a lower jaw and wields a short sword.
+Strategy
+[
+]
+It is important to increase the merge level of the Skeleton-spawning
+troop
+in order for the spawned Skeletons to get stronger.
+Skeleton King
+, when supported correctly, will create a lot of strong and leveled Skeletons for an extra layer of attack.
+Witch
+will generate very weak Skeletons per se, as her health and damage are low, but due to the amount of Skeletons spawned by her (especially when her merge level is 3-Star or above) will be able to outnumber the enemy troops. Also, if she's affected by
+Superstar
+, she will spawn her initial wave of Skeletons quicker, and she has a chance to immediately spawn another wave of Skeletons whenever she activates her ability.
+Despite being helpful, the Skeletons have no special abilities. They can be taken out by any troop with ease if the Skeletons cannot outnumber the enemy's team.
+Against Skeleton King, the player can utilize high-health troops or
+traits
+like
+Giant
+to stop him from creating Skeletons easily.
+Against Witch, the player can negate the overwhelming amount of Skeletons with splash damage troops, especially
+Executioner
+, due to his piercing attack,
+Baby Dragon
+, due to his large splash radius, and
+Princess
+, due to targeting the furthest away troops, easily targeting Witch and any Skeletons nearby.
+Assassin
+troops can also jump to her and take her down before she can spawn any Skeletons.
+Statistics
+Attack Period
+Speed
+Range
+Critical Chance
+1.43 seconds
+Medium
+1
+15%
+Witch
+Skeleton Attributes
+Skeleton Hitpoints
+Skeleton Damage
+20% of Witch's Hitpoints
+20% of Witch's Damage
+Skeleton King
+Skeleton Attributes
+Level
+Hitpoints (★)
+Damage (★)
+Damage Per Second (★)
+Hitpoints (★★)
+Damage (★★)
+Damage Per Second (★★)
+Hitpoints (★★★)
+Damage (★★★)
+Damage Per Second (★★★)
+Hitpoints (★★★★)
+Damage (★★★★)
+Damage Per Second (★★★★)
+11
+600
+72
+50
+1,200
+108
+75
+2,400
+164
+114
+4,800
+242
+169
+12
+610
+73
+51
+1,220
+109
+76
+2,440
+167
+116
+4,880
+246
+172
+13
+620
+74
+51
+1,240
+111
+77
+2,480
+169
+118
+4,960
+250
+174
+14
+630
+75
+52
+1,260
+113
+79
+2,520
+172
+120
+5,040
+254
+177
+15
+640
+76
+53
+1,280
+115
+80
+2,560
+175
+122
+5,120
+258
+180
+History
+[
+]
+2025
+The Skeleton
+troop
+was added with
+Merge Tactics
+' launch in the
+2025 Quarter 2 Update
+on 30/6/2025, spawned by
+Skeleton King
+'s special ability.
+On 29/9/2025, the
+2025 Quarter 3 Update
+decreased Skeleton King's Skeleton Damage by 1.37% and its Hitpoints by 1.64%. It also made Skeleton spawnable by
+Witch
+and added Skeleton to
+Undead
+.
+On 1/12/2025, a
+December 2025 Update
+decreased the Witch's Skeleton Damage and Hitpoints to 20% of her Damage and Hitpoints (from 50%).
+Gallery
+[
+]
+Skeleton 1.
+Skeleton 2.
+Trivia
+[
+]
+The word "
+Skeleton
+" comes from the Greek "
+σκελετός
+" ("
+skeletós
+"), meaning "dried up or withered".
+The Skeleton is 1 of 6
+Merge Tactics
+troops
+associated with
+Skeletons
+, with the others being
+Bomber
+,
+Skeleton Dragons
+,
+Giant Skeleton
+,
+Witch
+, and the
+Skeleton King
+.
+The Skeleton's stats are the highest or lowest among all Merge Tactics troops. More specifically:
+The Skeletons has the lowest hitpoints out of all Merge Tactics troops, with 177 hitpoints when spawned by a Level 16 Witch. He also has the lowest hitpoints out of all Merge Tactics units.
+The Skeleton has the lowest damage out of all Merge Tactics troops, with 28 when spawned by a Level 16 Witch.
+The Skeleton is tied with
+Mini P.E.K.K.A.
+,
+Goblin
+,
+Barbarian
+,
+Valkyrie
+,
+P.E.K.K.A.
+,
+Prince
+,
+Electro Giant
+,
+Mega Knight
+,
+Royal Ghost
+,
+Bandit
+,
+Goblin Machine
+, Golden Knight, Skeleton King, and the
+Monk
+for the shortest range out of all Merge Tactics troops, with a range of 1 hex.
+If a round ends with only Skeletons remaining, the player will only deal 1 damage to the opposing
+Ruler
+.
+The Skeleton is the only Merge Tactics troop in the game that isn't available as a
+card
+.
+Despite being an
+Undead
+troop, the Skeleton cannot benefit from it, nor does he count for the amount of
+Undead
+troops present on the field, likely because he can only appear there after the round starts.

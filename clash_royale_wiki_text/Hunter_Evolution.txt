@@ -1,0 +1,207 @@
+=== Evolved Hunter ===
+
+“Be very, very quiet. Evolved Hunter throws a net that stuns the closest troop. If that troop is flying, it'll ground them.”
+The Hunter Evolution is an
+Epic
+card
+that is unlocked with 6 Evolution Shards. It spawns a Hunter with identical stats to the original. The Evolved Hunter will throw a net at the closest unit every 5 seconds. The net will freeze the troop in place and render it unable to move or attack, and allow ground units to hit the trapped unit for 3 seconds. He appears as a man who wears a team-colored coonskin cap with purple hair, a golden stripe and a
+Card Evolution
+symbol in the middle, a brown cloth, gloves, belt, pants and boots, an indigo shirt, and team-colored wristlets, is armed with a double-barreled shotgun, wield nets with purple points, and has fuzzy black eyebrows and mustache covering his eyes and mouth respectively. The Hunter's Evolution costs 4
+Elixir
+and requires 2 cycles to deploy.
+Strategy
+[
+]
+Combining him with
+Evolved Skeletons
+,
+Skeleton Army
+,
+Bats
+,
+Goblin Gang
+, or
+Minion Horde
+can fully counter a LavaLoon combo, commonly known as the
+Lava Hound
+and
+Balloon
+combo push, for a massive positive Elixir trade.
+If there is only 1 unit against Hunter, then that unit will be stun-locked forever, as the duration and hit speed of the net is the same as the cooldown.
+The Evolved Hunter performs slightly worse against
+Graveyard
+than his
+regular counterpart
+due to his net animation. The net itself won't make a difference against the Skeletons, but the net animation makes it so that his attack animation is slightly delayed, allowing for some more Skeleton hits on your
+Crown Tower
+.
+Statistics
+Cost
+Hit Speed
+First Hit Speed
+Speed
+Deploy Time
+Range
+Projectile Range
+Projectile Speed
+Target
+Count
+Transport
+Type
+Rarity
+4
+2.2 sec
+0.7 sec
+Medium (60)
+1 sec
+4
+6.5
+550
+Air & Ground
+x1
+Ground
+Troop
+Epic
+Evolution Attributes
+Cycles
+Net Duration
+Net Hit Speed
+Net Range
+2
+3 sec
+5 sec
+4
+Level
+Hitpoints
+Damage
+Damage per second
+6
+550
+52 x10 (520)
+230
+7
+604
+57 x10 (570)
+250
+8
+665
+63 x10 (630)
+280
+9
+731
+**
+x10 (690)
+310
+10
+805
+76 x10 (760)
+340
+11
+885
+84 x10 (840)
+380
+12
+974
+92 x10 (920)
+410
+13
+1071
+102 x10 (1020)
+460
+14
+1178
+112 x10 (1120)
+500
+15
+1296
+123 x10 (1230)
+550
+16
+1425
+135 x10 (1350)
+610
+There will be rounding mistakes, as we have stats from level 11
+History
+[
+]
+2025
+The Hunter's Evolution was available on 24/2/2025, before its release date, as an unintended glitch, in the
+Evo Lumberjack
+Draft Event. Supercell fixed this glitch with a maintenance break.
+The Hunter's Evolution
+card
+was added to the game on 3/3/2025, in the
+March 2025 Update
+.
+On 31/3/2025, the
+2025 Quarter 1 Update
+, increased the Evolved Hunter's hitpoints by 0.11%. It also fixed a few bugs where the Evolved Hunter would not net other
+troops
+or air troops not getting grounded by Evolved Hunter’s net.
+On 3/6/2025, a
+Balance Update
+, decreased the Evolved Hunter's first attack time interval to 0.7 seconds (from 0.8 seconds), decreased the Evolved Hunter's net duration to 3 seconds (from 4 seconds), and increased its cooldown to 5 seconds (from 4 seconds).
+On 28/11/25, the Hunter Evo was given out for free on Black Friday.
+Gallery
+[
+]
+Current card render.
+Current card preview
+Evolution Shard.
+Evolved Hunter
+His net
+Trivia
+[
+]
+The Hunter is 1 of 2 evolved
+troops
+that can deal damage to multiple units with one attack without an area damage radius, the other being
+Electro Dragon
+.
+If the Evolved Hunter performed his attack right before dying while being cursed by the
+Mother Witch
+, it is possible for the Cursed Hog to spawn right inside these bullets, destroying it immediately.
+In the
+card
+'s description, the "
+Be very, very quiet
+" line is from
+Elmer Fudd
+'s signature line, saying "
+Be very, very quiet. I'm hunting rabbits.
+".
+Upon deployment, the Evolved Hunter exclaims “
+Got ya in my sights!
+”, “
+Into the net you go!
+”, or "
+Sky’s closed!
+", and when netting enemy troops, he may say “
+Trap like a rat!
+”, "
+You're mine!
+", or "
+Gotcha!
+".
+The Hunter is 1 of 9 evolved troops that speak distinct words when on the field, the others being
+Bomber
+,
+Wizard
+,
+Goblin Brawler
+,
+Witch
+,
+P.E.K.K.A.
+,
+Executioner
+,
+Mega Knight
+, and
+Lumberjack
+.
+Also, the Hunter is 1 of 6 evolved troops whose regular troop do not speak any distinct words when on the field, the others being Bomber, Goblin Brawler, Witch, Executioner, and Mega Knight.
+The Hunter is the subject of certain cosmetics in the game. More specifically:
+The Hunter is the subject of an
+Emote
+.

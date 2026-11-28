@@ -1,0 +1,3 @@
+ui_arena_sprite_070.png
+ui_arena_sprite_071.png
+ui_arena_sprite_072.png

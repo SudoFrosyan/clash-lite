@@ -1,0 +1,4 @@
+clash_royale.bms
+cr-sc-dump
+sc_decode
+supercell_resource_decoder

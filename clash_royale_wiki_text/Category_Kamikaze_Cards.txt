@@ -1,0 +1,50 @@
+=== Kamikaze Cards ===
+
+CTION       UNDER CONSTRUCTION       UNDER CONSTRUCTION       UNDER CONSTRUCTION
+This page/section is currently under construction and will be complete soon.
+Kamikaze Cards are unique Cards, as unlike other Cards, they are destroyed after attacking once. In certain cases, such as
+Skeleton Barrel
+,
+Battle Ram
+, and others, they also spawn troops when they are destroyed. So far, Kamikaze Cards have only cost between 1 and 4 Elixir. They cannot be enchanted by
+Rune Giant
+due to their attacks are one-off.
+Cards
+[
+]
+Fire Spirit
+One very fast, near-melee splash troop that packs a flaming hot punch for only 1 Elixir! He proves to be a good incinerating tool against tightly-packed swarms and glass cannons, and adds a second layer of offense to even the smallest pushes. However, he can be easily snuffed out due to his low hitpoints, so constantly look for opportunities to sneak him onto enemy troops, preferably melee troops.
+Ice Spirit
+This fast, 1 Elixir little snowball has excellent defensive and offensive capabilities due to his Ice Blast, which can reset channeled abilities, force enemies to retarget, or even freeze the opposition as potent support in a push. His cheap cost also makes him great to quickly shuffle through a player's deck, and he's got enough health to survive one attack from most units while he deploys, allowing him to jump on them.
+But what if 1 isn't enough? Well, for 2 Cycles, if his
+Evolution
+is active, he comes up with a new chilling ability: the
+Frost Blast
+! He will blast his targets one more time, dealing more damage, freezing and stalling them for even longer!
+Electro Spirit
+Costing a shockingly low 1 Elixir, the Electro Spirit shows his killer mustache to the table. Although his damage and stun duration don't match that of the Ice Spirit, his attack will chain onto up to nine units within four tiles of each other, allowing for some truly shocking effects that can stretch far across the arena, even all the way to your opponent's King Tower!
+Heal Spirit
+This little guy runs, jumps, and splashes just like his Spirit siblings, all for the same 1 Elixir cost. The difference? When he jumps onto your opponent's troops or buildings, he'll deal damage to them while healing your troops that are around him. However, he isn’t the best at dealing damage among his siblings, even though he has the highest health.
+Wall Breakers
+Those guys have broke the Arena's walls and inserted their way into the King's deck! After realizing walls don't exist gameplay-wise in Clash Royale, the daring duo runs straight for the nearest building and causes damage with their barrels of gunpowder, which explode on impact with a tower for 2 Elixir! Reacting just a second too slow often means giving the user both the damage advantage and Elixir advantage, though spells can make quick work of them.
+For 2 Cycles, if their
+Evolution
+is active, they'll decide to roll on their
+Powder Barrels
+while holding dynamites in their now free hands. When the barrels they're running on explodes before reaching a building, they'll go off with a bang! And the best part? The Wall Breakers themselves survive, ready to explode buildings with their dynamites for half of their barrel's damage! If the Runners die too soon, no explosion is dealt, and if the Barrel connects to a building, the Runners won't deal extra damage.
+Suspicious Bush
+For 2 Elixir, this totally normal bush crawls towards the nearest building, being completely invisible to every troop and building that comes by it. However, once it reaches the nearest building or is destroyed by a spell, 2 Bush Goblins with low hitpoints and moderate damage jump out of the absolutely real and stationary bush and attack whatever they see! Although it instantly folds to spells and splash damage since its true health is super low, it's still a deceptive tacti- I mean, a completely ordinary bush!!
+Skeleton Barrel
+A 3 Elixir barrel packed with bones that drifts through the air looking for towers and trouble. It's a bit on the fragile side, but it soars quickly through the arena. When it makes contact with a building, or when the balloons get popped, it explodes and drops seven sword-swinging Skeletons ready to party!
+For 2 Cycles, if its
+Evolution
+is active, it will benefit from the
+Double Trouble
+Barrel and drop an extra barrel at 75% of its hitpoints (which was increased by 25%)! Double the trouble, double the Skeletons!
+Battle Ram
+A fast but fragile 4 Elixir surprise to smash into buildings and disrupt the defense. Once it gets charging, it must be taken out before it rams into a tower, or the target will take double damage! Two Barbarians also pop out after the ram is destroyed or crashed, making this card reliable for both defense and offense.
+For 2 Cycles, if its
+Evolution
+is active, it adds the ram some nice, shiny details and a scary ram head with massive horns appears on the front of the ram, granting the card a new mighty power: the
+Head-First Ram
+. The Battle Ram will smash through all buildings without crashing and breaking a sweat, meaning that it can only be taken down if its hitpoints reach 0! Plus, it will damage all troops that dare to get nearby it, as well as push back weaklings (small and medium-sized troops) aside! The Barbarians will also be Evolved and show up for extra rage-filled madness and destruction!

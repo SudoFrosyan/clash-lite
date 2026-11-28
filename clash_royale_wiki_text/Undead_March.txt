@@ -1,0 +1,179 @@
+=== Undead March ===
+
+The Undead March is a temporary game mode unlocked at
+Arena 11
+. It is a feature in Clash Royale that allows players to compete against each other in a ranked format with a limited
+card
+roster. Battles are following standard 1v1 rules, however the card roster will be limited to a select 40 cards released in the game, excluding
+tower troops
+. There are two Arenas, both being called Casual League. Any Trophies obtained in that mode will be permanent when obtained, and will not deduct if the players loses a match.
+Card Roster
+[
+]
+The following
+cards
+are allowed:
+Troop
+cards:
+Minions
+,
+Bomber
+,
+Skeletons
+,
+Electro Spirit
+,
+Skeleton Dragons
+,
+Fire Spirit
+,
+Bats
+,
+Skeleton Barrel
+,
+Minion Horde
+,
+Mini P.E.K.K.A.
+,
+Mega Minion
+,
+Ice Golem
+,
+Zappies
+,
+Elixir Golem
+,
+Guards
+,
+Skeleton Army
+,
+Witch
+,
+P.E.K.K.A.
+,
+Dark Prince
+,
+Balloon
+,
+Giant Skeleton
+,
+Golem
+,
+Electro Dragon
+,
+Wall Breakers
+,
+Electro Giant
+,
+Bowler
+,
+Executioner
+,
+Electro Wizard
+,
+Inferno Dragon
+,
+Sparky
+,
+Royal Ghost
+,
+Lava Hound
+,
+Night Witch
+,
+Mother Witch
+,
+Skeleton King
+,
+Goblinstein
+Spell
+cards:
+Zap
+,
+Fireball
+,
+Earthquake
+,
+Lightning
+,
+Freeze
+,
+Poison
+,
+Goblin Curse
+,
+Void
+,
+Clone
+,
+Tornado
+,
+Mirror
+,
+The Log
+,
+Graveyard
+Building cards:
+Tesla
+,
+Tombstone
+,
+Bomb Tower
+,
+Inferno Tower
+Tower Troop
+cards:
+Tower Princess
+,
+Cannoneer
+,
+Dagger Duchess
+,
+Royal Chef
+Trophy Road
+[
+]
+At various Trophy thresholds in the Casual League, players could accept rewards by tapping the
+Arena
+icon above the battling buttons. These rewards came in the form of
+Cards
+,
+Chests
+, and
+Emotes
+. These rewards could only be claimed once.
+Trophy Road Statistics (0 - 30)
+The contents of each chest were based on the Arena the reward was unlocked in, not the player's current Arena.
+League
+Undead March Trophy
+Count
+Reward
+Arena 1
+0-29
+No cards unlock on this arena.
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+Arena 2
+30
+No cards unlock on this arena.
+30
+N/A
+History
+[
+]
+2025
+Undead March was added to the game on 6/5/2025.
+On 13/5/2025, Undead March was removed from the game.

@@ -1,0 +1,297 @@
+=== Princess (Merge Tactics) ===
+
+This page/section is outdated due to an
+update
+by Supercell.
+You can help the Clash Royale Wiki by
+updating it
+.
+“Fires flaming arrows at the farthest enemy, dealing Damage in a 2-Hex Radius”
+The Princess is a
+card
+that belongs in the
+Noble
+and
+Hinder
+traits
+. It spawned an area-damage ranged
+troop
+with low hitpoints, high damage, and low attack speed. The Princess will always attack the furthest target in her range. The Princess takes the appearance of a woman with brown eyes, short black hair and eyebrows, wearing a golden crown, a chestplate, chain mail, a blue robe and leggings, brown gloves, belt with a crown buckle, and boots, and wielding a bow with a brown handle and arrows with blue fletchings. A Princess card costs 4
+to deploy.
+Strategy
+[
+]
+Naturally, Princess should be placed in the far hexes of the player's side of the field, because then she'll use her range advantage to her maximum. At the last row of hexes, she'll be able to target up to the second to last row of hexes on the opponent's side, and on the second to last row of hexes, she'll target everywhere. This makes her great to destabilize set-ups that focus on ranged
+troops
+to deal damage, because she targets the furthest away enemies first, while she herself stays safe in the backline.
+Since she has a significant splash area, clumping up troops near a tanky unit, like
+Mini P.E.K.K.A.
+,
+Valkyrie
+,
+P.E.K.K.A.
+,
+Goblin Machine
+,
+Skeleton King
+, or
+Monk
+, allows Princess to damage multiple units at once.
+Princess' attacks bypasses frontline units, which makes her ideal for targeting frailer backline units. This includes
+Spear Goblin
+,
+Wizard
+,
+Dart Goblin
+, and another Princess. She can also take down
+Mortar
+,
+X-Bow
+, and
+Elixir Colector
+before they give the opponent too much valeu.
+Because Princess is a ranged troop, she's typically placed in the backline. As such,
+Assassin
+cards will make quick work of him.
+Executioner
+can also eliminate her, though it may not always work.
+Activating her
+Noble
+trait
+will let her deal more damage to opposing troops, as she'll stay in the backline to get the damage buff. This also lets the player's other
+Noble
+troops to tank for longer in the frontline, since they'll get the damage reduction buff.
+Activating her
+Blaster
+trait will let her become far more dangerous with each hit, as she will be able to attack enemies further away, as well as deal a lot of damage due to the damage per distance buff.
+She's an excellent pair with
+Musketeer
+. Her pushback ability allows for Princess to get more value from her splash damage, while letting Princess survive for longer They also activate
+Noble
+and
+Blaster
+by themselves.
+Statistics
+Cost
+Attack Period
+Speed
+Range
+Critical Chance
+4
+2 seconds
+Medium
+6
+15%
+Level
+Hitpoints (★)
+Damage (★)
+Damage Per Second (★)
+Hitpoints (★★)
+Damage (★★)
+Damage Per Second (★★)
+Hitpoints (★★★)
+Damage (★★★)
+Damage Per Second (★★★)
+Hitpoints (★★★★)
+Damage (★★★★)
+Damage Per Second (★★★★)
+9
+599
+119
+59
+1,199
+190
+95
+2,398
+303
+151
+4,797
+486
+243
+10
+610
+121
+60
+1,220
+193
+96
+2,440
+309
+154
+4,880
+494
+213
+11
+620
+123
+61
+1,240
+196
+98
+2,481
+314
+157
+4,963
+502
+251
+12
+630
+125
+62
+1,261
+200
+100
+2,522
+319
+159
+5,045
+511
+255
+13
+641
+127
+63
+1,282
+203
+101
+2,564
+324
+162
+5,128
+519
+259
+14
+651
+129
+64
+1,302
+206
+103
+2,605
+330
+165
+5,211
+527
+263
+15
+661
+131
+65
+1,323
+209
+104
+2,647
+335
+167
+5,294
+536
+268
+16
+672
+133
+66
+1,344
+213
+106
+2,688
+340
+170
+5,376
+544
+272
+History
+[
+]
+2025
+The Princess
+troop
+was added with
+Merge Tactics
+' launch in the
+2025 Quarter 2 Update
+on 30/6/2025, belonging to the
+Noble
+and
+Ranger
+traits
+.
+On 29/9/2025, the
+2025 Quarter 3 Update
+increased the Princess' Damage by 2.56% and her Hitpoints by 1.87%. It also made
+Noble
+have bonus effects for 6
+Noble
+troops and made
+Ranger
+have bonus effects for 2 and 4
+Ranger
+troops, but decreased the 4/4
+Noble
+Damage Reduction/Increase to 30% (from 40%) and removed
+Noble
+'s effects to non-
+Noble
+troops.
+On 15/10/2025, a
+Balance Update
+increased the
+Noble
+Damage Reduction/Increase to 25%/40%/60% (from 20%/30%/45%). It also increased the
+Ranger
+Max Stacks to 25x (from 15x).
+On 24/11/2025, a
+Seasonal Update
+changed the Princess' secondary trait to
+Blaster
+(from
+Ranger
+). On the same day, a
+Balance Update
+decreased the Princess' Damage by 25% and her Attack Period to 2 seconds (from 2.5 seconds).
+Gallery
+[
+]
+Current card render.
+Trivia
+[
+]
+The words "
+Prince
+" and, by extension, "
+Princess
+", come from the Latin word "
+prīnceps
+", meaning first head.
+The Princess is 1 of 4
+Merge Tactics
+units associated with archery, with the others being
+Archer
+,
+X-Bow
+, and the Archer Queen.
+The Princess is 1 of 3 Merge Tactics
+troops
+associated with archery, with the others being Archer and the Archer Queen.
+The Princess is 1 of 10 Merge Tactics troops associated with nobility, with the others being
+Knight
+,
+Musketeer
+,
+Royal Giant
+,
+Prince
+,
+Mega Knight
+,
+Royal Ghost
+,
+Golden Knight
+,
+Skeleton King
+, and the Archer Queen.
+The Princess has the longest range out of all Merge Tactics troops, with a range of 6 hexes. It is also tied with the
+Mortar
+for the longest range out of all Merge Tactics units.
+The Princess' card image render is reused from
+Tower Princess
+' card image render.

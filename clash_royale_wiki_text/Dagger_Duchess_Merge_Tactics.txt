@@ -1,0 +1,97 @@
+=== Dagger Duchess/Merge Tactics ===
+
+“This dedicated dame does nothing but sharpen her daggers and prepare for victory. Any troop that dares to approach her finds themselves fleeing the tower in fear.
+Princess practices, but Duchess dominates.”
+The Dagger Duchess/Merge Tactics is a
+Ruler
+that is unlocked by either an in-app purchase. Her
+Ruler Modifier
+gives the player access to an exclusive "Dagger" with which to equip troops. The Dagger Duchess takes the appearance of a woman who has cyan eyes, blonde eyebrows, a small mole on her left cheek, and blonde hair in a bun, and who wears a blue headband, a blue dress trimmed with white, white leggings, blue shoes, and a gilded breastplate, while carrying a dagger case and wielding daggers.
+Modifier: Dagger Donation
+[
+]
+“Leaves you a Dagger to equip to any troop”
+Dagger Duchess starts with a Dagger that can be equipped by one of your troops, which provides an 80% attack speed increase, a 20% damage increase and +1 range for 8 attacks after each battle phase starts. Because a troop can only equip one piece of equipment at a time, the Dagger cannot be equipped by another troop that has already equipped an equipment provided by a modifier such as Fisherman’s Hook, and vice versa.
+Quest
+[
+]
+“Win 1/2/4 rounds in less than 8s”
+Strategy
+[
+]
+The Dagger is best equipped to either troops that does high damage but doesn’t attack fast, namely
+Boss Bandit
+, or troops that charge their abilities via attacking, such as
+Archer Queen
+or
+Goblin Machine
+.
+Using it with
+Golden Knight
+will let him get his first kill quicker, letting him dash
+Unlockables
+[
+]
+Level 1 unlocks the
+Ruler Modifier
+for the Dagger Duchess/Merge Tactics.
+Level 2 unlocks the Disguised Duchess Skin for the Dagger Duchess/Merge Tactics.
+Level 3 unlocks the Daring Daggers Confetti for all
+Rulers
+.
+Level 4 unlocks the Duchess of Hearts Skin for the Dagger Duchess/Merge Tactics.
+Ruler Skins
+[
+]
+Skin
+Description
+Default Duchess
+The day she runs out of daggers is the day she... well, you don't wanna know...
+Disguised Duchess
+No better disguise than the member of the Forest Gang with a secret identity
+Duchess of Hearts
+Play your cards right and she  may just wear her heart on her sleeve
+TBA
+TBD
+Crystalline Duchess
+TBD
+Ruler Confetti
+[
+]
+Skin
+Description
+Daggers
+Sharp shots fired!
+Daring Daggers
+A deeply dangerous defeat
+Crystallized Conquest
+There's no doubt in Duchess' mind that, when wielded properly, Crystals can be just as sharp as daggers
+History
+[
+]
+2026
+On 23/02/26, the Dagger Duchess was added in the
+Merge Tactics Seasonal Update
+under the Dagger Donation
+Ruler Modifier
+.
+On 02/04/26, the
+Season 7 balance update
+increased the Dagger Duchess's Dagger's Bonus Hit Speed to 180% (from 150%).
+One 26/5/2026, the
+2026 Q2 Update
+made the dagger also give 20% bonus damage
+. This also added the ruler quest: Win 1/2/4 rounds in less than 8s
+.
+Gallery
+[
+]
+Current card render.
+Trivia
+[
+]
+She wears bloomers in her trailer video, but does not wear any on her in-game model.
+When she is defeated, she is shown to still be standing up but is sobbing. The animation is bugged because it loops back to the beginning every time.
+She is one of two rulers who do not fall down once defeated, with the first being
+Echo Sage
+.

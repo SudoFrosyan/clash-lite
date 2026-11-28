@@ -1,0 +1,177 @@
+=== Trade Tokens ===
+
+Trade Tokens allow players to trade
+cards
+with other players in their
+Clan
+or with the Trader. As of October 2025, they are now unobtainable; they were originally obtainable from
+Global Tournaments
+and by purchasing them from special offers in the
+Shop
+. There are 4 different types of Trade Tokens; one corresponding to each rarity of card in the game, excluding
+Champion
+cards. Players can hold up to ten of each token. A player must be
+King Level
+16 or higher in order to trade; if they are not, they can still obtain Trade Tokens, but they will not be able to use them until the level requirement has been met.
+Usage
+With Clanmates
+Players can start a trade by entering the Trade screen which is accessed from the Trade tab after pressing the “Request Card” button.
+To start a trade, players need to have at least one Trade Token.
+Each Trade Token can only be used to trade
+cards
+of the associated rarity. For example, a
+Rare
+Trade Token can only be used to trade
+Rare
+cards.
+Once the player enters the Trade screen, the player can choose a card to request, provided they have at least one Trade Token of the correct rarity. The player can choose any card that they have already unlocked or even a card that they have not unlocked, provided that they are already at or above the
+Arena
+in which the card is unlocked.
+Once the card to request has been chosen, the player must choose up to 4 cards of the same rarity as the card requested, to give away in exchange for the card requested.
+Before finally posting the request, the player can add a message regarding the trade in the confirmation screen that follows.
+A different number of cards will be traded for each rarity; players will trade 250
+Common
+, 50
+Rare
+, 10
+Epic
+or 1
+Legendary
+.
+Once the trade has been posted, the player starting the trade can cancel it anytime before it is accepted by another player. Doing so will refund the Trade Token and all cards that were used to start the trade.
+Players can see any trade requests posted by members in the
+Clan
+. Players must have the necessary cards and spend a corresponding Trade Token to accept a trade.
+To accept the trade, the accepting player chooses one of the cards that the initiating player offered and takes it in exchange for their cards.
+To trade cards, players must have a trading token of their own.
+For players who have left a clan, there is a cool-down of 2 hours and 30 minutes before they can engage in trades, the same as donating Cards (cool-down starts when leaving a clan rather than when joining a clan).
+Players can get
+Gold
+from a trade, but if and only if they get excess copies of a card as a result of a trade (due to the card being received being already at max level or has enough cards to upgrade to max level).
+If a player would exceed a card's inventory by cancelling a trade, they would not receive overflow Gold for the excess Cards.
+Players who have maxed a Card can give this Card by spending the amount of Gold equal to this Card's overflow price:
+5 for each
+Common
+Card (1,250 for the whole Common stack)
+25 for each
+Rare
+Card (1,250 for the whole Rare stack)
+100 for each
+Epic
+Card (1,000 for the whole Epic stack)
+7,500 for each
+Legendary
+Card.
+Players cannot trade away the last
+Legendary
+card that unlocks it. For example, if a player's
+Miner
+is at Level 9 with upgrade meter "1/2”, they cannot trade it away.
+If a player already has 10 tokens of a rarity, further tokens received from
+Special Event Challenges
+/
+Global Tournaments
+will be converted to Gold (250 for
+Common
+, 500 for
+Rare
+, 1,000 for
+Epic
+and 2,000 for
+Legendary
+). Tokens refunded by canceling a trade or purchased in the
+Shop
+can surpass the limit without being converted to Gold.
+If a trade has not been made within 36 hours of a player posting it, the trade will be canceled and the Trade Token and cards will be refunded.
+Trader
+An NPC is available for players to trade with, as opposed to needing to coordinate with other
+Clan
+members. Like regular trades, the player will need the respective token in order to complete the trade.
+Players will choose 1 of 3 pre-selected
+cards
+to give to the Trader. The player will also choose from 1 of 3 pre-selected cards to receive from him. The rarity of the trade is also randomly set and trades between rarities are not possible.
+Players can reroll the possible list of cards they can give to the Trader or receive from the Trader for 10
+Gems
+.
+The Trader's deals will reset every day at midnight of the player's local time zone.
+Trades for
+Epic
+Cards will only appear on the Trader every Sunday; trades for other rarities can can appear randomly at any other day of the week.
+Trades for
+Legendary
+Cards will only appear on the Trader if the player is at
+Arena
+7 or higher.
+It is not possible to trade the same card as the trade is offering. Trying to do this would result in a prompt saying "Trade Tokens are a terrible thing to waste".
+Trade Token Rarity & Cards Traded
+250
+Common
+50
+Rare
+10
+Epic
+1
+Legendary
+History
+2018
+Trade Tokens were added to the game on 5/9/2018, in the
+September 2018 Update
+.
+On 5/12/2018, the
+December 2018 Update
+, modified Trade Tokens: both the player initiating a trade and the player accepting it must have a Trade Token. To compensate, the drop rate and upper limit of Trade Tokens increased. On the same day, a
+maintenance break
+, halved the
+Gold
+required to trade max Level
+cards
+. A few days into this update, a maintenance break, removed the 15-minute cooldown to accept trades.
+On 19/12/2018, trade requests were changed to last for 36 hours (instead of 14 days) before expiring.
+2019
+On 28/1/2019, the
+January 2019 Update
+, changed it so that trade requests were made to allow players to choose up to 4 different cards for the accepting player to choose from to take.
+On 30/4/2019, an
+Optional Update
+, fixed the visualization of Trade Tokens in
+Challenges
+.
+On 2/10/2019, an
+Optional Update
+, fixed a crash that would happen when accepting a Trade.
+2020
+On 31/8/2020, the
+Clan Wars II Update
+, added the Trader.
+On 10/9/2020, an
+Optional Update
+, fixed a bug where unlocking a new card from the Trader did not show up in the player's Card collection. It also fixed a crash that happened if the active Battle
+Deck
+had empty slots, and the player tried to create a Clan Trade.
+2021
+On 7/6/2021, the
+Summer 2021 Update
+, fixed a bug where players could receive more Gold upon cancelling a trade. It also fixed a bug related to the
+Magic Coin
+and trades.
+2022
+On 27/6/2022, the
+Summer 2022 Update
+, moved the Trader to the
+Shop
+. It also allowed players to reroll the cards that are able to obtain from the Trader.
+On 7/9/2023, a
+maintenance break
+, decreased the Gold cost required for trading Level 14 cards.
+2023
+On 23/10/2023, the
+End of October 2023 Update
+, made it so that players can trade for Level 15 cards regardless of
+King Level
+, and made it so that Hoggy Bank would not accumulate when cancelling a trade.
+Trivia
+During the global release of Brawl Stars celebration, there was a free
+Big Box
+in the
+Shop
+, that would award the player with 2 Trade Tokens of each rarity.

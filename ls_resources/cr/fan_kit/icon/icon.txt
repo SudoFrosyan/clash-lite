@@ -1,0 +1,2 @@
+rounded_1024x1024.png
+square_1024x1024.png

@@ -1,0 +1,137 @@
+=== C.H.A.O.S. ===
+
+“Choose a different modifier during battle to change how cards behave! Every match evolves, every decision matters, and no two battles are the same.”
+C.H.A.O.S. is a temporary
+game mode
+in Clash Royale. Similar to normal 1v1
+battles
+, players try to destroy each other's towers. However, in C.H.A.O.S., every 50-60 seconds starting from the beginning of the match allows for players to choose between 2 modifiers for either the same card or for two different cards in their deck. Every card has 3 custom possible modifiers tailored to that particular card. The players are simultaneously prompted to choose between the two; battle is paused while choosing (one is picked at random if the 10 second time limit expires). Once a modifier is chosen, the battle remains paused until the opponent is also finished choosing or the time limit expires. The modifier chosen remains permanent until the end of battle, and no other modifiers for that card will be available. A modifier will never show up twice in a battle.
+All
+Crown Towers
+have double the health in this mode for more survivability, decreasing the risk of taking chip damage. Elixir generation is 50% faster in this mode. The overall match time is slightly longer due to the time spent for choosing modifiers.
+The modifiers can vary significantly, from
+Flying Machine
+having double speed to
+Dart Goblin
+shooting
+Sparky
+darts. Higher modifier rarities usually come with an upgrade in utility, though this is not always the case.
+Cards and Modifiers
+[
+]
+A total of 50
+Cards
+and 150 modifiers are available in this mode. Each card has 3 separate modifiers in rarity that can be chosen.
+Choice times and probabilities
+[
+]
+Up to 5 modifiers can be given in a match. The probability of rarer modifiers increases throughout the match. Common modifiers are almost always given in the first turn, with a lower chance in the second, and do not appear after. Rare modifiers are in all but the last turn. They have a very small chance of being in the first turn, then pop up most often in the second and third, with a low chance in the fourth. Epic modifiers start appearing in the third turn, increasing at the fourth, then being guaranteed in the fifth on overtime.
+#
+Time left
+Probability
+Common
+Rare
+Epic
+1
+2:56
+90%
+10%
+-
+2
+2:11
+20%
+80%
+-
+3
+1:26
+-
+50%
+50%
+4
+0:26
+-
+20%
+80%
+5
+1:26 (Overtime)
+-
+-
+100%
+C.H.A.O.S League
+[
+]
+Trophy Road Statistics (0 - 15)
+League
+C.H.A.O.S Trophy
+Count
+Reward
+Casual League
+0-14
++1 Evolution Slot
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+Competitive League
+15
+Season Badge Level 1
+15
+N/A
+Secret C.H.A.O.S Badges
+[
+]
+There are 3 Legendary Badges obtainable in this game mode.
+Title
+Description
+Unlock condition
+Secret C.H.A.O.S Badge
+Don't lose...
+Win three battles in a row
+Secret C.H.A.O.S Badge
+Go for the King...
+Win a battle without damaging the Crown Towers, the King Tower is the only exception
+Secret C.H.A.O.S Badge
+What can I say...
+Choose the following 4 modifiers in a single match:
+No Party Like a Goblin Party (
+Goblin Hut
+Rare modifier)
+Be the Boulder (
+Mortar
+Rare modifier)
+Party On, Goblin! (
+Rocket
+Rare modifier)
+Zap! Ouch! Brrr! (
+Wizard
+Epic modifier)
+History
+[
+]
+The C.H.A.O.S mode was added in the March 2026 Update. The first C.H.A.O.S Royale event started on 3/5/26.
+Since 3/31, Barbarian Hut, X-Bow, Golem, Electro Wizard, Goblin Demolisher, Goblin Barrel, Vines, Dart Goblin, Suspicious Bush and Poison are banned.
+Trivia
+[
+]
+The four modifiers required to obtain the 3rd Secret C.H.A.O.S Badge were the only four modifiers based on past special cards in special events before the release of the C.H.A.O.S mode (
+Barbarian Launcher
+,
+Party Hut
+,
+Wizard Trio
+and
+Party Rocket
+).
+For this reason, they are the only ones to have a distinctly different appearance from their base variant.
+The Dart Goblin on top of a Goblin Hut with the rare modifier has a chance to not show up, although it has no effect on the functionality.
+Whenever a player loses connection or has high latency in the modifier screen, it sometimes glitches and freezes at that screen on a 0 second timer bar while the game can be seen continuing in the background. The opponent is free to place troops, but the bugged player is unable to do anything for the rest of the match.

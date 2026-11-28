@@ -1,0 +1,459 @@
+=== Archer (Merge Tactics) ===
+
+“After a few hits, her arrows deal bonus damage for the rest of the round”
+The Archer is a
+card
+that belonged to the
+Clan
+traits
+. It spawned a single-target ranged
+troop
+with very low hitpoints, very low damage, and high attack speed. After a few hits, her arrows will deal bonus damage. The Archer took the appearance of a woman who has blue eyes, deep pink eyebrows, and short hair with side bangs, is barefoot, and wears golden bands on her arms, a lime-colored cape and tunic, and a brown belt with a buckle, along with a bag and a quiver around her waist and on her back respectively, while wielding a recurve bow with blue stabilizers as her weapon, and having arrows with blue fletchings and a blue point as her ammunition. An Archer card costed 2
+to deploy.
+Strategy
+[
+]
+Due to her being a cheap ranged card, the Archer is a good
+troop
+for the start of the game, letting her chip down enemy troops from afar.
+Her cheap cost also lets a player gain the
+Clan
+trait
+'s bonus abilities when paired with the
+Barbarian
+for a low
+Golden Elixir
+price and as early as turn 1. Early on, the
+Clan
+trait's bonus abilities will give the trait's troops an edge against enemies. During later portions,
+Clan
+'s effect can become stronger.
+Her cheap cost will also synergize well with
+Spirit Empress
+, allowing the player to get a 3-Star Archer by turn 1 if the Shop gives an Archer card every purchase. This will leave the player with 4 Golden Elixir to build synergies with the Archer, or get even more Archer copies to get close to a 4-Star Archer.
+Make sure she attacks as lot as possible, to get the bonus damage.
+Statistics
+Cost
+Attack Period
+Speed
+Range
+Critical Chance
+2
+1.11 second
+Very Slow
+3
+15%
+Star Level
+Hit Requirement
+Bonus Damage
+1★
+8
+100%
+2★
+7
+3★
+6
+4★
+5
+200%
+Level
+Hitpoints
+(1★)
+Damage
+(1★)
+Damage Per Second
+(1★)
+Hitpoints
+(2★)
+Damage
+(2★)
+Damage Per Second
+(2★)
+Hitpoints
+(3★)
+Damage
+(3★)
+Damage Per Second
+(3★)
+Hitpoints
+(4★)
+Damage
+(4★)
+Damage Per Second
+(4★)
+1
+464
+77
+**
+696
+116
+104
+1044
+173
+155
+1566
+260
+234
+2
+473
+79
+71
+710
+119
+107
+1064
+178
+160
+1596
+267
+240
+3
+482
+80
+72
+723
+120
+108
+1085
+180
+162
+1627
+270
+243
+4
+492
+82
+73
+738
+123
+110
+1107
+185
+166
+1661
+277
+249
+5
+502
+84
+75
+753
+126
+113
+1130
+189
+170
+1694
+284
+255
+6
+512
+85
+76
+768
+128
+115
+1152
+191
+172
+1728
+287
+258
+7
+522
+87
+78
+783
+131
+118
+1175
+196
+176
+1762
+294
+264
+8
+533
+89
+80
+800
+134
+120
+1199
+200
+180
+1799
+300
+270
+9
+543
+91
+81
+815
+137
+123
+1222
+205
+184
+1833
+307
+276
+10
+554
+92
+82
+831
+138
+124
+1247
+207
+186
+1870
+311
+280
+11
+565
+94
+84
+848
+141
+127
+1271
+212
+190
+1907
+317
+285
+12
+576
+96
+86
+864
+144
+129
+1296
+216
+194
+1944
+324
+291
+13
+588
+98
+88
+882
+147
+132
+1323
+221
+199
+1985
+331
+298
+14
+600
+100
+90
+900
+150
+135
+1350
+225
+202
+2025
+338
+304
+15
+612
+102
+91
+918
+153
+137
+1377
+230
+207
+2066
+344
+309
+16
+624
+104
+93
+936
+156
+140
+1404
+234
+210
+2106
+351
+316
+There will be rounding mistakes, as we have stats from level 16
+History
+[
+]
+2025
+The Archer
+troop
+was added with
+Merge Tactics
+' launch in the
+2025 Quarter 2 Update
+on 30/6/2025, belonging to the
+Clan
+and
+Ranger
+traits
+.
+On 29/9/2025, the
+2025 Quarter 3 Update
+increased Archer's Damage by 2.94%
+and her Hitpoints by 3.1%
+. It also removed
+Clan
+'s effects to non-
+Clan
+troops
+, while increasing the heal and attack speed to 35%/70% (from 30%/60%)
+. This also made
+Ranger
+have bonus effects for 2 and 4
+Ranger
+troops
+.
+On 15/10/2025, a
+Balance Update
+increased the
+Ranger
+Max Stacks to 25x (from 15x)
+.
+On 24/11/2025, a
+Seasonal Update
+removed the Archer from Merge Tactics
+.
+2026
+On 2/1/2026, a
+Balance update
+made the
+Clan
+traits hit speed duration expire after 5sec (from infinite)
+.
+On 23/2/2026, a
+Seasonal Update
+added back the Archer to Merge Tactics, belonging to the
+Clan
+and
+Marksman
+traits
+.
+On 26/5/2026, the
+2026 Q2 Update
+removed her from the
+Marksman
+trait, making her only have
+Clan
+. This also changed
+Clan
+to: Clans gain bonus HP and the strongest gains bonus hit speed
+, while gaining a 6 bonus
+.
+On 1/9/2026, a
+Seasonal Update
+changed her Hitpoints and damage
+, while changing the scalling to x1.5
+. This also reduced the hitspeed to 1.11 (from 1.25)
+, range to 3 (from 4)
+and the movement speed to very slow (from medium)
+. This also gave her a ability "After a few hits, her arrows deal bonus damage for the rest of the round"
+while changing the description. Prior to the update, it used to say "
+Who needs all that armor when you’ve got wicked range and hot pink hair?
+"
+. This also made
+Clan
+aplly to everyone
+and changed the effect to "HP below 50%: Allies recover HP and gain bonus Hit Speed for 3s (1x per round)"
+.
+Gallery
+[
+]
+Current card render.
+Trivia
+[
+]
+The word "
+Archer
+" comes from the Latin "
+arcus
+", meaning bow. The practice of archery was first developed in Africa by the later Middle Stone Age (approx. 70,000 years ago). It is documented as part of warfare and hunting from the classical period until the late medieval period when it was made obsolete by the increased use of firearms.
+The bow that Archer uses in
+battle
+is a
+recurve bow
+.
+The Archer is 1 of 4
+Merge Tactics
+cards
+associated with archery, with the others being
+X-Bow
+,
+Princess
+, and the
+Archer Queen
+.
+The ability is kinde inspired by her
+Evo Form
+.
+The Archer is 1 of 9 Merge Tactics
+troops
+which first existed in Clash of Clans, with the others being
+Goblin
+,
+Skeleton
+,
+Barbarian
+,
+Valkyrie
+,
+Wizard
+,
+P.E.K.K.A.
+,
+Witch
+, and the Archer Queen.
+The Archer's card image is indentical to the
+Super Archers
+' card image.
+It's unknown why the Archers have a small pouch on her belt, though it's most likely there to store supplies, such as bowstrings and water.
+Despite wearing a quiver filled with arrows, the Archers don't take the arrows out of her quiver when performing an attack.
+In
+Fisherman's Float
+, Shipwreck Island, and Island Arena, Archers can be seen sitting in the audience.
+The Archers are featured in non-Clash games. More specifically:
+The Archer, along with the Goblin, Barbarian, and P.E.K.K.A., were featured as a
+monster
+in
+Puzzles and Dragons
+, in a
+dungeon
+called
+Clash of Clans Dungeon
+.
+The Archer, along with the Goblin, Barbarian,
+Musketeer
+, Wizard, Witch, and
+Bandit
+, are featured as a
+Squaddie
+in
+Squad Busters
+.
+The Archer, along with the Goblin, Barbarian,
+Mini P.E.K.K.A
+, Musketeer, Wizard, Witch, and Prince, is featured as a sticker in
+iMessage
+, in a sticker pack called
+Clash Theater
+. Also, along with the Goblin, Skeleton, Barbarian, Mini P.E.K.K.A, Musketeer, Wizard, Witch, Prince, and Princess, she is featured in the
+Clash-A-Rama
+sticker pack.

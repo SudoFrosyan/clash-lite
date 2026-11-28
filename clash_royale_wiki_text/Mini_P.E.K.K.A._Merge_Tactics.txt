@@ -1,0 +1,407 @@
+=== Mini P.E.K.K.A. (Merge Tactics) ===
+
+“Cooks a pancake to level up a random ally every few hits”
+The Mini P.E.K.K.A. is a
+card
+that belongs in the
+Boss
+traits
+, and can only be found in the third orb. It spawns a single-target melee
+troop
+with low hitpoints, very high damage, and moderate attack speed. The Mini P.E.K.K.A. takes the appearance of a robot-looking troop smaller than the
+P.E.K.K.A.
+who wears a dark steel blue armor with two sky blue horns, spikes on his arms, and a single eye, while wielding a smaller version of the P.E.K.K.A.'s metal sword as his weapon. A Mini P.E.K.K.A. card costs 3
+to deploy.
+Strategy
+[
+]
+For only 3
+Golden Elixir
+, Mini P.E.K.K.A. deals a lot of damage, being able to defeat frailer
+troops
+with easer and helping the player's team take down healthier ones, such as
+P.E.K.K.A.
+,
+Mega Knight
+,
+Goblin Machine
+,
+Golden Knight
+, and
+Skeleton King
+.
+Mini P.E.K.K.A.'s cheap cost also allows him to be easily upgraded by
+Spirit Empress
+. Provided that the player is lucky enough, they can get a 3-Star Mini P.E.K.K.A. because of Spirit Empress' +1 Golden Elixir per merge, which can be sufficient to win the earlier rounds to gain an advantage.
+With Mini P.E.K.K.A.'s
+Boss
+trait
+, he will be able to deal more damage per hit, making him even deadlier. His survivability also increases once he defeats a troop, since he'll heal a portion of his hitpoints back with every enemy defeat.
+Make sure that he survives and attacks as much as possible, so that he levels up as quick as possible.
+Since he comes 3★★★ from the orb, try to upgrade him to 4★★★★. This will make him cook alot of levels.
+Statistics
+Cost
+Attack Period
+Speed
+Range
+Critical Chance
+3
+1.66 seconds
+Medium
+1
+15%
+Star Level
+Hits
+★
+5
+★★
+4
+★★★
+3
+★★★★
+2
+Level
+Hitpoints
+(★)
+Damage
+(★)
+Damage Per Second
+(★)
+Hitpoints
+(★★)
+Damage
+(★★)
+Damage Per Second
+(★★)
+Hitpoints
+(★★★)
+Damage
+(★★★)
+Damage Per Second
+(★★★)
+Hitpoints
+(★★★★)
+Damage
+(★★★★)
+Damage Per Second
+(★★★★)
+3
+387
+173
+104
+619.2
+311
+187
+990.72
+561
+337
+1586.7
+1009
+607
+4
+394
+177
+106
+630.4
+319
+192
+1008.64
+573
+345
+1615.4
+1032
+621
+5
+402
+180
+108
+643.2
+324
+195
+1029.12
+583
+351
+1648.2
+1049
+631
+6
+410
+184
+110
+656
+331
+199
+1049.6
+596
+359
+1681
+1073
+646
+7
+418
+187
+112
+668.8
+337
+203
+1070.08
+606
+365
+1713.8
+1090
+656
+8
+427
+191
+115
+683.2
+344
+207
+1093.12
+619
+372
+1750.7
+1114
+671
+9
+435
+195
+117
+696
+351
+211
+1113.6
+632
+380
+1783.5
+1137
+684
+10
+444
+199
+119
+710.4
+358
+215
+1136.64
+645
+388
+1820.4
+1160
+698
+11
+453
+203
+122
+724.8
+365
+219
+1159.68
+658
+396
+1857.3
+1183
+712
+12
+462
+207
+124
+739.2
+373
+224
+1182.72
+671
+404
+1894.2
+1207
+727
+13
+471
+211
+127
+753.6
+380
+228
+1205.76
+684
+412
+1931.1
+1230
+740
+14
+481
+215
+129
+769.6
+387
+233
+1231.36
+697
+419
+1972.1
+1253
+754
+15
+490
+220
+132
+784
+396
+238
+1254.4
+713
+429
+2009
+1283
+772
+16
+500
+224
+134
+800
+403
+242
+1280
+726
+437
+2050
+1306
+786
+History
+[
+]
+The Mini P.E.K.K.A.
+troop
+was added to the game in a
+Seasonal Update
+on 24/11/2025, belonging to the
+P.E.K.K.A
+and
+Brutalist
+traits
+.
+Gallery
+[
+]
+Current card render.
+Trivia
+[
+]
+The Mini P.E.K.K.A.'s name derives from the Finnish name for "
+Peter
+", which in turn comes from the Greek name "
+Petros
+", meaning stone.
+The acronym for P.E.K.K.A. didn't officially stand for anything in particular originally. Supercell held a Facebook contest on 22 August 2012 to see who could come up with the best written-out name for P.E.K.K.A as judged by the number of likes the comment received. The name "
+Perfectly Enraged Knight Killer of Assassins
+" was the winner. The person who submitted the acronym was called Víctor in the
+Facebook announcement
+.
+He is 1 of 2
+Merge Tactics
+troops
+that are “miniature” versions of another troop in Clash of Clans, the other being the
+Baby Dragon
+. They are a smaller version of
+P.E.K.K.A.
+and
+Dragon
+, respectively.
+In the Arabic, Thai, and Finnish language settings of the game, the Mini P.E.K.K.A.'s name translates to "Small P.E.K.K.A.", "Tiny P.E.K.K.A.", and "Little P.E.K.K.A." respectively.
+According to a Clash-A-Rama comic
+strip
+, the Mini P.E.K.K.A. is the P.E.K.K.A.'s child.
+The Mini P.E.K.K.A. is tied with
+Knight
+,
+Goblin
+,
+Skeleton
+,
+Barbarian
+,
+Valkyrie
+,
+P.E.K.K.A.
+,
+Prince
+,
+Giant Skeleton
+,
+Electro Giant
+,
+Mega Knight
+,
+Royal Ghost
+,
+Bandit
+,
+Goblin Machine
+,
+Golden Knight
+,
+Skeleton King
+, and the
+Monk
+, for the shortest range out of all Merge Tactics troops, with a range of 1 hex.
+The Mini P.E.K.K.A.'s gender has been confirmed as male, as the
+Mini P.E.K.K.A. commercial
+referred to Mini P.E.K.K.A. as "he" and "him", despite being based on a female troop, the P.E.K.K.A..
+The Clash of Clans Facebook account erroneously referred to the Mini P.E.K.K.A. as a she in a
+post
+.
+The Mini P.E.K.K.A., along with the
+Bomber
+, Skeleton,
+Skeleton Dragon
+,
+Dart Goblin
+, Baby Dragon, P.E.K.K.A., Giant Skeleton,
+Executioner
+, Mega Knight, Royal Ghost, and the Skeleton King, are featured as a
+monster
+in
+Squad Busters
+.
+The Mini P.E.K.K.A., along with the
+Archer
+, Goblin, Barbarian,
+Musketeer
+,
+Wizard
+,
+Witch
+, and Prince, is featured as a sticker in
+iMessage
+, in a sticker pack called
+Clash Theater
+. Also, along with the Archer, Goblin, Skeleton, Barbarian, Musketeer, Wizard, Witch, Prince, and
+Princess
+, he is also featured in the
+Clash-A-Rama
+sticker pack.
+The Mini P.E.K.K.A. has a passion towards pancakes. His passion of pancakes is referenced a few times:
+A
+tweet
+by the Clash Royale official Twitter account which had a real life Mini P.E.K.K.A standing next to a Giant Skeleton, with the caption "Who wants pancakes?".
+The trailer for the Crown Duel tournament
+shows a man eating pancakes while the Mini P.E.K.K.A's deploy sound plays.
+In
+an Emote trailer
+depicting him for his
+Emotes
+.
+The Mini P.E.K.K.A.'s card render depicts a pancake on Mini P.E.K.K.A.'s head.
+The
+Pancaked Decoration
+saying "
+It's rude to throw a pancake at somebody. Unless that somebody is Mini P.E.K.K.A!
+".
+His description which says "
+A lightly armored heavy hitter with a soft spot for pancakes
+".
+The
+Furnace
+'s description could be a reference towards the Mini P.E.K.K.A. since the Mini P.E.K.K.A. says "
+Pancakes
+" when he is deployed in the Arena.

@@ -1,0 +1,104 @@
+=== Ruler Ability ===
+
+Not to be confused with
+Ruler Modifiers
+, a feature found in
+Merge Tactics
+.
+In certain
+Special Event Challenges
+, the
+ruler
+may have a Tower Ability. Tower Abilities introduce special conditions for rulers into a
+battle
+. Each ruler will only have one Tower Ability at a time, and it activates when the required
+Elixir
+has been used during battle with a certain set of
+cards
+. Any extra Elixir spent on cards when the Tower Ability is full will not carry over to the next use of the ability. Usually, these Special Event Challenges have the player create their own
+deck
+, but it may also be a different
+mode
+altogether.
+Types of Ruler Abilities
+[
+]
+Goblin Queen
+[
+]
+Main article:
+Goblin Queen Tower
+After spending 20
+Elixir
+on
+cards
+under the
+Goblin
+class, the next Goblin card will trigger the ability. This will spawn 8 Baby Goblins in a straight line on the opponent's side of the
+Arena
+after they are shown flying through the air for approximately 3 seconds.
+Clash Melee
+[
+]
+After spending 15
+Elixir
+on
+troop
+cards
+that have a Melee range, the next Melee card will trigger the ability. This will spawn an
+Evolved P.E.K.K.A
+behind a
+Crown Tower
+. If the ability is activated for a second time, an
+Evolved Mega Knight
+will spawn instead. This order will repeat every time the ability is activated again.
+Special Delivery
+[
+]
+After spending 10
+Elixir
+on
+troop
+cards
+, the next troop card will trigger the ability. This will spawn a
+Royal Delivery
+at the center of the player's side that will spawn a certain troop instead of a
+Royal Recruit
+. The troop that can spawn from this Royal Delivery can be a
+Knight
+,
+Skeleton Barrel
+,
+Mini P.E.K.K.A
+,
+Musketeer
+,
+Wizard
+,
+P.E.K.K.A
+,
+Giant Skeleton
+,
+Golem
+,
+Sparky
+, or
+Royal Ghost
+. Which troop will spawn from it is completely random.
+History
+[
+]
+2024
+Ruler Abilities were added to the game on 17/6/2024, in the
+Goblin World Update
+.
+On 16/9/2024, the Clash Melee ruler ability was added.
+On 30/12/2024, the Special Delivery ruler ability was added.
+Trivia
+[
+]
+Despite
+Ram Rider
+being a Melee
+troop
+, deploying her does not acummulate the Clash Melee ruler ability.

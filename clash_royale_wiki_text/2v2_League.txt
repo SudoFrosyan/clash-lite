@@ -1,0 +1,121 @@
+=== 2v2 League ===
+
+This section describes content that has been replaced or removed from the game. This information is kept here for historical purposes.
+The 2v2 League was a temporary game mode unlocked at
+Arena 11
+. It was a feature in Clash Royale that allows players to compete against each other in a ranked format in a
+2v2
+setting. Like in unranked 2v2 battles, players in teams of 2 would compete against each other for Trophies. There are two Arenas, the Casual League and the Competitive League. In the Casual League, the 2v2 League Trophies would be permanent when obtained, and would not deduct if the players lost a a match, while in Competitive League, they would deduct with a loss.
+Trophy Road
+[
+]
+At various Trophy thresholds in the Casual League, players could accept rewards by tapping the
+Arena
+icon above the battling buttons. These rewards came in the form of
+Season Tokens
+,
+Cards
+,
+Chests
+, and
+Emotes
+. These rewards could only be claimed once.
+Trophy Road Statistics (0 - 30)
+The contents of each chest were based on the Arena the reward was unlocked in, not the player's current Arena.
+League
+2v2 League Trophy
+Count
+Reward
+Casual League
+0-29
+No cards unlock on this arena.
+1
+2
+Common
+Cards x50
+3
+Rare
+Cards x25
+4
+Epic
+Cards x10
+5
+Common
+Cards x50
+6
+7
+Rare
+Cards x25
+8
+9
+Epic
+Cards x10
+10
+11
+Common
+Cards x50
+12
+13
+Rare
+Cards x25
+14
+15
+Epic
+Cards x10
+16
+17
+Common
+Cards x50
+18
+19
+Rare
+Cards x25
+20
+21
+Epic
+Cards x10
+22
+23
+Common
+Cards x100
+24
+25
+Rare
+Cards x50
+26
+27
+Epic
+Cards x20
+28
+29
+Competitive League
+30
+No cards unlock on this arena.
+30
+N/A
+Rating
+[
+]
+Starting from Competitive League, the player will receive a rating score.
+Any match from Competitive League and onwards will affect the player's rating.
+This player rating is what sorts the global player ranking. The top 10K get a rank displayed in the
+Player Profile
+, and the top 1K players are listed in the Global Leaderboard, now known as the Hall of Fame.
+History
+[
+]
+2024
+2v2 League was added to the game on 12/11/2024.
+On 25/11/2024, 2v2 League was removed from the game.
+2025
+On 10/2/2025, 2v2 League was added back to the game. The
+Arena
+requirement to unlock 2v2 League was changed to Arena 11 (from Arena 8). The Trophy Road rewards were also changed.
+On 25/2/2025, 2v2 League was removed from the game.
+On 2/6/2025, 2v2 League was added back to the game. The Trophy Road rewards were also changed.
+On 17/6/2025, 2v2 League was removed from the game.
+On 1/12/2025 2v2 League was added back to the game. The Trophy Road rewards were also changed.
+Trivia
+[
+]
+If two players have the same rating and are the 1000th, the person getting into the global leaderboard will be the one with the oldest account.

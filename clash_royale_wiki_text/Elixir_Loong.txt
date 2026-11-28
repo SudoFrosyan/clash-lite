@@ -1,0 +1,129 @@
+=== Elixir Loong ===
+
+“Freshly emerged from the River of Golden Elixir, this lucky dragon brings honor to all those who fight alongside him”
+The Elixir Loong is a
+Ruler
+that is unlocked by an in-app purchase. His
+Ruler Modifier
+involves giving the player +1
+and +1 team size per turn. The Elixir Loong takes the appearance of a light yellow dragon with teal eyes, mint sclerae, apricot eyebrows and spots on his body, short wings, and wheat-colored whiskers and underbelly, while wearing a small crown on his head with turquoise jewels and a belt on his waist with gold jewels and a
+Golden Elixir
+flask attached on its back. His animation when selected has him spinning 720° clockwise from the bottom of the screen while slowly rising, then stopping a little before flying in a parable that inclines to the ground before going into his idle animations.
+Modifier: Endless Spring
+[
+]
+“Gain +1 Elixir per round and +1 Team Size”
+The player gets 6
+Golden Elixir
+per turn instead of 4, and can place 3, 4, 5, 6, and 7
+troops
+instead of 2, 3, 4, 5, and 6.
+Quest
+[
+]
+“Win 2/3/5 round in a row”
+Strategy
+[
+]
+The additional Golden Elixir per turn also allows the player to cycle through the Shop's cards more quickly, as that extra golden Elixir could be enough for the player to purchase an additional troop or realize an additional merge.
+Elixir Loong's extra team size will make the player's chances of losing less likely in the early game, as the additional troop's damage output and (if applicable) ability will defeat enemy units quicker, while making it harder for the enemy to defeat all of the player's units.
+Especially with the quest. If you loss one round, the quest is going to be that much more difficult.
+Unlockables
+[
+]
+Level 1 unlocks the Endless Spring
+Ruler Modifier
+for the Elixir Loong.
+Level 2 unlocks the Spirit Loong Skin for the Elixir Loong.
+Level 3 unlocks the Firestorm Confetti for all
+Rulers
+.
+Level 4 unlocks the Lava Loong Skin for the Elixir Loong.
+Ruler Skins
+[
+]
+Skin
+Description
+Default Loong
+A true Ruler fears not the test of battle
+Spirit Loong
+Guardian of wandering souls
+Lava Loong
+Dying embers can still light a fire
+Aqua Loong
+Teach a man to fish...and he could discover Atlantis
+Looney Loong
+Ruler Confetti
+[
+]
+Skin
+Description
+Elixir Explosion
+Harnesses the power of those whose fate has not yet been decided
+Firestorm
+It's getting hot in here!
+Hallowed Hydroblast
+Nothing is equally adored and sought-after
+KAPOW!
+History
+[
+]
+2025
+The Elixir Loong
+Ruler
+was added in the
+2025 Quarter 3 Update
+on 29/9/2025, under the Endless Spring
+Ruler Modifier
+, though initially unobtainable by players.
+On 27/10/2025, a
+Seasonal Update
+added the Elixir Loong to the
+Starsteel Road
+.
+On 24/11/2025, a
+Seasonal Update
+removed the Elixir Loong from the Starsteel Road, though players who previously obtained him could still use him. He could also be obtained by purchasing the Aqua Loong skin.
+2026
+On 26/5/2026, the
+2026 Q2 Update
+added the ruler quest: Win 2/3/5 rounds in a row
+Gallery
+[
+]
+Endless Spring icon.
+Loong render.
+Loong render 2.
+Trivia
+[
+]
+The word “
+Elixir
+” comes from the Arabic word "اَلْإِكْسِير" (
+al iksir
+), which is the word for miracle substances. Dating back to the third century BC, Elixir was rumored to change base metals into gold and prolong life indefinitely.
+The name "
+Loong
+" comes from the Chinese word "
+龍/龙
+", referencing his resemblance to
+chinese dragons
+from mythology. Loongs are most commonly depicted as snake-like with four legs, and traditionally symbolize potent and auspicious powers, particularly control over water and weather.
+The Elixir Loong is 1 of 3
+Rulers
+that are exclusive to
+Merge Tactics
+, with the others being
+Battle Machine
+and
+Echo Sage
+.
+The Elixir Loong is the first Ruler that is exclusive to Merge Tactics.
+Because Merge Tactics'
+Elixir
+is re-skinned into
+Golden Elixir
+, the Elixir Loong appears yellow.
+If the Aqua Loong is defeated, he has no falling animation and instead disappears instantly, but when a player is already eliminated and hit again, he will reappear for a few seconds, then disappear again.
+As February 2026, he no longer disappears and remains idling.
+If he is damaged, he sometimes performs a clapping animation.

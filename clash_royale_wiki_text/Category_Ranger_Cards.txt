@@ -1,0 +1,169 @@
+=== Ranger Cards ===
+
+This section describes content that has been replaced or removed from the game. This information is kept here for historical purposes.
+Ranger
+is a secondary
+traitin
+Merge Tactics
+. When multiple
+Ranger
+troops
+are on the field, they will gain an attack speed boost every time they land an attack on enemies, up to 25 hits.
+Effects
+[
+]
+“Rangers gain Hit Speed per attack, stacking up to 25x”
+Every attack
+Ranger
+troops
+dish out, their attack speed increases, with the limit being 25 hits.
+“[2] 10%”
+When 2
+Ranger
+troops are on the field, the total attack speed buff gain is 10%.
+“[4] 15%”
+When 4
+Ranger
+troops are ok the field, the total attack speed buff gain is 15%.
+Strategy
+[
+]
+Ranger
+'s ability can be deadly, as the damage output of the
+troops
+affected by it vastly increase. In particular,
+Dart Goblin
+and
+Archer Queen
+will benefit the most from this, as the former is a fast attacker and the latter is a slow but fairly strong attacker with a multi-target attack.
+Royal Giant
+, while having less redeeming traits, can still benefit from the buff.
+A well-supported
+Skeleton Dragon
+will also get stronger by an active
+Ranger
+trait
+. The attack speed buff allows him to take less time to spawn more clones of himself, swarming the opponent's troops and dealing a lot of damage per second. This can easily be negated by splash damage units, so one should be careful when upgrading Skeleton Dragon.
+It is important to note that, since
+Ranger
+troops are ranged units, it might be harder to win in the first few turns. As such, playing non-
+Ranger
+ranged units is not encouraged, and instead, high-health melee troops are favored.
+Supporting
+Ranger
+with troops that stun enemies, like
+Musketeer
+,
+Prince
+,
+Electro Giant
+,
+Mega Knight
+, and
+Bandit
+, giving the troops more time to get the attack speed buff before enemy units attempt to reach them.
+Due to being composed of ranged cards,
+Ranger
+is easily countered by
+Assassin
+, as enemies will jump directly to them instead of focusing on the meat-shields in the frontline. Even supporting a full
+Ranger
+set-up by playing the 2 meat-shields in front of them is unreliable, as the player would still have only 2 tanky, melee troops to spare, unless those 2 troops deal really high damage or have really high hitpoints. This means that the player would need to sell 1 or 2
+Ranger
+troops to have a chance of winning against
+Assassin
+, or fully stop using
+Ranger
+troops.
+The
+Ranger
+trait can also be combined with other traits to give the player a bigger advantage:
+With Royal Giant's
+Giant
+trait, he and
+Electro Giant
+will take less damage, which increases the time Royal Giant has to accumulate the attack speed buff.
+With Skeleton Dragon's
+Undead
+trait, he and other
+Undead
+troops will cause cursed units to have a portion of their hitpoints reduced, allowing for
+Ranger
+troops to defeat them quicker, with Skeleton Dragon getting a damage buff if he defeats a cursed unit.
+With Dart Goblin's
+Goblin
+trait, the player can easily gain a lot of
+Golden Elixir
+from merging
+Goblin
+units, pairing both the trait's gift and the shop offers.
+Spirit Empress
+powers this strategy with the extra Golden Elixir per merge, while
+Goblin Queen
+can increase the frequency of Goblins spawned with her 33% chance of giving a Goblin per defeated enemy, with Dart Goblin also gaining a chance of being upgraded.
+With Archer Queen's
+Clan
+trait, he and other
+Clan
+troops will gain an attack speed buff and regenerate health at 50% hitpoints. For Archer Queen, it means that she'll be able to accumulate
+Ranger
+'s buff faster while also having more survivability to do so.
+History
+[
+]
+2025
+The
+Ranger
+trait
+was added to the game with
+Merge Tactics
+' launch in the
+2025 Quarter 2 Update
+on 30/6/2025, with 3
+troops
+available, those being
+Archer
+,
+Dart Goblin
+, and
+Princess
+.
+On 29/9/2025, the
+2025 Quarter 3 Update
+made
+Ranger
+have bonus effects for 2 and 4
+Ranger
+troops
+. It also added
+Skeleton Dragon
+to
+Ranger
+.
+On 15/10/2025, a
+Balance Update
+increased the
+Ranger
+Max Stacks to 25x (from 15x).
+On 24/11/2025, a
+Seasonal Update
+added
+Royal Giant
+and
+Archer Queen
+and removed Archer and Princess from
+Ranger
+.
+2026
+On 23/2/2026, the
+2026 Q1 Update
+removed the
+Ranger
+trait.
+Trivia
+[
+]
+The trait name is a reference to the fact that all
+Ranger
+troops
+are ranged, meaning that they attack from a distance.

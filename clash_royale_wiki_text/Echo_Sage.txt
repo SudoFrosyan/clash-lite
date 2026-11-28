@@ -1,0 +1,172 @@
+=== Echo Sage ===
+
+“The ability to echo oneself must be cultivated over centuries of less triumph than defeat.
+Only one has ever studied under this being and, even as a Champion, he only managed to scrape the surface”
+The Echo Sage is a
+Ruler
+that is unlocked by an in-app purchase. Their
+Ruler Modifier
+summons The Echo who knocks out the nearest enemy as soon as they finish the charging process. The Echo Sage takes the appearance of a dark-skinned person who has royal blue eyes and light beige hair and eyebrows, and wears a blue robe with a loincloth and a sash with golden outlines on both, a tan belt, a mala on their wrists, and khaki bands on their arms, thighs and shins. Their animation when selected has them fly across the screen from the left side, turn after nearing the top-right corner of the screen, and open their eyes and do some gesture and release of energy before settling into their idle animations.
+Modifier: Striking Clone
+[
+]
+“Once per round, The Echo charges, then knocks out the target and surrounding enemies before vanishing for the round. Levels up after knocking out 2/4/8 enemies”
+Every round, there is a clone of the Echo Sage called The Echo on the battlefield. The Echo does not count towards the number of battlefield units, and therefore does not count towards the damage done to the Echo Sage's opponent Ruler when the Echo Sage wins a round. However, unlike buildings, The Echo can continue fighting a battle even when there are no friendly troops left. The Echo cannot be sold or be placed in the bench.
+After the attack period of The Echo passes, The Echo charges towards the nearest enemy (including buildings), instantly removing them and the enemies that are next to the enemy. Then the Echo will go away until the next round.
+Quest
+[
+]
+“Knock out 2/4/8 troops in one game”
+Strategy
+[
+]
+When facing an Echo Sage  clumping troops or buildings together is often detrimental as it can result in The Echo removing multiple troops or buildings with one charge.
+Use the early game to make sure the echo gets kills. That way it can level up quicker, whilie proceeding with the quest.
+If possible, make it kill multiple units. This will speed up the process even more.
+In early rounds, cards which can take out an enemy Echo, such as
+Princess
+,
+Musketeer
+or any splashers may be beneficial.
+Statistics
+Speed
+Range
+Damage
+Hex Radius
+Stationary, then Very Fast
+8
+Infinite
+2
+Star Level
+Total Hit Requirement
+Hitpoints
+Attack Period
+★
+N/A
+600
+9 seconds
+★★
+2
+900
+8 seconds
+★★★
+4
+1350
+6 seconds
+★★★★
+8
+2025
+3 seconds
+Unlockables
+[
+]
+Level 1 unlocks the Striking Clone
+Ruler Modifier
+for the Echo Sage.
+Level 2 unlocks the Sunlight Sage Skin for the Echo Sage.
+Level 3 unlocks the Mighty Triad Confetti for all
+Rulers
+.
+Level 4 unlocks the Starborn Sage Skin for the Echo Sage.
+Ruler Skins
+[
+]
+Skin
+Description
+Echo Sage
+Anything but ordinary
+Sunlight Sage
+Better grab some shades before battling this bright being
+Starborn Sage
+Sage phone home
+Spectral Sage
+TBD
+Ruler Confetti
+[
+]
+Skin
+Description
+Powerful Palm
+Count your blessings it’s not a knuckle sandwich!
+Mighty Triad
+Talk to the hands, cuz the Ruler ain't listenin'
+TBD
+History
+[
+]
+2025
+The Echo Sage
+Ruler
+was added in the Merge Tactics Seasonal Update on 1/5/2025, under the Echo Sage
+Ruler Modifier
+, though initially unobtainable by players.
+2026
+On 13/01/26, a balance update increased the HP growth of the Echo to 1.7X (from 1.5).
+On 23/02/26, a
+balance update
+decreased the HP growth of the Echo to 1.5X (from 1.7)
+. Echo Sage defeat animation was added, and the Echo troop got recolors depending on which skin the Echo Sage has, more closely matching the promotional art
+.
+On 26/5/2026, the
+2026 Q2 Update
+decreased the HP Growth to 1.2X (from 1.5)
+. This also added the ruler quest: Knock out 2/6/18 troops in one game
+.
+On 2/7/2026, a
+Balance Update
+decreased the ruler quest to 1/3/7 (from 2/6/18)
+.
+On 7/9/2026, a
+Merge Tactics Update
+made all levels deal splash (from only 4-★)
+, but made the echo go away after one attack
+. This also increased the level requirement to 2/4/8 (from 1/3/7)
+, and the ruler quest to 2/4/8 (from 1/3/7)
+. Its description was also changed. Prior to the update, it used to say "
+Summons The Echo who knocks out the nearest enemy, or enemies, after charging
+"
+.
+Gallery
+[
+]
+Echo Sage's podium (removed)
+Echo Sage official render (without Echo)
+Echo Sage official render 2 (without Echo)
+Trivia
+[
+]
+If they are defeated, they have no falling animation and disappear instantly, but when a player is already eliminated and hit again, they will reappear for a few seconds, then disappear again.
+As of February 2026, this has since been patched. They now have a defeated animation where they enter a meditation pose and start meditating.
+If the Spectral Sage is defeated, they will fall to the ground and kneel.
+After knocking out an enemy, there is a short period in which the Echo can be killed without leveling up.
+If two Echos knock each other out from the same range, both are taken out. If they are the final troups of a round, it is seemingly random which one wins.
+The Echo Sage is 1 of 3
+cards
+exclusive to
+Merge Tactics
+, with the others being
+Elixir Loong
+and
+Battle Machine
+.
+It is strongly implied that the
+Monk
+is the Champion mentioned in the Echo Sage's description, due to their similar themes. Relating to this, a Monk whose deflection shield is active is the only exception to the Echo's ability to instantly knock out any troop and building once it has finished charging.
+Interestingly, Monk's Clash Mini incarnation has an ability that can instantly defeat an enemy.
+Translations of the Echo Sage's description confirm that it is in fact the Monk ("Only one[...]even as a Champion") who trained under the Sage (referred to as "this being"), rather than the Sage who trained under the Monk.
+The Echo Sage is currently the only individual character in the game to go by they/them pronouns.
+[
+1
+]
+The Echo Sage was referred to using she/her pronouns in an earlier Twitter post
+[
+2
+]
+, eventually deleted.
+References
+[
+]
+↑
+https://supercell.com/en/games/clashroyale/blog/news/merge-tactics-season-7-balance/
+↑
+https://www.reddit.com/r/MergeTacticsSC/comments/1qbmqh7/new_echo_sage_buff/

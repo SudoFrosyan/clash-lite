@@ -1,0 +1,39 @@
+=== Supercell ID ===
+
+What is Supercell ID?
+[
+]
+Supercell ID is a free service that allows you to safeguard your game account and easily play your Supercell game accounts on all of your mobile devices. Registering a Supercell ID for all of your game accounts is the best way to switch between them. Your Supercell ID works for all Supercell games including Clash of Clans, Boom Beach, Hay Day, and Brawl Stars.
+How do I connect to Supercell ID?
+[
+]
+Enter the in-game settings screen, find Supercell ID and select "Connect". Instead of being asked to create and memorize a password, you will be sent a new six-digit verification code on each login to the email you have entered. You can also choose to save your account on your device, and you won't have to enter verification codes anymore.
+How can I save multiple game accounts for one game?
+[
+]
+Save multiple game accounts for one game by creating multiple Supercell ID accounts. For example, if you'd like four Clash of Clans Villages on your device, just create four Supercell ID accounts.
+Can I switch between multiple Supercell IDs on one device?
+[
+]
+Yes, the easiest way to switch between your Supercell IDs and game accounts is to click the "switch" button that resembles arrows pointing in opposite directions, or a circular arrow shape, then you press on the account you want to switch to. The game will then return to the loading screen and the new account will be loaded. An alternative way is to tick "Remember me on this device" as you log in with each one. After that, you don't need verification codes to switch between these accounts. Then, when you choose "Log out" from the in-game Settings, you can switch between all of the other accounts saved on your device.
+What about Game Center or Google Play?
+[
+]
+Once connected to Supercell ID, your game account can no longer accessed through Game Center or Google Play. To retrieve another game already attached to Game Center or a Google account, log out of Supercell ID and choose 'Play Without Supercell ID'.
+However, the game will still remain connected to Game Center/Google Play and keep track of your Achievements, even though you cannot use the programs to log into your account.
+How many Supercell ID's can I have on one device?
+[
+]
+When you are logged on to a device and have any Supercell game installed, you can link up to 50 email addresses or Supercell IDs on that installation or user account.
+For Android devices: If you have a device where you can switch (Google/Android) users, you can save 50 email addresses or Supercell IDs per account. For a Samsung Galaxy S2, for instance, that means a maximum of 400 accounts could be saved on that one device, since one can have up to 8 different user accounts.
+To learn more about Supercell ID, please visit
+here
+!
+Trivia
+[
+]
+By linking your Clash Royale
+profile
+with your Supercell ID, one exclusive Hay Day chicken
+Emote
+is unlocked.

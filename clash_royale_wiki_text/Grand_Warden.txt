@@ -1,0 +1,101 @@
+=== Grand Warden ===
+
+“A bookworm with great knowledge of the mighty shield. Grand Warden's unparalleled powers give his allies the gift of confidence and charisma.”
+The Grand Warden is
+Ruler
+that is available to unlock in Merge Tactics. The Grand Warden takes the appearance of an old, pale-skinned man who has blue eyes, purple hair, thick eyebrows, a mustache and a beard that tapers to two points, wears a long, lilac-colored robe with a cape, with the robe having purple cuffs and a golden trim, and the cape having a purple lining on it, a wide dark brown belt with holes and a centerpiece resembling the
+Card Evolution
+symbol, and pointed purple sandals, carries a large, ragged leather-bound book with golden corners and edges, handles and a gem-shaped centerpiece, and wields a twisting wooden staff topped with a yellow crystal and supported with a light brown grip at the middle.
+Modifier: Shield Sponsor
+[
+]
+“Grants a random Shield to the lowest-HP% ally at 5s and 15s. The second Shield impacts a 3-tile radius upon breaking.”
+At the start of the match, one shield is chosen at random for the whole game. At 5sec and 15sec, the lowest HP% gets the shield, giving bonus hp and an effect when breaking. One shield gives slowdown, one deals fire damage, while one gives rage.
+Quest
+[
+]
+“Shield affect 2/8/16 troops in one game”
+This is mostly from the shield explosion
+Strategy
+[
+]
+This ruler gives extra hp to the lowest HP%, making them have a higher chance to survive
+Try to play around the shield you get, since they do different things.
+Unlockables
+[
+]
+Level 1 unlocks the
+Ruler Modifier
+for the Grand Warden.
+Level 2 unlocks the Dark Warden Skin for the Grand Warden.
+Level 3 unlocks the Blasting Beam Confetti for all
+Rulers
+.
+Level 4 unlocks the Gilded Warden Skin for the Grand Warden.
+Ruler Skins
+[
+]
+Skin
+Description
+Default Warden
+Just him, his Gem Staff, and the Magical Tome
+Dark Warden
+He draws his power from Dark Elixir stored in the nearest village
+Gilded Warden
+After the discovery of Golden Elixir, he was compelled to joined the fight
+Bubblin' Warden
+TBD
+Ruler Confetti
+[
+]
+Skin
+Description
+Amber Encounter
+Based on its colors, the gem on his staff must have been boiled in Elixir or something...
+Blasting Beam
+Blast your enemies into the next battle
+Sudsy Tsunami
+TBD
+History
+[
+]
+2026
+On 13/4/2026, a
+Seasonal Update
+added the grand warden.
+On 26/5/2026, the
+2026 Q2 Update
+made the shield last the whole round (from only 8sec)
+. This also added the ruler quest: Shields affect 3/10/25 troops in one game
+.
+On 1/6/2026, a
+Balance Change
+decreased the ruler quest to 2/8/20 (from 3/10/25).
+On 2/7/2026, a
+Balance Change
+made the shield AOE increase to 3 tiles (from 1).
+On 4/8/2026, a
+Balance Change
+increased the first and second ruler quest to 3/10 (from 2/8).
+On 8/9/2026, a
+Balance Change
+decreased the ruler quest to 2/8/16 (from 3/10/20).
+Gallery
+[
+]
+Grand Warden 1
+Grand Warden 2
+Shield Sponsor icon.
+Trivia
+[
+]
+The Grand Warden is the second Ruler to originate from Clash of Clans, with the first being the
+Battle Machine
+.
+While most of his design is consistent with his appearance in Clash of Clans, two notable differences are the color of the edge of Warden's robe and his belt. The opening of the coat (but not the cuffs) is golden in Merge Tactics while it is purple in Clash of Clans, and the belt is a darker, leathery material, has holes, and has a gold-bordered purple diamond reminiscent of the
+evo
+symbol as a centerpiece in Merge Tactics, while the Warden's belt is a bright purple sash with a gem-shaped centerpiece in Clash of Clans.
+The ornament on his belt is purple in his renders, but blue in his in-game model.
+Ironically, in Clash of clans and Clash Mini, he fires a laser based attack but in Clash Royale, he fires a projectile based confetti instead of laser based.
+However, he had confetti skin is a laser based.
+He's one of the rulers who's a few confetti that have different attack style.

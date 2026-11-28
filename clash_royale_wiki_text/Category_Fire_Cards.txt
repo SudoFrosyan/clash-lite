@@ -1,0 +1,117 @@
+=== Fire Cards ===
+
+This section describes content that has been replaced or removed from the game. This information is kept here for historical purposes.
+Fire
+is a primary
+trait
+in
+Merge Tactics
+. When multiple
+Fire
+troops
+were on the field,
+Fire
+troops gained extra damage for every enemy they defeated.
+Effects
+[
+]
+“Fires gain special effects”
+Fire
+troops have their own special effects.
+“[2] Wizard deals bonus damage per attack, stacking up to 6x. Baby Dragon and surrounding troops gain bonus Hit and Movement Speed”
+When 2
+Fire
+troops are on the field, Wizard gets bonus damage. Baby Dragon and surrounding troops gain 10%/25%/50%/100% movement speed.
+Strategy
+[
+]
+The
+Fire
+trait is very useful for making its
+troops
+,
+Wizard
+and
+Baby Dragon
+, deadlier, as the damage increase, combined with the former's high attack speed, especially at higher merge levels, and the latter's high damage and large splash radius, make them have high chances of defeating enemies, easily getting the +30% dmaage buff.
+As the trait's troops deal splash damage,
+Fire
+can also be played to boost those troops' performance on set-ups that focus on clumping up their troops, especially an opponent playing
+Juggernaut
+to shield their troops. While this makes them sturdier, Wizard's high attack speed and Baby Dragon's high damage can easily deplete the shield, and the player can also use other high damage cards to quickly deplete the shield.
+Assassin
+is a quick way to remove
+Fire
+troops from the field before their damage stacks, as the trait's troops jump into the backline, skipping meat-shields in the frontline. The player should separate the troops from each other, so that neither Wizard nor Baby Dragon can benefit from their splash damage traits.
+The
+Fire
+trait
+can also be combined with other traits to give the player a bigger advantage:
+With Wizard's
+Mage
+trait, the strongest troop will be turned into a bunny, unable to move, deal damage, or activate any abilities for 6 seconds, increasing the player's chances of victory.
+With Baby Dragon's
+Blaster
+trait, he and other
+Blaster
+troops will deal extra damage the further away the are from the target. Due to Baby Dragon's large splash radius, he'll be able to benefit a lot from
+Blaster
+'s damage per distance, allowing him to defeat enemy units quicker for benefitting more from
+Fire
+'s damage buff.
+History
+[
+]
+2025
+The
+Fire
+trait
+was added to the game on 29/9/2025, in the
+2025 Quarter 3 Update
+, with 2
+troops
+available, those being
+Wizard
+and
+Baby Dragon
+. On the same day, a
+Balance Update
+increased the 2/2
+Fire
+Bonus Damage Per Enemy Defeat to 40% (from 30%)
+. Also on the same day, a
+maintenance break
+decreased the 2/2
+Fire
+Bonus Damage Per Enemy Defeat to 30% (from 40%)
+.
+On 24/11/2025, a
+Seasonal Update
+removed
+Fire
+from Merge Tactics.
+2026
+On 23/2/2026, a
+Seasonal Update
+added back
+Fire
+to Merge Tactics with 2
+troops
+available, those being
+Wizard
+and
+Baby Dragon
+. This also changed its abilities
+.
+On 26/5/2026, the
+2026 Q2 Update
+removed the
+Fire
+trait.
+Trivia
+[
+]
+Fire
+is one of few
+traits
+with ally-based effects.

@@ -1,0 +1,293 @@
+=== Spirit Empress ===
+
+Merge
+“Behold the Spirit Empress, the First of Her Name, Protector of Spirits, Rider of Dragons. Summon her as a hard-hitting ground troop for 3 Elixir, or atop her majestic spirit dragon for 6 Elixir.”
+The Spirit Empress is a
+Legendary
+card
+that is unlocked from the
+Miner's Mine (Arena 15)
+. It spawns a single-target, air-targeting, medium-ranged, air troop with high hitpoints and high damage, or a single-target, ground-targeting, melee, ground troop with moderate hitpoints and high damage, depending on its
+Elixir
+cost. She appears as a woman who bears light blonde eyebrows and hair with two buns tied with team-colored knots, has heterochromic eyes, one golden and one blue, wears golden wristbands, an armor similar to the
+Battle Healer
+'s, a team-colored cape and boots, and wields a scimitar with a light blue glow and a blue handle. She also appears to ride a blue dragon that looks similar to an
+Electro Dragon
+, except that it is paler and has glowing eyes. A Spirit Empress card costs 6 Elixir to deploy if the player has 6 or more Elixir stored, and 3 Elixir to deploy otherwise.
+Strategies
+[
+]
+For
+Battle Decks
+with this
+card
+, click
+here
+.
+Like the
+Mega Minion
+, the Spirit Empress deals high damage per attack in both forms, while having slightly higher hitpoints in both forms. This allows her to have a great matchup against the vast majority of troops in the game, while also being mostly resistant to spells.
+Using
+Mirror
+on the Spirit Empress will copy the form which the previous Spirit Empress was used. For example: if the player used the 3-Elixir version of the Spirit Empress prior to using the Mirror, then the mirrored version will cost 4
+Elixir
+and will have the attributes of the 3-Elixir form at one Level higher. The cost of the mirrored version will not increase even if it reaches the threshold required to play the more expensive form.
+Since she only targets one troop at a time, swarms such as
+Goblins
+,
+Barbarians
+,
+Royal Recruits
+,
+Guards
+, and
+Evolved Skeletons
+make great counters to the ground form of the Spirit Empress. For her flying form, swarms that can target air troops like
+Spear Goblins
+,
+Minions
+,
+Bats
+, and
+Archers
+are more recommended to stop her.
+A
+Rocket
+can OHKO the Spirit Empress in both of her forms, making it a good counter to her. In the case of her flying form, it is also a neutral Elixir trade.
+Lightning
+does not deal enough damage to OHKO the Spirit Empress, so it should not be used against her
+Unlike other cards with similar hitpoints, she has enough hitpoints to survive any combination of
+Fireball
+or
+Poison
+with any 2-Elixir spell, so they should not be used against her.
+The Spirit Empress works best with cards like
+Golem
+,
+Giant
+,
+Royal Giant
+, and
+Lava Hound
+. Using the cheap ground version for emergency defense, while using the air card for offense.
+Statistics
+Spirit Empress Attributes
+Deploy Time
+Count
+Type
+Rarity
+1 sec
+1
+Troop
+Legendary
+Air Form Attributes
+Cost
+Hit Speed
+First Hit Speed
+Speed
+Range
+Target
+Transport
+6
+1.4 sec
+0.6 sec
+Medium (60)
+5
+Air & Ground
+Air
+Ground Form Attributes
+Cost
+Hit Speed
+First Hit Speed
+Speed
+Range
+Target
+Transport
+3
+1.2 sec
+0.3 sec
+Fast (90)
+Melee: Medium (1.2)
+Ground
+Ground
+Card Statistics
+Level
+Hitpoints
+Damage
+Air Form Damage per second
+Ground Form Damage per second
+9
+928
+265
+189
+220
+10
+1020
+291
+207
+242
+11
+1121
+320
+228
+266
+12
+1230
+351
+250
+292
+13
+1353
+386
+275
+321
+14
+1484
+423
+302
+352
+15
+1629
+465
+332
+387
+16
+1791
+511
+365
+425
+There will be rounding mistakes, as we have stats from level 11
+Card Mastery
+Type
+Level/Tier
+Objective
+Rewards
+Damage Dealer
+1
+Deal a total of 205,000 Damage to enemy
+Troops
+or
+buildings
+2 Spirit Empress cards
+100
+2
+Deal a total of 610,000 Damage to enemy Troops or buildings
+8,000
+100
+3
+Deal a total of 1,020,000 Damage to enemy Troops or buildings
+100
+100
+Troop Destroyer
+1
+Destroy 700 enemy Troops
+12,000
+150
+2
+Destroy 2,000 enemy Troops
+2
+150
+3
+Destroy 3,500 enemy Troops
+18,000
+150
+History
+[
+]
+2025
+The Spirit Empress
+card
+was added to the game on 7/7/2025, in the
+July 2025 Update
+.
+On 10/7/2025, a
+maintenance break
+, increased the Spirit Empress Ground Form hitpoints by 5%
+and decreased her Air Form's attack time interval to 1.4 seconds (from 1.5 seconds)
+.
+On 4/8/2025, the
+August 2025 Update
+increased the Spirit Empress' hitpoints in both forms by 5%
+, and her Air Form's range to 5 tiles (from 4.5 tiles)
+.
+On 1/9/2025, a Balance Update, decreased the Spirit Empress' Air Form Hitpoints decreased by 10%.
+On 3/11/25, a Balance Update, increased the Spirit Empress' Ground Form Hitpoints by 10%.
+2026
+On 2/3/2026, a Balance Update, increased the Spirit Empress' Ground speed to fast (from medium), decreased her Ground hitpoints by 7%, and decreased her Air Hitpoints by 1%.
+On 4/5/2026, a Balance Update, decreased the Sprirt Empress' Ground Hitpoints by 3% and decreased her Air Hitpoints by 5%. Her ground hit speed was also increased to 1.2 seconds (from 1.1 seconds)
+On 8/9/2026, a Balance Update, increased the Spirit Empress' Damage in both forms by 4%.
+Gallery
+[
+]
+Spirit Empress' card image in her ground form.
+Current card render.
+Spirit Empress Preview.gif
+Current card preview
+Spirit Empress riding on her Dragon.
+Spirit Empress alone.
+Spirit Empress with her dragon.
+Trivia
+[
+]
+The Spirit Empress is 1 of 20
+cards
+associated with nobility, with the others being
+Knight
+,
+Royal Recruits
+,
+Royal Giant
+,
+Royal Delivery
+,
+Tower Princess
+,
+Royal Hogs
+,
+Dark Prince
+,
+Prince
+,
+Raging Prince
+,
+Mega Knight
+,
+Princess
+,
+Royal Ghost
+,
+Super Knight
+,
+Dagger Duchess
+,
+Royal Chef
+,
+Golden Knight
+,
+Skeleton King
+,
+Archer Queen
+, and the
+Little Prince
+.
+The Spirit Empress is the only variable-Elixir cost card with a clearly defined Elixir cost.
+The Spirit Empress is the only card without
+Star Levels
+. Others are
+Champion
+cards
+.
+The card's description introducing the Spirit Empress, "
+the First of Her Name, Protector of Spirits, Rider of Dragons.
+" is a reference to Daenerys Targaryen, a character from the series Game of Thrones, based on the novel series A Song Of Fire & Ice by George R. R. Martin.
+When deployed in her air form, the Spirit Empress may say "
+Wings up!
+" or "
+Skyward!
+".
+The Spirit Empress is the subject of 3
+Emotes
+.
+Concept art
+by the Supercell Art Team and Ocellus Art team shows the many designs the Spirit Empress went through.
+Every time she attacks (in Ground form), her target will have a glowing cyan blue effect.

@@ -1,0 +1,191 @@
+=== Blaster Cards ===
+
+This section describes content that has been replaced or removed from the game. This information is kept here for historical purposes.
+Blaster
+is a secondary
+trait
+in
+Merge Tactics
+. When multiple
+Blaster
+troops
+are on the field, they gain +1 Attack Range and deal +extra damage based on the distance that the target is from them.
+Effects
+[
+]
+“Blasters gain +1 Attack Range and deal more Damage to distant targets”
+Every match,
+Blaster
+troops
+get +1 Attack Range and deal more damage, depending on the target's distance to the troop.
+“[2] +10% Damage per Hex”
+When 2
+Blaster
+troops are on the field, they deal +10% Damage for every Hex the opponent is away from them.
+“[4] +15% Damage per Hex”
+When 4
+Blaster
+troops are on the field, they deal +15% Damage for every Hex the opponent is away from them.
+Strategy
+[
+]
+Due to the extra damage the further the target is,
+Blaster
+troops
+should be placed in the furthest line of hexes in the field. This allows
+Blaster
+troops to deal maximum damage possible.
+Because of their splash damage,
+Wizard
+and
+Princess
+will benefit a lot from
+Blaster
+, as they'll be able to hit multiple enemies at once. Princess' extremely long range also plays an important factor in her value.
+Executioner
+will also greatly benefit from this if properly aligned, as his axe on higher merge levels goes further away, hitting backline troops for a lot of damage.
+The
+Blaster
+trait is one of the cheapest traits to invest on, as it costs only 11 Elixir to fully activate it, and minimum 5 Elixir to partially activate it. As such, the player can easily upgrade their troops to a higher merge level early on, gaining an advantage. When paired with the
+Goblin
+trait by playing a
+Goblin
+, the player can rack up a lot of Elixir to upgrade their troops (especially
+Spear Goblin
+) and play other traits.
+Due to being composed of ranged cards,
+Blaster
+is easily countered by
+Assassin
+, as enemies will jump directly to them instead of focusing on the meat-shields in the frontline. However, if the player has a
+Musketeer
+and properly defends the entire set-up, she will have enough time to push back 3
+Assassin
+troops, giving
+Blaster
+troops more time to defeat enemies before they get defeated.
+The
+Blaster
+trait
+can also be combined with other traits to give the player a bigger advantage:
+With Spear Goblin's
+Goblin
+trait, the player can get a lot of
+Elixir
+from the
+Goblin
+troops gifted by the trait's ability, especially with the 2-troop effect, giving them an advantage in upgrading the set-up's other units, including Spear Goblin. With
+Spirit Empress
+, the played will get even more bonus Elixir, and with
+Goblin Queen
+, she has a 33% chance of giving more
+Goblin
+troops for upgrading.
+With Wizard's
+Clan
+trait, he and other
+Clan
+troops will get an attack speed buff and regenerate their health when they reach 50% hitpoints. Wizard's already high attack speed will further benefit him, making him attack troops with
+Blaster
+'s buff far more often.
+With Executioner's
+Ace
+trait, he and other
+Ace
+troops will get an attack speed buff, making him attack faster and benefit from
+Blaster
+'s effect more often. The other
+Ace
+troops can also be used as a meat-shield for
+Blaster
+troops, as
+Mega Knight
+and
+Monk
+'s health, as well as
+Bandit
+'s dashes, will make sure enemies stay away from
+Blaster
+troops for an increased amount of time.
+With Princess'
+Noble
+troop, her damage will be further increased as a troop that should be put in the backline. As melee
+Noble
+troops,
+Prince
+and
+Golden Knight
+are also useful to
+Blaster
+because they'll serve as an extra line of protection against them (especially because of the taken damage reduction effect).
+History
+[
+]
+2025
+The
+Thrower
+trait
+was added to the game with
+Merge Tactics
+' launch in the
+2025 Quarter 2 Update
+on 30/6/2025, with 3
+troops
+available, those being
+Spear Goblin
+,
+Bomber
+, and
+Executioner
+.
+On 29/9/2025, the
+2025 Quarter 3 Update
+renamed Thrower to
+Blaster
+, added
+Musketeer
+and
+Baby Dragon
+to
+Blaster
+, and made
+Blaster
+have bonus effects for 2 and 4
+Blaster
+troops
+. Its description was also changed to account for the name change
+. On the same day, a
+Balance Update
+decreased the 4/4
+Blaster
+Damage Per Hex to +15% (from +20%)
+.
+On 24/11/2025, a
+Seasonal Update
+added the
+Wizard
+and the
+Princess
+and removed the Musketeer and the Baby Dragon from
+Blaster
+.
+2026
+On 23/2/2026, the
+2026 Q1 Update
+removed the
+Blaster
+trait.
+Trivia
+[
+]
+The word "
+Blaster
+" means "a person or device that blasts or demolishes things". The word's origin comes from the verb "
+blast
+", meaning "a destructive wave of highly compressed air spreading outwards from an explosion", originating from the 16th century "
+blǣst
+" of Germanic origins, initially referring to "someone or something that blasts". All
+Blaster
+troops can blast or demolish things with their weapon of choice (or fire in the case of
+Wizard
+).

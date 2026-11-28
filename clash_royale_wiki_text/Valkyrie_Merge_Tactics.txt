@@ -1,0 +1,368 @@
+=== Valkyrie (Merge Tactics) ===
+
+“A melee master who channels her rage into area Damage”
+The Valkyrie is a
+card
+that belongs in the
+Clan
+and
+Brutalist
+traits
+. It spawns an area-damage melee
+troop
+with high hitpoints, damage, and moderate attack speed. She attacks by spinning her axe in a 360° area of effect, damaging all units around her. The Valkyrie takes the appearance of a woman who has orange hair and eyebrows, blue eyes, wields a double-sided axe and wears a dark brown suit, wristbands and boots. A Valkyrie card costs 3
+to deploy.
+Strategy
+[
+]
+For 3
+Golden Elixir
+, Valkyrie is a great
+troop
+to play, as she both has high health and deals splash damage, allowing her to damage multiple troops for an extended period of time. Also, since she's a melee troop, she'll be able to keep the player's backline troops safe during the time she's alive.
+The player can play either
+Barbarian
+or
+Wizard
+to activate Valkyrie's
+Clan
+trait
+for only 2 more Golden Elixir, increasing the time she stays on the field with HP regeneration once she hits 50% HP on top of an attack speed increase.
+Valkyrie attacks instantly after the unit she's targeting is defeated. This allows her to be slightly quicker in taking down enemy units, though not by much.
+While costing 5 Golden Elixir,
+Archer Queen
+can also activate
+Clan
+. Their synergy consists of Valkyrie and Archer Queen both chipping multiple troops, since the former deals splash damage while the latter targets multiple troops. This allows for a quick way of defeating many enemies at once, while also preventing Archer Queen from activating her invisibility too early, as Valkyrie tanks almost all damage for her. When they reach 50% HP, they'll regenerate HP for a bit and get an increased attack speed due to
+Clan
+'s effects, which becomes stronger with them, Archer, and Barbarian.
+Another way of increasing Valkyrie's efficiency is by activating her
+Brutalist
+trait, which initially gives an attack speed boost to her. Her splash damage allows her to mark multiple enemy units at once, with or without other
+Brutalist
+troops, which will quickly drain the targets' hitpoints.
+Statistics
+Cost
+Attack Period
+Speed
+Range
+Critical Chance
+3
+1.66 seconds
+Medium
+1
+15%
+Level
+Hitpoints (★)
+Damage (★)
+Damage Per Second (★)
+Hitpoints (★★)
+Damage (★★)
+Damage Per Second (★★)
+Hitpoints (★★★)
+Damage (★★★)
+Damage Per Second (★★★)
+Hitpoints (★★★★)
+Damage (★★★★)
+Damage Per Second (★★★★)
+3
+1,100
+110
+66
+2,200
+153
+92
+4,401
+215
+129
+8,802
+300
+180
+4
+1,121
+112
+67
+2,242
+156
+93
+4,485
+219
+131
+8,971
+306
+184
+5
+1,142
+114
+68
+2,285
+159
+95
+4,570
+223
+128
+9,141
+312
+187
+6
+1,163
+116
+**
+2,327
+162
+97
+4,655
+227
+136
+9,310
+317
+190
+7
+1,184
+118
+71
+2,369
+165
+99
+4,739
+231
+139
+9,479
+323
+194
+8
+1,206
+120
+72
+2,412
+168
+101
+4,824
+235
+141
+9,648
+329
+198
+9
+1,227
+122
+73
+2,454
+171
+103
+4,909
+240
+144
+9,818
+335
+201
+10
+1,248
+125
+75
+2,496
+174
+104
+4,993
+244
+146
+9,987
+341
+205
+11
+1,269
+127
+76
+2,539
+177
+106
+5,078
+248
+149
+10,156
+346
+208
+12
+1,290
+129
+77
+2,581
+180
+108
+5,163
+252
+151
+10,326
+352
+212
+13
+1,311
+131
+78
+2,623
+183
+110
+5,247
+256
+154
+10,495
+358
+215
+14
+1,333
+133
+80
+2,666
+186
+112
+5,332
+260
+156
+10,664
+364
+219
+15
+1,354
+135
+81
+2,708
+189
+113
+5,416
+264
+159
+10,833
+369
+222
+16
+1,375
+137
+82
+2,750
+192
+115
+5,500
+269
+162
+11,000
+375
+225
+History
+[
+]
+2025
+The Valkyrie
+troop
+was added with
+Merge Tactics
+' launch in the
+2025 Quarter 2 Update
+on 30/6/2025, belonging to the
+Clan
+and
+Avenger
+traits
+.
+On 31/7/2025, a
+Balance Update
+, increased the Valkyrie's Damage by 10% and her Attack Period to 1.66 seconds (from 1.43 seconds).
+On 29/9/2025, the
+2025 Quarter 3 Update
+increased the Valkyrie's Damage by 3.77%, her Hitpoints by 3.09% and changed her secondary trait to
+Juggernaut
+(from
+Avenger
+). It also removed
+Clan
+'s effects to non-
+Clan
+troops, and added a Control Immunity effect to the
+Juggernaut
+Shield. On the same day, a
+Balance Update
+decreased the
+Juggernaut
+Shield duration to 11 seconds (from 12 seconds) and the 4/4
+Juggernaut
+Shield to 50% of a troop's Max Hitpoints (from 60%).
+On 3/11/2025, a
+Balance Update
+decreased the
+Juggernaut
+Shield duration to 10 seconds (from 11 seconds) and the
+Juggernaut
+Shield to 20%/40% of a troop's Max Hitpoints (from 30%/50%).
+On 24/11/2025, a
+Seasonal Update
+changed the Valkyrie's secondary trait to
+Brutalist
+(from
+Juggernaut
+).
+Gallery
+[
+]
+Current card render.
+Trivia
+[
+]
+In Norse mythology,
+valkyries
+collect spirits of the dead to take to
+Valhalla
+, one of the Norse afterlives. Most depictions show them riding on horseback or may have wings, however, in Clash Royale, they do not ride horses or fly and instead travel on foot.
+The Valkyrie is 1 of 9
+Merge Tactics
+troops
+which first existed in Clash of Clans, the others being
+Archer
+,
+Goblin
+,
+Barbarian
+,
+Giant
+,
+Wizard
+,
+Witch
+,
+P.E.K.K.A.
+, and the
+Archer Queen
+.
+The sound effects of the Valkyrie in Clash of Clans were taken from her Clash Royale counterpart.
+The Valkyrie is tied with
+Knight
+, Goblin,
+Skeleton
+, Barbarian,
+Mini P.E.K.K.A.
+, Giant, P.E.K.K.A.,
+Prince
+,
+Giant Skeleton
+,
+Electro Giant
+,
+Mega Knight
+,
+Royal Ghost
+,
+Bandit
+,
+Goblin Machine
+,
+Golden Knight
+,
+Skeleton King
+, and the
+Monk
+for the shortest range out of all Merge Tactics troops, with a range of 1 hex.
+The Valkyrie's card render is identical to her card image.
+The Valkyrie is featured as a
+skin for Archer Queen in Clash of Clans
+.
+The Valkyrie, along with the Goblin, Barbarian, Giant, Wizard, Witch, P.E.K.K.A, and the Archer Queen, were featured as a non-playable opponent in
+Chess
+.

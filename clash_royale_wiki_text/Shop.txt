@@ -1,0 +1,680 @@
+=== Shop ===
+
+The Shop is unlocked at
+Goblin Stadium (Arena 1)
+after completing the
+Training Camp
+. It offers
+Cards
+,
+Chests
+,
+Gems
+,
+Gold
+, and Special Offers. In the Shop, these can be purchased for Gold, Gems, or real money, providing an easy and accessible way to obtain these commodities.
+Daily Deals
+Every day, up to 6 offers are present in the Shop (3 offers are present for Levels 1-6, a 4th is added at Level 7, a 5th at Level 14, and a 6th at Level 22). The first offer is a free gift, while the other five offers are exclusively Cards.
+Free gifts can include
+Gold
+,
+Gems
+, Cards, or even a Silver/Golden Chest. They appear daily in the Shop. At
+Arena
+6 or above, the Shop will have 5 random
+Epic
+cards as free gifts every Sunday if the player has more than two
+Epic
+cards.
+The selection of Cards in the Shop changes daily.
+This selection is chosen from all cards unlockable from the player's Arena, including those that they have not unlocked yet.
+During a three-month period, every card that is eligible to show up in the Shop is guaranteed to show up at least once.
+These cards are offered in the Shop in packs of certain sizes. The pack can be offered for Gold or Gems. Regardless of whether it is offered in Gold or Gems, the cost for a particular rarity is directly proportional to the number of cards in that pack.
+Common
+cards are offered for 10 Gold each or 0.5 Gems per card.
+Rare
+cards are offered for 50 Gold each or 5 Gems per card.
+Epic
+cards are offered for 200 Gold each or 50 Gems per card.
+Legendary
+cards are offered for 15,000 Gold each and show up when the player has 3,300+
+.
+Check the
+Shop Card Price Calculator
+if you want to quickly see how much it will cost to buy a number of cards of a given rarity.
+Special Fortune Chest Offers
+This section describes content that has been replaced or removed from the game. This information is kept here for historical purposes.
+When a
+card
+is about to be released, it will be shown as a special limited-time offer. The form of such offers has varied from time to time. Currently, players at
+Arenas
+high enough to unlock that card will have the opportunity to buy a certain amount of Special Fortune
+Chests
+.
+Special Fortune Chest Offers can also appear if a player requests for the same Card many times in a row, or plays a card many times, but can also appear randomly.
+Special Fortune Chests are named by their fortune card, e.g.
+Magic Archer
+Chest,
+Barbarian Barrel
+Chest, etc.
+If the fortune card is a
+Legendary
+, it will have an increased probability to be contained in these Special Fortune Chests, or will even be guaranteed.
+If the fortune card is not a
+Legendary
+, a stack of this card will be guaranteed to be contained in these Special Fortune Chests. This stack can have from 2/3 to 3/2 the normal amount of cards of this rarity in this Chest. If the stack has more than the normal amount, additional cards are given as a bonus and increase the total amount of cards in this chest. For example, if a player gets 28
+Hunter
+Cards from a Hunter Chest, the Chest will have a total of 584 Cards.
+Special Fortune Chests are a palette swap of normal Fortune Chests, contain the same amount of Gold as the Fortune Chest of the player's Arena, but the amount of Cards is independent of Arena.
+Arena
+Gold in Chest
+Normal
+Legendary
+Chance
+1
+1,100
+N/A
+2-3
+1,200
+4
+1,300
+1/50
+5-6
+1,400
+1/20
+7-8
+1,500
+1/15
+9
+1,600
+10
+1,600
+1/10
+11
+1,700
+12-13
+1,800
+Fortune Card Rarity
+Chest Cost
+Total Cards
+Normal amount of
+Common
+Cards
+Normal amount of
+Rare
+Cards
+Normal amount of
+Epic
+Cards
+Guaranteed amount/chance of Fortune Cards
+Common
+300
+135
+104
+27
+4
+69-156
+Common
+500
+200
+154
+40
+6
+102-231
+Common
+750
+250
+192
+50
+8
+128-288
+Rare
+100
+100
+78
+20
+2
+13-30
+Rare
+250
+200
+155
+40
+5
+26-60
+Rare
+200/500
+200
+154
+40
+6
+26-60
+Rare
+500
+300
+233
+60
+7
+40-90
+Epic
+500
+200
+150
+40
+10
+6-15
+Epic
+500
+250
+192
+50
+8
+5-12
+Epic
+500
+300
+230
+60
+10
+6-15
+Epic
+1,200
+575
+441
+115
+19
+12-28
+Legendary
+500/1,000
+100
+77
+20
+2
+1
+Legendary
+1,000
+250
+192
+50
+8
+1/3
+Royal Chests
+Lightning, Fortune, and King's/Legendary King's
+Chests
+used to be bought from the Shop.
+The
+Arena
+number of a Chest the player purchased corresponded with their current Arena. However, the price for each Chest stayed fixed regardless of Arena.
+Different Chests gave the player different rewards. For example, a Legendary King's Chest guaranteed a
+Legendary
+card.
+The better the Chest is, the better the contents (more
+Gold
+, more
+Cards
+, and higher rarity of the Cards) was.
+Lightning Chest Cost
+Fortune Chest Cost
+King's Chest Cost
+Legendary King's Chest Cost
+250
+750
+2,000
+2,500
+Gems
+The price of
+Gems
+depends on the player's country.
+There are 6 Gem bundles available to be purchased.
+Name
+Fistful of Gems
+80
+Pouch of Gems
+500
+Bucket of Gems
+1,200
+Barrel of Gems
+2,500
+Wagon of Gems
+6,500
+Mountain of Gems
+14,000
+Gold
+There are 3
+Gold
+bundles available to be purchased.
+Name
+Amount of
+Gold
+Gold per
+Gem
+Pouch of Gold
+1,000
+60
+16.67
+Bucket of Gold
+10,000
+500
+20
+Wagon of Gold
+100,000
+4,500
+22.22
+Arena Packs
+Arena
+Packs are special offers that cost real money to buy.
+There are 22 different Arena Packs, one for each Arena (other than Arena 1). The Arena Pack that appears in the Shop corresponds to the player's current Arena; for example, if they are in Arena 4, the offer will be an Arena 4 Pack.
+They appear for the first two days after the player reaches a new Arena. After this time period, they will not appear again. Starting in Arena 13, these offers will be in shop for a week instead of two days.
+The Arena Packs are one-time special offers, so if the player purchases an Arena Pack belonging to a certain Arena, they will never see it again.
+Each Arena Pack contains a fixed amount of
+Gold
+,
+Gems
+, a fixed type of
+Cards
+unlocked from that Arena, and it may also offer other miscellaneous rewards, such as
+Trade Tokens
+and
+Magic Items
+.
+Arena
+Cards
+Gold
+Gems
+Other rewards
+Price (USD)
+2
+x10
+x10
+x2
+x2
+2,000
+200
+N/A
+$0.99
+3
+x20
+x20
+x10
+x10
+2,500
+250
+N/A
+$1.99
+4
+x15
+x15
+x15
+6,000
+600
+N/A
+$2.99
+5
+x20
+x20
+x200
+12,500
+1,000
+N/A
+$4.99
+6
+x4
+x4
+x4
+x4
+x4
+10,000
+1,000
+N/A
+$5.99
+7
+x400
+x100
+x6
+30,000
+1,000
+N/A
+$8.99
+8
+x800
+x200
+x16
+30,000
+N/A
+Common Trade Token x1
+Rare Trade Token x1
+Epic Trade Token x1
+$9.99
+9
+x1,600
+x400
+x40
+25,000
+N/A
+N/A
+$14.99
+10
+x2,600
+x800
+x80
+15,000
+N/A
+N/A
+$11.99
+11
+x1
+x1
+x1
+x1
+x1
+x1
+x1
+x1
+N/A
+N/A
+N/A
+$7.99
+12
+x2,500
+x650
+x65
+x1
+50,000
+N/A
+Card Boost Potion x5
+$7.99
+13
+x2,500
+x650
+x65
+x1
+50,000
+N/A
+Card Boost Potion x5
+$7.99
+14
+x1
+x1
+N/A
+N/A
+Legendary Wild Card x5
+Magic Coin x1
+Common Trade Token x1
+Rare Trade Token x1
+Epic Trade Token x1
+Legendary Trade Token x1
+Card Boost Potion x5 $14.99
+15
+x1
+x1
+N/A
+N/A
+Magic Coin x1
+Common Trade Token x1
+Rare Trade Token x1
+Epic Trade Token x1
+Legendary Trade Token x1
+Card Boost Potion x5 $14.99
+16
+x1
+x1
+N/A
+N/A
+Champion Wild Card x5
+Magic Coin x1
+$29.99
+17
+x1
+x1
+N/A
+N/A
+Champion Wild Card x5
+Magic Coin x1
+$29.99
+18
+x1
+N/A
+N/A
+Champion Wild Card x2
+$9.99
+19
+x1
+x1
+x1
+x1
+x1
+N/A
+N/A
+N/A
+$14.99
+20
+N/A
+N/A
+N/A
+Champion Wild Card x8
+Book of Books x1
+Magic Coin x1
+$14.99
+Emotes and Trade Tokens
+Every day, 3
+Emotes
+are present in the Shop. Each Emote costs 250
+to buy.
+A
+Crystal
+Market also allows certain Emotes to be purchasable for 40,000
+.
+Every week, 1 Emote will be able to be bought for 500,000
+.
+A Tower Skin can appear for 1,000,000
+.
+Emote Packs,
+Trade Token
+Packs, and
+Tower Skin
+Packs are special offers that cost real money to buy.
+Players can buy Emotes and/or Trade Tokens from packs that also contain
+Chests
+,
+Gold
+and/or
+Gems
+.
+Pass Royale
+Main article:
+Pass Royale
+Unlocks certain rewards and perks.
+Hoggy Bank
+Sometimes, gold gets added to the Hoggy Bank, where you can purchase it for real money.
+History
+2016
+The Shop was added with
+Clash Royale's game launch
+on 4/1/2016.
+On 29/2/2016, the
+March 2016 Update
+changed the Silver and Golden
+Chests
+available in the Shop with Giant and Super Magical Chests.
+On 3/5/2016, the
+May 2016 Update
+changed the cost rate of all
+Cards
+in the Shop to a linear growth (from exponential growth) and made it possible for
+Legendary
+cards to appear in the Shop for the players who have reached
+Arena
+10. In addition, it redesigned the Shop by adding a shopkeeper holding an animated clock. After this update, it also made it possible to have two
+Common
+,
+Rare
+, or
+Epic
+cards in the Shop on a single day.
+On 18/5/2016, a
+Balance Update
+temporarily reduced the amount of purchasable
+Legendary
+cards to 2 (from 3). This happened to fix a bug where buying a bug would allow the buyer to gain some
+Gold
+.
+On 4/7/2016, the
+Tournaments Update
+restored the amount of purchasable
+Legendary
+cards to 3.
+On 19/9/2016, the
+September 2016 Update
+added Card Release Offers, which allowed players to purchase copies of any newly released non-
+Legendary
+card for
+Gems
+. It also added Arena Packs, one-time offers that offered Chests, Gold, and Gems for real-world money.
+On 15/12/2016, the
+December 2016 Update
+reduced the cost of
+Epic
+cards in the Shop by 50% - the cost of the first
+Epic
+in the Shop would be 1,000 Gold instead of 2,000. It also made the jingle that plays when a
+Legendary
+Card is received in a Chest be the same as when purchasing a
+Legendary
+Card from the Shop.
+2017
+On 13/1/2017, a
+maintenance break
+fixed an issue with the
+Dart Goblin
+offer in the Shop.
+On 10/2/2017, a
+maintenance break
+fixed an issue where the
+Battle Ram
+offer was missing in the Shop for some players.
+On 13/3/2017, a
+maintenance break
+enabled the 'Special Anniversary' Offer for all players.
+On 12/6/2017, the
+June 2017 Update
+made Card Shop cycle through all available cards within 3 months.
+On 27/6/2017, a
+maintenance break
+fixed a few issues where the Shop would show wrong cards when refreshing at midnight, as well as Legendary Chests being shown as Epic Chests and vice versa.
+On 9/10/2017, the
+Epic Quests Update
+revamped the offers from the main Shop, replacing them with Daily Deals and also changed the method of buying cards (purchasing them in packs as opposed to allowing players to buy them one at a time), as well as pricing methods for non-
+Legendary
+cards (the total cost for a given number of cards now being proportional to number of cards obtained). Players were now able to claim a free
+Epic
+card every Sunday as part of Epic Sundays.
+On 12/12/2017, the
+Electrifying Update
+changed the Giant, Magical, and Super Magical Chests available in the Shop with Lightning, Fortune, and King's/Legendary King's Chests. It also made it so that
+Epic
+and
+Legendary
+cards would appear more often at 4,000+
+and Cards at max level would be less likely to appear in the Shop.
+2018
+On 25/4/2018, the
+Clan Wars Update
+added an option in the Settings where the Shop would promote offers more relevant for the player. It also replaced some Arena Packs' Chests with Lightning and (Legendary) King's Chests.
+On 20/6/2018, the
+Summer 2018 Update
+started adding new
+Emotes
+to the game purchasable in the Shop.
+On 27/6/2018, an
+Optional Update
+fixed an issue causing some players to not receive Chests purchased in offers.
+On 5/12/2018, the
+December 2018 Update
+added the ability to buy single Emotes for 250
+Gems
+from the Shop, with three different Emotes being available each day.
+2019
+On 13/2/2019, an
+Optional Update
+fixed an issue where the Emotes images would not being removed from Shop after being purchased.
+On 15/4/2019, the
+April 2019 Update
+made it so that the same Emotes would be less likely to appear in the Shop.
+On 5/7/2019, an
+Optional Update
+fixed a crash that happened when the Shop button was tapped.
+On 1/8/2019, a
+Minor Update
+made the Shop update its graphics correctly.
+On 30/9/2019, the
+End of September 2019 Update
+slightly tweaked the Shop's UI. It also fixed a crash that could occur when opening a Chest from the daily deals.
+Starting from a
+Balance Update
+on 2/12/2019, certain
+Tower Skins
+would now appear in the Shop.
+2020
+On 31/8/2020, the
+Clan Wars II Update
+improved Daily Gifts in the Shop as a compensation for the removal of
+Quests
+. It also decreased the loading time for new Shop deals.
+On 10/9/2020, an
+Optional Update
+made card stacks for max Level cards less likely to appear as Daily Gifts.
+2022
+On 27/6/2022, the
+Summer 2022 Update
+added the
+Trader
+to the Shop.
+Starting from the
+September 2022 Update
+on 5/9/2022, certain
+Battle Banner
+items would now appear in the Shop.
+On 26/10/2022, the
+2022 Quarter 3 Update
+fixed an Android-specific issue where a Gem animation would not appear after a Shop purchase.
+On 12/12/2022, the
+Clashmas Update
+added Clan Gifts to the Shop that the player can buy for their
+Clanmates
+to claim.
+2023
+On 19/6/2023, the
+Card Evolution Update
+fixed an issue where an unsuccessful purchase would block all in-app purchases until the app restarted.
+On 7/9/2023, a
+maintenance break
+reduced the cost of
+Rare
+,
+Epic
+, and
+Legendary
+cards in the Shop significantly. It also made
+Legendary
+cards appear less often.
+On 23/10/2023, the
+End of October 2023 Update
+fixed a bug where Chests in Shop offers showed the incorrect
+Arena
+and fixed a crash that would happen when a player purchased
+Elite Wild Cards
+while at the inventory limit.
+On 13/12/2023, the
+Tower Troop Update
+slightly changed the appearance of the Shop, splitting it into multiple sections, called Offers, Market, Cosmetics, Currency, and Creator Code.
+2025
+On 31/3/2025, the
+2025 Quarter 1 Update
+moved the
+Hoggy Bank
+to the Shop menu.
+On 24/11/2025, the
+Level 16 Update
+added the
+Crystal
+Market.

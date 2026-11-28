@@ -1,0 +1,89 @@
+=== Tomb Queen/Merge Tactics ===
+
+“Armies of Skeletons are dying to serve this Ruler of the afterlife, but she only summons those closest to her heart”
+The Tomb Queen is a
+Ruler
+in merge tactics. The Tombstone is also apart of the
+Undead
+trait.
+Modifier: Regal Revival
+[
+]
+“Combat Start: Spawns a Tombstone and once it's destroyed, she rises from the building to join the fight”
+At the start of the game she will spawn a tombstone. This behaves like buildings, not able to move after the first round. Every few seconds, the tombstone spawn skeletons. And when dead, tomb queen will spawn. Tombstone levels up after spawning skeletons.
+Quest
+[
+]
+“Summon 3/15/50 troops in one game”
+This includes skeletons from
+Witch
+, skeletons from
+Skeleton King
+, skeletons from the tomb stone and Tomb Queen herself.
+Strategy
+[
+]
+Place the tombstone further back to spawn more skelentons and level up. But dont place it to far back, because then you cant use the Tomb Queen.
+With her you can get 6/6
+Undead
+, scaling troops even further. And her tombstone will even help scale it futher.
+Unlockables
+[
+]
+Level 1 unlocks the Regal Revival
+Ruler Modifier
+for the Tomb Queen.
+Level 2 unlocks the Fury Queen Skin for the Tomb Queen.
+Level 3 unlocks the Harrowing Haunt Confetti for all
+Rulers
+.
+Level 4 unlocks the Noir Queen Skin for the Tomb Queen.
+Ruler Skins
+[
+]
+Skin
+Description
+File:Default Tomb Queen Skin.png
+Default Tomb Queen
+.
+File:Fury Queen Skin.png
+Fury Queen
+.
+File:Noir Queen Skin.png
+Noir Queen
+.
+Ruler Confetti
+[
+]
+Skin
+Description
+.
+.
+File:Harrowing Haunt Confetti.png
+Harrowing Haunt
+.
+History
+[
+]
+2026
+On 26/5/2026, a
+Merge Tactics Update
+added the Tomb Queen to the game
+On 1/6/2026, a
+Balance Change
+decreased the ruler quest to 3/20/60 (from 10/25/80)
+On 2/7/2026, a
+Balance Change
+increased the Tomb Queen hp by 50%
+and hit speed to 0.6sec (from 0.5)
+.
+On 4/8/2026, a
+Balance Change
+decreased the second and third ruler quest to 15/50 (from 20/60).
+Gallery
+[
+]
+Royal Commission icon.
+Trivia
+[
+]
