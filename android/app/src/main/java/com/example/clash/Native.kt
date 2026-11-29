@@ -2,17 +2,57 @@ package com.example.clash
 
 /** Thin wrapper over libclash.so (built from zig/jni.zig). All values are plain ints. */
 object Native {
+    // seeds come from OS entropy, never from the clock
+    private val rnd = java.security.SecureRandom()
+
     init {
         System.loadLibrary("clash")
-        // runs once per process: seeds the RNG from the clock (random decks every launch) and remembers the start state
-        boot(System.nanoTime() xor (System.currentTimeMillis() shl 20))
+        // runs once per process: remembers the start state and deals the first decks
+        boot(rnd.nextLong(), rnd.nextLong(), rnd.nextLong())
     }
 
-    external fun boot(seed: Long)
-    external fun reset()
+    external fun boot(deck0: Long, deck1: Long, bot: Long)
+    external fun resetWith(deck0: Long, deck1: Long, bot: Long)
+
+    /** new game: arena back to start, fresh random decks (new seeds for each stream) */
+    fun reset() = resetWith(rnd.nextLong(), rnd.nextLong(), rnd.nextLong())
+
     external fun step()
 
-    /** 0 ok, 1 bad position, 2 enemy side, 3 no elixir, 4 not in hand */
+    // ---- play against a player (Zig keeps the match, Kotlin only moves the bytes of the socket)
+    /** host: a client has connected, the match starts now */
+    fun host() = netHost(rnd.nextLong(), rnd.nextLong())
+    external fun netHost(seed0: Long, seed1: Long)
+    /** client: connected to the host, the match starts when its packet arrives (netState() == 1) */
+    external fun netJoin()
+    /** a byte from the socket; call it on the same thread that calls step() */
+    external fun netFeed(b: Int)
+    /** next byte for the socket, -1 when nothing is waiting */
+    external fun netTx(): Int
+    /** 0 waiting for the match to start, 1 running */
+    external fun netState(): Int
+    /** 0 bot, 1 host, 2 client, 3 replay */
+    external fun netMode(): Int
+    /** 1 if the two simulations may have drifted apart */
+    external fun netDesync(): Int
+    /** "Again" pressed in a match against a player */
+    fun again() = netAgain(rnd.nextLong(), rnd.nextLong())
+    external fun netAgain(seed0: Long, seed1: Long)
+    /** the n of "Again n/2" */
+    external fun againCount(): Int
+    /** your cards that have not landed yet: 0 x, 1 y (world units), 2 kind, 3 ticks left, 4 delay */
+    external fun pendingCount(): Int
+    external fun pending(i: Int, field: Int): Int
+
+    // ---- replays: build the file of the finished match / play a file
+    external fun replayBuild(): Int
+    external fun replayByte(i: Int): Int
+    external fun replayClear()
+    external fun replayPut(b: Int)
+    /** 1 = started, 0 = broken file */
+    external fun replayPlay(): Int
+
+    /** the card lands 20 ticks later. 0 ok, 1 bad position, 2 enemy side, 3 no elixir, 4 not in hand, 5 not allowed now */
     external fun place(kind: Int, x: Int, y: Int): Int
 
     /** like place() but nothing is spent or spawned, elixir is not checked: 0 ok, 1 bad position, 2 enemy side, 4 not in hand */
@@ -43,7 +83,7 @@ object Native {
     /** 0 x, 1 y, 2 half, 3 hp, 4 maxHp, 5 team, 6 king, 7 active, 8 frozen, 9 slowed */
     external fun tower(i: Int, field: Int): Int
     external fun unitCount(): Int
-    /** 0 x, 1 y, 2 prevX, 3 prevY, 4 team, 5 hp, 6 maxHp, 7 shield, 8 maxShield, 9 glyph, 10 state, 11 size, 12 fly, 13 kind, 14 isBuilding, 15 slowed, 16 deploy ticks left (>0 = see-through token), 17 deploy time */
+    /** 0 x, 1 y, 2 prevX, 3 prevY, 4 team, 5 hp, 6 maxHp, 7 shield, 8 maxShield, 9 glyph, 10 state, 11 size, 12 fly, 13 kind, 14 isBuilding, 15 slowed, 18 card whose picture to draw (-1 none) */
     external fun unit(i: Int, field: Int): Int
     external fun shotCount(): Int
     /** 0 x, 1 y, 2 team, 3 icy (1 = blue ice shot) */

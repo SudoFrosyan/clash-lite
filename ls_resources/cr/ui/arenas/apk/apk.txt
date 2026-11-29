@@ -1,2 +1,0 @@
-ui_arena_out
-ui_arena_tex.png

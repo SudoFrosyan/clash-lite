@@ -1,2 +1,0 @@
-knight.png
-knight_skeletons.png

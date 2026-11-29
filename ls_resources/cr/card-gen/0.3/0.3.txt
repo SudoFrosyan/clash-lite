@@ -1,9 +1,0 @@
-card-png
-cardgen.py
-clashroyale.json
-config.json
-flairgen.py
-leggie-flair-png
-psd
-spells
-src

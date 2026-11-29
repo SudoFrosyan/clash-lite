@@ -1,5 +1,0 @@
-alliance_badges.csv
-alliance_badges_sorted.csv
-emblemgen.py
-emblems
-tex

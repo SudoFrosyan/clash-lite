@@ -1,3 +1,0 @@
-king.png
-king_blue.png
-king_red.png

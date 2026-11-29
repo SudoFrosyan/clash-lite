@@ -1,7 +1,0 @@
-arenas
-chest_pngs
-chests
-leagues
-ui
-ui_trim
-ui_trim_215

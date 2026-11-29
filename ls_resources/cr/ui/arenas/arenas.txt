@@ -1,7 +1,0 @@
-apk
-arenagen.py
-config.json
-gif
-out
-psd
-src

@@ -1,6 +1,0 @@
-ic-chest-epic.png
-ic-chest-giant.png
-ic-chest-gold.png
-ic-chest-magical.png
-ic-chest-silver.png
-ic-chest-wooden.png

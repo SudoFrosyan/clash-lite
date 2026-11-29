@@ -1,6 +1,0 @@
-card-data-legendary.csv
-card-data.csv
-img
-img-out
-img-png
-psd2png.sh

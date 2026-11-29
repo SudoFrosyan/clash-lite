@@ -1,4 +1,0 @@
-barbarian
-king
-knight
-prince

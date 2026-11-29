@@ -11,6 +11,7 @@ import android.graphics.Shader
 import android.graphics.Typeface
 import android.graphics.drawable.BitmapDrawable
 import android.graphics.drawable.Drawable
+import android.app.AlertDialog
 import android.view.MotionEvent
 import android.view.View
 import kotlin.math.max
@@ -48,6 +49,19 @@ class GameView(ctx: Context) : View(ctx) {
     private var dragY = 0f
     private var msg = ""
     private var msgUntil = 0L
+
+    // screens: everything outside a match is drawn and tapped by hand, like the match itself
+    private enum class Screen { MENU, VS, HOST_WAIT, CONNECT, REPLAYS, GAME }
+    private var screen = Screen.MENU
+    private var vsBot = true
+    private var isReplay = false
+    private var againSent = false
+    private var replaySaved = false
+    private var lastIp = ""
+    private var replayFiles: List<java.io.File> = emptyList()
+    private class Btn(val r: RectF, val act: () -> Unit)
+    private val buttons = ArrayList<Btn>()
+    private val replayDir get() = java.io.File(context.filesDir, "replays")
 
     private val fill = Paint(Paint.ANTI_ALIAS_FLAG)
     private val line = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.STROKE }
@@ -152,6 +166,16 @@ class GameView(ctx: Context) : View(ctx) {
 
     override fun onDraw(c: Canvas) {
         val now = System.nanoTime()
+        buttons.clear()
+        if (screen != Screen.GAME) {
+            last = now
+            acc = 0
+            c.drawColor(0xFF1B1F2E.toInt())
+            drawMenus(c)
+            postInvalidateOnAnimation()
+            return
+        }
+        if (!vsBot && !isReplay) Net.pump()
         acc = min(acc + (now - last), 5 * tickNs)
         last = now
         val over = Native.outcome() != 0
@@ -233,6 +257,8 @@ class GameView(ctx: Context) : View(ctx) {
         val n = Native.unitCount()
         for (i in 0 until n) drawUnit(c, i, alpha)
 
+        drawPending(c)
+
         for (i in 0 until Native.shotCount()) {
             val icy = Native.shot(i, 3) == 1
             val sx = wx(Native.shot(i, 0).toFloat())
@@ -276,6 +302,37 @@ class GameView(ctx: Context) : View(ctx) {
             fill.color = 0x883B82F6.toInt()
             c.drawCircle(dragX, dragY, tile * 0.45f, fill)
             label(c, glyph(kind), dragX, dragY, tile * 0.6f, Color.WHITE)
+        }
+    }
+
+    // cards you have placed that have not landed yet: see-through token with a progress ring, only you see it
+    private fun drawPending(c: Canvas) {
+        for (i in 0 until Native.pendingCount()) {
+            val kind = Native.pending(i, 2)
+            val x = wx(Native.pending(i, 0).toFloat())
+            val y = wy(Native.pending(i, 1).toFloat())
+            val rad = tile * 0.5f * max(Native.defFootprint(kind, 0), Native.defFootprint(kind, 1))
+            val total = max(1, Native.pending(i, 4))
+            val done = (1f - Native.pending(i, 3).toFloat() / total).coerceIn(0f, 1f)
+            fill.color = 0xFF3B82F6.toInt()
+            fill.alpha = 90
+            c.drawCircle(x, y, rad, fill)
+            fill.alpha = 255
+            val token = tokenFor(kind)
+            if (token != null) {
+                tokenPaint.alpha = 90
+                c.drawBitmap(token, null, RectF(x - rad * 0.88f, y - rad * 0.88f, x + rad * 0.88f, y + rad * 0.88f), tokenPaint)
+                tokenPaint.alpha = 255
+            } else {
+                txt.alpha = 140
+                label(c, glyph(kind), x, y, rad * 1.3f, Color.WHITE)
+                txt.alpha = 255
+            }
+            line.color = Color.WHITE
+            line.alpha = 200
+            line.strokeWidth = dp(2f)
+            c.drawArc(RectF(x - rad, y - rad, x + rad, y + rad), -90f, 360f * done, false, line)
+            line.alpha = 255
         }
     }
 
@@ -328,20 +385,16 @@ class GameView(ctx: Context) : View(ctx) {
         val py = Native.unit(i, 3) + (Native.unit(i, 1) - Native.unit(i, 3)) * alpha
         val rad = max(Native.unit(i, 11) / 1600f * tile, tile * 0.28f)
         val fly = Native.unit(i, 12) == 1
-        // just placed: see-through token until the deploy time is over
-        val deployLeft = Native.unit(i, 16)
-        val ghost = deployLeft > 0
         val x = wx(px)
         var y = wy(py)
         if (fly) y -= rad * 0.5f
-        if (state == 3 && !ghost) y -= rad * 0.9f // spirit mid-jump
+        if (state == 3) y -= rad * 0.9f // spirit mid-jump
         val a = when {
-            ghost -> 90
             state == 4 -> 110
             state == 3 -> 170
             else -> 255
         }
-        if (!ghost && (fly || state == 3)) {
+        if (fly || state == 3) {
             fill.color = 0x44000000
             c.drawOval(RectF(x - rad, wy(py) + rad * 0.3f, x + rad, wy(py) + rad * 0.8f), fill)
         }
@@ -351,23 +404,19 @@ class GameView(ctx: Context) : View(ctx) {
             c.drawCircle(x, y, rad * 1.15f, line)
         }
         val teamColor = if (team == 0) 0xFF3B82F6.toInt() else 0xFFEF4444.toInt()
-        val token = tokenFor(Native.unit(i, 13))
+        val token = tokenFor(Native.unit(i, 18))
         if (Native.unit(i, 14) == 1) {
             val r = RectF(x - rad, y - rad, x + rad, y + rad)
             fill.color = teamColor
-            fill.alpha = if (ghost) a else 200
+            fill.alpha = 200
             c.drawRoundRect(r, rad * 0.2f, rad * 0.2f, fill)
             fill.alpha = 255
             if (token != null) {
-                tokenPaint.alpha = if (ghost) a else 255
                 c.drawBitmap(token, null, RectF(x - rad * 0.6f, y - rad * 0.6f, x + rad * 0.6f, y + rad * 0.6f), tokenPaint)
-                tokenPaint.alpha = 255
             }
             line.color = Color.WHITE
             line.strokeWidth = dp(1.5f)
-            line.alpha = if (ghost) a else 255
             c.drawRoundRect(r, rad * 0.2f, rad * 0.2f, line)
-            line.alpha = 255
         } else if (token != null) {
             fill.color = teamColor
             fill.alpha = a
@@ -394,18 +443,6 @@ class GameView(ctx: Context) : View(ctx) {
             txt.alpha = a
             label(c, Native.unit(i, 9).toChar().toString(), x, y, rad * 1.3f, Color.WHITE)
             txt.alpha = 255
-        }
-
-        if (ghost) {
-            // deploy progress ring
-            val total = max(1, Native.unit(i, 17))
-            val done = (1f - deployLeft.toFloat() / total).coerceIn(0f, 1f)
-            line.color = Color.WHITE
-            line.alpha = 200
-            line.strokeWidth = dp(2f)
-            c.drawArc(RectF(x - rad, y - rad, x + rad, y + rad), -90f, 360f * done, false, line)
-            line.alpha = 255
-            return // no hp bar while it can't be hit
         }
 
         val hp = Native.unit(i, 5)
@@ -485,19 +522,187 @@ class GameView(ctx: Context) : View(ctx) {
 
     private fun drawOverlay(c: Canvas) {
         val o = Native.outcome()
-        if (o != 0) {
+        if (o == 0 && (againSent || replaySaved) && !isReplay && Native.netState() == 1) {
+            againSent = false // a new match has started
+            replaySaved = false
+            selected = -1
+        }
+        val waitingHost = !vsBot && !isReplay && Native.netState() == 0
+        if (waitingHost || o != 0) {
             fill.color = 0xAA000000.toInt()
             c.drawRect(0f, 0f, width.toFloat(), height.toFloat(), fill)
-            val s = when (o) {
-                1 -> "VICTORY"
-                2 -> "DEFEAT"
-                else -> "DRAW"
+        }
+        if (waitingHost) {
+            label(c, "Ждем хоста...", width / 2f, height * 0.42f, dp(22f), Color.WHITE)
+            button(c, "Отмена", 0, 1) { toMenu() }
+        } else if (o != 0) {
+            if (!replaySaved && !isReplay) saveReplay()
+            replaySaved = true
+            label(c, when (o) { 1 -> "ПОБЕДА"; 2 -> "ПОРАЖЕНИЕ"; else -> "НИЧЬЯ" }, width / 2f, height * 0.3f, dp(40f), 0xFFFFD54F.toInt())
+            if (againSent && !vsBot) {
+                label(c, "Ждем ответа...", width / 2f, height * 0.42f, dp(18f), Color.WHITE)
+                button(c, "Отмена", 0, 1) { toMenu() }
+            } else if (isReplay) {
+                button(c, "В меню", 0, 1) { toMenu() }
+            } else {
+                button(c, "В меню", 0, 2) { toMenu() }
+                val again = if (vsBot) "Заново" else "Заново ${Native.againCount()}/2"
+                button(c, again, 1, 2) {
+                    if (vsBot) {
+                        Native.reset()
+                        newMatch()
+                    } else {
+                        Native.again()
+                        againSent = true
+                    }
+                }
             }
-            label(c, s, width / 2f, height * 0.42f, dp(44f), 0xFFFFD54F.toInt())
-            label(c, "Tap to play again", width / 2f, height * 0.42f + dp(48f), dp(16f), Color.WHITE)
         } else if (System.currentTimeMillis() < msgUntil) {
             roundRect(c, RectF(width * 0.2f, arenaT + dp(8f), width * 0.8f, arenaT + dp(40f)), dp(8f), 0xCC000000.toInt())
             label(c, msg, width / 2f, arenaT + dp(24f), dp(13f), Color.WHITE)
+        }
+        if (isReplay && o == 0) smallButton(c, "Меню", RectF(width - dp(76f), height - dp(70f), width - dp(8f), height - dp(34f))) { toMenu() }
+        if (!isReplay && !vsBot && Native.netDesync() == 1) label(c, "РАССИНХРОН", width / 2f, arenaT + dp(60f), dp(12f), 0xFFFF5252.toInt())
+    }
+
+    // ------------------------------------------------------------------ menus and flow
+
+    // button number i of n in a column in the lower middle of the screen
+    private fun button(c: Canvas, text: String, i: Int, n: Int, act: () -> Unit) {
+        val bw = width * (if (n == 2) 0.4f else 0.7f)
+        val bh = dp(52f)
+        val x = if (n == 2) width * (0.08f + i * 0.44f) else (width - bw) / 2f
+        val y = height * 0.5f + (if (n == 2) 0f else i * (bh + dp(14f)))
+        smallButton(c, text, RectF(x, y, x + bw, y + bh), act)
+    }
+
+    private fun smallButton(c: Canvas, text: String, r: RectF, act: () -> Unit) {
+        roundRect(c, r, dp(10f), 0xFF3B82F6.toInt())
+        label(c, text, r.centerX(), r.centerY(), min(dp(18f), r.height() * 0.5f), Color.WHITE)
+        buttons.add(Btn(r, act))
+    }
+
+    private fun back(c: Canvas, to: Screen) {
+        smallButton(c, "<", RectF(dp(8f), dp(8f), dp(52f), dp(52f))) {
+            Net.close()
+            screen = to
+        }
+    }
+
+    private fun drawMenus(c: Canvas) {
+        val w = width / 2f
+        when (screen) {
+            Screen.MENU -> {
+                label(c, "CLASH LITE", w, height * 0.25f, dp(36f), 0xFFFFD54F.toInt())
+                button(c, "Против бота", 0, 3) { Native.reset(); vsBot = true; isReplay = false; newMatch() }
+                button(c, "Против игрока", 1, 3) { screen = Screen.VS }
+                button(c, "Реплеи", 2, 3) {
+                    replayFiles = replayDir.listFiles()?.sortedByDescending { it.name }?.take(8) ?: emptyList()
+                    screen = Screen.REPLAYS
+                }
+                if (System.currentTimeMillis() < msgUntil) label(c, msg, w, height * 0.4f, dp(14f), Color.WHITE)
+            }
+            Screen.VS -> {
+                back(c, Screen.MENU)
+                label(c, "Против игрока", w, height * 0.25f, dp(28f), Color.WHITE)
+                button(c, "Хост", 0, 2) { startHost() }
+                button(c, "Клиент", 1, 2) { askIp(false) }
+            }
+            Screen.HOST_WAIT -> {
+                label(c, "Ждем игрока...", w, height * 0.3f, dp(26f), Color.WHITE)
+                label(c, "Ваш IP: ${Net.localIp()}  порт ${Net.PORT}", w, height * 0.4f, dp(16f), 0xFFB0B8D8.toInt())
+                button(c, "Отмена", 0, 1) { Net.close(); screen = Screen.VS }
+            }
+            Screen.CONNECT -> {
+                label(c, "Подключение...", w, height * 0.3f, dp(26f), Color.WHITE)
+                button(c, "Отмена", 0, 1) { Net.close(); screen = Screen.VS }
+            }
+            Screen.REPLAYS -> {
+                back(c, Screen.MENU)
+                label(c, "Реплеи", w, dp(30f), dp(24f), Color.WHITE)
+                if (replayFiles.isEmpty()) label(c, "Пока пусто", w, height * 0.4f, dp(16f), 0xFFB0B8D8.toInt())
+                for ((i, f) in replayFiles.withIndex()) {
+                    val r = RectF(width * 0.1f, dp(70f) + i * dp(56f), width * 0.9f, dp(70f) + i * dp(56f) + dp(46f))
+                    smallButton(c, f.nameWithoutExtension, r) { playReplay(f) }
+                }
+            }
+            Screen.GAME -> {}
+        }
+    }
+
+    private fun newMatch() {
+        selected = -1
+        dragging = false
+        againSent = false
+        replaySaved = false
+        screen = Screen.GAME
+    }
+
+    private fun toMenu() {
+        Net.close()
+        screen = Screen.MENU
+    }
+
+    private fun lost() {
+        if (screen == Screen.GAME && !vsBot) {
+            msg = "Соединение потеряно"
+            msgUntil = System.currentTimeMillis() + 3000
+            toMenu()
+        }
+    }
+
+    private fun startHost() {
+        screen = Screen.HOST_WAIT
+        Net.host(this, {
+            vsBot = false; isReplay = false
+            Native.host()
+            newMatch()
+        }, {
+            msg = "Не удалось открыть порт"
+            msgUntil = System.currentTimeMillis() + 3000
+            screen = Screen.VS
+        }, { lost() })
+    }
+
+    private fun askIp(notFound: Boolean) {
+        val et = android.widget.EditText(context)
+        et.hint = "192.168.0.10"
+        et.setText(lastIp)
+        AlertDialog.Builder(context)
+            .setTitle(if (notFound) "Не найдено. Введите IP хоста" else "IP хоста")
+            .setView(et)
+            .setPositiveButton("OK") { _, _ ->
+                lastIp = et.text.toString().trim()
+                screen = Screen.CONNECT
+                Net.join(lastIp, this, {
+                    vsBot = false; isReplay = false
+                    Native.netJoin()
+                    newMatch()
+                }, { askIp(true) }, { lost() })
+            }
+            .setNegativeButton("Отмена", null)
+            .show()
+    }
+
+    private fun saveReplay() {
+        val n = Native.replayBuild()
+        val bytes = ByteArray(n) { Native.replayByte(it).toByte() }
+        try {
+            replayDir.mkdirs()
+            val name = java.text.SimpleDateFormat("yyyy-MM-dd_HH-mm-ss", java.util.Locale.US).format(java.util.Date())
+            java.io.File(replayDir, "$name.rep").writeBytes(bytes)
+        } catch (e: Exception) {
+        }
+    }
+
+    private fun playReplay(f: java.io.File) {
+        val bytes = try { f.readBytes() } catch (e: Exception) { return }
+        Native.replayClear()
+        for (b in bytes) Native.replayPut(b.toInt() and 0xFF)
+        if (Native.replayPlay() == 1) {
+            vsBot = false
+            isReplay = true
+            newMatch()
         }
     }
 
@@ -527,6 +732,7 @@ class GameView(ctx: Context) : View(ctx) {
                 3 -> "Not enough elixir"
                 2 -> "Out of your deploy zone"
                 4 -> "Card is not in hand"
+                5 -> "Wait for the match"
                 else -> "Can't place here"
             }
             msgUntil = System.currentTimeMillis() + 1200
@@ -536,13 +742,17 @@ class GameView(ctx: Context) : View(ctx) {
     override fun onTouchEvent(e: MotionEvent): Boolean {
         val x = e.x
         val y = e.y
+        if (e.actionMasked == MotionEvent.ACTION_UP) {
+            val hit = buttons.lastOrNull { it.r.contains(x, y) }
+            if (hit != null) {
+                hit.act()
+                return true
+            }
+        }
+        // menus, and the end / waiting overlays, only have buttons
+        if (screen != Screen.GAME || Native.outcome() != 0 || (!vsBot && !isReplay && Native.netState() == 0)) return true
         when (e.actionMasked) {
             MotionEvent.ACTION_DOWN -> {
-                if (Native.outcome() != 0) {
-                    Native.reset()
-                    selected = -1
-                    return true
-                }
                 val i = cardAt(x, y)
                 if (i >= 0) {
                     selected = i

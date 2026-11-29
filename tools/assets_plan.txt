@@ -7,82 +7,53 @@ OK       baby_dragon          card-gen/0.5/card-png  <- baby-dragon.png
 OK       goblins              card-gen/0.5/card-png  <- goblins.png
 OK       skeleton_army        card-gen/0.5/card-png  <- skeleton-army.png
 OK       zap                  card-gen/0.5/card-png  <- zap.png
-MISSING  giant_snowball      
 OK       cannon               card-gen/0.5/card-png  <- cannon.png
 OK       ice_wizard           card-gen/0.5/card-png  <- ice-wizard.png
 OK       archers              card-gen/0.5/card-png  <- archers.png
 OK       barbarians           card-gen/0.5/card-png  <- barbarians.png
 OK       bats                 card-gen/0.5/card-png  <- bats.png
-MISSING  berserker           
 OK       bomber               card-gen/0.5/card-png  <- bomber.png
-MISSING  electro_spirit      
 OK       elite_barbarians     card-gen/0.5/card-png  <- elite-barbarians.png
 APPROX   fire_spirit          card-gen/0.5/card-png  <- fire-spirits.png
-MISSING  firecracker         
 OK       goblin_gang          card-gen/0.5/card-png  <- goblin-gang.png
 OK       ice_spirit           card-gen/0.5/card-png  <- ice-spirit.png
 OK       minion_horde         card-gen/0.5/card-png  <- minion-horde.png
 OK       minions              card-gen/0.5/card-png  <- minions.png
-MISSING  rascals             
 OK       royal_giant          card-gen/0.5/card-png  <- royal-giant.png
-MISSING  royal_recruits      
 OK       skeleton_barrel      card-gen/0.5/card-png  <- skeleton-barrel.png
-MISSING  skeleton_dragons    
 OK       skeletons            card-gen/0.5/card-png  <- skeletons.png
 OK       spear_goblins        card-gen/0.5/card-png  <- spear-goblins.png
-MISSING  battle_healer       
 OK       battle_ram           card-gen/0.5/card-png  <- battle-ram.png
 OK       dart_goblin          card-gen/0.5/card-png  <- dart-goblin.png
-MISSING  elixir_golem        
 OK       flying_machine       card-gen/0.5/card-png  <- flying-machine.png
 OK       furnace              card-gen/0.5/card-png  <- furnace.png
-MISSING  goblin_demolisher   
-MISSING  heal_spirit         
 OK       ice_golem            card-gen/0.5/card-png  <- ice-golem.png
 OK       mega_minion          card-gen/0.5/card-png  <- mega-minion.png
-MISSING  minion_giant        
-MISSING  royal_hogs          
-MISSING  suspicious_bush     
 OK       three_musketeers     card-gen/0.5/card-png  <- three-musketeers.png
 OK       valkyrie             card-gen/0.5/card-png  <- valkyrie.png
 OK       wizard               card-gen/0.5/card-png  <- wizard.png
-MISSING  zappies             
 OK       balloon              card-gen/0.5/card-png  <- balloon.png
 OK       bowler               card-gen/0.5/card-png  <- bowler.png
 OK       cannon_cart          card-gen/0.5/card-png  <- cannon-cart.png
 OK       dark_prince          card-gen/0.5/card-png  <- dark-prince.png
-MISSING  electro_dragon      
-MISSING  electro_giant       
 OK       executioner          card-gen/0.5/card-png  <- executioner.png
 OK       giant_skeleton       card-gen/0.5/card-png  <- giant-skeleton.png
-MISSING  goblin_giant        
 OK       golem                card-gen/0.5/card-png  <- golem.png
 OK       guards               card-gen/0.5/card-png  <- guards.png
-MISSING  hunter              
 OK       pekka                card-gen/0.5/card-png  <- pekka.png
 OK       prince               card-gen/0.5/card-png  <- prince.png
-MISSING  rune_giant          
-MISSING  wall_breakers       
 OK       witch                card-gen/0.5/card-png  <- witch.png
 OK       bandit               card-gen/0.5/card-png  <- bandit.png
 OK       electro_wizard       card-gen/0.5/card-png  <- electro-wizard.png
-MISSING  fisherman           
-MISSING  goblin_machine      
 OK       inferno_dragon       card-gen/0.5/card-png  <- inferno-dragon.png
 OK       lava_hound           card-gen/0.5/card-png  <- lava-hound.png
 OK       lumberjack           card-gen/0.5/card-png  <- lumberjack.png
-MISSING  magic_archer        
 OK       mega_knight          card-gen/0.5/card-png  <- mega-knight.png
 OK       miner                card-gen/0.5/card-png  <- miner.png
-MISSING  mother_witch        
 OK       night_witch          card-gen/0.5/card-png  <- night-witch.png
-MISSING  phoenix             
 OK       princess             card-gen/0.5/card-png  <- princess.png
-MISSING  ram_rider           
-MISSING  royal_ghost         
 OK       sparky               card-gen/0.5/card-png  <- sparky.png
 
-83 cards: 55 with art (1 approx), 28 without
-No picture for: giant_snowball, berserker, electro_spirit, firecracker, rascals, royal_recruits, skeleton_dragons, battle_healer, elixir_golem, goblin_demolisher, heal_spirit, minion_giant, royal_hogs, suspicious_bush, zappies, electro_dragon, electro_giant, goblin_giant, hunter, rune_giant, wall_breakers, fisherman, goblin_machine, magic_archer, mother_witch, phoenix, ram_rider, royal_ghost
+55 cards: all with art (1 approx)
 Put newer pictures in a folder and run again with  --extra that_folder
 

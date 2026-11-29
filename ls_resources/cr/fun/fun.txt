@@ -1,7 +1,0 @@
-cardblend.py
-cardgif.py
-cardstack.py
-cardstackrev.py
-out-gif
-out-stack
-out-stack-rev

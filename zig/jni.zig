@@ -1,45 +1,53 @@
-// Android bridge: the game core stays in core.zig, Kotlin only calls these C-ABI functions.
+// Android bridge: the game core stays in core.zig, the network / rollback / replay layer in net.zig,
+// Kotlin only calls these C-ABI functions.
 // Every function takes/returns plain integers, so no JNIEnv access is needed.
 // Kotlin side: package com.example.clash, `object Native { external fun ... }`.
-const std = @import("std");
+//
+// VIEW: whoever plays sees themselves at the bottom, as team 0. The host really is team 0; for the client
+// (team 1 in the core) everything that leaves this file is turned by 180 degrees (x, y, team, tower index,
+// cells) and everything that comes in is turned back. Kotlin never sees the difference.
 const core = @import("core.zig");
+const net = @import("net.zig");
 
 const J = ?*anyopaque;
 
-var rng_state: u64 = 88172645463325252;
+const world_w: i64 = 18 * core.units_tile;
+const world_h: i64 = 32 * core.units_tile;
+
+// world position / team of the core -> what this phone shows
+fn vx(x: i64) i32 {
+    return @intCast(if (net.me == 1) world_w - x else x);
+}
+
+fn vy(y: i64) i32 {
+    return @intCast(if (net.me == 1) world_h - y else y);
+}
+
+fn vteam(t: u8) i32 {
+    return if (net.me == 1) 1 - @as(i32, t) else t;
+}
+
+// ---------------------------------------------------------------- bot
+// Seeds are NOT made here: Kotlin passes fresh OS entropy (SecureRandom), nothing time based.
+// Three independent streams, so seeing the bot play or your own deck tells nothing about the enemy deck:
+// one stream per deck and one for the bot.
+// (With a real server the shuffle has to happen on the server and the client must never get the
+// enemy deck or any seed - only its own hand and the cards the enemy has already played.)
+
+var rng_state: u64 = 88172645463325252; // bot stream
 var bot_next: u64 = 40;
-var bot_on: bool = true;
-
-// splitmix64 finalizer: turns any seed (even 0 or a timestamp) into a well mixed state
-fn mix64(v: u64) u64 {
-    var z = v +% 0x9E3779B97F4A7C15;
-    z = (z ^ (z >> 30)) *% 0xBF58476D1CE4E5B9;
-    z = (z ^ (z >> 27)) *% 0x94D049BB133111EB;
-    return z ^ (z >> 31);
-}
-
-fn seedRng(seed: u64) void {
-    var z = mix64(seed);
-    if (z == 0) z = 88172645463325252; // xorshift must not start at 0
-    rng_state = z;
-}
 
 fn rndBelow(n: u64) u64 {
-    var x = rng_state;
-    x ^= x << 13;
-    x ^= x >> 7;
-    x ^= x << 17;
-    rng_state = x;
-    return x % n;
+    return net.nextBelow(&rng_state, n);
 }
 
-// same bot as cui.zig: plays a random card of team 1 every 2..5 seconds
+// plays a random card of team 1 every 2..5 seconds (like every card, it lands place_delay ticks later)
 fn botPlay() void {
     if (core.tick_no < bot_next) return;
     bot_next = core.tick_no + 40 + rndBelow(60);
     const slot: usize = @intCast(rndBelow(4));
     const kind = core.queue[1][slot];
-    if (core.unit_defs[@intFromEnum(kind)].stats.is_spell == 1) {
+    if (core.unit_defs[@backingInt(kind)].stats.is_spell == 1) {
         var n: u64 = 0;
         for (core.units[0..core.unit_count]) |*u| {
             if (u.team == 0) n += 1;
@@ -49,7 +57,7 @@ fn botPlay() void {
         for (core.units[0..core.unit_count]) |*u| {
             if (u.team != 0) continue;
             if (pick == 0) {
-                _ = core.place(kind, u.x / core.units_tile, u.y / core.units_tile, 1);
+                _ = net.submit(kind, u.x / core.units_tile, u.y / core.units_tile, 1);
                 return;
             }
             pick -= 1;
@@ -60,81 +68,64 @@ fn botPlay() void {
     while (tries < 30) : (tries += 1) {
         const x: u32 = @intCast(rndBelow(18));
         const y: u32 = @intCast(core.team1_first_y + rndBelow(32 - core.team1_first_y));
-        switch (core.place(kind, x, y, 1)) {
+        switch (net.submit(kind, x, y, 1)) {
             .ok, .no_elixir => return,
             else => {},
         }
     }
 }
 
-// both players get 8 different random cards (partial Fisher-Yates over all cards)
-fn shuffleDecks() void {
-    for (0..2) |team| {
-        var pool: [core.unit_defs.len]u8 = undefined;
-        for (&pool, 0..) |*p, idx| p.* = @intCast(idx);
-        var i: usize = 0;
-        while (i < 8) : (i += 1) {
-            const left: u64 = @intCast(pool.len - i);
-            const j: usize = i + @as(usize, @intCast(rndBelow(left)));
-            const tmp = pool[i];
-            pool[i] = pool[j];
-            pool[j] = tmp;
-            core.queue[team][i] = @enumFromInt(pool[i]);
-        }
-    }
-}
-
-fn unitAt(i: i32) ?*core.Unit {
-    if (i < 0 or @as(usize, @intCast(i)) >= core.unit_count) return null;
-    return &core.units[@intCast(i)];
-}
-
-fn towerAt(i: i32) ?*core.Tower {
-    if (i < 0 or i >= core.towers.len) return null;
-    return &core.towers[@intCast(i)];
-}
-
-fn kindOf(u: *const core.Unit) i32 {
-    for (core.unit_defs, 0..) |d, i| {
-        if (d.stats == u.stats) return @intCast(i);
-    }
-    return -1;
-}
-
 // ---------------------------------------------------------------- game control
 
-// seed comes from Kotlin (clock) so every launch deals different decks
-export fn Java_com_example_clash_Native_boot(env: J, obj: J, seed: i64) void {
+// against the bot. The three seeds come from Kotlin (SecureRandom): deck of the player, deck of the bot,
+// bot behaviour. boot() also remembers the start state of the arena, it runs once per process.
+export fn Java_com_example_clash_Native_boot(env: J, obj: J, deck0: i64, deck1: i64, bot: i64) void {
     _ = env;
     _ = obj;
-    seedRng(@bitCast(seed));
     core.snapshotInitial();
-    shuffleDecks();
-}
-
-export fn Java_com_example_clash_Native_reset(env: J, obj: J) void {
-    _ = env;
-    _ = obj;
-    core.reset();
-    shuffleDecks(); // new game, new decks (the generator just keeps running)
+    net.startBot(@bitCast(deck0), @bitCast(deck1));
+    rng_state = net.streamFrom(@bitCast(bot));
     bot_next = 40;
 }
 
+// new game against the bot: restore the arena, deal new decks from the new seeds
+export fn Java_com_example_clash_Native_resetWith(env: J, obj: J, deck0: i64, deck1: i64, bot: i64) void {
+    _ = env;
+    _ = obj;
+    net.startBot(@bitCast(deck0), @bitCast(deck1));
+    rng_state = net.streamFrom(@bitCast(bot));
+    bot_next = 40;
+}
+
+// one tick. Does nothing while a client still waits for the host, or after the match is over.
 export fn Java_com_example_clash_Native_step(env: J, obj: J) void {
     _ = env;
     _ = obj;
-    if (core.outcome() != .running) return;
-    if (bot_on) botPlay();
-    core.step();
+    if (net.mode == .bot and core.outcome() == .running) botPlay();
+    net.step();
 }
 
-// 0 ok, 1 bad position, 2 enemy side, 3 no elixir, 4 not in hand
+// 0 ok, 1 bad position, 2 enemy side, 3 no elixir, 4 not in hand, 5 not allowed now (replay, waiting)
+// x, y: the cell you tapped, y = 0 is your back row. The card lands place_delay ticks later.
 export fn Java_com_example_clash_Native_place(env: J, obj: J, kind: i32, x: i32, y: i32) i32 {
     _ = env;
     _ = obj;
     if (kind < 0 or kind >= core.unit_defs.len or x < 0 or y < 0) return 1;
-    const k: core.Kind = @enumFromInt(@as(u8, @intCast(kind)));
-    return switch (core.place(k, @intCast(x), @intCast(y), 0)) {
+    if (net.mode == .replay or !net.started) return 5;
+    const st = core.unit_defs[@intCast(kind)].stats;
+    // client: turn the cell of the card's anchor by 180 degrees. An even size grows right / up from the
+    // anchor, so the anchor of the turned footprint is not simply 17 - x
+    var cx = x;
+    var cy = y;
+    if (net.me == 1) {
+        const hw: i32 = @divTrunc(@as(i32, st.fw) - 1, 2);
+        const hh: i32 = @divTrunc(@as(i32, st.fh) - 1, 2);
+        cx = 18 - (x - hw) - @as(i32, st.fw) + hw;
+        cy = 32 - (y - hh) - @as(i32, st.fh) + hh;
+    }
+    if (cx < 0 or cy < 0) return 1;
+    const k: core.Kind = @fromBackingInt(@intCast(kind));
+    return switch (net.submit(k, @intCast(cx), @intCast(cy), net.me)) {
         .ok => 0,
         .bad_position => 1,
         .enemy_side => 2,
@@ -143,14 +134,24 @@ export fn Java_com_example_clash_Native_place(env: J, obj: J, kind: i32, x: i32,
     };
 }
 
-// same codes as place(), but nothing is spent or spawned (elixir is not checked):
+// same codes as place(), but nothing is queued (elixir is not checked):
 // 0 ok, 1 bad position, 2 enemy side, 4 not in hand
 export fn Java_com_example_clash_Native_canPlace(env: J, obj: J, kind: i32, x: i32, y: i32) i32 {
     _ = env;
     _ = obj;
     if (kind < 0 or kind >= core.unit_defs.len or x < 0 or y < 0) return 1;
-    const k: core.Kind = @enumFromInt(@as(u8, @intCast(kind)));
-    return switch (core.check(k, @intCast(x), @intCast(y), 0)) {
+    const st = core.unit_defs[@intCast(kind)].stats;
+    var cx = x;
+    var cy = y;
+    if (net.me == 1) {
+        const hw: i32 = @divTrunc(@as(i32, st.fw) - 1, 2);
+        const hh: i32 = @divTrunc(@as(i32, st.fh) - 1, 2);
+        cx = 18 - (x - hw) - @as(i32, st.fw) + hw;
+        cy = 32 - (y - hh) - @as(i32, st.fh) + hh;
+    }
+    if (cx < 0 or cy < 0) return 1;
+    const k: core.Kind = @fromBackingInt(@intCast(kind));
+    return switch (core.check(k, @intCast(cx), @intCast(cy), net.me)) {
         .ok => 0,
         .bad_position => 1,
         .enemy_side => 2,
@@ -159,19 +160,26 @@ export fn Java_com_example_clash_Native_canPlace(env: J, obj: J, kind: i32, x: i
     };
 }
 
-// 1 if the player may deploy troops on this cell right now: own half plus the pocket
-// behind the river next to a destroyed enemy princess tower. y = 0 is the player's back row.
+// 1 if you may deploy troops on this cell right now: own half plus the pocket
+// behind the river next to a destroyed enemy princess tower. y = 0 is your back row.
 export fn Java_com_example_clash_Native_deployCell(env: J, obj: J, x: i32, y: i32) i32 {
     _ = env;
     _ = obj;
-    return if (core.canDeploy(0, x, y)) 1 else 0;
+    const cx = if (net.me == 1) 17 - x else x;
+    const cy = if (net.me == 1) 31 - y else y;
+    return if (core.canDeploy(net.me, cx, cy)) 1 else 0;
 }
 
-// 0 running, 1 win, 2 lose, 3 draw
+// 0 running, 1 you won, 2 you lost, 3 draw
 export fn Java_com_example_clash_Native_outcome(env: J, obj: J) i32 {
     _ = env;
     _ = obj;
-    return @intFromEnum(core.outcome());
+    return switch (core.outcome()) {
+        .running => 0,
+        .win => if (net.me == 0) 1 else 2,
+        .lose => if (net.me == 0) 2 else 1,
+        .draw => 3,
+    };
 }
 
 export fn Java_com_example_clash_Native_secondsLeft(env: J, obj: J) i32 {
@@ -192,11 +200,147 @@ export fn Java_com_example_clash_Native_doubleElixir(env: J, obj: J) i32 {
     return if (core.doubleElixir()) 1 else 0;
 }
 
+// team 0 = you, 1 = the enemy
 export fn Java_com_example_clash_Native_elixir(env: J, obj: J, team: i32) i32 {
     _ = env;
     _ = obj;
     if (team < 0 or team > 1) return 0;
-    return core.elixir[@intCast(team)];
+    return core.elixir[if (net.me == 1) @as(usize, @intCast(1 - team)) else @as(usize, @intCast(team))];
+}
+
+// ---------------------------------------------------------------- network and replays
+// Kotlin owns the socket: bytes from it go to netFeed (call it on the same thread as step), bytes to send
+// are taken with netTx until it returns -1. See net.zig for the packets.
+
+// host: the client has connected, the match starts now (seeds = SecureRandom)
+export fn Java_com_example_clash_Native_netHost(env: J, obj: J, seed0: i64, seed1: i64) void {
+    _ = env;
+    _ = obj;
+    net.startHost(@bitCast(seed0), @bitCast(seed1));
+}
+
+// client: connected to the host, the match starts when the host's packet arrives (netState becomes 1)
+export fn Java_com_example_clash_Native_netJoin(env: J, obj: J) void {
+    _ = env;
+    _ = obj;
+    net.startJoin();
+}
+
+export fn Java_com_example_clash_Native_netFeed(env: J, obj: J, b: i32) void {
+    _ = env;
+    _ = obj;
+    net.feed(@intCast(b & 0xFF));
+}
+
+export fn Java_com_example_clash_Native_netTx(env: J, obj: J) i32 {
+    _ = env;
+    _ = obj;
+    return net.txPop();
+}
+
+// 0 waiting for the match to start, 1 running (always 1 against the bot)
+export fn Java_com_example_clash_Native_netState(env: J, obj: J) i32 {
+    _ = env;
+    _ = obj;
+    return if (net.started) 1 else 0;
+}
+
+// 0 bot, 1 host, 2 client, 3 replay
+export fn Java_com_example_clash_Native_netMode(env: J, obj: J) i32 {
+    _ = env;
+    _ = obj;
+    return @backingInt(net.mode);
+}
+
+// 1 if the two simulations may have drifted apart (a command came too late for the rollback window)
+export fn Java_com_example_clash_Native_netDesync(env: J, obj: J) i32 {
+    _ = env;
+    _ = obj;
+    return if (net.desynced) 1 else 0;
+}
+
+// "play again" pressed in a match against a player; the seeds are used if you are the host
+export fn Java_com_example_clash_Native_netAgain(env: J, obj: J, seed0: i64, seed1: i64) void {
+    _ = env;
+    _ = obj;
+    net.voteAgain(@bitCast(seed0), @bitCast(seed1));
+}
+
+// the n of "Again n/2"
+export fn Java_com_example_clash_Native_againCount(env: J, obj: J) i32 {
+    _ = env;
+    _ = obj;
+    return net.againCount();
+}
+
+// cards you have placed that have not landed yet (the see-through tokens, only yours)
+export fn Java_com_example_clash_Native_pendingCount(env: J, obj: J) i32 {
+    _ = env;
+    _ = obj;
+    var n: i32 = 0;
+    for (net.log[0..net.log_len]) |c| {
+        if (c.team == net.me and c.tick >= core.tick_no) n += 1;
+    }
+    return n;
+}
+
+// field: 0 x, 1 y (world units of the middle of its footprint), 2 kind, 3 ticks left, 4 delay in total
+export fn Java_com_example_clash_Native_pending(env: J, obj: J, i: i32, field: i32) i32 {
+    _ = env;
+    _ = obj;
+    var left = i;
+    for (net.log[0..net.log_len]) |c| {
+        if (c.team != net.me or c.tick < core.tick_no) continue;
+        if (left > 0) {
+            left -= 1;
+            continue;
+        }
+        const st = core.unit_defs[@backingInt(c.kind)].stats;
+        const x0: i64 = @as(i64, c.x) - @divTrunc(@as(i64, st.fw) - 1, 2);
+        const y0: i64 = @as(i64, c.y) - @divTrunc(@as(i64, st.fh) - 1, 2);
+        return switch (field) {
+            0 => vx((2 * x0 + st.fw) * (core.units_tile / 2)),
+            1 => vy((2 * y0 + st.fh) * (core.units_tile / 2)),
+            2 => @backingInt(c.kind),
+            3 => @intCast(c.tick - core.tick_no),
+            4 => @intCast(net.place_delay),
+            else => 0,
+        };
+    }
+    return 0;
+}
+
+// builds the replay file of this match from the command log; returns its length, read it with replayByte
+export fn Java_com_example_clash_Native_replayBuild(env: J, obj: J) i32 {
+    _ = env;
+    _ = obj;
+    return @intCast(net.replayBuild());
+}
+
+export fn Java_com_example_clash_Native_replayByte(env: J, obj: J, i: i32) i32 {
+    _ = env;
+    _ = obj;
+    if (i < 0) return -1;
+    return net.replayByte(@intCast(i));
+}
+
+// loading a file: replayClear, replayPut for every byte, replayPlay (1 = started, 0 = broken file)
+export fn Java_com_example_clash_Native_replayClear(env: J, obj: J) void {
+    _ = env;
+    _ = obj;
+    net.replayClear();
+}
+
+export fn Java_com_example_clash_Native_replayPut(env: J, obj: J, b: i32) void {
+    _ = env;
+    _ = obj;
+    net.replayPut(@intCast(b & 0xFF));
+}
+
+export fn Java_com_example_clash_Native_replayPlay(env: J, obj: J) i32 {
+    _ = env;
+    _ = obj;
+    return if (net.replayPlay()) 1 else 0;
 }
 
 // ---------------------------------------------------------------- cards
@@ -206,7 +350,7 @@ export fn Java_com_example_clash_Native_handKind(env: J, obj: J, slot: i32) i32 
     _ = env;
     _ = obj;
     if (slot < 0 or slot > 4) return 0;
-    return @intFromEnum(core.queue[0][@intCast(slot)]);
+    return @backingInt(core.queue[net.me][@intCast(slot)]);
 }
 
 export fn Java_com_example_clash_Native_defCount(env: J, obj: J) i32 {
@@ -252,7 +396,9 @@ export fn Java_com_example_clash_Native_cell(env: J, obj: J, row: i32, col: i32)
     _ = env;
     _ = obj;
     if (row < 0 or row >= 32 or col < 0 or col >= 18) return 3;
-    return @intFromEnum(core.field[@intCast(row)][@intCast(col)]);
+    const r: usize = @intCast(if (net.me == 1) 31 - row else row);
+    const c: usize = @intCast(if (net.me == 1) 17 - col else col);
+    return @backingInt(core.field[r][c]);
 }
 
 export fn Java_com_example_clash_Native_towerCount(env: J, obj: J) i32 {
@@ -265,14 +411,17 @@ export fn Java_com_example_clash_Native_towerCount(env: J, obj: J) i32 {
 export fn Java_com_example_clash_Native_tower(env: J, obj: J, i: i32, field: i32) i32 {
     _ = env;
     _ = obj;
-    const t = towerAt(i) orelse return 0;
+    if (i < 0 or i >= core.towers.len) return 0;
+    // the tower that stands where this tower is in the turned view
+    const turned = [6]usize{ 3, 2, 1, 0, 5, 4 };
+    const t = &core.towers[if (net.me == 1) turned[@intCast(i)] else @as(usize, @intCast(i))];
     return switch (field) {
-        0 => @intCast(t.x),
-        1 => @intCast(t.y),
+        0 => vx(t.x),
+        1 => vy(t.y),
         2 => @intCast(t.half),
         3 => @intCast(t.hp),
         4 => @intCast(t.max_hp),
-        5 => t.team,
+        5 => vteam(t.team),
         6 => if (t.king) 1 else 0,
         7 => if (t.active) 1 else 0,
         8 => if (t.stun > 0) 1 else 0,
@@ -288,33 +437,38 @@ export fn Java_com_example_clash_Native_unitCount(env: J, obj: J) i32 {
 }
 
 // field: 0 x, 1 y, 2 prevX, 3 prevY, 4 team, 5 hp, 6 maxHp, 7 shield, 8 maxShield,
-//        9 glyph, 10 state, 11 size, 12 fly, 13 kind (-1 for helper units), 14 count in group (unused)
+//        9 glyph, 10 state, 11 size, 12 fly, 13 kind (-1 for helper units), 14 isBuilding, 15 slowed,
+//        18 card whose picture is drawn for this unit (goblin gang -> goblins), -1 = none
 // state: 0 walk, 1 attack, 2 stun, 3 invulnerable, 4 invisible
-// x/y are world units, 1600 per tile, y grows towards the top for team 0 (row = 31 - y / 1600)
+// x/y are world units, 1600 per tile, y grows towards the top (row = 31 - y / 1600), team 0 = you
 export fn Java_com_example_clash_Native_unit(env: J, obj: J, i: i32, field: i32) i32 {
     _ = env;
     _ = obj;
-    const u = unitAt(i) orelse return 0;
+    if (i < 0 or @as(usize, @intCast(i)) >= core.unit_count) return 0;
+    const u = &core.units[@intCast(i)];
     return switch (field) {
-        0 => @intCast(u.x),
-        1 => @intCast(u.y),
-        2 => @intCast(u.prev_x),
-        3 => @intCast(u.prev_y),
-        4 => u.team,
+        0 => vx(u.x),
+        1 => vy(u.y),
+        2 => vx(u.prev_x),
+        3 => vy(u.prev_y),
+        4 => vteam(u.team),
         5 => u.hp,
         6 => u.stats.hp,
         7 => u.shield,
         8 => u.stats.shield,
         9 => u.stats.glyph,
-        10 => @intFromEnum(u.state),
+        10 => @backingInt(u.state),
         11 => u.stats.size,
         12 => u.stats.fly,
-        13 => kindOf(u),
         14 => u.stats.is_building,
         15 => if (u.slow_ticks > 0) 1 else 0,
-        // deploy token: ticks left while the placed card is still a see-through token, else 0
-        16 => if (u.state == .invulnerable and u.deploy > 0) u.deploy else 0,
-        17 => u.stats.deploy_time,
+        13, 18 => blk: {
+            const st = if (field == 18) (u.stats.icon orelse u.stats) else u.stats;
+            for (core.unit_defs, 0..) |d, k| {
+                if (d.stats == st) break :blk @as(i32, @intCast(k));
+            }
+            break :blk -1;
+        },
         else => 0,
     };
 }
@@ -332,9 +486,9 @@ export fn Java_com_example_clash_Native_shot(env: J, obj: J, i: i32, field: i32)
     if (i < 0 or @as(usize, @intCast(i)) >= core.shot_count) return 0;
     const s = &core.shots[@intCast(i)];
     return switch (field) {
-        0 => @intCast(s.x),
-        1 => @intCast(s.y),
-        2 => s.team,
+        0 => vx(s.x),
+        1 => vy(s.y),
+        2 => vteam(s.team),
         3 => if (s.src) |st| (if (st.slow > 0) @as(i32, 1) else 0) else 0,
         else => 0,
     };
@@ -355,9 +509,9 @@ export fn Java_com_example_clash_Native_projectile(env: J, obj: J, i: i32, field
     const done: i64 = @as(i64, p.total) - @as(i64, p.left);
     const total: i64 = @max(1, p.total);
     return switch (field) {
-        0 => @intCast(@as(i64, p.ox) + @divTrunc((@as(i64, p.tx) - @as(i64, p.ox)) * done, total)),
-        1 => @intCast(@as(i64, p.oy) + @divTrunc((@as(i64, p.ty) - @as(i64, p.oy)) * done, total)),
-        2 => p.team,
+        0 => vx(@as(i64, p.ox) + @divTrunc((@as(i64, p.tx) - @as(i64, p.ox)) * done, total)),
+        1 => vy(@as(i64, p.oy) + @divTrunc((@as(i64, p.ty) - @as(i64, p.oy)) * done, total)),
+        2 => vteam(p.team),
         else => 0,
     };
 }

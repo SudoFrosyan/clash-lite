@@ -1,3 +1,0 @@
-highres
-icons
-ui

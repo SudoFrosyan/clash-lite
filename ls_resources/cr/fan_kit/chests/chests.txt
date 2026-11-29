@@ -1,5 +1,0 @@
-crown.png
-golden.png
-magical.png
-silver.png
-wooden.png
