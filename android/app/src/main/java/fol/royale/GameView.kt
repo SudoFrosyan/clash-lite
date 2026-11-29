@@ -149,7 +149,14 @@ class GameView(ctx: Context) : View(ctx) {
                 2 -> 0xFF3E8EDE.toInt()
                 4 -> 0xFF9C7B4F.toInt()
                 3 -> 0xFF3B6B33.toInt()
-                else -> if ((r + col) % 2 == 0) 0xFF6BBF59.toInt() else 0xFF62B552.toInt()
+                else -> when {
+                    // the trodden path: one tile wide along the princess towers' column, from tower to tower
+                    // (the bridge keeps its own colour, it is part of the path too); same in the turned view
+                    (col == 3 || col == 14) && r in 8..23 ->
+                        if ((r + col) % 2 == 0) 0xFFCDB866.toInt() else 0xFFC2AC5C.toInt()
+                    (r + col) % 2 == 0 -> 0xFF6BBF59.toInt()
+                    else -> 0xFF62B552.toInt()
+                }
             }
             c.drawRect(col * tile, r * tile, (col + 1) * tile + 1f, (r + 1) * tile + 1f, fill)
         }

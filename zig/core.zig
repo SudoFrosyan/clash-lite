@@ -110,6 +110,14 @@ pub const UnitStats = struct {
     // placed on ANY walkable cell (also the enemy half, never the river / a tower / a building); it is not
     // there at once: it digs for this many ticks instead of the normal deploy wait (miner)
     dig_ticks: u8 = 0,
+    // spawner: how many units per wave and when the first wave comes (0 = spawn_every); witch / night witch
+    spawn_count: u8 = 1,
+    spawn_first: u16 = 0,
+    // dash (bandit): a ground enemy between dash_min and dash_max away -> invulnerable dash to it, double hit
+    dash_min: u16 = 0,
+    dash_max: u16 = 0,
+    // death slow (ticks) on everything of the enemy near the death spot, radius = death_radius (ice golem)
+    death_slow: u8 = 0,
 };
 
 pub const hog_rider = UnitStats{
@@ -565,6 +573,9 @@ pub const ice_golem = UnitStats{
     .hit_ticks = 50,
     .cost = 2,
     .love_buildings = 1,
+    .death_damage = 84,
+    .death_radius = 3200,
+    .death_slow = 40, // everything near is slowed for 2 s
 };
 
 // Rare - Mega Minion (level 11)
@@ -816,6 +827,10 @@ pub const witch = UnitStats{
     .attack_air = 1,
     .projectile = 600,
     .splash = 2400,
+    .spawn_unit = &skeletons,
+    .spawn_count = 4, // four skeletons every 7 s, the first wave after 1 s
+    .spawn_every = 140,
+    .spawn_first = 20,
 };
 
 // Legendary - Bandit (level 11)
@@ -828,6 +843,8 @@ pub const bandit = UnitStats{
     .first_hit_ticks = 8,
     .hit_ticks = 20,
     .cost = 3,
+    .dash_min = 4800, // 3 tiles
+    .dash_max = 9600, // 6 tiles
 };
 
 // Legendary - Electro Wizard (level 11)
@@ -938,6 +955,12 @@ pub const night_witch = UnitStats{
     .first_hit_ticks = 15,
     .hit_ticks = 26,
     .cost = 4,
+    .spawn_unit = &bats,
+    .spawn_count = 2, // two bats every 5 s, the first wave after 1 s, one more bat when she dies
+    .spawn_every = 100,
+    .spawn_first = 20,
+    .death_spawn = &bats,
+    .death_spawn_count = 1,
 };
 
 // Legendary - Princess (level 11)
@@ -1215,7 +1238,7 @@ pub const Unit = struct {
             .jump_left = 0,
             .jx = 0,
             .jy = 0,
-            .spawn_cd = stats.spawn_every,
+            .spawn_cd = if (stats.spawn_first > 0) stats.spawn_first else stats.spawn_every,
             .charge_dist = 0,
             .ramp_ticks = 0,
             .ramp_key = 0,
@@ -1432,6 +1455,32 @@ const tables_jump: [64]Dist = blk: {
     }
     break :blk t;
 };
+
+// ---------------------------------------------------------------- the trodden path
+// one tile wide, along the princess towers' column of each lane, between the two princess towers (the bridge is part of it).
+// Walking units with nothing to fight head for it and follow it; fighting always comes first.
+const path_x = [2]u32{ 5600, 23200 };
+const path_y_lo: u32 = 8;
+const path_y_hi: u32 = 23;
+
+fn lineClear(u: *const Unit, px: u32, py: u32) bool {
+    const lx: i64 = @as(i64, px) - @as(i64, u.x);
+    const ly: i64 = @as(i64, py) - @as(i64, u.y);
+    const ld: i64 = @intCast(isqrt(@intCast(lx * lx + ly * ly)));
+    const ln: i64 = @divTrunc(ld, 320) + 1;
+    var li: i64 = 1;
+    while (li <= ln) : (li += 1) {
+        if (!walkable(u, @as(i64, u.x) + @divTrunc(lx * li, ln), @as(i64, u.y) + @divTrunc(ly * li, ln))) return false;
+    }
+    return true;
+}
+
+fn pathSteer(u: *const Unit, tx: *u32, ty: *u32) void {
+    const yc: u32 = u.y / units_tile;
+    if (yc < path_y_lo or yc > path_y_hi) return;
+    const px: u32 = if (u.x < 9 * units_tile) path_x[0] else path_x[1];
+    if (lineClear(u, px, ty.*)) tx.* = px;
+}
 
 fn nextStep(table: *const Dist, mask: u8, y: usize, x: usize, lo: usize, hi: usize) [2]usize {
     const here = table[y][x];
@@ -1664,18 +1713,16 @@ fn unitReachD2(u: *const Unit, o: *const Unit, r: i64) ?i64 {
     return if (d2 <= rr * rr) d2 else null;
 }
 
-// the aggro zone is an oval: across the field (x) it reaches 1.5 times as far as along it (y)
-fn inAggro(u: *const Unit, o: *const Unit) bool {
-    const a: i64 = u.stats.aggro_radius;
-    const dx = @divTrunc((@as(i64, u.x) - @as(i64, o.x)) * 2, 3);
-    const dy = @as(i64, u.y) - @as(i64, o.y);
-    return dx * dx + dy * dy <= a * a;
-}
-
+// the aggro zone is a circle around the unit
 fn aggroD2(u: *const Unit, o: *const Unit) i64 {
-    const dx = @divTrunc((@as(i64, u.x) - @as(i64, o.x)) * 2, 3);
+    const dx = @as(i64, u.x) - @as(i64, o.x);
     const dy = @as(i64, u.y) - @as(i64, o.y);
     return dx * dx + dy * dy;
+}
+
+fn inAggro(u: *const Unit, o: *const Unit) bool {
+    const a: i64 = u.stats.aggro_radius;
+    return aggroD2(u, o) <= a * a;
 }
 
 fn pickTarget(u: *Unit) Target {
@@ -2013,16 +2060,18 @@ fn handleDeaths() void {
             u.dead_done = true;
             again = true;
             const s = u.stats;
-            if (s.death_damage > 0) {
+            if (s.death_damage > 0 or s.death_slow > 0) {
                 if (s.death_delay > 0 and blast_count < blasts.len) {
                     blasts[blast_count] = .{ .x = u.x, .y = u.y, .team = u.team, .dmg = s.death_damage, .r = s.death_radius, .left = s.death_delay, .total = s.death_delay };
                     blast_count += 1;
                 } else {
-                    areaEffect(u.x, u.y, u.team, .{ .r = s.death_radius, .dmg = s.death_damage }, null);
+                    areaEffect(u.x, u.y, u.team, .{ .r = s.death_radius, .dmg = s.death_damage, .slow = s.death_slow }, null);
                     const dr: i64 = s.death_radius;
                     for (&towers) |*t| {
                         if (t.hp == 0 or t.team == u.team) continue;
-                        if (distSqToTower(u.x, u.y, t) <= dr * dr) t.hp -|= s.death_damage;
+                        if (distSqToTower(u.x, u.y, t) > dr * dr) continue;
+                        t.hp -|= s.death_damage;
+                        if (s.death_slow > t.slow) t.slow = s.death_slow;
                     }
                 }
             }
@@ -2035,7 +2084,8 @@ fn handleDeaths() void {
     }
 }
 
-const jump_ticks: u8 = 4;
+const jump_ticks: u8 = 8; // spirits are in the air this long (it used to be 4 ticks)
+const dash_ticks: u8 = 8; // bandit dash
 // the mega knight is in the air this long (it used to be 4 ticks)
 const leap_air_ticks: u8 = 10;
 
@@ -2275,6 +2325,15 @@ fn tickUnit(u: *Unit) void {
             u.x = @intCast(@as(i64, u.x) + @divTrunc(@as(i64, u.jx) - @as(i64, u.x), n));
             u.y = @intCast(@as(i64, u.y) + @divTrunc(@as(i64, u.jy) - @as(i64, u.y), n));
             u.jump_left -= 1;
+        } else if (u.stats.dash_min > 0) {
+            // bandit lands next to her target and hits it for double damage
+            u.x = u.jx;
+            u.y = u.jy;
+            u.state = .walk;
+            u.leap_cool = 60;
+            for (units[0..unit_count]) |*o| {
+                if (o.id == u.lock_id and o.hp != 0 and o.team != u.team) dealDamage(o, u.stats.damage *| 2);
+            }
         } else {
             explode(u);
         }
@@ -2329,7 +2388,7 @@ fn tickUnit(u: *Unit) void {
         if (u.spawn_cd > 0) {
             u.spawn_cd -= 1;
         } else {
-            spawnGroup(su, 1, u.x, u.y, u.team, 10, 0);
+            spawnGroup(su, u.stats.spawn_count, u.x, u.y, u.team, 10, 0);
             u.spawn_cd = u.stats.spawn_every;
         }
     }
@@ -2372,6 +2431,30 @@ fn tickUnit(u: *Unit) void {
                 u.leap_wind = u.stats.leap_ticks;
                 u.state = .walk;
                 return;
+            }
+        }
+    }
+
+    // dash: a ground enemy 3..6 tiles away -> she is untouchable until she lands on it
+    if (u.stats.dash_min > 0 and u.leap_cool == 0) {
+        if (lockedTarget(u) orelse findAggro(u)) |o| {
+            const ex = @as(i64, o.x) - @as(i64, u.x);
+            const ey = @as(i64, o.y) - @as(i64, u.y);
+            const ed2 = ex * ex + ey * ey;
+            const dmin: i64 = u.stats.dash_min;
+            const dmax: i64 = u.stats.dash_max;
+            if (o.stats.fly == 0 and ed2 >= dmin * dmin and ed2 <= dmax * dmax) {
+                const ed: i64 = @intCast(isqrt(@intCast(ed2)));
+                const lx = @as(i64, o.x) - @divTrunc(ex * 1000, ed);
+                const ly = @as(i64, o.y) - @divTrunc(ey * 1000, ed);
+                if (walkable(u, lx, ly)) {
+                    u.state = .invulnerable;
+                    u.jump_left = dash_ticks;
+                    u.jx = @intCast(lx);
+                    u.jy = @intCast(ly);
+                    u.lock_id = o.id;
+                    return;
+                }
             }
         }
     }
@@ -2469,6 +2552,7 @@ fn tickUnit(u: *Unit) void {
     if (u.stats.is_building == 1) return;
 
     if (chase orelse findAggro(u)) |o| {
+        u.lock_id = o.id; // aggro: it stays on this one until it dies or leaves the aggro zone
         const ox = u.x;
         const oy = u.y;
         moveToward(u, o.x, o.y);
@@ -2566,6 +2650,7 @@ fn tickUnit(u: *Unit) void {
         target_y = py;
     }
     u.has_tgt = false;
+    if (u.stats.can_jump == 0) pathSteer(u, &target_x, &target_y);
     moveToward(u, target_x, target_y);
 }
 
