@@ -232,7 +232,11 @@ class GameView(ctx: Context) : View(ctx) {
         // own half highlight while a unit card is picked
         if (selected >= 0) {
             val kind = Native.handKind(selected)
-            if (Native.defIsSpell(kind) == 0) {
+            if (Native.defAnywhere(kind) == 1) {
+                // miner: any cell (the river, towers and buildings are refused by the ghost)
+                fill.color = 0x33FFFFFF
+                c.drawRect(arenaL, arenaT, arenaL + 18 * tile, arenaT + 32 * tile, fill)
+            } else if (Native.defIsSpell(kind) == 0) {
                 // deploy zone: own half, plus the pocket of a destroyed enemy princess tower (per half, merged rows)
                 fill.color = 0x33FFFFFF
                 for (half in 0 until 2) {
@@ -257,6 +261,8 @@ class GameView(ctx: Context) : View(ctx) {
         val n = Native.unitCount()
         for (i in 0 until n) drawUnit(c, i, alpha)
 
+        drawBombs(c)
+        drawBeams(c, alpha)
         drawPending(c)
 
         for (i in 0 until Native.shotCount()) {
@@ -336,6 +342,59 @@ class GameView(ctx: Context) : View(ctx) {
         }
     }
 
+    // balloon bombs: a dark bomb with a burning fuse and a ring that fills up to the blast radius
+    private fun drawBombs(c: Canvas) {
+        for (i in 0 until Native.blastCount()) {
+            val x = wx(Native.blast(i, 0).toFloat())
+            val y = wy(Native.blast(i, 1).toFloat())
+            val total = max(1, Native.blast(i, 4))
+            val left = Native.blast(i, 3)
+            val done = (1f - left.toFloat() / total).coerceIn(0f, 1f)
+            val radius = Native.blast(i, 5) / 1600f * tile
+            fill.color = 0x22FF5722
+            c.drawCircle(x, y, radius, fill)
+            line.color = 0x88FF5722.toInt()
+            line.strokeWidth = dp(1.5f)
+            c.drawCircle(x, y, radius, line)
+            line.color = 0xFFFF9800.toInt()
+            line.strokeWidth = dp(2.5f)
+            c.drawCircle(x, y, radius * done, line)
+            val br = tile * 0.32f
+            fill.color = 0xFF212121.toInt()
+            c.drawCircle(x, y, br, fill)
+            fill.color = 0xFF616161.toInt()
+            c.drawCircle(x - br * 0.3f, y - br * 0.3f, br * 0.3f, fill)
+            // the fuse flickers faster when the bomb is about to go off
+            val spark = if ((left / (if (left < 20) 2 else 5)) % 2 == 0) 0xFFFFEB3B.toInt() else 0xFFFF5722.toInt()
+            fill.color = spark
+            c.drawCircle(x + br * 0.55f, y - br * 1.05f, br * 0.28f, fill)
+        }
+    }
+
+    // inferno dragon: a beam from the dragon to the unit / tower it burns, thicker and hotter with every stage
+    private fun drawBeams(c: Canvas, alpha: Float) {
+        for (i in 0 until Native.unitCount()) {
+            val stage = Native.unit(i, 16)
+            if (stage == 0) continue
+            val fly = Native.unit(i, 12) == 1
+            val rad = max(Native.unit(i, 11) / 1600f * tile, tile * 0.28f)
+            val px = Native.unit(i, 2) + (Native.unit(i, 0) - Native.unit(i, 2)) * alpha
+            val py = Native.unit(i, 3) + (Native.unit(i, 1) - Native.unit(i, 3)) * alpha
+            val sx = wx(px)
+            val sy = wy(py) - (if (fly) rad * 0.5f else 0f)
+            val tx = wx(Native.unit(i, 17).toFloat())
+            val ty = wy(Native.unit(i, 19).toFloat())
+            line.strokeCap = Paint.Cap.ROUND
+            line.color = when (stage) { 1 -> 0xFFFF9800.toInt(); 2 -> 0xFFFF5722.toInt(); else -> 0xFFE53935.toInt() }
+            line.strokeWidth = dp(2f + stage * 1.5f)
+            c.drawLine(sx, sy, tx, ty, line)
+            line.color = 0xFFFFF176.toInt()
+            line.strokeWidth = dp(0.8f + stage * 0.6f)
+            c.drawLine(sx, sy, tx, ty, line)
+            line.strokeCap = Paint.Cap.BUTT
+        }
+    }
+
     private fun glyph(kind: Int): String = Native.defGlyph(kind).toChar().toString()
 
     private fun drawTower(c: Canvas, i: Int) {
@@ -388,13 +447,14 @@ class GameView(ctx: Context) : View(ctx) {
         val x = wx(px)
         var y = wy(py)
         if (fly) y -= rad * 0.5f
-        if (state == 3) y -= rad * 0.9f // spirit mid-jump
+        val digging = Native.unit(i, 20) == 1
+        if (state == 3 && !digging) y -= rad * 0.9f // spirit mid-jump
         val a = when {
             state == 4 -> 110
             state == 3 -> 170
             else -> 255
         }
-        if (fly || state == 3) {
+        if (fly || (state == 3 && !digging)) {
             fill.color = 0x44000000
             c.drawOval(RectF(x - rad, wy(py) + rad * 0.3f, x + rad, wy(py) + rad * 0.8f), fill)
         }
@@ -404,6 +464,14 @@ class GameView(ctx: Context) : View(ctx) {
             c.drawCircle(x, y, rad * 1.15f, line)
         }
         val teamColor = if (team == 0) 0xFF3B82F6.toInt() else 0xFFEF4444.toInt()
+        if (digging) {
+            // miner underground: only a mound of earth, nothing to hit
+            fill.color = 0xFF6D4C41.toInt()
+            c.drawOval(RectF(x - rad * 0.8f, y - rad * 0.45f, x + rad * 0.8f, y + rad * 0.45f), fill)
+            fill.color = 0xFF8D6E63.toInt()
+            c.drawOval(RectF(x - rad * 0.5f, y - rad * 0.3f, x + rad * 0.5f, y + rad * 0.2f), fill)
+            return
+        }
         val token = tokenFor(Native.unit(i, 18))
         if (Native.unit(i, 14) == 1) {
             val r = RectF(x - rad, y - rad, x + rad, y + rad)

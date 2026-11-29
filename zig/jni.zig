@@ -382,6 +382,14 @@ export fn Java_com_example_clash_Native_defFootprint(env: J, obj: J, i: i32, axi
     return if (axis == 0) st.fw else st.fh;
 }
 
+// 1 if the card may be played on any cell of the arena (miner), not only on your half
+export fn Java_com_example_clash_Native_defAnywhere(env: J, obj: J, i: i32) i32 {
+    _ = env;
+    _ = obj;
+    if (i < 0 or i >= core.unit_defs.len) return 0;
+    return if (core.unit_defs[@intCast(i)].stats.dig_ticks > 0) 1 else 0;
+}
+
 export fn Java_com_example_clash_Native_defGlyph(env: J, obj: J, i: i32) i32 {
     _ = env;
     _ = obj;
@@ -438,9 +446,18 @@ export fn Java_com_example_clash_Native_unitCount(env: J, obj: J) i32 {
 
 // field: 0 x, 1 y, 2 prevX, 3 prevY, 4 team, 5 hp, 6 maxHp, 7 shield, 8 maxShield,
 //        9 glyph, 10 state, 11 size, 12 fly, 13 kind (-1 for helper units), 14 isBuilding, 15 slowed,
+//        16 beam: 0 none, 1..3 = damage stage of the beam it burns on its target (inferno dragon),
+//        17 / 19 x / y of the beam's target, 20 1 while a miner digs (it is not on the field yet),
 //        18 card whose picture is drawn for this unit (goblin gang -> goblins), -1 = none
 // state: 0 walk, 1 attack, 2 stun, 3 invulnerable, 4 invisible
 // x/y are world units, 1600 per tile, y grows towards the top (row = 31 - y / 1600), team 0 = you
+fn beamStage(u: *const core.Unit) i32 {
+    if (!u.has_tgt or u.stats.ramp_dmg2 == 0) return 0;
+    const per: u16 = @max(1, @as(u16, u.stats.ramp_stage_ticks));
+    const stage: u16 = @min(u.ramp_ticks / per, 2);
+    return @as(i32, stage) + 1;
+}
+
 export fn Java_com_example_clash_Native_unit(env: J, obj: J, i: i32, field: i32) i32 {
     _ = env;
     _ = obj;
@@ -462,8 +479,14 @@ export fn Java_com_example_clash_Native_unit(env: J, obj: J, i: i32, field: i32)
         12 => u.stats.fly,
         14 => u.stats.is_building,
         15 => if (u.slow_ticks > 0) 1 else 0,
+        16 => beamStage(u),
+        17 => vx(@intCast(u.tgt_x)),
+        19 => vy(@intCast(u.tgt_y)),
+        20 => if (u.stats.dig_ticks > 0 and u.deploy > 0) 1 else 0,
         13, 18 => blk: {
-            const st = if (field == 18) (u.stats.icon orelse u.stats) else u.stats;
+            const base = if (field == 18) (u.stats.icon orelse u.stats) else u.stats;
+            // the building form of the cannon cart is drawn with the cart's picture
+            const st = if (base == &core.cannon_cart_building) &core.cannon_cart else base;
             for (core.unit_defs, 0..) |d, k| {
                 if (d.stats == st) break :blk @as(i32, @intCast(k));
             }
@@ -490,6 +513,29 @@ export fn Java_com_example_clash_Native_shot(env: J, obj: J, i: i32, field: i32)
         1 => vy(s.y),
         2 => vteam(s.team),
         3 => if (s.src) |st| (if (st.slow > 0) @as(i32, 1) else 0) else 0,
+        else => 0,
+    };
+}
+
+export fn Java_com_example_clash_Native_blastCount(env: J, obj: J) i32 {
+    _ = env;
+    _ = obj;
+    return @intCast(core.blast_count);
+}
+
+// bombs lying on the ground that go off later (balloon): 0 x, 1 y, 2 team, 3 ticks left, 4 delay in total, 5 radius
+export fn Java_com_example_clash_Native_blast(env: J, obj: J, i: i32, field: i32) i32 {
+    _ = env;
+    _ = obj;
+    if (i < 0 or @as(usize, @intCast(i)) >= core.blast_count) return 0;
+    const b = &core.blasts[@intCast(i)];
+    return switch (field) {
+        0 => vx(b.x),
+        1 => vy(b.y),
+        2 => vteam(b.team),
+        3 => b.left,
+        4 => b.total,
+        5 => @intCast(b.r),
         else => 0,
     };
 }

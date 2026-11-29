@@ -38,8 +38,9 @@ pub const UnitStats = struct {
     attack_air: u8 = 0,
     fly: u8 = 0,
     is_building: u8 = 0,
+    // weight is also the pushing strength: the heavier body shoves the lighter one away,
+    // equal weights do not shove each other, they just walk around one another
     weight: u8 = 1,
-    push_power: u8 = 1,
     count: u8 = 1,
     splash: u16 = 0,
     slow: u8 = 0,
@@ -104,6 +105,11 @@ pub const UnitStats = struct {
     leap_min: u16 = 0,
     // leaves a rage zone (ticks it lasts) where it dies (lumberjack)
     death_rage: u8 = 0,
+    // at half hp or less the unit turns into this building on the spot (cannon cart); the hp it has stays
+    half_form: ?*const UnitStats = null,
+    // placed on ANY walkable cell (also the enemy half, never the river / a tower / a building); it is not
+    // there at once: it digs for this many ticks instead of the normal deploy wait (miner)
+    dig_ticks: u8 = 0,
 };
 
 pub const hog_rider = UnitStats{
@@ -118,8 +124,7 @@ pub const hog_rider = UnitStats{
     .can_jump = 1,
     .love_buildings = 1,
     .aggro_radius = 15200,
-    .weight = 0,
-    .push_power = 1,
+    .weight = 1,
 };
 
 pub const knight = UnitStats{
@@ -147,8 +152,7 @@ pub const giant = UnitStats{
     .fw = 2, // placement footprint: 2 wide, 1 long
     .fh = 1,
     .aggro_radius = 12000,
-    .weight = 2,
-    .push_power = 2,
+    .weight = 3,
 };
 
 pub const mini_pekka = UnitStats{
@@ -175,7 +179,6 @@ pub const musketeer = UnitStats{
     .attack_air = 1,
     .aggro_radius = 9600,
     .weight = 0,
-    .push_power = 0,
 };
 
 pub const baby_dragon = UnitStats{
@@ -206,7 +209,6 @@ pub const goblins = UnitStats{
     .count = 4,
     .stagger = 4,
     .weight = 0,
-    .push_power = 0,
 };
 
 pub const skeleton_army = UnitStats{
@@ -221,7 +223,6 @@ pub const skeleton_army = UnitStats{
     .size = 350,
     .count = 15,
     .weight = 0,
-    .push_power = 0,
 };
 
 pub const ice_wizard = UnitStats{
@@ -241,7 +242,6 @@ pub const ice_wizard = UnitStats{
     .spawn_radius = 4800,
     .spawn_slow = 20,
     .weight = 0,
-    .push_power = 0,
 };
 
 pub const cannon = UnitStats{
@@ -258,7 +258,6 @@ pub const cannon = UnitStats{
     .fh = 3,
     .is_building = 1,
     .weight = 2,
-    .push_power = 0,
     .life_sec = 30,
 };
 
@@ -369,7 +368,6 @@ pub const goblin_gang = UnitStats{
     .count = 3,
     .size = 400,
     .weight = 0,
-    .push_power = 0,
     .companion = &gang_spear_goblin,
     .companion_count = 3,
     .icon = &goblins,
@@ -435,6 +433,10 @@ pub const royal_giant = UnitStats{
     .cost = 6,
     .love_buildings = 1,
     .projectile = 1000,
+    .weight = 3,
+    .size = 1600, // round body, 2 tiles wide
+    .fw = 2, // placement footprint: 2 wide, 1 long
+    .fh = 1,
 };
 
 // Common - Skeleton Barrel (level 11)
@@ -447,7 +449,7 @@ pub const skeleton_barrel = UnitStats{
     .first_hit_ticks = 1,
     .hit_ticks = 22,
     .cost = 3,
-    .count = 7,
+    .count = 1, // ONE flying barrel; the seven skeletons come out when it drops
     .fly = 1,
     .love_buildings = 1,
     .death_damage = 145,
@@ -594,7 +596,6 @@ pub const three_musketeers = UnitStats{
     .aggro_radius = 9600,
     .attack_air = 1,
     .weight = 0,
-    .push_power = 0,
     .projectile = 1000,
 };
 
@@ -641,6 +642,9 @@ pub const balloon = UnitStats{
     .death_damage = 240,
     .death_radius = 4800,
     .death_delay = 60,
+    .size = 1600, // round body, 2 tiles wide
+    .fw = 2, // placement footprint: 2 x 2
+    .fh = 2,
 };
 
 // Epic - Bowler (level 11)
@@ -667,6 +671,27 @@ pub const cannon_cart = UnitStats{
     .hit_ticks = 18,
     .cost = 5,
     .projectile = 1000,
+    .half_form = &cannon_cart_building,
+};
+
+// the second form of the cannon cart (not a card): at half hp it drops its wheels and stands where it is, a
+// building that keeps the hp it had and loses it steadily (hp / life_sec per second). Its picture is the
+// cart's (jni.zig maps it back, a pointer to the cart here would be a dependency loop).
+pub const cannon_cart_building = UnitStats{
+    .glyph = 'x',
+    .hp = 904, // half of the cart: the health bar of the building
+    .damage = 212,
+    .range = 8800,
+    .first_hit_ticks = 10,
+    .hit_ticks = 18,
+    .cost = 0,
+    .projectile = 1000,
+    .size = 1600,
+    .fw = 2,
+    .fh = 2,
+    .is_building = 1,
+    .weight = 2,
+    .life_sec = 15,
 };
 
 // Epic - Dark Prince (level 11)
@@ -710,6 +735,10 @@ pub const giant_skeleton = UnitStats{
     .first_hit_ticks = 6,
     .hit_ticks = 26,
     .cost = 6,
+    .weight = 3,
+    .size = 1600, // round body, 2 tiles wide
+    .fw = 2, // placement footprint: 2 wide, 1 long
+    .fh = 1,
 };
 
 // Epic - Golem (level 11)
@@ -723,6 +752,10 @@ pub const golem = UnitStats{
     .hit_ticks = 50,
     .cost = 8,
     .love_buildings = 1,
+    .weight = 4,
+    .size = 1600, // round body, 2 tiles wide
+    .fw = 2, // placement footprint: 2 wide, 1 long
+    .fh = 1,
 };
 
 // Epic - Guards (level 11)
@@ -749,6 +782,10 @@ pub const pekka = UnitStats{
     .first_hit_ticks = 10,
     .hit_ticks = 36,
     .cost = 7,
+    .weight = 2,
+    .size = 1600, // round body, 2 tiles wide
+    .fw = 2, // placement footprint: 2 wide, 1 long
+    .fh = 1,
 };
 
 // Epic - Prince (level 11)
@@ -840,8 +877,7 @@ pub const lava_hound = UnitStats{
     .size = 600,
     .fly = 1,
     .love_buildings = 1,
-    .weight = 2,
-    .push_power = 2,
+    .weight = 3,
     .projectile = 400,
     .death_spawn = &lava_pup,
     .death_spawn_count = 6,
@@ -873,6 +909,10 @@ pub const mega_knight = UnitStats{
     .splash = 2080,
     .leap_ticks = 20,
     .leap_min = 4800,
+    .weight = 2,
+    .size = 1600, // round body, 2 tiles wide
+    .fw = 2, // placement footprint: 2 wide, 1 long
+    .fh = 1,
 };
 
 // Legendary - Miner (level 11)
@@ -885,6 +925,7 @@ pub const miner = UnitStats{
     .first_hit_ticks = 10,
     .hit_ticks = 26,
     .cost = 3,
+    .dig_ticks = 20, // 1 s underground, placed anywhere
 };
 
 // Legendary - Night Witch (level 11)
@@ -971,7 +1012,6 @@ pub const gang_spear_goblin = UnitStats{
     .size = 400,
     .attack_air = 1,
     .weight = 0,
-    .push_power = 0,
     .projectile = 500,
     .icon = &spear_goblins,
 };
@@ -1149,6 +1189,8 @@ pub const Unit = struct {
     kb_x: i32,
     kb_y: i32,
     rage: bool,
+    // id of the unit this one has started hitting: it stays on it until it dies or leaves the aggro zone
+    lock_id: u32,
 
     pub fn init(stats: *const UnitStats, x: u32, y: u32, team: u8) Unit {
         return .{
@@ -1188,6 +1230,7 @@ pub const Unit = struct {
             .kb_x = 0,
             .kb_y = 0,
             .rage = false,
+            .lock_id = 0,
         };
     }
 
@@ -1461,6 +1504,11 @@ pub const Tower = struct {
 
 const tower_damage: u16 = 109;
 
+// the shooting zone of every tower is an oval measured from the tower wall (the unit's body radius is added):
+// 4.5 tiles to the sides (along x), 7 tiles in length (along y)
+const tower_zone_side: i64 = 7200;
+const tower_zone_len: i64 = 11200;
+
 fn princess(x: u32, y: u32, team: u8) Tower {
     return .{
         .x = x,
@@ -1522,6 +1570,19 @@ fn distSqToTower(x: u32, y: u32, t: *const Tower) i64 {
     return dx * dx + dy * dy;
 }
 
+// is a body of radius `pad` at (x, y) inside the oval zone of the tower
+fn inTowerZone(x: u32, y: u32, t: *const Tower, pad: i64) bool {
+    const left: i64 = @as(i64, t.x) - t.half;
+    const right: i64 = @as(i64, t.x) + t.half;
+    const bottom: i64 = @as(i64, t.y) - t.half;
+    const top: i64 = @as(i64, t.y) + t.half;
+    const dx = @as(i64, x) - std.math.clamp(@as(i64, x), left, right);
+    const dy = @as(i64, y) - std.math.clamp(@as(i64, y), bottom, top);
+    const rx: i64 = tower_zone_side + pad;
+    const ry: i64 = tower_zone_len + pad;
+    return dx * dx * ry * ry + dy * dy * rx * rx <= rx * rx * ry * ry;
+}
+
 fn towersAttack() void {
     for (&towers) |*t| {
         if (t.hp == 0) continue;
@@ -1543,8 +1604,7 @@ fn towersAttack() void {
         for (units[0..unit_count]) |*u| {
             if (u.hp == 0 or u.state == .invulnerable or u.state == .invisible) continue;
             if (t.team == u.team) continue;
-            const reach: i64 = t.range - t.half + @as(i64, u.stats.size);
-            if (distSqToTower(u.x, u.y, t) <= reach * reach) {
+            if (inTowerZone(u.x, u.y, t, @as(i64, u.stats.size))) {
                 if (!fireShot(t.x, t.y, t.team, null, tower_damage, t.shot_speed, u, null)) dealDamage(u, tower_damage);
                 t.cooldown = t.period - 1;
                 break;
@@ -1574,13 +1634,54 @@ fn boxHalfY(s: *const UnitStats) i64 {
     return @as(i64, s.fh) * (units_tile / 2);
 }
 
+// how far a unit hits from its centre: big round walking bodies reach from their edge, not from the
+// centre: the range stays what it was for a normal 500-sized unit, the extra body radius is added on top
+fn attackReach(u: *const Unit) i64 {
+    var r: i64 = u.stats.range;
+    if (u.stats.is_building == 0 and u.stats.size > 800) r += @as(i64, u.stats.size) - 500;
+    return r;
+}
+
+// squared distance to `o` if `o` is inside the hitting reach `r` of `u`, otherwise null
+fn unitReachD2(u: *const Unit, o: *const Unit, r: i64) ?i64 {
+    if (o.stats.is_building == 1) {
+        // rounded rectangle: measure to its surface
+        const cr = @min(box_corner, @min(boxHalfX(o.stats), boxHalfY(o.stats)));
+        const hx = boxHalfX(o.stats) - cr;
+        const hy = boxHalfY(o.stats) - cr;
+        const bx = std.math.clamp(@as(i64, u.x), @as(i64, o.x) - hx, @as(i64, o.x) + hx);
+        const by = std.math.clamp(@as(i64, u.y), @as(i64, o.y) - hy, @as(i64, o.y) + hy);
+        const bdx = @as(i64, u.x) - bx;
+        const bdy = @as(i64, u.y) - by;
+        const d2 = bdx * bdx + bdy * bdy;
+        const rb: i64 = r + cr;
+        return if (d2 <= rb * rb) d2 else null;
+    }
+    const dx = @as(i64, u.x) - @as(i64, o.x);
+    const dy = @as(i64, u.y) - @as(i64, o.y);
+    const d2 = dx * dx + dy * dy;
+    const rr: i64 = r + @as(i64, o.stats.size);
+    return if (d2 <= rr * rr) d2 else null;
+}
+
+// the aggro zone is an oval: across the field (x) it reaches 1.5 times as far as along it (y)
+fn inAggro(u: *const Unit, o: *const Unit) bool {
+    const a: i64 = u.stats.aggro_radius;
+    const dx = @divTrunc((@as(i64, u.x) - @as(i64, o.x)) * 2, 3);
+    const dy = @as(i64, u.y) - @as(i64, o.y);
+    return dx * dx + dy * dy <= a * a;
+}
+
+fn aggroD2(u: *const Unit, o: *const Unit) i64 {
+    const dx = @divTrunc((@as(i64, u.x) - @as(i64, o.x)) * 2, 3);
+    const dy = @as(i64, u.y) - @as(i64, o.y);
+    return dx * dx + dy * dy;
+}
+
 fn pickTarget(u: *Unit) Target {
     var best: Target = .none;
     var best_d2: i64 = std.math.maxInt(i64);
-    // big round walking bodies reach from their edge, not from the centre: the range stays what it
-    // was for a normal 500-sized unit, the extra body radius is added on top
-    var r: i64 = u.stats.range;
-    if (u.stats.is_building == 0 and u.stats.size > 800) r += @as(i64, u.stats.size) - 500;
+    const r: i64 = attackReach(u);
     for (&towers) |*t| {
         if (t.hp == 0 or t.team == u.team) continue;
         const d2 = distSqToTower(u.x, u.y, t);
@@ -1593,30 +1694,11 @@ fn pickTarget(u: *Unit) Target {
         if (o == u or o.hp == 0 or o.team == u.team) continue;
         if (o.state == .invulnerable or o.state == .invisible) continue;
         if (!canHit(u.stats, o.stats)) continue;
-        if (o.stats.is_building == 1) {
-            // rounded rectangle: measure to its surface
-            const cr = @min(box_corner, @min(boxHalfX(o.stats), boxHalfY(o.stats)));
-            const hx = boxHalfX(o.stats) - cr;
-            const hy = boxHalfY(o.stats) - cr;
-            const bx = std.math.clamp(@as(i64, u.x), @as(i64, o.x) - hx, @as(i64, o.x) + hx);
-            const by = std.math.clamp(@as(i64, u.y), @as(i64, o.y) - hy, @as(i64, o.y) + hy);
-            const bdx = @as(i64, u.x) - bx;
-            const bdy = @as(i64, u.y) - by;
-            const d2 = bdx * bdx + bdy * bdy;
-            const rb: i64 = r + cr;
-            if (d2 <= rb * rb and d2 < best_d2) {
+        if (unitReachD2(u, o, r)) |d2| {
+            if (d2 < best_d2) {
                 best = .{ .unit = o };
                 best_d2 = d2;
             }
-            continue;
-        }
-        const dx = @as(i64, u.x) - @as(i64, o.x);
-        const dy = @as(i64, u.y) - @as(i64, o.y);
-        const d2 = dx * dx + dy * dy;
-        const rr: i64 = r + @as(i64, o.stats.size);
-        if (d2 <= rr * rr and d2 < best_d2) {
-            best = .{ .unit = o };
-            best_d2 = d2;
         }
     }
     return best;
@@ -1625,20 +1707,32 @@ fn pickTarget(u: *Unit) Target {
 fn findAggro(u: *Unit) ?*Unit {
     var best: ?*Unit = null;
     var best_d2: i64 = std.math.maxInt(i64);
-    const a: i64 = u.stats.aggro_radius;
     for (units[0..unit_count]) |*o| {
         if (o == u or o.hp == 0 or o.team == u.team) continue;
         if (o.state == .invulnerable or o.state == .invisible) continue;
         if (!canHit(u.stats, o.stats)) continue;
-        const dx = @as(i64, u.x) - @as(i64, o.x);
-        const dy = @as(i64, u.y) - @as(i64, o.y);
-        const d2 = dx * dx + dy * dy;
-        if (d2 <= a * a and d2 < best_d2) {
+        if (!inAggro(u, o)) continue;
+        const d2 = aggroD2(u, o);
+        if (d2 < best_d2) {
             best = o;
             best_d2 = d2;
         }
     }
     return best;
+}
+
+// the unit `u` has started hitting: still the one to hit while it lives, can be hit and has not left the
+// aggro zone (or the hitting reach) - one tick outside both and the lock is gone
+fn lockedTarget(u: *const Unit) ?*Unit {
+    for (units[0..unit_count]) |*o| {
+        if (o.id != u.lock_id) continue;
+        if (o.hp == 0 or o.team == u.team) return null;
+        if (o.state == .invulnerable or o.state == .invisible) return null;
+        if (!canHit(u.stats, o.stats)) return null;
+        if (inAggro(u, o) or unitReachD2(u, o, attackReach(u)) != null) return o;
+        return null;
+    }
+    return null;
 }
 
 const Area = struct { r: i64, dmg: u16, stun: u8 = 0, slow: u8 = 0, knock: i64 = 0 };
@@ -1656,7 +1750,7 @@ fn areaEffect(cx: i64, cy: i64, team: u8, a: Area, filter: ?*const UnitStats) vo
         dealDamage(o, a.dmg);
         if (a.stun > o.stun_ticks) o.stun_ticks = a.stun;
         if (a.slow > o.slow_ticks) o.slow_ticks = a.slow;
-        if (a.knock > 0 and o.stats.is_building == 0 and o.stats.weight <= 1) {
+        if (a.knock > 0 and o.stats.is_building == 0 and o.stats.weight <= 2) {
             var d: i64 = @intCast(isqrt(@intCast(d2)));
             if (d == 0) {
                 dx = 0;
@@ -1877,9 +1971,10 @@ fn spawnGroup(stats: *const UnitStats, count: u8, wx: u32, wy: u32, team: u8, de
     }
 }
 
-const Blast = struct { x: i64, y: i64, team: u8, dmg: u16, r: i64, left: u8 };
-var blasts: [16]Blast = undefined;
-var blast_count: usize = 0;
+// a bomb left on the ground that explodes when `left` runs out (balloon): the front-end draws it
+pub const Blast = struct { x: i64, y: i64, team: u8, dmg: u16, r: i64, left: u8, total: u8 };
+pub var blasts: [16]Blast = undefined;
+pub var blast_count: usize = 0;
 
 // rage zone left by a dead lumberjack: +30% speed and attack speed for its team inside the radius
 const rage_radius: i64 = 4800;
@@ -1920,7 +2015,7 @@ fn handleDeaths() void {
             const s = u.stats;
             if (s.death_damage > 0) {
                 if (s.death_delay > 0 and blast_count < blasts.len) {
-                    blasts[blast_count] = .{ .x = u.x, .y = u.y, .team = u.team, .dmg = s.death_damage, .r = s.death_radius, .left = s.death_delay };
+                    blasts[blast_count] = .{ .x = u.x, .y = u.y, .team = u.team, .dmg = s.death_damage, .r = s.death_radius, .left = s.death_delay, .total = s.death_delay };
                     blast_count += 1;
                 } else {
                     areaEffect(u.x, u.y, u.team, .{ .r = s.death_radius, .dmg = s.death_damage }, null);
@@ -1941,6 +2036,8 @@ fn handleDeaths() void {
 }
 
 const jump_ticks: u8 = 4;
+// the mega knight is in the air this long (it used to be 4 ticks)
+const leap_air_ticks: u8 = 10;
 
 // spirit lands: area damage / chain / freeze / heal, then it is gone
 fn explode(u: *Unit) void {
@@ -2055,6 +2152,15 @@ fn nudge(u: *Unit, dx: i64, dy: i64) void {
     if (walkable(u, @as(i64, u.x), ny)) u.y = @intCast(ny);
 }
 
+// a miner that is still digging is not on the field: it neither pushes nor is pushed
+fn isDigging(u: *const Unit) bool {
+    return u.stats.dig_ticks > 0 and u.deploy > 0;
+}
+
+// Overlapping bodies of the same layer (ground / air) are pushed apart along the line between the centres by
+// exactly the overlap. Weight is the pushing strength: the heavier body is not moved at all and the lighter
+// one gives way completely. Bodies of equal weight do not shove each other: both give way half and half, so
+// they just go around one another. Air and ground never push each other; buildings are handled by pushFromSolids.
 fn separate() void {
     for (0..unit_count) |i| {
         for (i + 1..unit_count) |j| {
@@ -2062,44 +2168,30 @@ fn separate() void {
             const b = &units[j];
             if (a.hp == 0 or b.hp == 0) continue;
             if (a.stats.fly != b.stats.fly) continue;
-            const a_bld = a.stats.is_building == 1;
-            const b_bld = b.stats.is_building == 1;
-            if (a_bld or b_bld) continue; // buildings: see pushFromSolids
-            var am = !a_bld and (b_bld or b.stats.push_power >= a.stats.weight);
-            var bm = !b_bld and (a_bld or a.stats.push_power >= b.stats.weight);
-            if (!am and !bm) {
-                am = !a_bld;
-                bm = !b_bld;
-            }
+            if (a.stats.is_building == 1 or b.stats.is_building == 1) continue;
+            if (isDigging(a) or isDigging(b)) continue;
+            const wa = a.stats.weight;
+            const wb = b.stats.weight;
+            const am = wa <= wb; // a may be moved: it is not heavier than b
+            const bm = wb <= wa;
             const min_d: i64 = @as(i64, a.stats.size) + @as(i64, b.stats.size);
             const dx = @as(i64, b.x) - @as(i64, a.x);
             const dy = @as(i64, b.y) - @as(i64, a.y);
             const d2 = dx * dx + dy * dy;
             if (d2 >= min_d * min_d) continue;
-            // push apart along the line between the centres by exactly the overlap (the old axis-only push
-            // threw diagonal neighbours back by far more than they overlapped, which made packed units crawl)
             var px: i64 = 0;
             var py: i64 = 0;
             const dist: i64 = @intCast(isqrt(@intCast(d2)));
             if (dist == 0) {
-                py = min_d;
+                // exactly on top of each other: sideways, towards each one's own left / right by id
+                px = if (a.id < b.id) min_d else -min_d;
             } else {
                 px = @divTrunc(dx * (min_d - dist), dist);
                 py = @divTrunc(dy * (min_d - dist), dist);
             }
             if (am and bm) {
-                const ra: i64 = switch (a.stats.weight) {
-                    0 => 1,
-                    1 => 3,
-                    else => 9,
-                };
-                const rb: i64 = switch (b.stats.weight) {
-                    0 => 1,
-                    1 => 3,
-                    else => 9,
-                };
-                const hx = @divTrunc(px * rb, ra + rb);
-                const hy = @divTrunc(py * rb, ra + rb);
+                const hx = @divTrunc(px, 2);
+                const hy = @divTrunc(py, 2);
                 nudge(a, -hx, -hy);
                 nudge(b, px - hx, py - hy);
             } else if (am) {
@@ -2117,6 +2209,22 @@ fn tickUnit(u: *Unit) void {
     u.prev_x = u.x;
     u.prev_y = u.y;
     if (u.hp == 0) return;
+    u.has_tgt = false; // set again below by a unit that burns a beam (inferno dragon)
+
+    // cannon cart: at half hp or less it turns into its building form and stays where it is
+    if (u.stats.half_form) |hf| {
+        if (@as(u32, u.hp) * 2 <= @as(u32, u.stats.hp)) {
+            u.stats = hf;
+            u.state = .walk;
+            u.deploy = 3;
+            u.kb_x = 0;
+            u.kb_y = 0;
+            u.slow_ticks = 0;
+            u.charge_dist = 0;
+            u.lock_id = 0;
+            u.atk_cd = 0;
+        }
+    }
 
     u.rage = false;
     for (rages[0..rage_count]) |z| {
@@ -2127,7 +2235,8 @@ fn tickUnit(u: *Unit) void {
 
     if (u.deploy > 0) {
         u.deploy -= 1;
-        u.state = if (u.stats.stealth == 1) .invisible else .walk;
+        // a miner digs instead of the normal wait: underground nothing can hit it and it pushes nobody
+        u.state = if (u.stats.dig_ticks > 0 and u.deploy > 0) .invulnerable else if (u.stats.stealth == 1) .invisible else .walk;
         if (u.deploy == 0 and u.stats.spawn_damage > 0) {
             areaEffect(@intCast(u.x), @intCast(u.y), u.team, .{ .r = u.stats.spawn_radius, .dmg = u.stats.spawn_damage, .slow = u.stats.spawn_slow, .stun = u.stats.spawn_stun }, u.stats);
             const sr: i64 = u.stats.spawn_radius;
@@ -2247,7 +2356,7 @@ fn tickUnit(u: *Unit) void {
     if (u.leap_wind > 0) {
         u.leap_wind -= 1;
         u.state = .walk;
-        if (u.leap_wind == 0) u.leap_fly = 4;
+        if (u.leap_wind == 0) u.leap_fly = leap_air_ticks;
         return;
     }
     if (u.stats.leap_ticks > 0 and u.leap_cool == 0) {
@@ -2267,9 +2376,27 @@ fn tickUnit(u: *Unit) void {
         }
     }
 
-    switch (pickTarget(u)) {
+    // a unit that has started hitting a unit keeps hitting it (or runs after it inside the aggro zone)
+    // until it dies or is out of the aggro zone for a tick; only then it looks around again
+    var target: Target = .none;
+    var chase: ?*Unit = null;
+    if (u.lock_id != 0) {
+        if (lockedTarget(u)) |lo| {
+            if (unitReachD2(u, lo, attackReach(u)) != null) {
+                target = .{ .unit = lo };
+            } else {
+                chase = lo;
+            }
+        } else {
+            u.lock_id = 0;
+        }
+    }
+    if (u.lock_id == 0) target = pickTarget(u);
+
+    switch (target) {
         .none => {},
         .tower => |t| {
+            u.lock_id = 0;
             if (u.stats.suicide == 1) {
                 u.state = .invulnerable;
                 u.jump_left = jump_ticks;
@@ -2278,6 +2405,9 @@ fn tickUnit(u: *Unit) void {
                 return;
             }
             if (u.stats.ramp_dmg2 != 0) {
+                u.has_tgt = true;
+                u.tgt_x = t.x;
+                u.tgt_y = t.y;
                 if (u.ramp_key != @intFromPtr(t)) {
                     u.ramp_key = @intFromPtr(t);
                     u.ramp_ticks = 0;
@@ -2307,7 +2437,11 @@ fn tickUnit(u: *Unit) void {
                 u.jy = o.y;
                 return;
             }
+            u.lock_id = o.id;
             if (u.stats.ramp_dmg2 != 0) {
+                u.has_tgt = true;
+                u.tgt_x = o.x;
+                u.tgt_y = o.y;
                 if (u.ramp_key != o.id) {
                     u.ramp_key = o.id;
                     u.ramp_ticks = 0;
@@ -2334,7 +2468,7 @@ fn tickUnit(u: *Unit) void {
     u.state = if (u.stats.stealth == 1) .invisible else .walk;
     if (u.stats.is_building == 1) return;
 
-    if (findAggro(u)) |o| {
+    if (chase orelse findAggro(u)) |o| {
         const ox = u.x;
         const oy = u.y;
         moveToward(u, o.x, o.y);
@@ -2606,6 +2740,7 @@ pub fn canDeploy(team: u8, x: i32, y: i32) bool {
 // the whole body has to fit: every tile of the footprint must be in the deploy zone and walkable
 // (no river, no tower, no map edge), and it must not overlap another building
 fn footprintFree(stats: *const UnitStats, team: u8, x: i32, y: i32) bool {
+    const anywhere = stats.dig_ticks > 0;
     // footprint of a card dropped on cell (x, y): fw x fh tiles, an even size grows to the right / up
     const x0 = x - @divTrunc(@as(i32, stats.fw) - 1, 2);
     const y0 = y - @divTrunc(@as(i32, stats.fh) - 1, 2);
@@ -2614,7 +2749,7 @@ fn footprintFree(stats: *const UnitStats, team: u8, x: i32, y: i32) bool {
     while (gy < y0 + @as(i32, stats.fh)) : (gy += 1) {
         var gx: i32 = x0;
         while (gx < x0 + @as(i32, stats.fw)) : (gx += 1) {
-            if (!canDeploy(team, gx, gy)) return false;
+            if (!anywhere and !canDeploy(team, gx, gy)) return false;
             const wx: i64 = @as(i64, gx) * units_tile + units_tile / 2;
             const wy: i64 = @as(i64, gy) * units_tile + units_tile / 2;
             if (!walkable(&probe, wx, wy)) return false;
@@ -2642,7 +2777,7 @@ pub fn check(kind: Kind, x: u32, y: u32, team: u8) PlaceResult {
     if (!in_hand) return .not_in_hand;
     const stats = unit_defs[@backingInt(kind)].stats;
     if (stats.is_spell == 0) {
-        if (!canDeploy(team, @intCast(x), @intCast(y))) return .enemy_side;
+        if (stats.dig_ticks == 0 and !canDeploy(team, @intCast(x), @intCast(y))) return .enemy_side;
         if (unit_count + stats.count + stats.companion_count > units.len) return .bad_position;
         if (!footprintFree(stats, team, @intCast(x), @intCast(y))) return .bad_position;
     }
@@ -2683,7 +2818,8 @@ pub fn place(kind: Kind, x: u32, y: u32, team: u8) PlaceResult {
             projectile_count += 1;
         }
     } else {
-        spawnGroup(stats, stats.count, wx, wy, team, 1, 0);
+        // a miner digs (dig_ticks) instead of the normal one tick wait after it landed
+        spawnGroup(stats, stats.count, wx, wy, team, if (stats.dig_ticks > 0) stats.dig_ticks else 1, 0);
         if (stats.companion) |c| {
             const back: i64 = if (team == 0) -1000 else 1000;
             spawnGroup(c, stats.companion_count, wx, wy, team, 1, back);
