@@ -1558,7 +1558,7 @@ pub var queue = [2][8]Kind{
 pub fn findDef(name: []const u8) ?Kind {
     for (unit_defs, 0..) |d, i| {
         if (std.mem.eql(u8, d.name, name) or std.mem.eql(u8, d.alias, name)) {
-            const k: Kind = @fromBackingInt(@intCast(i));
+            const k: Kind = @enumFromInt(i);
             return k;
         }
     }
@@ -1743,8 +1743,8 @@ fn flipH(m: u8) u8 {
 const Dist = [32][18]u16;
 
 const dirs8 = [_][2]i32{
-    .{ 1, 0 }, .{ -1, 0 }, .{ 0, 1 },  .{ 0, -1 },
-    .{ 1, 1 }, .{ 1, -1 }, .{ -1, 1 }, .{ -1, -1 },
+    .{ 1, 0 },  .{ -1, 0 }, .{ 0, 1 },  .{ 0, -1 },
+    .{ 1, 1 },  .{ 1, -1 }, .{ -1, 1 }, .{ -1, -1 },
 };
 
 fn laneOk(c: Cell, x: usize, lo: usize, hi: usize) bool {
@@ -1776,8 +1776,10 @@ fn edgeOk(mask: u8, y: usize, x: usize, dy: i32, dx: i32, lo: usize, hi: usize) 
 }
 
 fn stepCost(nb: [2]usize, d: [2]i32, lo: usize, hi: usize) u16 {
-    const c: u16 = if (nb[1] >= lo and nb[1] < hi) 10 else 30;
-    return if (d[0] != 0 and d[1] != 0) (c * 14) / 10 else c;
+    _ = nb;
+    _ = lo;
+    _ = hi;
+    return if (d[0] != 0 and d[1] != 0) 14 else 10;
 }
 
 fn buildDist(mask: u8, lo: usize, hi: usize) Dist {
@@ -2015,9 +2017,8 @@ fn towersAttack() void {
         for (units[0..unit_count]) |*u| {
             if (u.hp == 0 or !targetable(u)) continue;
             if (t.team == u.team) continue;
-            const dx: i64 = @as(i64, u.x) - @as(i64, t.x);
-            const dy: i64 = @as(i64, u.y) - @as(i64, t.y);
-            if (dx * dx + dy * dy <= t.range * t.range) {
+            const reach: i64 = t.range - t.half + @as(i64, u.stats.size);
+            if (distSqToTower(u.x, u.y, t) <= reach * reach) {
                 if (!fireShot(t.x, t.y, t.team, null, tower_damage, t.shot_speed, u, null)) dealDamage(u, tower_damage);
                 t.cooldown = t.period - 1;
                 break;
@@ -2224,6 +2225,24 @@ fn stepShots() void {
         }
     }
 }
+
+const look_steps: usize = 6;
+
+// true if every point of the straight line from the unit to (tx, ty) is walkable for it
+fn lineClear(u: *const Unit, tx: u32, ty: u32) bool {
+    const x0: i64 = u.x;
+    const y0: i64 = u.y;
+    const dx: i64 = @as(i64, tx) - x0;
+    const dy: i64 = @as(i64, ty) - y0;
+    const d: i64 = @intCast(isqrt(@intCast(dx * dx + dy * dy)));
+    const n: i64 = @divTrunc(d, 320) + 1;
+    var i: i64 = 1;
+    while (i <= n) : (i += 1) {
+        if (!walkable(u, x0 + @divTrunc(dx * i, n), y0 + @divTrunc(dy * i, n))) return false;
+    }
+    return true;
+}
+
 
 // ---------------------------------------------------------------- new mechanics
 
@@ -2623,38 +2642,44 @@ fn tickUnit(u: *Unit) void {
         u.y = oy;
     }
 
-    var arrived = !u.has_tgt;
-    if (!arrived) {
-        const dx = @as(i64, u.x) - @as(i64, cellCenterX(u.tgt_x));
-        const dy = @as(i64, u.y) - @as(i64, cellCenterY(u.tgt_y));
-        arrived = dx * dx + dy * dy <= reach_tol * reach_tol;
+    const col: usize = u.x / units_tile;
+    const row: usize = 31 - u.y / units_tile;
+
+    const flip_v = u.team == 1;
+    const flip_h = col >= 9;
+    var mask = alive_mask;
+    if (flip_v) mask = flipV(mask);
+    if (flip_h) mask = flipH(mask);
+    var cy = if (flip_v) 31 - row else row;
+    var cx = if (flip_h) 17 - col else col;
+
+    const on_lane = cx >= 2 and cx < 5;
+    const river_near = cy >= 13 and cy <= 18;
+    const jump = (u.stats.can_jump == 1 or u.stats.fly == 1) and river_near and !on_lane;
+    const table = if (jump) &tables_jump[mask] else &tables_lane[mask];
+    const lo: usize = if (jump) 0 else 2;
+    const hi: usize = if (jump) 18 else 5;
+
+    // the 8-direction grid path gives the way; the unit does not have to visit every cell centre,
+    // it walks to the farthest of the next look_steps cells that it can reach in a straight line
+    var target_x: u32 = cellCenterX(col);
+    var target_y: u32 = cellCenterY(row);
+    var k: usize = 0;
+    while (k < look_steps) : (k += 1) {
+        const nx = nextStep(table, mask, cy, cx, lo, hi);
+        if (nx[0] == cy and nx[1] == cx) break;
+        cy = nx[0];
+        cx = nx[1];
+        const wr = if (flip_v) 31 - cy else cy;
+        const wc = if (flip_h) 17 - cx else cx;
+        const px = cellCenterX(wc);
+        const py = cellCenterY(wr);
+        if (k > 0 and !lineClear(u, px, py)) break;
+        target_x = px;
+        target_y = py;
     }
-    if (arrived) {
-        const col: usize = u.x / units_tile;
-        const row: usize = 31 - u.y / units_tile;
-
-        const flip_v = u.team == 1;
-        const flip_h = col >= 9;
-        var mask = alive_mask;
-        if (flip_v) mask = flipV(mask);
-        if (flip_h) mask = flipH(mask);
-        const cy = if (flip_v) 31 - row else row;
-        const cx = if (flip_h) 17 - col else col;
-
-        const on_lane = cx >= 2 and cx < 5;
-        const river_near = cy >= 13 and cy <= 18;
-        const jump = (u.stats.can_jump == 1 or u.stats.fly == 1) and river_near and !on_lane;
-
-        const next = if (jump)
-            nextStep(&tables_jump[mask], mask, cy, cx, 0, 18)
-        else
-            nextStep(&tables_lane[mask], mask, cy, cx, 2, 5);
-
-        u.tgt_y = if (flip_v) 31 - next[0] else next[0];
-        u.tgt_x = if (flip_h) 17 - next[1] else next[1];
-        u.has_tgt = true;
-    }
-    moveToward(u, cellCenterX(u.tgt_x), cellCenterY(u.tgt_y));
+    u.has_tgt = false;
+    moveToward(u, target_x, target_y);
 }
 
 fn pushBack(u: *Unit) void {
@@ -2705,7 +2730,7 @@ fn stepProjectiles() void {
         const p = projectiles[i];
         projectiles[i].left -= 1;
         if (projectiles[i].left == 0) {
-            applySpell(unit_defs[@backingInt(p.kind)].stats, p.tx, p.ty, p.team);
+            applySpell(unit_defs[@intFromEnum(p.kind)].stats, p.tx, p.ty, p.team);
             projectile_count -= 1;
             projectiles[i] = projectiles[projectile_count];
         } else {
@@ -2739,7 +2764,7 @@ fn spawnOffset(count: u8, i: u8) [2]i64 {
 pub fn place(kind: Kind, x: u32, y: u32, team: u8) PlaceResult {
     if (team > 1 or x >= 18 or y >= 32) return .bad_position;
     const slot = handSlot(team, kind) orelse return .not_in_hand;
-    const stats = unit_defs[@backingInt(kind)].stats;
+    const stats = unit_defs[@intFromEnum(kind)].stats;
     const wx: u32 = x * units_tile + units_tile / 2;
     const wy: u32 = y * units_tile + units_tile / 2;
     const probe = Unit.init(stats, wx, wy, team);
