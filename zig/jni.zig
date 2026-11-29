@@ -241,6 +241,8 @@ export fn Java_com_example_clash_Native_unit(env: J, obj: J, i: i32, field: i32)
         11 => u.stats.size,
         12 => u.stats.fly,
         13 => kindOf(u),
+        14 => u.stats.is_building,
+        15 => if (u.slow_ticks > 0) 1 else 0,
         else => 0,
     };
 }

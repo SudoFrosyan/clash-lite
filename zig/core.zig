@@ -236,7 +236,7 @@ pub const cannon = UnitStats{
     .hit_ticks = 20,
     .cost = 3,
     .projectile = 1000,
-    .size = 700,
+    .size = 2400,
     .is_building = 1,
     .weight = 2,
     .push_power = 0,
@@ -1594,6 +1594,8 @@ pub const Unit = struct {
     ramp_ticks: u16,
     ramp_key: usize,
     reset_cd: bool,
+    fly_dx: i32,
+    fly_dy: i32,
 
     pub fn init(stats: *const UnitStats, x: u32, y: u32, team: u8) Unit {
         return .{
@@ -1623,6 +1625,8 @@ pub const Unit = struct {
             .ramp_ticks = 0,
             .ramp_key = 0,
             .reset_cd = false,
+            .fly_dx = 0,
+            .fly_dy = 0,
         };
     }
 
@@ -2069,7 +2073,6 @@ fn pickTarget(u: *Unit) Target {
 }
 
 fn findAggro(u: *Unit) ?*Unit {
-    if (u.stats.love_buildings == 1) return null;
     var best: ?*Unit = null;
     var best_d2: i64 = std.math.maxInt(i64);
     const a: i64 = u.stats.aggro_radius;
@@ -2241,6 +2244,13 @@ fn lineClear(u: *const Unit, tx: u32, ty: u32) bool {
         if (!walkable(u, x0 + @divTrunc(dx * i, n), y0 + @divTrunc(dy * i, n))) return false;
     }
     return true;
+}
+
+fn overRiver(u: *const Unit) bool {
+    const col: usize = u.x / units_tile;
+    const row: usize = 31 - u.y / units_tile;
+    if (col >= 18 or row >= 32) return false;
+    return field[row][col] == .river;
 }
 
 
@@ -2553,6 +2563,8 @@ fn separate() void {
 }
 
 fn tickUnit(u: *Unit) void {
+    const ldx: i64 = @as(i64, u.x) - @as(i64, u.prev_x); // how it moved last tick
+    const ldy: i64 = @as(i64, u.y) - @as(i64, u.prev_y);
     u.prev_x = u.x;
     u.prev_y = u.y;
     if (u.hp == 0) return;
@@ -2578,6 +2590,30 @@ fn tickUnit(u: *Unit) void {
         }
         return;
     }
+
+    // a jumping unit above the river cannot turn or attack until it has landed on the far bank
+    if (u.stats.can_jump == 1 and overRiver(u)) {
+        if (u.fly_dx == 0 and u.fly_dy == 0) {
+            var fy: i64 = ldy;
+            if (fy == 0) fy = if (u.team == 0) 60 else -60;
+            var fx: i64 = ldx;
+            const ay: i64 = if (fy < 0) -fy else fy;
+            if (fx > ay) fx = ay;
+            if (fx < -ay) fx = -ay;
+            u.fly_dx = @intCast(fx);
+            u.fly_dy = @intCast(fy);
+        }
+        u.state = .walk;
+        const hx: i64 = u.fly_dx;
+        const hy: i64 = u.fly_dy;
+        const len: i64 = @intCast(isqrt(@intCast(hx * hx + hy * hy)));
+        const gx = std.math.clamp(@as(i64, u.x) + @divTrunc(hx * 3200, len), 0, 18 * units_tile - 1);
+        const gy = std.math.clamp(@as(i64, u.y) + @divTrunc(hy * 3200, len), 0, 32 * units_tile - 1);
+        moveToward(u, @intCast(gx), @intCast(gy));
+        return;
+    }
+    u.fly_dx = 0;
+    u.fly_dy = 0;
 
     if (u.slow_ticks > 0) u.slow_ticks -= 1;
 

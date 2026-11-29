@@ -33,7 +33,7 @@ object Native {
     /** 0 x, 1 y, 2 half, 3 hp, 4 maxHp, 5 team, 6 king, 7 active */
     external fun tower(i: Int, field: Int): Int
     external fun unitCount(): Int
-    /** 0 x, 1 y, 2 prevX, 3 prevY, 4 team, 5 hp, 6 maxHp, 7 shield, 8 maxShield, 9 glyph, 10 state, 11 size, 12 fly, 13 kind */
+    /** 0 x, 1 y, 2 prevX, 3 prevY, 4 team, 5 hp, 6 maxHp, 7 shield, 8 maxShield, 9 glyph, 10 state, 11 size, 12 fly, 13 kind, 14 isBuilding, 15 slowed */
     external fun unit(i: Int, field: Int): Int
     external fun shotCount(): Int
     external fun shot(i: Int, field: Int): Int

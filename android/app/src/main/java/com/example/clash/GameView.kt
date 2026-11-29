@@ -301,9 +301,26 @@ class GameView(ctx: Context) : View(ctx) {
             fill.color = 0x44000000
             c.drawOval(RectF(x - rad, wy(py) + rad * 0.3f, x + rad, wy(py) + rad * 0.8f), fill)
         }
+        if (Native.unit(i, 15) == 1) {
+            line.color = 0xFF7DD3FC.toInt()
+            line.strokeWidth = dp(2.5f)
+            c.drawCircle(x, y, rad * 1.15f, line)
+        }
         val teamColor = if (team == 0) 0xFF3B82F6.toInt() else 0xFFEF4444.toInt()
         val token = tokenFor(Native.unit(i, 13))
-        if (token != null) {
+        if (Native.unit(i, 14) == 1) {
+            val r = RectF(x - rad, y - rad, x + rad, y + rad)
+            fill.color = teamColor
+            fill.alpha = 200
+            c.drawRoundRect(r, rad * 0.2f, rad * 0.2f, fill)
+            fill.alpha = 255
+            if (token != null) {
+                c.drawBitmap(token, null, RectF(x - rad * 0.6f, y - rad * 0.6f, x + rad * 0.6f, y + rad * 0.6f), tokenPaint)
+            }
+            line.color = Color.WHITE
+            line.strokeWidth = dp(1.5f)
+            c.drawRoundRect(r, rad * 0.2f, rad * 0.2f, line)
+        } else if (token != null) {
             fill.color = teamColor
             fill.alpha = a
             c.drawCircle(x, y, rad, fill)
