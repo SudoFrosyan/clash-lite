@@ -22,7 +22,7 @@ import shutil
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-CARDS_KT = os.path.join(HERE, "..", "android", "app", "src", "main", "java", "com", "example", "clash", "Cards.kt")
+CARDS_KT = os.path.join(HERE, "..", "android", "app", "src", "main", "java", "fol", "royale", "Cards.kt")
 DEFAULT_DST = os.path.join(HERE, "..", "android", "app", "src", "main", "res", "drawable-nodpi")
 EXTS = (".png", ".webp", ".jpg", ".jpeg")
 

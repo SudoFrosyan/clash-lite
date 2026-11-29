@@ -6,8 +6,28 @@ on:
 jobs:
   apk:
     runs-on: ubuntu-latest
+    env:
+      # GitHub Secrets -> environment; android/app/build.gradle.kts reads KEYSTORE_FILE, KEYSTORE_PASSWORD, KEY_ALIAS, KEY_PASSWORD
+      KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+      KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+      KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+      KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
     steps:
       - uses: actions/checkout@v4
+
+      - name: Check signing secrets
+        run: |
+          for v in KEYSTORE_BASE64 KEYSTORE_PASSWORD KEY_ALIAS KEY_PASSWORD; do
+            if [ -z "${!v}" ]; then
+              echo "::error::Secret $v is not set (Settings -> Secrets and variables -> Actions)"
+              exit 1
+            fi
+          done
+
+      - name: Decode keystore
+        run: |
+          echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/release.jks"
+          echo "KEYSTORE_FILE=$RUNNER_TEMP/release.jks" >> "$GITHUB_ENV"
 
       - name: Install Zig 0.17.1
         run: |
@@ -15,7 +35,7 @@ jobs:
           curl -fsSL https://ziglang.org/download/0.17.1/zig-x86_64-linux-0.17.1.tar.xz | tar -xJ --strip-components=1 -C /opt/zig
           echo "/opt/zig" >> "$GITHUB_PATH"
 
-      - name: Build libclash.so (arm64)
+      - name: Build libclash.so (arm64, ReleaseFast, stripped)
         run: sh ./android/build_native.sh
 
       - uses: actions/setup-java@v4
@@ -32,11 +52,20 @@ jobs:
         with:
           gradle-version: 8.7
 
-      - name: Build APK
+      - name: Build release APK (R8, signed from secrets)
         working-directory: android
-        run: gradle assembleDebug --no-daemon
+        run: gradle assembleRelease --no-daemon
+
+      - name: Verify signature
+        run: |
+          APK=$(ls android/app/build/outputs/apk/release/*.apk | head -n1)
+          "$ANDROID_HOME/build-tools/34.0.0/apksigner" verify --verbose --print-certs "$APK"
+
+      - name: Remove keystore
+        if: always()
+        run: rm -f "$RUNNER_TEMP/release.jks"
 
       - uses: actions/upload-artifact@v4
         with:
-          name: clash-lite-debug
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+          name: fol-royale-release
+          path: android/app/build/outputs/apk/release/*.apk

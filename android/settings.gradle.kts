@@ -12,5 +12,5 @@ dependencyResolutionManagement {
         mavenCentral()
     }
 }
-rootProject.name = "ClashLite"
+rootProject.name = "FolRoyale"
 include(":app")

@@ -1,5 +1,5 @@
-# JNI: libclash.so exports Java_com_example_clash_Native_*, the names must stay as they are
--keep class com.example.clash.Native { *; }
+# JNI: libclash.so exports Java_fol_royale_Native_*, the names must stay as they are
+-keep class fol.royale.Native { *; }
 -keepclasseswithmembernames class * { native <methods>; }
 
 # no source file names / line numbers in stack traces

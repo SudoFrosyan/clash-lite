@@ -1,0 +1,100 @@
+package fol.royale
+
+/** Thin wrapper over libclash.so (built from zig/jni.zig). All values are plain ints. */
+object Native {
+    // seeds come from OS entropy, never from the clock
+    private val rnd = java.security.SecureRandom()
+
+    init {
+        System.loadLibrary("clash")
+        // runs once per process: remembers the start state and deals the first decks
+        boot(rnd.nextLong(), rnd.nextLong(), rnd.nextLong())
+    }
+
+    external fun boot(deck0: Long, deck1: Long, bot: Long)
+    external fun resetWith(deck0: Long, deck1: Long, bot: Long)
+
+    /** new game: arena back to start, fresh random decks (new seeds for each stream) */
+    fun reset() = resetWith(rnd.nextLong(), rnd.nextLong(), rnd.nextLong())
+
+    external fun step()
+
+    // ---- play against a player (Zig keeps the match, Kotlin only moves the bytes of the socket)
+    /** host: a client has connected, the match starts now */
+    fun host() = netHost(rnd.nextLong(), rnd.nextLong())
+    external fun netHost(seed0: Long, seed1: Long)
+    /** client: connected to the host, the match starts when its packet arrives (netState() == 1) */
+    external fun netJoin()
+    /** a byte from the socket; call it on the same thread that calls step() */
+    external fun netFeed(b: Int)
+    /** next byte for the socket, -1 when nothing is waiting */
+    external fun netTx(): Int
+    /** 0 waiting for the match to start, 1 running */
+    external fun netState(): Int
+    /** 0 bot, 1 host, 2 client, 3 replay */
+    external fun netMode(): Int
+    /** 1 if the two simulations may have drifted apart */
+    external fun netDesync(): Int
+    /** "Again" pressed in a match against a player */
+    fun again() = netAgain(rnd.nextLong(), rnd.nextLong())
+    external fun netAgain(seed0: Long, seed1: Long)
+    /** the n of "Again n/2" */
+    external fun againCount(): Int
+    /** your cards that have not landed yet: 0 x, 1 y (world units), 2 kind, 3 ticks left, 4 delay */
+    external fun pendingCount(): Int
+    external fun pending(i: Int, field: Int): Int
+
+    // ---- replays: build the file of the finished match / play a file
+    external fun replayBuild(): Int
+    external fun replayByte(i: Int): Int
+    external fun replayClear()
+    external fun replayPut(b: Int)
+    /** 1 = started, 0 = broken file */
+    external fun replayPlay(): Int
+
+    /** the card lands 20 ticks later. 0 ok, 1 bad position, 2 enemy side, 3 no elixir, 4 not in hand, 5 not allowed now */
+    external fun place(kind: Int, x: Int, y: Int): Int
+
+    /** like place() but nothing is spent or spawned, elixir is not checked: 0 ok, 1 bad position, 2 enemy side, 4 not in hand */
+    external fun canPlace(kind: Int, x: Int, y: Int): Int
+
+    /** 1 if you may deploy on this cell now (own half + pocket of a destroyed enemy princess tower); y = 0 is your back row */
+    external fun deployCell(x: Int, y: Int): Int
+
+    /** 1 if the card can be played on any cell of the arena (miner) */
+    external fun defAnywhere(i: Int): Int
+
+    /** footprint of a card in tiles: axis 0 = width (x), 1 = height (y) */
+    external fun defFootprint(i: Int, axis: Int): Int
+
+    /** 0 running, 1 win, 2 lose, 3 draw */
+    external fun outcome(): Int
+    external fun secondsLeft(): Int
+    external fun overtime(): Int
+    external fun doubleElixir(): Int
+    external fun elixir(team: Int): Int
+
+    /** slot 0..3 = hand, 4 = next card */
+    external fun handKind(slot: Int): Int
+    external fun defCount(): Int
+    external fun defCost(i: Int): Int
+    external fun defIsSpell(i: Int): Int
+    external fun defGlyph(i: Int): Int
+
+    external fun cell(row: Int, col: Int): Int
+    external fun towerCount(): Int
+    /** 0 x, 1 y, 2 half, 3 hp, 4 maxHp, 5 team, 6 king, 7 active, 8 frozen, 9 slowed */
+    external fun tower(i: Int, field: Int): Int
+    external fun unitCount(): Int
+    /** 0 x, 1 y, 2 prevX, 3 prevY, 4 team, 5 hp, 6 maxHp, 7 shield, 8 maxShield, 9 glyph, 10 state, 11 size, 12 fly, 13 kind, 14 isBuilding, 15 slowed,
+     *  16 beam stage (0 none, 1..3), 17 / 19 x / y of the beam target, 20 1 while a miner digs, 18 card whose picture to draw (-1 none) */
+    external fun unit(i: Int, field: Int): Int
+    external fun shotCount(): Int
+    /** 0 x, 1 y, 2 team, 3 icy (1 = blue ice shot) */
+    external fun shot(i: Int, field: Int): Int
+    /** bombs on the ground that explode later (balloon): 0 x, 1 y, 2 team, 3 ticks left, 4 delay in total, 5 radius */
+    external fun blastCount(): Int
+    external fun blast(i: Int, field: Int): Int
+    external fun projectileCount(): Int
+    external fun projectile(i: Int, field: Int): Int
+}

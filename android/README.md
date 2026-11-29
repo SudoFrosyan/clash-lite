@@ -1,4 +1,4 @@
-# Clash Lite (Android)
+# Fol Royale (Android)
 
 Рядом лежат три папки: `zig/` (ядро + jni.zig), `android/` (этот проект), `tools/` (скрипты).
 
@@ -90,7 +90,7 @@ Cards.kt генерируется из unit_defs ядра (build_core.py), по�
 - **Инферно-дракон**: луч от дракона к цели, пока он бьёт; толще и краснее с каждой стадией урона (`Native.unit(i, 16..19)`).
 
 ## Релиз: подпись и CI (GitHub Actions)
-`.github/workflows/android.yml` собирает libclash.so (Zig, ReleaseFast, stripped), затем `assembleRelease` с R8 (минификация кода, удаление
+`.github/workflows/build.yml` собирает libclash.so (Zig, ReleaseFast, stripped), затем `assembleRelease` с R8 (минификация кода, удаление
 ненужных ресурсов, без отладочных символов и метаданных зависимостей) и подписывает APK ключом из секретов.
 
 Секреты репозитория (Settings -> Secrets and variables -> Actions):
@@ -103,6 +103,6 @@ Cards.kt генерируется из unit_defs ядра (build_core.py), по�
 
 Ключ создаётся один раз: `keytool -genkeypair -v -keystore release.jks -alias clash -keyalg RSA -keysize 4096 -validity 36500`.
 Хранить `release.jks` нужно вне репозитория (в `.gitignore` он уже есть): потеряешь ключ - обновить установленное приложение будет нельзя.
-Переменная `ZIG_VERSION` (Settings -> Variables) задаёт версию Zig, по умолчанию берётся `master`.
+Zig в CI: 0.17.1 (шаг Install Zig в build.yml).
 Локально подпись включается переменными `KEYSTORE_FILE`, `KEYSTORE_PASSWORD`, `KEY_ALIAS`, `KEY_PASSWORD`; без `KEYSTORE_FILE` APK остаётся неподписанным.
 Картинки карт в CI не импортируются: положи `card_*.png` в `android/app/src/main/res/drawable-nodpi` и закоммить (`tools/import_assets.py`).

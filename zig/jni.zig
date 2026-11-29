@@ -1,7 +1,7 @@
 // Android bridge: the game core stays in core.zig, the network / rollback / replay layer in net.zig,
 // Kotlin only calls these C-ABI functions.
 // Every function takes/returns plain integers, so no JNIEnv access is needed.
-// Kotlin side: package com.example.clash, `object Native { external fun ... }`.
+// Kotlin side: package fol.royale, `object Native { external fun ... }`.
 //
 // VIEW: whoever plays sees themselves at the bottom, as team 0. The host really is team 0; for the client
 // (team 1 in the core) everything that leaves this file is turned by 180 degrees (x, y, team, tower index,
@@ -79,7 +79,7 @@ fn botPlay() void {
 
 // against the bot. The three seeds come from Kotlin (SecureRandom): deck of the player, deck of the bot,
 // bot behaviour. boot() also remembers the start state of the arena, it runs once per process.
-export fn Java_com_example_clash_Native_boot(env: J, obj: J, deck0: i64, deck1: i64, bot: i64) void {
+export fn Java_fol_royale_Native_boot(env: J, obj: J, deck0: i64, deck1: i64, bot: i64) void {
     _ = env;
     _ = obj;
     core.snapshotInitial();
@@ -89,7 +89,7 @@ export fn Java_com_example_clash_Native_boot(env: J, obj: J, deck0: i64, deck1: 
 }
 
 // new game against the bot: restore the arena, deal new decks from the new seeds
-export fn Java_com_example_clash_Native_resetWith(env: J, obj: J, deck0: i64, deck1: i64, bot: i64) void {
+export fn Java_fol_royale_Native_resetWith(env: J, obj: J, deck0: i64, deck1: i64, bot: i64) void {
     _ = env;
     _ = obj;
     net.startBot(@bitCast(deck0), @bitCast(deck1));
@@ -98,7 +98,7 @@ export fn Java_com_example_clash_Native_resetWith(env: J, obj: J, deck0: i64, de
 }
 
 // one tick. Does nothing while a client still waits for the host, or after the match is over.
-export fn Java_com_example_clash_Native_step(env: J, obj: J) void {
+export fn Java_fol_royale_Native_step(env: J, obj: J) void {
     _ = env;
     _ = obj;
     if (net.mode == .bot and core.outcome() == .running) botPlay();
@@ -107,7 +107,7 @@ export fn Java_com_example_clash_Native_step(env: J, obj: J) void {
 
 // 0 ok, 1 bad position, 2 enemy side, 3 no elixir, 4 not in hand, 5 not allowed now (replay, waiting)
 // x, y: the cell you tapped, y = 0 is your back row. The card lands place_delay ticks later.
-export fn Java_com_example_clash_Native_place(env: J, obj: J, kind: i32, x: i32, y: i32) i32 {
+export fn Java_fol_royale_Native_place(env: J, obj: J, kind: i32, x: i32, y: i32) i32 {
     _ = env;
     _ = obj;
     if (kind < 0 or kind >= core.unit_defs.len or x < 0 or y < 0) return 1;
@@ -136,7 +136,7 @@ export fn Java_com_example_clash_Native_place(env: J, obj: J, kind: i32, x: i32,
 
 // same codes as place(), but nothing is queued (elixir is not checked):
 // 0 ok, 1 bad position, 2 enemy side, 4 not in hand
-export fn Java_com_example_clash_Native_canPlace(env: J, obj: J, kind: i32, x: i32, y: i32) i32 {
+export fn Java_fol_royale_Native_canPlace(env: J, obj: J, kind: i32, x: i32, y: i32) i32 {
     _ = env;
     _ = obj;
     if (kind < 0 or kind >= core.unit_defs.len or x < 0 or y < 0) return 1;
@@ -162,7 +162,7 @@ export fn Java_com_example_clash_Native_canPlace(env: J, obj: J, kind: i32, x: i
 
 // 1 if you may deploy troops on this cell right now: own half plus the pocket
 // behind the river next to a destroyed enemy princess tower. y = 0 is your back row.
-export fn Java_com_example_clash_Native_deployCell(env: J, obj: J, x: i32, y: i32) i32 {
+export fn Java_fol_royale_Native_deployCell(env: J, obj: J, x: i32, y: i32) i32 {
     _ = env;
     _ = obj;
     const cx = if (net.me == 1) 17 - x else x;
@@ -171,7 +171,7 @@ export fn Java_com_example_clash_Native_deployCell(env: J, obj: J, x: i32, y: i3
 }
 
 // 0 running, 1 you won, 2 you lost, 3 draw
-export fn Java_com_example_clash_Native_outcome(env: J, obj: J) i32 {
+export fn Java_fol_royale_Native_outcome(env: J, obj: J) i32 {
     _ = env;
     _ = obj;
     return switch (core.outcome()) {
@@ -182,26 +182,26 @@ export fn Java_com_example_clash_Native_outcome(env: J, obj: J) i32 {
     };
 }
 
-export fn Java_com_example_clash_Native_secondsLeft(env: J, obj: J) i32 {
+export fn Java_fol_royale_Native_secondsLeft(env: J, obj: J) i32 {
     _ = env;
     _ = obj;
     return @intCast(core.secondsLeft());
 }
 
-export fn Java_com_example_clash_Native_overtime(env: J, obj: J) i32 {
+export fn Java_fol_royale_Native_overtime(env: J, obj: J) i32 {
     _ = env;
     _ = obj;
     return if (core.inOvertime()) 1 else 0;
 }
 
-export fn Java_com_example_clash_Native_doubleElixir(env: J, obj: J) i32 {
+export fn Java_fol_royale_Native_doubleElixir(env: J, obj: J) i32 {
     _ = env;
     _ = obj;
     return if (core.doubleElixir()) 1 else 0;
 }
 
 // team 0 = you, 1 = the enemy
-export fn Java_com_example_clash_Native_elixir(env: J, obj: J, team: i32) i32 {
+export fn Java_fol_royale_Native_elixir(env: J, obj: J, team: i32) i32 {
     _ = env;
     _ = obj;
     if (team < 0 or team > 1) return 0;
@@ -213,68 +213,68 @@ export fn Java_com_example_clash_Native_elixir(env: J, obj: J, team: i32) i32 {
 // are taken with netTx until it returns -1. See net.zig for the packets.
 
 // host: the client has connected, the match starts now (seeds = SecureRandom)
-export fn Java_com_example_clash_Native_netHost(env: J, obj: J, seed0: i64, seed1: i64) void {
+export fn Java_fol_royale_Native_netHost(env: J, obj: J, seed0: i64, seed1: i64) void {
     _ = env;
     _ = obj;
     net.startHost(@bitCast(seed0), @bitCast(seed1));
 }
 
 // client: connected to the host, the match starts when the host's packet arrives (netState becomes 1)
-export fn Java_com_example_clash_Native_netJoin(env: J, obj: J) void {
+export fn Java_fol_royale_Native_netJoin(env: J, obj: J) void {
     _ = env;
     _ = obj;
     net.startJoin();
 }
 
-export fn Java_com_example_clash_Native_netFeed(env: J, obj: J, b: i32) void {
+export fn Java_fol_royale_Native_netFeed(env: J, obj: J, b: i32) void {
     _ = env;
     _ = obj;
     net.feed(@intCast(b & 0xFF));
 }
 
-export fn Java_com_example_clash_Native_netTx(env: J, obj: J) i32 {
+export fn Java_fol_royale_Native_netTx(env: J, obj: J) i32 {
     _ = env;
     _ = obj;
     return net.txPop();
 }
 
 // 0 waiting for the match to start, 1 running (always 1 against the bot)
-export fn Java_com_example_clash_Native_netState(env: J, obj: J) i32 {
+export fn Java_fol_royale_Native_netState(env: J, obj: J) i32 {
     _ = env;
     _ = obj;
     return if (net.started) 1 else 0;
 }
 
 // 0 bot, 1 host, 2 client, 3 replay
-export fn Java_com_example_clash_Native_netMode(env: J, obj: J) i32 {
+export fn Java_fol_royale_Native_netMode(env: J, obj: J) i32 {
     _ = env;
     _ = obj;
     return @backingInt(net.mode);
 }
 
 // 1 if the two simulations may have drifted apart (a command came too late for the rollback window)
-export fn Java_com_example_clash_Native_netDesync(env: J, obj: J) i32 {
+export fn Java_fol_royale_Native_netDesync(env: J, obj: J) i32 {
     _ = env;
     _ = obj;
     return if (net.desynced) 1 else 0;
 }
 
 // "play again" pressed in a match against a player; the seeds are used if you are the host
-export fn Java_com_example_clash_Native_netAgain(env: J, obj: J, seed0: i64, seed1: i64) void {
+export fn Java_fol_royale_Native_netAgain(env: J, obj: J, seed0: i64, seed1: i64) void {
     _ = env;
     _ = obj;
     net.voteAgain(@bitCast(seed0), @bitCast(seed1));
 }
 
 // the n of "Again n/2"
-export fn Java_com_example_clash_Native_againCount(env: J, obj: J) i32 {
+export fn Java_fol_royale_Native_againCount(env: J, obj: J) i32 {
     _ = env;
     _ = obj;
     return net.againCount();
 }
 
 // cards you have placed that have not landed yet (the see-through tokens, only yours)
-export fn Java_com_example_clash_Native_pendingCount(env: J, obj: J) i32 {
+export fn Java_fol_royale_Native_pendingCount(env: J, obj: J) i32 {
     _ = env;
     _ = obj;
     var n: i32 = 0;
@@ -285,7 +285,7 @@ export fn Java_com_example_clash_Native_pendingCount(env: J, obj: J) i32 {
 }
 
 // field: 0 x, 1 y (world units of the middle of its footprint), 2 kind, 3 ticks left, 4 delay in total
-export fn Java_com_example_clash_Native_pending(env: J, obj: J, i: i32, field: i32) i32 {
+export fn Java_fol_royale_Native_pending(env: J, obj: J, i: i32, field: i32) i32 {
     _ = env;
     _ = obj;
     var left = i;
@@ -311,13 +311,13 @@ export fn Java_com_example_clash_Native_pending(env: J, obj: J, i: i32, field: i
 }
 
 // builds the replay file of this match from the command log; returns its length, read it with replayByte
-export fn Java_com_example_clash_Native_replayBuild(env: J, obj: J) i32 {
+export fn Java_fol_royale_Native_replayBuild(env: J, obj: J) i32 {
     _ = env;
     _ = obj;
     return @intCast(net.replayBuild());
 }
 
-export fn Java_com_example_clash_Native_replayByte(env: J, obj: J, i: i32) i32 {
+export fn Java_fol_royale_Native_replayByte(env: J, obj: J, i: i32) i32 {
     _ = env;
     _ = obj;
     if (i < 0) return -1;
@@ -325,19 +325,19 @@ export fn Java_com_example_clash_Native_replayByte(env: J, obj: J, i: i32) i32 {
 }
 
 // loading a file: replayClear, replayPut for every byte, replayPlay (1 = started, 0 = broken file)
-export fn Java_com_example_clash_Native_replayClear(env: J, obj: J) void {
+export fn Java_fol_royale_Native_replayClear(env: J, obj: J) void {
     _ = env;
     _ = obj;
     net.replayClear();
 }
 
-export fn Java_com_example_clash_Native_replayPut(env: J, obj: J, b: i32) void {
+export fn Java_fol_royale_Native_replayPut(env: J, obj: J, b: i32) void {
     _ = env;
     _ = obj;
     net.replayPut(@intCast(b & 0xFF));
 }
 
-export fn Java_com_example_clash_Native_replayPlay(env: J, obj: J) i32 {
+export fn Java_fol_royale_Native_replayPlay(env: J, obj: J) i32 {
     _ = env;
     _ = obj;
     return if (net.replayPlay()) 1 else 0;
@@ -346,27 +346,27 @@ export fn Java_com_example_clash_Native_replayPlay(env: J, obj: J) i32 {
 // ---------------------------------------------------------------- cards
 
 // slot 0..3 = hand, 4 = next card
-export fn Java_com_example_clash_Native_handKind(env: J, obj: J, slot: i32) i32 {
+export fn Java_fol_royale_Native_handKind(env: J, obj: J, slot: i32) i32 {
     _ = env;
     _ = obj;
     if (slot < 0 or slot > 4) return 0;
     return @backingInt(core.queue[net.me][@intCast(slot)]);
 }
 
-export fn Java_com_example_clash_Native_defCount(env: J, obj: J) i32 {
+export fn Java_fol_royale_Native_defCount(env: J, obj: J) i32 {
     _ = env;
     _ = obj;
     return core.unit_defs.len;
 }
 
-export fn Java_com_example_clash_Native_defCost(env: J, obj: J, i: i32) i32 {
+export fn Java_fol_royale_Native_defCost(env: J, obj: J, i: i32) i32 {
     _ = env;
     _ = obj;
     if (i < 0 or i >= core.unit_defs.len) return 0;
     return core.unit_defs[@intCast(i)].stats.cost;
 }
 
-export fn Java_com_example_clash_Native_defIsSpell(env: J, obj: J, i: i32) i32 {
+export fn Java_fol_royale_Native_defIsSpell(env: J, obj: J, i: i32) i32 {
     _ = env;
     _ = obj;
     if (i < 0 or i >= core.unit_defs.len) return 0;
@@ -374,7 +374,7 @@ export fn Java_com_example_clash_Native_defIsSpell(env: J, obj: J, i: i32) i32 {
 }
 
 // footprint of a card in tiles: axis 0 = width (x), 1 = height (y)
-export fn Java_com_example_clash_Native_defFootprint(env: J, obj: J, i: i32, axis: i32) i32 {
+export fn Java_fol_royale_Native_defFootprint(env: J, obj: J, i: i32, axis: i32) i32 {
     _ = env;
     _ = obj;
     if (i < 0 or i >= core.unit_defs.len) return 1;
@@ -383,14 +383,14 @@ export fn Java_com_example_clash_Native_defFootprint(env: J, obj: J, i: i32, axi
 }
 
 // 1 if the card may be played on any cell of the arena (miner), not only on your half
-export fn Java_com_example_clash_Native_defAnywhere(env: J, obj: J, i: i32) i32 {
+export fn Java_fol_royale_Native_defAnywhere(env: J, obj: J, i: i32) i32 {
     _ = env;
     _ = obj;
     if (i < 0 or i >= core.unit_defs.len) return 0;
     return if (core.unit_defs[@intCast(i)].stats.dig_ticks > 0) 1 else 0;
 }
 
-export fn Java_com_example_clash_Native_defGlyph(env: J, obj: J, i: i32) i32 {
+export fn Java_fol_royale_Native_defGlyph(env: J, obj: J, i: i32) i32 {
     _ = env;
     _ = obj;
     if (i < 0 or i >= core.unit_defs.len) return '?';
@@ -400,7 +400,7 @@ export fn Java_com_example_clash_Native_defGlyph(env: J, obj: J, i: i32) i32 {
 // ---------------------------------------------------------------- arena
 
 // 0 empty, 1 tower, 2 river, 3 nothing, 4 bridge. row 0 = top of the screen.
-export fn Java_com_example_clash_Native_cell(env: J, obj: J, row: i32, col: i32) i32 {
+export fn Java_fol_royale_Native_cell(env: J, obj: J, row: i32, col: i32) i32 {
     _ = env;
     _ = obj;
     if (row < 0 or row >= 32 or col < 0 or col >= 18) return 3;
@@ -409,14 +409,14 @@ export fn Java_com_example_clash_Native_cell(env: J, obj: J, row: i32, col: i32)
     return @backingInt(core.field[r][c]);
 }
 
-export fn Java_com_example_clash_Native_towerCount(env: J, obj: J) i32 {
+export fn Java_fol_royale_Native_towerCount(env: J, obj: J) i32 {
     _ = env;
     _ = obj;
     return core.towers.len;
 }
 
 // field: 0 x, 1 y, 2 half, 3 hp, 4 maxHp, 5 team, 6 king, 7 active, 8 frozen, 9 slowed
-export fn Java_com_example_clash_Native_tower(env: J, obj: J, i: i32, field: i32) i32 {
+export fn Java_fol_royale_Native_tower(env: J, obj: J, i: i32, field: i32) i32 {
     _ = env;
     _ = obj;
     if (i < 0 or i >= core.towers.len) return 0;
@@ -438,7 +438,7 @@ export fn Java_com_example_clash_Native_tower(env: J, obj: J, i: i32, field: i32
     };
 }
 
-export fn Java_com_example_clash_Native_unitCount(env: J, obj: J) i32 {
+export fn Java_fol_royale_Native_unitCount(env: J, obj: J) i32 {
     _ = env;
     _ = obj;
     return @intCast(core.unit_count);
@@ -458,7 +458,7 @@ fn beamStage(u: *const core.Unit) i32 {
     return @as(i32, stage) + 1;
 }
 
-export fn Java_com_example_clash_Native_unit(env: J, obj: J, i: i32, field: i32) i32 {
+export fn Java_fol_royale_Native_unit(env: J, obj: J, i: i32, field: i32) i32 {
     _ = env;
     _ = obj;
     if (i < 0 or @as(usize, @intCast(i)) >= core.unit_count) return 0;
@@ -496,14 +496,14 @@ export fn Java_com_example_clash_Native_unit(env: J, obj: J, i: i32, field: i32)
     };
 }
 
-export fn Java_com_example_clash_Native_shotCount(env: J, obj: J) i32 {
+export fn Java_fol_royale_Native_shotCount(env: J, obj: J) i32 {
     _ = env;
     _ = obj;
     return @intCast(core.shot_count);
 }
 
 // field: 0 x, 1 y, 2 team, 3 icy (1 if the shot slows: ice wizard)
-export fn Java_com_example_clash_Native_shot(env: J, obj: J, i: i32, field: i32) i32 {
+export fn Java_fol_royale_Native_shot(env: J, obj: J, i: i32, field: i32) i32 {
     _ = env;
     _ = obj;
     if (i < 0 or @as(usize, @intCast(i)) >= core.shot_count) return 0;
@@ -517,14 +517,14 @@ export fn Java_com_example_clash_Native_shot(env: J, obj: J, i: i32, field: i32)
     };
 }
 
-export fn Java_com_example_clash_Native_blastCount(env: J, obj: J) i32 {
+export fn Java_fol_royale_Native_blastCount(env: J, obj: J) i32 {
     _ = env;
     _ = obj;
     return @intCast(core.blast_count);
 }
 
 // bombs lying on the ground that go off later (balloon): 0 x, 1 y, 2 team, 3 ticks left, 4 delay in total, 5 radius
-export fn Java_com_example_clash_Native_blast(env: J, obj: J, i: i32, field: i32) i32 {
+export fn Java_fol_royale_Native_blast(env: J, obj: J, i: i32, field: i32) i32 {
     _ = env;
     _ = obj;
     if (i < 0 or @as(usize, @intCast(i)) >= core.blast_count) return 0;
@@ -540,14 +540,14 @@ export fn Java_com_example_clash_Native_blast(env: J, obj: J, i: i32, field: i32
     };
 }
 
-export fn Java_com_example_clash_Native_projectileCount(env: J, obj: J) i32 {
+export fn Java_fol_royale_Native_projectileCount(env: J, obj: J) i32 {
     _ = env;
     _ = obj;
     return @intCast(core.projectile_count);
 }
 
 // field: 0 x, 1 y, 2 team (spell flying from the king tower to its target)
-export fn Java_com_example_clash_Native_projectile(env: J, obj: J, i: i32, field: i32) i32 {
+export fn Java_fol_royale_Native_projectile(env: J, obj: J, i: i32, field: i32) i32 {
     _ = env;
     _ = obj;
     if (i < 0 or @as(usize, @intCast(i)) >= core.projectile_count) return 0;

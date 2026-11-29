@@ -3,16 +3,16 @@ plugins {
     id("org.jetbrains.kotlin.android")
 }
 
-// Release signing comes from the environment (GitHub Secrets in CI, see .github/workflows/android.yml).
+// Release signing comes from the environment (GitHub Secrets in CI, see .github/workflows/build.yml).
 // Without KEYSTORE_FILE the release APK is simply left unsigned, no secret ever lives in the repository.
 val keystoreFile: String? = System.getenv("KEYSTORE_FILE")?.takeIf { it.isNotBlank() }
 
 android {
-    namespace = "com.example.clash"
+    namespace = "fol.royale"
     compileSdk = 34
 
     defaultConfig {
-        applicationId = "com.example.clash"
+        applicationId = "fol.royale"
         minSdk = 26
         targetSdk = 34
         // every CI run gets a higher versionCode
