@@ -103,7 +103,7 @@ class GameView(ctx: Context) : View(ctx) {
 
     override fun onSizeChanged(w: Int, h: Int, ow: Int, oh: Int) {
         val gap = dp(6f)
-        topH = dp(34f)
+        topH = 0f // no top bar: the arena starts at the very top
         val cw = (w - gap * 5) / 4.6f
         val ch = cw * 1.25f
         val elixH = dp(26f)
@@ -121,7 +121,7 @@ class GameView(ctx: Context) : View(ctx) {
         val ah = arenaBottom - arenaTop
         tile = max(1f, min(w / 18f, ah / 32f))
         arenaL = (w - 18 * tile) / 2f
-        arenaT = arenaTop + (ah - 32 * tile) / 2f
+        arenaT = arenaTop // glued to the top, free space (if any) goes above the cards
         buildArena()
     }
 
@@ -161,8 +161,8 @@ class GameView(ctx: Context) : View(ctx) {
         }
         val alpha = if (over || Native.outcome() != 0) 1f else acc.toFloat() / tickNs
         c.drawColor(0xFF1B1F2E.toInt())
-        drawTopBar(c)
         drawArena(c, alpha)
+        drawTime(c)
         drawHand(c)
         drawElixir(c)
         drawOverlay(c)
@@ -185,25 +185,19 @@ class GameView(ctx: Context) : View(ctx) {
     private fun wx(x: Float) = arenaL + x / 1600f * tile
     private fun wy(y: Float) = arenaT + (32f - y / 1600f) * tile
 
-    // ------------------------------------------------------------------ top bar
+    // ------------------------------------------------------------------ time
 
-    private fun drawTopBar(c: Canvas) {
-        val w = width.toFloat()
-        var mine = 0
-        var theirs = 0
-        for (i in 0 until Native.towerCount()) {
-            if (Native.tower(i, 3) != 0) continue
-            val king = Native.tower(i, 6) == 1
-            val team = Native.tower(i, 5)
-            val n = if (king) 3 else 1
-            if (team == 1) mine += n else theirs += n
-        }
-        val s = Native.secondsLeft()
-        val t = String.format("%d:%02d", s / 60, s % 60)
-        val ot = if (Native.overtime() == 1) "OVERTIME  " else ""
-        label(c, ot + t, w / 2f, topH / 2f, dp(16f), Color.WHITE)
-        label(c, "You $mine", w * 0.16f, topH / 2f, dp(14f), 0xFF7CB7FF.toInt())
-        label(c, "Bot $theirs", w * 0.84f, topH / 2f, dp(14f), 0xFFFF8A8A.toInt())
+    // timer in the top-right corner (that corner of the arena is out of play anyway)
+    private fun drawTime(c: Canvas) {
+        val sec = Native.secondsLeft()
+        val ot = if (Native.overtime() == 1) "OT " else ""
+        val t = ot + String.format("%d:%02d", sec / 60, sec % 60)
+        val h = tile * 0.8f
+        val w = tile * (if (ot.isEmpty()) 2.6f else 3.8f)
+        val right = arenaL + 18 * tile - tile * 0.15f
+        val top = arenaT + (tile - h) / 2f
+        roundRect(c, RectF(right - w, top, right, top + h), h * 0.3f, 0x99000000.toInt())
+        label(c, t, right - w / 2f, top + h / 2f, h * 0.68f, Color.WHITE)
     }
 
     // ------------------------------------------------------------------ arena
@@ -215,8 +209,21 @@ class GameView(ctx: Context) : View(ctx) {
         if (selected >= 0) {
             val kind = Native.handKind(selected)
             if (Native.defIsSpell(kind) == 0) {
+                // deploy zone: own half, plus the pocket of a destroyed enemy princess tower (per half, merged rows)
                 fill.color = 0x33FFFFFF
-                c.drawRect(arenaL, arenaT + 17 * tile, arenaL + 18 * tile, arenaT + 32 * tile, fill)
+                for (half in 0 until 2) {
+                    val l = arenaL + half * 9 * tile
+                    val r = arenaL + (half * 9 + 9) * tile
+                    var from = -1
+                    for (row in 0..32) {
+                        val ok = row < 32 && Native.deployCell(half * 9, 31 - row) == 1
+                        if (ok && from < 0) from = row
+                        if (!ok && from >= 0) {
+                            c.drawRect(l, arenaT + from * tile, r, arenaT + row * tile, fill)
+                            from = -1
+                        }
+                    }
+                }
             }
         }
 
@@ -226,9 +233,19 @@ class GameView(ctx: Context) : View(ctx) {
         val n = Native.unitCount()
         for (i in 0 until n) drawUnit(c, i, alpha)
 
-        fill.color = 0xFFFFF176.toInt()
         for (i in 0 until Native.shotCount()) {
-            c.drawCircle(wx(Native.shot(i, 0).toFloat()), wy(Native.shot(i, 1).toFloat()), tile * 0.12f, fill)
+            val icy = Native.shot(i, 3) == 1
+            val sx = wx(Native.shot(i, 0).toFloat())
+            val sy = wy(Native.shot(i, 1).toFloat())
+            if (icy) {
+                fill.color = 0xFF4FC3F7.toInt()
+                c.drawCircle(sx, sy, tile * 0.16f, fill)
+                fill.color = 0xFFE1F5FE.toInt()
+                c.drawCircle(sx, sy, tile * 0.07f, fill)
+            } else {
+                fill.color = 0xFFFFF176.toInt()
+                c.drawCircle(sx, sy, tile * 0.12f, fill)
+            }
         }
         fill.color = 0xFFFF9800.toInt()
         for (i in 0 until Native.projectileCount()) {
@@ -240,8 +257,22 @@ class GameView(ctx: Context) : View(ctx) {
             val kind = Native.handKind(selected)
             val col = ((dragX - arenaL) / tile).toInt()
             val row = ((dragY - arenaT) / tile).toInt()
-            fill.color = 0x55FFFFFF
-            c.drawRect(arenaL + col * tile, arenaT + row * tile, arenaL + (col + 1) * tile, arenaT + (row + 1) * tile, fill)
+            // whole footprint (cannon 3x3, giant 2 wide x 1 long), red when it can't be placed here.
+            // Same anchoring as the core: an even size grows to the right / up
+            val fw = Native.defFootprint(kind, 0)
+            val fh = Native.defFootprint(kind, 1)
+            val wyCell = 31 - row
+            val x0 = col - (fw - 1) / 2
+            val topRow = 31 - (wyCell - (fh - 1) / 2 + fh - 1)
+            val fits = Native.canPlace(kind, col, wyCell) == 0
+            fill.color = if (fits) 0x55FFFFFF else 0x66FF3030
+            c.drawRoundRect(
+                RectF(
+                    arenaL + x0 * tile, arenaT + topRow * tile,
+                    arenaL + (x0 + fw) * tile, arenaT + (topRow + fh) * tile
+                ),
+                tile * 0.3f, tile * 0.3f, fill
+            )
             fill.color = 0x883B82F6.toInt()
             c.drawCircle(dragX, dragY, tile * 0.45f, fill)
             label(c, glyph(kind), dragX, dragY, tile * 0.6f, Color.WHITE)
@@ -263,10 +294,19 @@ class GameView(ctx: Context) : View(ctx) {
             roundRect(c, RectF(x - half * 0.6f, y - half * 0.6f, x + half * 0.6f, y + half * 0.6f), dp(3f), 0xFF555555.toInt())
             return
         }
-        roundRect(c, r, dp(4f), if (team == 0) 0xFF2F6FDB.toInt() else 0xFFD84040.toInt())
+        val corner = tile * 0.3f // same rounding as the collision shape in the core
+        roundRect(c, r, corner, if (team == 0) 0xFF2F6FDB.toInt() else 0xFFD84040.toInt())
         line.color = Color.WHITE
         line.strokeWidth = dp(1.5f)
-        c.drawRoundRect(r, dp(4f), dp(4f), line)
+        c.drawRoundRect(r, corner, corner, line)
+        if (Native.tower(i, 8) == 1) {
+            roundRect(c, r, corner, 0x889BE7FF.toInt()) // frozen: icy overlay
+        }
+        if (Native.tower(i, 9) == 1 || Native.tower(i, 8) == 1) {
+            line.color = 0xFF7DD3FC.toInt()
+            line.strokeWidth = dp(3f)
+            c.drawRoundRect(r, corner, corner, line)
+        }
         label(c, if (king) "K" else "T", x, y - half * 0.15f, half * 0.9f, Color.WHITE)
         label(c, hp.toString(), x, y + half * 0.62f, max(dp(8f), half * 0.4f), Color.WHITE)
         bar(c, x - half, y + half + dp(2f), half * 2, dp(4f), hp.toFloat() / maxHp, 0xFF4CAF50.toInt())
@@ -288,16 +328,20 @@ class GameView(ctx: Context) : View(ctx) {
         val py = Native.unit(i, 3) + (Native.unit(i, 1) - Native.unit(i, 3)) * alpha
         val rad = max(Native.unit(i, 11) / 1600f * tile, tile * 0.28f)
         val fly = Native.unit(i, 12) == 1
+        // just placed: see-through token until the deploy time is over
+        val deployLeft = Native.unit(i, 16)
+        val ghost = deployLeft > 0
         val x = wx(px)
         var y = wy(py)
         if (fly) y -= rad * 0.5f
-        if (state == 3) y -= rad * 0.9f // spirit mid-jump
-        val a = when (state) {
-            4 -> 110
-            3 -> 170
+        if (state == 3 && !ghost) y -= rad * 0.9f // spirit mid-jump
+        val a = when {
+            ghost -> 90
+            state == 4 -> 110
+            state == 3 -> 170
             else -> 255
         }
-        if (fly || state == 3) {
+        if (!ghost && (fly || state == 3)) {
             fill.color = 0x44000000
             c.drawOval(RectF(x - rad, wy(py) + rad * 0.3f, x + rad, wy(py) + rad * 0.8f), fill)
         }
@@ -311,15 +355,19 @@ class GameView(ctx: Context) : View(ctx) {
         if (Native.unit(i, 14) == 1) {
             val r = RectF(x - rad, y - rad, x + rad, y + rad)
             fill.color = teamColor
-            fill.alpha = 200
+            fill.alpha = if (ghost) a else 200
             c.drawRoundRect(r, rad * 0.2f, rad * 0.2f, fill)
             fill.alpha = 255
             if (token != null) {
+                tokenPaint.alpha = if (ghost) a else 255
                 c.drawBitmap(token, null, RectF(x - rad * 0.6f, y - rad * 0.6f, x + rad * 0.6f, y + rad * 0.6f), tokenPaint)
+                tokenPaint.alpha = 255
             }
             line.color = Color.WHITE
             line.strokeWidth = dp(1.5f)
+            line.alpha = if (ghost) a else 255
             c.drawRoundRect(r, rad * 0.2f, rad * 0.2f, line)
+            line.alpha = 255
         } else if (token != null) {
             fill.color = teamColor
             fill.alpha = a
@@ -346,6 +394,18 @@ class GameView(ctx: Context) : View(ctx) {
             txt.alpha = a
             label(c, Native.unit(i, 9).toChar().toString(), x, y, rad * 1.3f, Color.WHITE)
             txt.alpha = 255
+        }
+
+        if (ghost) {
+            // deploy progress ring
+            val total = max(1, Native.unit(i, 17))
+            val done = (1f - deployLeft.toFloat() / total).coerceIn(0f, 1f)
+            line.color = Color.WHITE
+            line.alpha = 200
+            line.strokeWidth = dp(2f)
+            c.drawArc(RectF(x - rad, y - rad, x + rad, y + rad), -90f, 360f * done, false, line)
+            line.alpha = 255
+            return // no hp bar while it can't be hit
         }
 
         val hp = Native.unit(i, 5)
@@ -465,7 +525,7 @@ class GameView(ctx: Context) : View(ctx) {
         } else {
             msg = when (res) {
                 3 -> "Not enough elixir"
-                2 -> "Place on your half"
+                2 -> "Out of your deploy zone"
                 4 -> "Card is not in hand"
                 else -> "Can't place here"
             }

@@ -89,6 +89,12 @@ pub const UnitStats = struct {
     shrapnel_range: u16 = 0,
     shrapnel_width: u16 = 0,
     recoil: u16 = 0,
+    // placement footprint in tiles (fw along x, fh along y). Units are round (circle of `size`),
+    // buildings are rounded rectangles of exactly this footprint.
+    fw: u8 = 1,
+    fh: u8 = 1,
+    // ticks the card stays a see-through token (untargetable, does nothing) after it is placed
+    deploy_time: u8 = deploy_ticks,
 };
 
 pub const hog_rider = UnitStats{
@@ -128,7 +134,9 @@ pub const giant = UnitStats{
     .hit_ticks = 30,
     .cost = 5,
     .love_buildings = 1,
-    .size = 600,
+    .size = 1600, // round body, 2 tiles wide
+    .fw = 2, // placement footprint: 2 wide, 1 long
+    .fh = 1,
     .aggro_radius = 12000,
     .weight = 2,
     .push_power = 2,
@@ -237,6 +245,8 @@ pub const cannon = UnitStats{
     .cost = 3,
     .projectile = 1000,
     .size = 2400,
+    .fw = 3,
+    .fh = 3,
     .is_building = 1,
     .weight = 2,
     .push_power = 0,
@@ -1609,7 +1619,7 @@ pub const Unit = struct {
             .state = if (stats.stealth == 1) .invisible else .walk,
             .stun_ticks = 0,
             .atk_cd = 0,
-            .deploy = deploy_ticks,
+            .deploy = stats.deploy_time,
             .slow_ticks = 0,
             .id = 0,
             .tgt_x = 0,
@@ -1924,6 +1934,9 @@ pub const Tower = struct {
     shot_speed: u16,
     active: bool,
     warmup: u8,
+    // frozen (stun) / slowed (attacks come slower), in ticks
+    stun: u8 = 0,
+    slow: u8 = 0,
 };
 
 const tower_damage: u16 = 109;
@@ -2007,15 +2020,33 @@ fn distSqToTower(x: u32, y: u32, t: *const Tower) i64 {
     return dx * dx + dy * dy;
 }
 
+// freeze / slow every enemy tower (king included) whose body is within r of the point
+fn statusTowers(cx: i64, cy: i64, team: u8, r: i64, stun: u8, slow: u8) void {
+    if (stun == 0 and slow == 0) return;
+    for (&towers) |*t| {
+        if (t.hp == 0 or t.team == team) continue;
+        if (distSqToTower(@intCast(cx), @intCast(cy), t) > r * r) continue;
+        if (stun > t.stun) t.stun = stun;
+        if (slow > t.slow) t.slow = slow;
+    }
+}
+
 fn towersAttack() void {
     for (&towers) |*t| {
-        if (t.hp == 0 or !t.active) continue;
+        if (t.hp == 0) continue;
+        const slowed = t.slow > 0;
+        if (slowed) t.slow -= 1;
+        if (t.stun > 0) {
+            t.stun -= 1;
+            continue;
+        }
+        if (!t.active) continue;
         if (t.warmup > 0) {
             t.warmup -= 1;
             continue;
         }
         if (t.cooldown > 0) {
-            t.cooldown -= 1;
+            if (!slowed or tick_no % 10 < 7) t.cooldown -= 1;
             continue;
         }
         for (units[0..unit_count]) |*u| {
@@ -2047,10 +2078,37 @@ fn distSqUnits(a: *const Unit, b: *const Unit) i64 {
     return dx * dx + dy * dy;
 }
 
+// buildings are rounded rectangles: footprint in tiles, corners rounded by box_corner
+const box_corner: i64 = 480;
+
+fn boxHalfX(s: *const UnitStats) i64 {
+    return @as(i64, s.fw) * (units_tile / 2);
+}
+
+fn boxHalfY(s: *const UnitStats) i64 {
+    return @as(i64, s.fh) * (units_tile / 2);
+}
+
+// big round walking bodies reach from their edge, not from the centre: the range stays what it
+// was for a normal 500-sized unit, the extra body radius is added on top
+fn bigExtra(s: *const UnitStats) i64 {
+    if (s.is_building == 1 or s.size <= 800) return 0;
+    return @as(i64, s.size) - 500;
+}
+
+// squared distance from a point to the rectangle centred on (cx, cy) with half extents hx, hy
+fn distSqToBox(x: i64, y: i64, cx: i64, cy: i64, hx: i64, hy: i64) i64 {
+    const px = std.math.clamp(x, cx - hx, cx + hx);
+    const py = std.math.clamp(y, cy - hy, cy + hy);
+    const dx = x - px;
+    const dy = y - py;
+    return dx * dx + dy * dy;
+}
+
 fn pickTarget(u: *Unit) Target {
     var best: Target = .none;
     var best_d2: i64 = std.math.maxInt(i64);
-    const r: i64 = u.stats.range;
+    const r: i64 = @as(i64, u.stats.range) + bigExtra(u.stats);
     for (&towers) |*t| {
         if (t.hp == 0 or t.team == u.team) continue;
         const d2 = distSqToTower(u.x, u.y, t);
@@ -2062,6 +2120,17 @@ fn pickTarget(u: *Unit) Target {
     for (units[0..unit_count]) |*o| {
         if (o == u or o.hp == 0 or o.team == u.team or !targetable(o)) continue;
         if (!canHit(u.stats, o.stats)) continue;
+        if (o.stats.is_building == 1) {
+            // rounded rectangle: measure to its surface
+            const cr = @min(box_corner, @min(boxHalfX(o.stats), boxHalfY(o.stats)));
+            const d2 = distSqToBox(u.x, u.y, o.x, o.y, boxHalfX(o.stats) - cr, boxHalfY(o.stats) - cr);
+            const rb: i64 = r + cr;
+            if (d2 <= rb * rb and d2 < best_d2) {
+                best = .{ .unit = o };
+                best_d2 = d2;
+            }
+            continue;
+        }
         const d2 = distSqUnits(u, o);
         const rr: i64 = r + @as(i64, o.stats.size);
         if (d2 <= rr * rr and d2 < best_d2) {
@@ -2159,6 +2228,7 @@ fn attackTower(u: *Unit, t: *Tower) void {
     const dmg = effDamage(u);
     if (!(u.stats.projectile > 0 and fireShot(u.x, u.y, u.team, u.stats, dmg, u.stats.projectile, null, t))) {
         t.hp -|= @as(u32, dmg);
+        if (u.stats.slow > t.slow) t.slow = u.stats.slow;
     }
     afterAttack(u, @as(i64, t.x), @as(i64, t.y));
 }
@@ -2212,7 +2282,12 @@ fn stepShots() void {
             if (target) |o| {
                 hitUnit(sh.src, sh.team, sh.dmg, o);
             } else if (sh.tower) |t| {
-                if (t.hp != 0) t.hp -|= sh.dmg;
+                if (t.hp != 0) {
+                    t.hp -|= sh.dmg;
+                    if (sh.src) |s| {
+                        if (s.slow > t.slow) t.slow = s.slow;
+                    }
+                }
             } else if (sh.src) |s| {
                 if (s.splash > 0) areaEffect(sh.tx, sh.ty, sh.team, .{ .r = s.splash, .dmg = sh.dmg, .slow = s.slow }, s);
             }
@@ -2304,7 +2379,8 @@ fn trackRamp(u: *Unit, key: usize) void {
     }
 }
 
-fn spawnGroup(stats: *const UnitStats, count: u8, wx: u32, wy: u32, team: u8, deploy: u8, dy: i64) void {
+// ghost: a placed card - during its deploy time it is a see-through token nobody can hit or aggro on
+fn spawnGroup(stats: *const UnitStats, count: u8, wx: u32, wy: u32, team: u8, deploy: u8, dy: i64, ghost: bool) void {
     const probe = Unit.init(stats, wx, wy, team);
     var i: u8 = 0;
     while (i < count and unit_count < units.len) : (i += 1) {
@@ -2317,6 +2393,7 @@ fn spawnGroup(stats: *const UnitStats, count: u8, wx: u32, wy: u32, team: u8, de
         }
         units[unit_count] = Unit.init(stats, @intCast(ux), @intCast(uy), team);
         units[unit_count].deploy = deploy +| stats.stagger * i;
+        if (ghost and units[unit_count].deploy > 0) units[unit_count].state = .invulnerable;
         units[unit_count].id = next_id;
         next_id += 1;
         unit_count += 1;
@@ -2370,7 +2447,7 @@ fn handleDeaths() void {
                     blastAt(u.x, u.y, u.team, s.death_damage, s.death_radius);
                 }
             }
-            if (s.death_spawn) |ds| spawnGroup(ds, s.death_spawn_count, u.x, u.y, u.team, 10, 0);
+            if (s.death_spawn) |ds| spawnGroup(ds, s.death_spawn_count, u.x, u.y, u.team, 10, 0, false);
         }
     }
 }
@@ -2421,6 +2498,7 @@ fn explode(u: *Unit) void {
             if (t.hp == 0 or t.team == u.team) continue;
             if (distSqToTower(u.x, u.y, t) <= tr * tr) t.hp -|= s.damage;
         }
+        statusTowers(x, y, u.team, tr, s.stun, s.slow);
     }
     if (s.heal > 0) {
         const hr: i64 = s.heal_radius;
@@ -2525,7 +2603,7 @@ fn separate() void {
             if (a.stats.fly != b.stats.fly) continue;
             const a_bld = a.stats.is_building == 1;
             const b_bld = b.stats.is_building == 1;
-            if (a_bld and b_bld) continue;
+            if (a_bld or b_bld) continue; // buildings: see pushFromSolids
             var am = !a_bld and (b_bld or b.stats.push_power >= a.stats.weight);
             var bm = !b_bld and (a_bld or a.stats.push_power >= b.stats.weight);
             if (!am and !bm) {
@@ -2570,10 +2648,12 @@ fn tickUnit(u: *Unit) void {
     if (u.hp == 0) return;
 
     if (u.deploy > 0) {
+        const ghost = u.state == .invulnerable;
         u.deploy -= 1;
-        u.state = restState(u);
+        u.state = if (ghost and u.deploy > 0) .invulnerable else restState(u);
         if (u.deploy == 0 and u.stats.spawn_damage > 0) {
             areaEffect(@intCast(u.x), @intCast(u.y), u.team, .{ .r = u.stats.spawn_radius, .dmg = u.stats.spawn_damage, .slow = u.stats.spawn_slow }, u.stats);
+            statusTowers(u.x, u.y, u.team, u.stats.spawn_radius, 0, u.stats.spawn_slow);
         }
         return;
     }
@@ -2636,7 +2716,7 @@ fn tickUnit(u: *Unit) void {
         if (u.spawn_cd > 0) {
             u.spawn_cd -= 1;
         } else {
-            spawnGroup(su, 1, u.x, u.y, u.team, 10, 0);
+            spawnGroup(su, 1, u.x, u.y, u.team, 10, 0, false);
             u.spawn_cd = u.stats.spawn_every;
         }
     }
@@ -2718,6 +2798,95 @@ fn tickUnit(u: *Unit) void {
     moveToward(u, target_x, target_y);
 }
 
+// how far a walking body keeps away from a tower wall. Never more than the unit can still
+// attack across, so a unit pushed out of the wall can always keep hitting the tower.
+fn towerClear(s: *const UnitStats) i64 {
+    const reach: i64 = @as(i64, s.range) + bigExtra(s) - 200;
+    return @max(0, @min(@as(i64, s.size), reach));
+}
+
+// a rounded rectangle (hx, hy half extents, centre cx, cy) is solid for a round body of radius rc:
+// the body is pushed out of it, and a body that ended up inside (squeezed by others, dropped
+// next to it, ...) is thrown out through the nearest wall
+fn pushOutOfBox(u: *Unit, cx: i64, cy: i64, hx: i64, hy: i64, rc: i64) void {
+    const cr: i64 = @min(box_corner, @min(hx, hy));
+    const left: i64 = cx - (hx - cr);
+    const right: i64 = cx + (hx - cr);
+    const bottom: i64 = cy - (hy - cr);
+    const top: i64 = cy + (hy - cr);
+    const rr: i64 = rc + cr;
+    const ux: i64 = u.x;
+    const uy: i64 = u.y;
+
+    if (ux >= left and ux <= right and uy >= bottom and uy <= top) {
+        const cand = [4][2]i64{
+            .{ left - rr, uy },
+            .{ right + rr, uy },
+            .{ ux, bottom - rr },
+            .{ ux, top + rr },
+        };
+        const pen = [4]i64{ ux - left, right - ux, uy - bottom, top - uy };
+        var used = [4]bool{ false, false, false, false };
+        var n: usize = 0;
+        while (n < 4) : (n += 1) {
+            var best: usize = 4;
+            var best_pen: i64 = std.math.maxInt(i64);
+            for (0..4) |k| {
+                if (!used[k] and pen[k] < best_pen) {
+                    best_pen = pen[k];
+                    best = k;
+                }
+            }
+            if (best == 4) return;
+            used[best] = true;
+            if (walkable(u, cand[best][0], cand[best][1])) {
+                u.x = @intCast(cand[best][0]);
+                u.y = @intCast(cand[best][1]);
+                return;
+            }
+        }
+        return;
+    }
+
+    const px = std.math.clamp(ux, left, right);
+    const py = std.math.clamp(uy, bottom, top);
+    const dx = ux - px;
+    const dy = uy - py;
+    const d2 = dx * dx + dy * dy;
+    if (d2 >= rr * rr) return;
+    const d: i64 = @intCast(isqrt(@intCast(d2)));
+    if (d == 0) return;
+    const push = rr - d;
+    const nx = ux + @divTrunc(dx * push, d);
+    const ny = uy + @divTrunc(dy * push, d);
+    if (walkable(u, nx, ny)) {
+        u.x = @intCast(nx);
+        u.y = @intCast(ny);
+    } else if (walkable(u, nx, uy)) {
+        u.x = @intCast(nx);
+    } else if (walkable(u, ux, ny)) {
+        u.y = @intCast(ny);
+    }
+}
+
+// towers and buildings (cannon) are solid for walking units; flyers pass over them
+fn pushFromSolids() void {
+    for (units[0..unit_count]) |*u| {
+        if (u.hp == 0 or u.stats.fly == 1 or u.stats.is_building == 1) continue;
+        if (u.state == .invulnerable) continue;
+        const rc = towerClear(u.stats);
+        for (&towers) |*t| {
+            if (t.hp == 0) continue;
+            pushOutOfBox(u, @as(i64, t.x), @as(i64, t.y), t.half, t.half, rc);
+        }
+        const body: i64 = u.stats.size;
+        for (units[0..unit_count]) |*b| {
+            if (b.hp == 0 or b.stats.is_building == 0) continue;
+            pushOutOfBox(u, @as(i64, b.x), @as(i64, b.y), boxHalfX(b.stats), boxHalfY(b.stats), body);
+        }
+    }
+}
+
 fn pushBack(u: *Unit) void {
     const size: u32 = u.stats.size;
     const w: u32 = 18 * units_tile;
@@ -2758,6 +2927,7 @@ fn applySpell(stats: *const UnitStats, wx: u32, wy: u32, team: u8) void {
         if (t.hp == 0 or t.team == team) continue;
         if (distSqToTower(wx, wy, t) <= r * r) t.hp -|= stats.tower_damage;
     }
+    statusTowers(wx, wy, team, r, stats.stun, stats.slow);
 }
 
 fn stepProjectiles() void {
@@ -2797,19 +2967,95 @@ fn spawnOffset(count: u8, i: u8) [2]i64 {
     };
 }
 
-pub fn place(kind: Kind, x: u32, y: u32, team: u8) PlaceResult {
+// the last row of the enemy princess tower: when that tower is down, the pocket on its side
+// is open for deploying all the way up to here (like in Clash Royale)
+const team0_pocket_max_y: i32 = 26;
+const team1_pocket_min_y: i32 = 5;
+
+// may `team` drop a troop on this cell right now: own half, plus the pocket next to a
+// destroyed enemy princess tower (left half = left tower, right half = right tower)
+pub fn canDeploy(team: u8, x: i32, y: i32) bool {
+    if (x < 0 or x >= 18 or y < 0 or y >= 32) return false;
+    const side: usize = if (x < 9) 0 else 1;
+    const own_max: i32 = @intCast(team0_last_y);
+    const enemy_min: i32 = @intCast(team1_first_y);
+    if (team == 0) {
+        if (y <= own_max) return true;
+        return towers[side].hp == 0 and y >= enemy_min and y <= team0_pocket_max_y;
+    }
+    if (y >= enemy_min) return true;
+    return towers[2 + side].hp == 0 and y <= own_max and y >= team1_pocket_min_y;
+}
+
+// footprint of a card dropped on cell (x, y): fw x fh tiles, an even size grows to the right / up
+fn footX0(st: *const UnitStats, x: i32) i32 {
+    return x - @divTrunc(@as(i32, st.fw) - 1, 2);
+}
+
+fn footY0(st: *const UnitStats, y: i32) i32 {
+    return y - @divTrunc(@as(i32, st.fh) - 1, 2);
+}
+
+// the whole body has to fit: every tile of the footprint must be in the deploy zone and walkable
+// (no river, no tower, no map edge), and it must not overlap another building
+fn footprintFree(stats: *const UnitStats, team: u8, x: i32, y: i32) bool {
+    const x0 = footX0(stats, x);
+    const y0 = footY0(stats, y);
+    const probe = Unit.init(stats, 0, 0, team);
+    var gy: i32 = y0;
+    while (gy < y0 + @as(i32, stats.fh)) : (gy += 1) {
+        var gx: i32 = x0;
+        while (gx < x0 + @as(i32, stats.fw)) : (gx += 1) {
+            if (!canDeploy(team, gx, gy)) return false;
+            const wx: i64 = @as(i64, gx) * units_tile + units_tile / 2;
+            const wy: i64 = @as(i64, gy) * units_tile + units_tile / 2;
+            if (!walkable(&probe, wx, wy)) return false;
+        }
+    }
+    if (stats.fly == 1) return true;
+    for (units[0..unit_count]) |*o| {
+        if (o.hp == 0 or o.stats.is_building == 0) continue;
+        const bx0: i32 = @intCast(@divTrunc(@as(i64, o.x) - boxHalfX(o.stats), units_tile));
+        const by0: i32 = @intCast(@divTrunc(@as(i64, o.y) - boxHalfY(o.stats), units_tile));
+        const apart_x = x0 >= bx0 + @as(i32, o.stats.fw) or bx0 >= x0 + @as(i32, stats.fw);
+        const apart_y = y0 >= by0 + @as(i32, o.stats.fh) or by0 >= y0 + @as(i32, stats.fh);
+        if (!apart_x and !apart_y) return false;
+    }
+    return true;
+}
+
+// world position where the body of the card ends up (centre of its footprint)
+fn footCenterX(st: *const UnitStats, x: u32) u32 {
+    const x0 = footX0(st, @intCast(x));
+    return @intCast(@divTrunc((2 * x0 + @as(i32, st.fw)) * units_tile, 2));
+}
+
+fn footCenterY(st: *const UnitStats, y: u32) u32 {
+    const y0 = footY0(st, @intCast(y));
+    return @intCast(@divTrunc((2 * y0 + @as(i32, st.fh)) * units_tile, 2));
+}
+
+// everything place() checks except the elixir: the UI uses it for the red/white ghost
+pub fn check(kind: Kind, x: u32, y: u32, team: u8) PlaceResult {
     if (team > 1 or x >= 18 or y >= 32) return .bad_position;
-    const slot = handSlot(team, kind) orelse return .not_in_hand;
+    if (handSlot(team, kind) == null) return .not_in_hand;
     const stats = unit_defs[@intFromEnum(kind)].stats;
-    const wx: u32 = x * units_tile + units_tile / 2;
-    const wy: u32 = y * units_tile + units_tile / 2;
-    const probe = Unit.init(stats, wx, wy, team);
     if (stats.is_spell == 0) {
-        const own = if (team == 0) y <= team0_last_y else y >= team1_first_y;
-        if (!own) return .enemy_side;
-        if (unit_count + stats.count + stats.companion_count > units.len or !walkable(&probe, @as(i64, wx), @as(i64, wy))) return .bad_position;
+        if (!canDeploy(team, @intCast(x), @intCast(y))) return .enemy_side;
+        if (unit_count + stats.count + stats.companion_count > units.len) return .bad_position;
+        if (!footprintFree(stats, team, @intCast(x), @intCast(y))) return .bad_position;
     }
     if (stats.projectile != 0 and projectile_count >= projectiles.len) return .bad_position;
+    return .ok;
+}
+
+pub fn place(kind: Kind, x: u32, y: u32, team: u8) PlaceResult {
+    const res = check(kind, x, y, team);
+    if (res != .ok) return res;
+    const slot = handSlot(team, kind) orelse return .not_in_hand;
+    const stats = unit_defs[@intFromEnum(kind)].stats;
+    const wx: u32 = if (stats.is_spell == 1) x * units_tile + units_tile / 2 else footCenterX(stats, x);
+    const wy: u32 = if (stats.is_spell == 1) y * units_tile + units_tile / 2 else footCenterY(stats, y);
     if (elixir[team] < stats.cost) return .no_elixir;
     elixir[team] -= stats.cost;
     if (stats.is_spell == 1) {
@@ -2826,10 +3072,10 @@ pub fn place(kind: Kind, x: u32, y: u32, team: u8) PlaceResult {
             projectile_count += 1;
         }
     } else {
-        spawnGroup(stats, stats.count, wx, wy, team, deploy_ticks, 0);
+        spawnGroup(stats, stats.count, wx, wy, team, stats.deploy_time, 0, true);
         if (stats.companion) |c| {
             const back: i64 = if (team == 0) -1000 else 1000;
-            spawnGroup(c, stats.companion_count, wx, wy, team, deploy_ticks, back);
+            spawnGroup(c, stats.companion_count, wx, wy, team, c.deploy_time, back, true);
         }
     }
     const played = queue[team][slot];
@@ -2857,7 +3103,10 @@ pub fn step() void {
     stepProjectiles();
     stepBlasts();
     for (units[0..unit_count]) |*u| tickUnit(u);
-    for (0..3) |_| separate();
+    for (0..3) |_| {
+        separate();
+        pushFromSolids();
+    }
     for (units[0..unit_count]) |*u| pushBack(u);
     stepShots();
     updateKings();

@@ -10,6 +10,20 @@ var rng_state: u64 = 88172645463325252;
 var bot_next: u64 = 40;
 var bot_on: bool = true;
 
+// splitmix64 finalizer: turns any seed (even 0 or a timestamp) into a well mixed state
+fn mix64(v: u64) u64 {
+    var z = v +% 0x9E3779B97F4A7C15;
+    z = (z ^ (z >> 30)) *% 0xBF58476D1CE4E5B9;
+    z = (z ^ (z >> 27)) *% 0x94D049BB133111EB;
+    return z ^ (z >> 31);
+}
+
+fn seedRng(seed: u64) void {
+    var z = mix64(seed);
+    if (z == 0) z = 88172645463325252; // xorshift must not start at 0
+    rng_state = z;
+}
+
 fn rndBelow(n: u64) u64 {
     var x = rng_state;
     x ^= x << 13;
@@ -53,6 +67,23 @@ fn botPlay() void {
     }
 }
 
+// both players get 8 different random cards (partial Fisher-Yates over all cards)
+fn shuffleDecks() void {
+    for (0..2) |team| {
+        var pool: [core.unit_defs.len]u8 = undefined;
+        for (&pool, 0..) |*p, idx| p.* = @intCast(idx);
+        var i: usize = 0;
+        while (i < 8) : (i += 1) {
+            const left: u64 = @intCast(pool.len - i);
+            const j: usize = i + @as(usize, @intCast(rndBelow(left)));
+            const tmp = pool[i];
+            pool[i] = pool[j];
+            pool[j] = tmp;
+            core.queue[team][i] = @enumFromInt(pool[i]);
+        }
+    }
+}
+
 fn unitAt(i: i32) ?*core.Unit {
     if (i < 0 or @as(usize, @intCast(i)) >= core.unit_count) return null;
     return &core.units[@intCast(i)];
@@ -72,17 +103,20 @@ fn kindOf(u: *const core.Unit) i32 {
 
 // ---------------------------------------------------------------- game control
 
-export fn Java_com_example_clash_Native_boot(env: J, obj: J) void {
+// seed comes from Kotlin (clock) so every launch deals different decks
+export fn Java_com_example_clash_Native_boot(env: J, obj: J, seed: i64) void {
     _ = env;
     _ = obj;
+    seedRng(@bitCast(seed));
     core.snapshotInitial();
+    shuffleDecks();
 }
 
 export fn Java_com_example_clash_Native_reset(env: J, obj: J) void {
     _ = env;
     _ = obj;
     core.reset();
-    rng_state = 88172645463325252;
+    shuffleDecks(); // new game, new decks (the generator just keeps running)
     bot_next = 40;
 }
 
@@ -107,6 +141,30 @@ export fn Java_com_example_clash_Native_place(env: J, obj: J, kind: i32, x: i32,
         .no_elixir => 3,
         .not_in_hand => 4,
     };
+}
+
+// same codes as place(), but nothing is spent or spawned (elixir is not checked):
+// 0 ok, 1 bad position, 2 enemy side, 4 not in hand
+export fn Java_com_example_clash_Native_canPlace(env: J, obj: J, kind: i32, x: i32, y: i32) i32 {
+    _ = env;
+    _ = obj;
+    if (kind < 0 or kind >= core.unit_defs.len or x < 0 or y < 0) return 1;
+    const k: core.Kind = @enumFromInt(@as(u8, @intCast(kind)));
+    return switch (core.check(k, @intCast(x), @intCast(y), 0)) {
+        .ok => 0,
+        .bad_position => 1,
+        .enemy_side => 2,
+        .no_elixir => 3,
+        .not_in_hand => 4,
+    };
+}
+
+// 1 if the player may deploy troops on this cell right now: own half plus the pocket
+// behind the river next to a destroyed enemy princess tower. y = 0 is the player's back row.
+export fn Java_com_example_clash_Native_deployCell(env: J, obj: J, x: i32, y: i32) i32 {
+    _ = env;
+    _ = obj;
+    return if (core.canDeploy(0, x, y)) 1 else 0;
 }
 
 // 0 running, 1 win, 2 lose, 3 draw
@@ -171,6 +229,15 @@ export fn Java_com_example_clash_Native_defIsSpell(env: J, obj: J, i: i32) i32 {
     return core.unit_defs[@intCast(i)].stats.is_spell;
 }
 
+// footprint of a card in tiles: axis 0 = width (x), 1 = height (y)
+export fn Java_com_example_clash_Native_defFootprint(env: J, obj: J, i: i32, axis: i32) i32 {
+    _ = env;
+    _ = obj;
+    if (i < 0 or i >= core.unit_defs.len) return 1;
+    const st = core.unit_defs[@intCast(i)].stats;
+    return if (axis == 0) st.fw else st.fh;
+}
+
 export fn Java_com_example_clash_Native_defGlyph(env: J, obj: J, i: i32) i32 {
     _ = env;
     _ = obj;
@@ -194,7 +261,7 @@ export fn Java_com_example_clash_Native_towerCount(env: J, obj: J) i32 {
     return core.towers.len;
 }
 
-// field: 0 x, 1 y, 2 half, 3 hp, 4 maxHp, 5 team, 6 king, 7 active
+// field: 0 x, 1 y, 2 half, 3 hp, 4 maxHp, 5 team, 6 king, 7 active, 8 frozen, 9 slowed
 export fn Java_com_example_clash_Native_tower(env: J, obj: J, i: i32, field: i32) i32 {
     _ = env;
     _ = obj;
@@ -208,6 +275,8 @@ export fn Java_com_example_clash_Native_tower(env: J, obj: J, i: i32, field: i32
         5 => t.team,
         6 => if (t.king) 1 else 0,
         7 => if (t.active) 1 else 0,
+        8 => if (t.stun > 0) 1 else 0,
+        9 => if (t.slow > 0) 1 else 0,
         else => 0,
     };
 }
@@ -243,6 +312,9 @@ export fn Java_com_example_clash_Native_unit(env: J, obj: J, i: i32, field: i32)
         13 => kindOf(u),
         14 => u.stats.is_building,
         15 => if (u.slow_ticks > 0) 1 else 0,
+        // deploy token: ticks left while the placed card is still a see-through token, else 0
+        16 => if (u.state == .invulnerable and u.deploy > 0) u.deploy else 0,
+        17 => u.stats.deploy_time,
         else => 0,
     };
 }
@@ -253,7 +325,7 @@ export fn Java_com_example_clash_Native_shotCount(env: J, obj: J) i32 {
     return @intCast(core.shot_count);
 }
 
-// field: 0 x, 1 y, 2 team
+// field: 0 x, 1 y, 2 team, 3 icy (1 if the shot slows: ice wizard)
 export fn Java_com_example_clash_Native_shot(env: J, obj: J, i: i32, field: i32) i32 {
     _ = env;
     _ = obj;
@@ -263,6 +335,7 @@ export fn Java_com_example_clash_Native_shot(env: J, obj: J, i: i32, field: i32)
         0 => @intCast(s.x),
         1 => @intCast(s.y),
         2 => s.team,
+        3 => if (s.src) |st| (if (st.slow > 0) @as(i32, 1) else 0) else 0,
         else => 0,
     };
 }
