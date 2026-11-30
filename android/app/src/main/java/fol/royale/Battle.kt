@@ -576,12 +576,6 @@ class Battle(private val ink: Ink, private val tokenFor: (Int) -> Bitmap?) {
         val rr = h * (if (t.king) 0.8f else 0.68f)
         rect.set(x - rr, y - rr, x + rr, y + rr)
         ink.slab(c, rect, rr * 0.22f, Pal.teamL(t.team), Pal.team(t.team), dp(2.5f))
-        ink.line.strokeWidth = dp(1.5f)
-        ink.line.color = Pal.alpha(Pal.teamD(t.team), 0.85f)
-        c.drawLine(x - rr, y - rr, x, y, ink.line)
-        c.drawLine(x + rr, y - rr, x, y, ink.line)
-        c.drawLine(x - rr, y + rr, x, y, ink.line)
-        c.drawLine(x + rr, y + rr, x, y, ink.line)
         if (t.king) {
             ink.crown(c, x, y, h * 0.42f)
         } else {
@@ -839,7 +833,7 @@ class Battle(private val ink: Ink, private val tokenFor: (Int) -> Bitmap?) {
                 val start = aimAng + side * 1.25f
                 val th = start - side * (if (spin < 1f) lerp(0f, 6.2832f, spin * spin * (3f - 2f * spin)) else 0f)
                 if (spin < 1f) trail(c, cx, cy, u.rad * 1.4f, start, th, wr * 0.55f, tint, 1f - spin)
-                swingAt(c, cx, cy, u.rad, th, wr * 1.45f, W_DAXE)
+                swingAt(c, cx, cy, u.rad, th, wr * 1.9f, W_DAXE)
             }
             W_CLAP -> {
                 // two spiked balls: they spread while winding up, snap together in front on the hit, then go back to the sides
@@ -975,14 +969,15 @@ class Battle(private val ink: Ink, private val tokenFor: (Int) -> Bitmap?) {
         val w = max(dp(1.4f), len * 0.07f)
         ink.line.strokeWidth = w * 2.4f + dp(1.5f)
         ink.line.color = Pal.INK
-        c.drawLine(-len * 0.88f, 0f, len * 0.88f, 0f, ink.line)
+        c.drawLine(-len * 0.75f, 0f, len * 0.75f, 0f, ink.line)
         ink.line.strokeWidth = w * 2.4f
         ink.line.color = 0xFF9A6A3A.toInt()
-        c.drawLine(-len * 0.88f, 0f, len * 0.88f, 0f, ink.line)
-        axeHead(c, len * 0.85f, w)
+        c.drawLine(-len * 0.75f, 0f, len * 0.75f, 0f, ink.line)
+        // the blades are big crescents (they were small and the axe looked like a stick)
+        axeHead(c, len * 1.05f, w)
         c.save()
         c.scale(-1f, 1f)
-        axeHead(c, len * 0.85f, w)
+        axeHead(c, len * 1.05f, w)
         c.restore()
     }
 

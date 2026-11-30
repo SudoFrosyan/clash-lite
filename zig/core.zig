@@ -125,6 +125,8 @@ pub const UnitStats = struct {
     dash_max: u16 = 0,
     // death slow (ticks) on everything of the enemy near the death spot, radius = death_radius (ice golem)
     death_slow: u8 = 0,
+    // a spell that leaves a rage zone (ticks it lasts) where it lands (the Rage card)
+    rage_zone: u8 = 0,
 };
 
 pub const hog_rider = UnitStats{
@@ -282,6 +284,18 @@ pub const zap = UnitStats{
     .tower_damage = 48,
     .splash = 4000,
     .stun = 10,
+    .is_spell = 1,
+};
+
+// Epic - Rage (level 11): radius 3 tiles, 4.5 s, +30% speed and attack speed for troops and buildings; the bottle
+// also hurts the enemy once when it breaks (same numbers as the lumberjack's)
+pub const rage_card = UnitStats{
+    .cost = 2,
+    .glyph = '@',
+    .damage = 179,
+    .tower_damage = 54,
+    .splash = 4800,
+    .rage_zone = 90,
     .is_spell = 1,
 };
 
@@ -677,6 +691,15 @@ pub const bowler = UnitStats{
     .hit_ticks = 50,
     .cost = 5,
     .projectile = 170,
+    // the boulder rolls THROUGH everything on its line (7 tiles from the bowler, 1.8 tiles radius, the wiki) and
+    // shoves what it hits a little (1200 = 0.75 tile); heavy bodies (weight 3+) and buildings do not move
+    .knockback = 1200,
+    .shrapnel_range = 11200,
+    .shrapnel_width = 2880,
+    .weight = 2,
+    .size = 1600, // round body, 2 tiles wide
+    .fw = 2, // placement footprint: 2 wide, 1 long
+    .fh = 1,
 };
 
 // Epic - Cannon Cart (level 11)
@@ -1000,6 +1023,7 @@ pub const sparky = UnitStats{
     .projectile = 1400,
     .splash = 2880,
     .reset_on_stun = 1,
+    .recoil = 1200, // the wiki: she is thrown back 0.75 tile by every shot
     .weight = 3,
     .size = 1600, // big body like the golem's: 2 x 2 tiles
     .fw = 2,
@@ -1107,6 +1131,7 @@ pub const Kind = enum(u8) {
     night_witch = 0x34,
     princess = 0x35,
     sparky = 0x36,
+    rage = 0x37,
 };
 
 pub const UnitDef = struct { name: []const u8, alias: []const u8, stats: *const UnitStats };
@@ -1167,6 +1192,7 @@ pub const unit_defs = [_]UnitDef{
     .{ .name = "night_witch", .alias = "nw", .stats = &night_witch },
     .{ .name = "princess", .alias = "pri", .stats = &princess_stats },
     .{ .name = "sparky", .alias = "sp", .stats = &sparky },
+    .{ .name = "rage", .alias = "ra", .stats = &rage_card },
 };
 
 pub var queue = [2][8]Kind{
@@ -1503,10 +1529,11 @@ fn lineClear(u: *const Unit, px: u32, py: u32) bool {
     return true;
 }
 
-fn pathSteer(u: *const Unit, tx: *u32, ty: *u32) void {
+// `right`: the unit goes along the right lane (decided by frameFor, not by the half it stands on)
+fn pathSteer(u: *const Unit, tx: *u32, ty: *u32, right: bool) void {
     const yc: u32 = u.y / units_tile;
     if (yc < path_y_lo or yc > path_y_hi) return;
-    const px: u32 = if (u.x < 9 * units_tile) path_x[0] else path_x[1];
+    const px: u32 = if (right) path_x[1] else path_x[0];
     if (lineClear(u, px, ty.*)) tx.* = px;
 }
 
@@ -1875,6 +1902,28 @@ fn fireShot(ox: u32, oy: u32, team: u8, src: ?*const UnitStats, dmg: u16, tpm: u
     return true;
 }
 
+// the shot throws the shooter back (sparky): slid away from the target over a few ticks (400 per tick, like a
+// knockback) instead of jumping, so it is seen as a real recoil
+fn recoilFrom(u: *Unit, tx: i64, ty: i64) void {
+    const dx = @as(i64, u.x) - tx;
+    const dy = @as(i64, u.y) - ty;
+    const d: i64 = @intCast(isqrt(@intCast(dx * dx + dy * dy)));
+    if (d == 0) return;
+    const r: i64 = u.stats.recoil;
+    u.kb_x = @intCast(@divTrunc(dx * r, d));
+    u.kb_y = @intCast(@divTrunc(dy * r, d));
+}
+
+// a rolling boulder (bowler) shoves what it passes along its line; buildings and heavy bodies stay
+fn knockAlong(o: *Unit, dx: i64, dy: i64, len: i64, amount: u16) void {
+    if (len <= 0 or o.hp == 0 or o.stats.is_building == 1 or o.stats.weight > 2) return;
+    const total: i64 = @divTrunc(@as(i64, amount), 400) * 400;
+    o.kb_x = @intCast(@divTrunc(dx * total, len));
+    o.kb_y = @intCast(@divTrunc(dy * total, len));
+    o.state = .walk;
+    o.has_tgt = false;
+}
+
 fn attackTower(u: *Unit, t: *Tower) void {
     // ramping / charging attackers hit harder
     var dmg: u16 = u.stats.damage;
@@ -1891,15 +1940,7 @@ fn attackTower(u: *Unit, t: *Tower) void {
         if (u.stats.multi > 0) t.hp -|= @as(u32, dmg);
     }
     u.charge_dist = 0;
-    if (u.stats.recoil > 0) {
-        const dx = @as(i64, u.x) - @as(i64, t.x);
-        const dy = @as(i64, u.y) - @as(i64, t.y);
-        const d: i64 = @intCast(isqrt(@intCast(dx * dx + dy * dy)));
-        if (d > 0) {
-            const r: i64 = u.stats.recoil;
-            nudge(u, @divTrunc(dx * r, d), @divTrunc(dy * r, d));
-        }
-    }
+    if (u.stats.recoil > 0) recoilFrom(u, @as(i64, t.x), @as(i64, t.y));
     if (u.stats.die_on_hit == 1) u.hp = 0;
 }
 
@@ -1941,15 +1982,7 @@ fn attackUnit(u: *Unit, o: *Unit) void {
         }
     }
     u.charge_dist = 0;
-    if (u.stats.recoil > 0) {
-        const dx = @as(i64, u.x) - @as(i64, o.x);
-        const dy = @as(i64, u.y) - @as(i64, o.y);
-        const d: i64 = @intCast(isqrt(@intCast(dx * dx + dy * dy)));
-        if (d > 0) {
-            const r: i64 = u.stats.recoil;
-            nudge(u, @divTrunc(dx * r, d), @divTrunc(dy * r, d));
-        }
-    }
+    if (u.stats.recoil > 0) recoilFrom(u, @as(i64, o.x), @as(i64, o.y));
     if (u.stats.die_on_hit == 1) u.hp = 0;
 }
 
@@ -1988,6 +2021,14 @@ fn stepShots() void {
                     }
                 }
                 if (plain) dealDamage(o, sh.dmg);
+                if (sh.src) |s| {
+                    if (s.knockback > 0) {
+                        const kx = sh.tx - sh.ox;
+                        const ky = sh.ty - sh.oy;
+                        const kl: i64 = @intCast(isqrt(@intCast(kx * kx + ky * ky)));
+                        knockAlong(o, kx, ky, kl, s.knockback);
+                    }
+                }
             } else if (sh.tower) |t| {
                 if (t.hp != 0) {
                     t.hp -|= sh.dmg;
@@ -2262,7 +2303,12 @@ fn shrapnel(sh: *const Shot, s: *const UnitStats, primary: ?*Unit) void {
         const cv = rx * dy - ry * dx;
         const cross = @divTrunc(if (cv < 0) -cv else cv, len);
         const sz: i64 = o.stats.size;
-        if (along >= len - sz and along <= range and cross <= width + sz) dealDamage(o, sh.dmg);
+        // a rolling boulder (knockback) hits everything on its whole line, a rocket only what is behind the target
+        const from: i64 = if (s.knockback > 0) -sz else len - sz;
+        if (along >= from and along <= range and cross <= width + sz) {
+            dealDamage(o, sh.dmg);
+            if (s.knockback > 0) knockAlong(o, dx, dy, len, s.knockback);
+        }
     }
     for (&towers) |*t| {
         if (t.hp == 0 or t.team == sh.team) continue;
@@ -2352,6 +2398,35 @@ fn separate() void {
             nudge(b, px - ax, py - ay);
         }
     }
+}
+
+// one way of mirroring a ground unit into the frame of the path tables, with the way's length (maxInt = no way)
+const Frame = struct { flip_h: bool, mask: u8, cy: usize, cx: usize, table: *const Dist, lo: usize, hi: usize, cost: u16 };
+
+// cost units are 10 per tile: the other lane has to be at least 3 tiles shorter before a unit changes its mind
+const lane_switch_margin: u16 = 30;
+
+fn frameFor(u: *const Unit, col: usize, row: usize, flip_h: bool) Frame {
+    const flip_v = u.team == 1;
+    var mask = alive_mask;
+    if (flip_v) mask = ((mask >> 2) & 1) | (((mask >> 3) & 1) << 1) | ((mask & 1) << 2) | (((mask >> 1) & 1) << 3) | (((mask >> 5) & 1) << 4) | (((mask >> 4) & 1) << 5);
+    if (flip_h) mask = ((mask >> 1) & 1) | ((mask & 1) << 1) | (((mask >> 3) & 1) << 2) | (((mask >> 2) & 1) << 3) | (((mask >> 4) & 1) << 4) | (((mask >> 5) & 1) << 5);
+    const cy = if (flip_v) 31 - row else row;
+    const cx = if (flip_h) 17 - col else col;
+    const on_lane = cx >= 2 and cx < 5;
+    const river_near = cy >= 13 and cy <= 18;
+    const jump = (u.stats.can_jump == 1 or u.stats.fly == 1) and river_near and !on_lane;
+    const table: *const Dist = if (jump) &tables_jump[mask] else &tables_lane[mask];
+    return .{
+        .flip_h = flip_h,
+        .mask = mask,
+        .cy = cy,
+        .cx = cx,
+        .table = table,
+        .lo = if (jump) 0 else 2,
+        .hi = if (jump) 18 else 5,
+        .cost = table[cy][cx],
+    };
 }
 
 fn tickUnit(u: *Unit) void {
@@ -2737,21 +2812,21 @@ fn tickUnit(u: *Unit) void {
     const col: usize = u.x / units_tile;
     const row: usize = 31 - u.y / units_tile;
 
-    // the path tables are built for team 0 on the left half: mirror the unit into that frame
+    // the path tables are built for team 0 on the left half: mirror the unit into that frame. Which way to mirror is
+    // not "the half it stands on" but where the way to the NEAREST living enemy tower is shorter (a unit dropped
+    // on the right half next to the middle goes left if that tower is closer; with a princess tower down it goes to
+    // the nearest one that is left, the king's too). Its own half wins unless the other way is clearly shorter.
     const flip_v = u.team == 1;
-    const flip_h = col >= 9;
-    var mask = alive_mask;
-    if (flip_v) mask = ((mask >> 2) & 1) | (((mask >> 3) & 1) << 1) | ((mask & 1) << 2) | (((mask >> 1) & 1) << 3) | (((mask >> 5) & 1) << 4) | (((mask >> 4) & 1) << 5);
-    if (flip_h) mask = ((mask >> 1) & 1) | ((mask & 1) << 1) | (((mask >> 3) & 1) << 2) | (((mask >> 2) & 1) << 3) | (((mask >> 4) & 1) << 4) | (((mask >> 5) & 1) << 5);
-    var cy = if (flip_v) 31 - row else row;
-    var cx = if (flip_h) 17 - col else col;
-
-    const on_lane = cx >= 2 and cx < 5;
-    const river_near = cy >= 13 and cy <= 18;
-    const jump = (u.stats.can_jump == 1 or u.stats.fly == 1) and river_near and !on_lane;
-    const table = if (jump) &tables_jump[mask] else &tables_lane[mask];
-    const lo: usize = if (jump) 0 else 2;
-    const hi: usize = if (jump) 18 else 5;
+    var fr = frameFor(u, col, row, col >= 9);
+    const alt = frameFor(u, col, row, col < 9);
+    if (alt.cost != std.math.maxInt(u16) and (fr.cost == std.math.maxInt(u16) or alt.cost + lane_switch_margin < fr.cost)) fr = alt;
+    const flip_h = fr.flip_h;
+    const mask = fr.mask;
+    var cy = fr.cy;
+    var cx = fr.cx;
+    const table = fr.table;
+    const lo = fr.lo;
+    const hi = fr.hi;
 
     // inside a tower the path table has no way out (flyers cross towers): head straight for the nearest enemy tower
     if (table[cy][cx] == std.math.maxInt(u16)) {
@@ -2803,7 +2878,7 @@ fn tickUnit(u: *Unit) void {
         target_y = py;
     }
     u.has_tgt = false;
-    if (u.stats.can_jump == 0) pathSteer(u, &target_x, &target_y);
+    if (u.stats.can_jump == 0) pathSteer(u, &target_x, &target_y, flip_h);
     moveToward(u, target_x, target_y);
 }
 
@@ -2927,6 +3002,10 @@ pub var projectiles: [16]Projectile = undefined;
 pub var projectile_count: usize = 0;
 
 fn applySpell(stats: *const UnitStats, wx: u32, wy: u32, team: u8) void {
+    if (stats.rage_zone > 0 and rage_count < rages.len) {
+        rages[rage_count] = .{ .x = wx, .y = wy, .team = team, .left = stats.rage_zone, .total = stats.rage_zone };
+        rage_count += 1;
+    }
     areaEffect(wx, wy, team, .{ .r = stats.splash, .dmg = stats.damage, .stun = stats.stun, .slow = stats.slow, .knock = stats.knockback }, null);
     const r: i64 = stats.splash;
     for (&towers) |*t| {

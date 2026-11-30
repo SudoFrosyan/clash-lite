@@ -85,21 +85,25 @@ class GameView(ctx: Context) : View(ctx) {
     private var deckLoaded = false
     private var startDecks: ByteArray? = null // both decks at the start of a bot match, kept in its replay
 
-    private fun playable(k: Int) = k in 0 until Cards.ids.size && Native.defCost(k) > 0
+    // card ids by kind: the core also has Rage (kind 55), which is added here if Cards.kt does not list it yet
+    // (art: res/drawable-nodpi/card_rage.png, without it the glyph is drawn)
+    private val ids: List<String> = Cards.ids.toList().let { if ("rage" in it) it else it + "rage" }
+
+    private fun playable(k: Int) = k in 0 until ids.size && Native.defCost(k) > 0
 
     private fun loadDeck() {
         deckLoaded = true
         val saved = context.getSharedPreferences("fol_royale", android.content.Context.MODE_PRIVATE).getString("deck", "") ?: ""
         myDeck.clear()
         for (id in saved.split(",")) {
-            val k = Cards.ids.indexOf(id)
+            val k = ids.indexOf(id)
             if (k >= 0 && playable(k) && k !in myDeck && myDeck.size < 8) myDeck.add(k)
         }
     }
 
     private fun saveDeck() {
         context.getSharedPreferences("fol_royale", android.content.Context.MODE_PRIVATE).edit()
-            .putString("deck", myDeck.joinToString(",") { Cards.ids[it] }).apply()
+            .putString("deck", myDeck.joinToString(",") { ids[it] }).apply()
     }
 
     /** a new game against the bot: random decks from the core, then yours over your own */
@@ -121,12 +125,12 @@ class GameView(ctx: Context) : View(ctx) {
     private var overAt = 0L
     private val grey = ColorMatrixColorFilter(ColorMatrix().apply { setSaturation(0.1f) })
 
-    private val art = arrayOfNulls<Drawable>(Cards.ids.size)
-    private val artTried = BooleanArray(Cards.ids.size)
+    private val art = arrayOfNulls<Drawable>(ids.size)
+    private val artTried = BooleanArray(ids.size)
 
     // round pictures of the cards for units on the arena (made lazily from the same card art)
-    private val tokens = arrayOfNulls<Bitmap>(Cards.ids.size)
-    private val tokenTried = BooleanArray(Cards.ids.size)
+    private val tokens = arrayOfNulls<Bitmap>(ids.size)
+    private val tokenTried = BooleanArray(ids.size)
     private val tokenPaint = Paint(Paint.ANTI_ALIAS_FLAG or Paint.FILTER_BITMAP_FLAG)
 
     private fun tokenFor(kind: Int): Bitmap? {
@@ -157,7 +161,7 @@ class GameView(ctx: Context) : View(ctx) {
         if (kind < 0 || kind >= art.size) return null
         if (!artTried[kind]) {
             artTried[kind] = true
-            val id = resources.getIdentifier("card_" + Cards.ids[kind], "drawable", context.packageName)
+            val id = resources.getIdentifier("card_" + ids[kind], "drawable", context.packageName)
             if (id != 0) art[kind] = context.getDrawable(id)
         }
         return art[kind]
@@ -340,10 +344,6 @@ class GameView(ctx: Context) : View(ctx) {
             } else {
                 ink.label(c, glyph(kind), cx, cy, rad * 1.3f, 0xFFFFFFFF.toInt())
             }
-            ink.line.strokeWidth = dp(1.5f)
-            ink.line.color = 0x88FFFFFF.toInt()
-            c.drawLine(dragX, dragY, cx, cy, ink.line)
-            ink.disc(c, dragX, dragY, dp(5f), 0x88FFFFFF.toInt())
         }
     }
 
@@ -692,7 +692,7 @@ class GameView(ctx: Context) : View(ctx) {
 
     /** title band across the screen */
     private fun header(c: Canvas, text: String, cy: Float) {
-        ink.ribbon(c, width / 2f, cy, min(width * 0.62f, dp(250f)), dp(56f), Pal.ALLY, Pal.ALLY_D, Pal.ALLY_L)
+        ink.ribbon(c, width / 2f, cy, min(width * 0.62f, dp(250f)), dp(56f), Pal.ALLY, Pal.ALLY_D, Pal.ALLY_L, false)
         ink.label(c, text, width / 2f, cy, dp(26f), 0xFFFFFFFF.toInt())
     }
 
@@ -723,7 +723,7 @@ class GameView(ctx: Context) : View(ctx) {
                 // the title is one banner: "FOL" in gold and "ROYALE" in white on the same line, centred together
                 val bw = min(width * 0.86f, dp(340f))
                 val bcy = height * 0.24f
-                ink.ribbon(c, w, bcy, bw, dp(76f), Pal.ALLY, Pal.ALLY_D, Pal.ALLY_L)
+                ink.ribbon(c, w, bcy, bw, dp(76f), Pal.ALLY, Pal.ALLY_D, Pal.ALLY_L, false)
                 val ts = min(dp(40f), bw / 8.2f)
                 ink.text.textSize = ts
                 ink.text.style = Paint.Style.FILL
@@ -762,12 +762,12 @@ class GameView(ctx: Context) : View(ctx) {
             }
             Screen.REPLAYS -> {
                 backBtn(c, Screen.MENU)
-                header(c, "Реплеи", dp(36f))
+                header(c, "Реплеи", dp(92f))
                 if (replayFiles.isEmpty()) {
-                    ink.label(c, "Пока пусто", w, height * 0.4f, dp(18f), Pal.PARCH)
+                    ink.label(c, "Пока пусто", w, height * 0.45f, dp(18f), Pal.PARCH)
                 }
                 for ((i, f) in replayFiles.withIndex()) {
-                    val top = dp(92f) + i * dp(60f)
+                    val top = dp(140f) + i * dp(58f)
                     val r = RectF(width * 0.08f, top, width * 0.92f, top + dp(50f))
                     val pressed = pressing && r.contains(pressX, pressY)
                     if (pressed) r.offset(0f, dp(2f))
@@ -799,14 +799,14 @@ class GameView(ctx: Context) : View(ctx) {
     private fun drawDeckScreen(c: Canvas) {
         if (!deckLoaded) loadDeck()
         backBtn(c, Screen.MENU)
-        header(c, "Колода", dp(36f))
+        header(c, "Колода", dp(92f))
         val w = width.toFloat()
         val gap = dp(3f)
         val side = dp(8f)
         val cw = (w - side * 2 - gap * 7) / 8f
         val ch = cw * 1.25f
         // the 8 places of your deck
-        val slotTop = dp(80f)
+        val slotTop = dp(132f)
         for (i in 0 until 8) {
             val r = RectF(side + i * (cw + gap), slotTop, side + i * (cw + gap) + cw, slotTop + ch)
             if (i < myDeck.size) {
@@ -829,7 +829,7 @@ class GameView(ctx: Context) : View(ctx) {
         // every card: tap to put it in / take it out
         var idx = 0
         val gridTop = slotTop + ch + dp(30f)
-        for (k in 0 until Cards.ids.size) {
+        for (k in 0 until ids.size) {
             if (!playable(k)) continue
             val col = idx % 8
             val row = idx / 8

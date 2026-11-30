@@ -299,11 +299,11 @@ class Ink(val density: Float, font: Typeface? = null) {
         c.restore()
     }
 
-    /** banner with two folded tails */
-    fun ribbon(c: Canvas, cx: Float, cy: Float, w: Float, h: Float, base: Int, dark: Int, light: Int) {
+    /** banner with two folded tails (tails = false: just the band, the menus use it so no dark stripes hang at the screen edges) */
+    fun ribbon(c: Canvas, cx: Float, cy: Float, w: Float, h: Float, base: Int, dark: Int, light: Int, tails: Boolean = true) {
         val t = h * 0.6f
         val drop = h * 0.2f
-        for (side in intArrayOf(-1, 1)) {
+        for (side in (if (tails) intArrayOf(-1, 1) else intArrayOf())) {
             val sx = side.toFloat()
             val ex = cx + sx * (w / 2f)
             path.reset()
