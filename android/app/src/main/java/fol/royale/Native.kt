@@ -87,14 +87,18 @@ object Native {
     external fun tower(i: Int, field: Int): Int
     external fun unitCount(): Int
     /** 0 x, 1 y, 2 prevX, 3 prevY, 4 team, 5 hp, 6 maxHp, 7 shield, 8 maxShield, 9 glyph, 10 state, 11 size, 12 fly, 13 kind, 14 isBuilding, 15 slowed,
-     *  16 beam stage (0 none, 1..3), 17 / 19 x / y of the beam target, 20 1 while a miner digs, 18 card whose picture to draw (-1 none) */
+     *  16 beam stage (0 none, 1..3), 17 / 19 x / y of the beam target, 20 1 while a miner digs, 18 card whose picture to draw (-1 none),
+     *  21 id, 22 ticks until its next hit, 23 ticks between hits, 24 id of the unit it is hitting (0 = none or a tower), 25 splash radius, 26 1 while raging */
     external fun unit(i: Int, field: Int): Int
     external fun shotCount(): Int
-    /** 0 x, 1 y, 2 team, 3 icy (1 = blue ice shot) */
+    /** 0 x, 1 y, 2 team, 3 icy (1 = blue ice shot), 4 card that fired it (-1 tower / helper), 5 / 6 start x / y, 7 / 8 target x / y, 9 1 = tower shot */
     external fun shot(i: Int, field: Int): Int
     /** bombs on the ground that explode later (balloon): 0 x, 1 y, 2 team, 3 ticks left, 4 delay in total, 5 radius */
     external fun blastCount(): Int
     external fun blast(i: Int, field: Int): Int
     external fun projectileCount(): Int
+    /** spell on its way: 0 x, 1 y, 2 team, 3 card, 4 / 5 start x / y, 6 / 7 landing x / y */
     external fun projectile(i: Int, field: Int): Int
+    /** 0..1000: how full the next elixir drop is */
+    external fun elixirProgress(): Int
 }

@@ -2976,6 +2976,14 @@ pub fn step() void {
     tick_no += 1;
 }
 
+/// 0..1000: how far the next elixir drop of `team` has filled (only for the bar on the phone, the sim does not read it)
+pub fn elixirProgress(team: usize) u32 {
+    if (elixir[team] >= elixir_max) return 1000;
+    const need: u32 = if (doubleElixir()) elixir_ticks / 2 else elixir_ticks;
+    if (need == 0) return 1000;
+    return @as(u32, elixir_timer[team]) * 1000 / need;
+}
+
 pub const Outcome = enum { running, win, lose, draw };
 
 pub fn outcome() Outcome {

@@ -483,6 +483,14 @@ export fn Java_fol_royale_Native_unit(env: J, obj: J, i: i32, field: i32) i32 {
         17 => vx(@intCast(u.tgt_x)),
         19 => vy(@intCast(u.tgt_y)),
         20 => if (u.stats.dig_ticks > 0 and u.deploy > 0) 1 else 0,
+        // only for drawing: 21 id, 22 ticks until its next hit, 23 ticks between hits, 24 id of the unit it is hitting (0 = none / a tower),
+        // 25 splash radius, 26 1 while raging
+        21 => @intCast(u.id),
+        22 => u.atk_cd,
+        23 => u.stats.hit_ticks,
+        24 => @intCast(u.lock_id),
+        25 => u.stats.splash,
+        26 => if (u.rage) 1 else 0,
         13, 18 => blk: {
             const base = if (field == 18) (u.stats.icon orelse u.stats) else u.stats;
             // the building form of the cannon cart is drawn with the cart's picture
@@ -502,7 +510,18 @@ export fn Java_fol_royale_Native_shotCount(env: J, obj: J) i32 {
     return @intCast(core.shot_count);
 }
 
-// field: 0 x, 1 y, 2 team, 3 icy (1 if the shot slows: ice wizard)
+// index of the card whose picture / look stands for these stats (goblin gang -> goblins, cannon cart building -> cart), -1 if none
+fn cardOf(stats: *const core.UnitStats) i32 {
+    const base = stats.icon orelse stats;
+    const st = if (base == &core.cannon_cart_building) &core.cannon_cart else base;
+    for (core.unit_defs, 0..) |d, k| {
+        if (d.stats == st) return @intCast(k);
+    }
+    return -1;
+}
+
+// field: 0 x, 1 y, 2 team, 3 icy (1 if the shot slows: ice wizard),
+//        4 card that fired it (-1 = a tower or a helper unit), 5 / 6 where it started, 7 / 8 where it is going, 9 1 = fired by a tower
 export fn Java_fol_royale_Native_shot(env: J, obj: J, i: i32, field: i32) i32 {
     _ = env;
     _ = obj;
@@ -513,6 +532,12 @@ export fn Java_fol_royale_Native_shot(env: J, obj: J, i: i32, field: i32) i32 {
         1 => vy(s.y),
         2 => vteam(s.team),
         3 => if (s.src) |st| (if (st.slow > 0) @as(i32, 1) else 0) else 0,
+        4 => if (s.src) |st| cardOf(st) else -1,
+        5 => vx(s.ox),
+        6 => vy(s.oy),
+        7 => vx(s.tx),
+        8 => vy(s.ty),
+        9 => if (s.src == null) 1 else 0,
         else => 0,
     };
 }
@@ -546,7 +571,7 @@ export fn Java_fol_royale_Native_projectileCount(env: J, obj: J) i32 {
     return @intCast(core.projectile_count);
 }
 
-// field: 0 x, 1 y, 2 team (spell flying from the king tower to its target)
+// field: 0 x, 1 y, 2 team (spell flying from the king tower to its target), 3 card, 4 / 5 where it started, 6 / 7 where it lands
 export fn Java_fol_royale_Native_projectile(env: J, obj: J, i: i32, field: i32) i32 {
     _ = env;
     _ = obj;
@@ -558,6 +583,18 @@ export fn Java_fol_royale_Native_projectile(env: J, obj: J, i: i32, field: i32) 
         0 => vx(@as(i64, p.ox) + @divTrunc((@as(i64, p.tx) - @as(i64, p.ox)) * done, total)),
         1 => vy(@as(i64, p.oy) + @divTrunc((@as(i64, p.ty) - @as(i64, p.oy)) * done, total)),
         2 => vteam(p.team),
+        3 => @intCast(@backingInt(p.kind)),
+        4 => vx(@as(i64, p.ox)),
+        5 => vy(@as(i64, p.oy)),
+        6 => vx(@as(i64, p.tx)),
+        7 => vy(@as(i64, p.ty)),
         else => 0,
     };
+}
+
+// 0..1000: how full the next elixir drop is (the bar on screen moves smoothly instead of in steps)
+export fn Java_fol_royale_Native_elixirProgress(env: J, obj: J) i32 {
+    _ = env;
+    _ = obj;
+    return @intCast(core.elixirProgress(net.me));
 }
