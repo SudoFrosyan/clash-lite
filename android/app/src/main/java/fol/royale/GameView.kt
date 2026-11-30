@@ -402,7 +402,7 @@ class GameView(ctx: Context) : View(ctx) {
 
     private fun drawHand(c: Canvas) {
         ink.label(c, "ДАЛЕЕ", nextRect.centerX(), nextRect.top - dp(9f), dp(10f), Pal.PARCH)
-        val elixir = Native.elixir(0)
+        val elixir = max(0, Native.elixir(0) - reserved())
         drawCard(c, nextRect, Native.handKind(4), 4, true, false, true)
         for (i in 0 until 4) {
             val kind = Native.handKind(i)
@@ -533,8 +533,16 @@ class GameView(ctx: Context) : View(ctx) {
 
     // ------------------------------------------------------------------ elixir
 
+    /** elixir already spent on your cards that have not landed yet */
+    private fun reserved(): Int {
+        var r = 0
+        for (i in 0 until Native.pendingCount()) r += Native.defCost(Native.pending(i, 2))
+        return r
+    }
+
     private fun drawElixir(c: Canvas, dtMs: Float) {
-        val e = Native.elixir(0)
+        // the cost of a card is taken as soon as it is put down (the see-through one waiting to land), not when it lands
+        val e = max(0, Native.elixir(0) - reserved())
         val target = if (e >= 10) 10f else e + Native.elixirProgress() / 1000f
         elixShown += (target - elixShown) * min(1f, dtMs * 0.016f)
         if (kotlin.math.abs(target - elixShown) < 0.004f) elixShown = target
@@ -999,6 +1007,11 @@ class GameView(ctx: Context) : View(ctx) {
         if (selected < 0 || !inArena(x, y)) return
         val col = ((x - arenaL) / tile).toInt()
         val row = ((y - arenaT) / tile).toInt()
+        if (Native.defCost(Native.handKind(selected)) > Native.elixir(0) - reserved()) {
+            msg = "Не хватает эликсира"
+            msgUntil = System.currentTimeMillis() + 1200
+            return
+        }
         val res = Native.place(Native.handKind(selected), col, 31 - row)
         if (res == 0) {
             selected = -1

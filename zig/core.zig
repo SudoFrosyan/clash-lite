@@ -16,6 +16,10 @@ pub const elixir_ticks: u8 = 56;
 pub const speed_num: i64 = 4;
 pub const speed_den: i64 = 3;
 
+// flying units walk this much of the speed of the table (they were far too fast: about half)
+pub const fly_speed_num: i64 = 1;
+pub const fly_speed_den: i64 = 2;
+
 pub const team1_first_y: u32 = 17;
 pub const team0_last_y: u32 = 14;
 
@@ -127,6 +131,9 @@ pub const UnitStats = struct {
     death_slow: u8 = 0,
     // a spell that leaves a rage zone (ticks it lasts) where it lands (the Rage card)
     rage_zone: u8 = 0,
+    // thrown axe that flies out through the line, hangs a moment and comes back, hitting on the way out AND back;
+    // the next throw waits for it to be back (executioner)
+    boomerang: u8 = 0,
 };
 
 pub const hog_rider = UnitStats{
@@ -765,6 +772,7 @@ pub const executioner = UnitStats{
     .cost = 5,
     .attack_air = 1,
     .projectile = 550,
+    .boomerang = 1,
 };
 
 // Epic - Giant Skeleton (level 11)
@@ -1441,7 +1449,7 @@ fn edgeOk(mask: u8, y: usize, x: usize, dy: i32, dx: i32, lo: usize, hi: usize) 
     return .{ uy, ux };
 }
 
-fn buildDist(mask: u8, lo: usize, hi: usize) Dist {
+fn buildDist(mask: u8, lo: usize, hi: usize, src: u8) Dist {
     @setEvalBranchQuota(2_000_000_000);
     const N = 32 * 18;
     var dist: Dist = undefined;
@@ -1459,7 +1467,7 @@ fn buildDist(mask: u8, lo: usize, hi: usize) Dist {
     for (0..32) |r| {
         for (0..18) |c| {
             const ti = tower_at[r][c];
-            if (ti >= 0 and bitSet(enemy_bits, @intCast(ti)) and bitSet(mask, @intCast(ti))) {
+            if (ti >= 0 and bitSet(src, @intCast(ti)) and bitSet(mask, @intCast(ti))) {
                 dist[r][c] = 0;
                 q[(head + len) % N] = @intCast(r * 18 + c);
                 len += 1;
@@ -1492,20 +1500,28 @@ fn buildDist(mask: u8, lo: usize, hi: usize) Dist {
     return dist;
 }
 
-const tables_lane: [64]Dist = blk: {
+// [0]: the way to the nearest of ALL living enemy towers; [1]: only to the princess tower of the unit's own side
+// and the king (the far princess tower is still an obstacle but not a goal): a unit keeps to the lane of its side
+// and, when that princess tower is down, goes on to the king instead of crossing over to the other princess tower
+const src_all: u8 = enemy_bits;
+const src_side: u8 = 0b100001;
+
+const tables_lane: [2][64]Dist = blk: {
     @setEvalBranchQuota(2_000_000_000);
-    var t: [64]Dist = undefined;
+    var t: [2][64]Dist = undefined;
     for (0..64) |m| {
-        t[m] = buildDist(@intCast(m), 2, 5);
+        t[0][m] = buildDist(@intCast(m), 2, 5, src_all);
+        t[1][m] = buildDist(@intCast(m), 2, 5, src_side);
     }
     break :blk t;
 };
 
-const tables_jump: [64]Dist = blk: {
+const tables_jump: [2][64]Dist = blk: {
     @setEvalBranchQuota(2_000_000_000);
-    var t: [64]Dist = undefined;
+    var t: [2][64]Dist = undefined;
     for (0..64) |m| {
-        t[m] = buildDist(@intCast(m), 0, 18);
+        t[0][m] = buildDist(@intCast(m), 0, 18, src_all);
+        t[1][m] = buildDist(@intCast(m), 0, 18, src_side);
     }
     break :blk t;
 };
@@ -1577,6 +1593,7 @@ fn moveToward(u: *Unit, gx: u32, gy: u32) void {
     s = @divTrunc(s * speed_num, speed_den);
     if (u.slow_ticks > 0) s = @divTrunc(s * 7, 10);
     if (u.rage) s = @divTrunc(s * 13, 10);
+    if (u.stats.fly == 1) s = @divTrunc(s * fly_speed_num, fly_speed_den);
     const moved: u32 = @intCast(@min(d, s));
     u.charge_dist +|= moved;
     if (d <= s) {
@@ -1924,7 +1941,165 @@ fn knockAlong(o: *Unit, dx: i64, dy: i64, len: i64, amount: u16) void {
     o.has_tgt = false;
 }
 
+// ---------------------------------------------------------------- the executioner's axe
+pub const Axe = struct {
+    owner: u32,
+    team: u8,
+    src: *const UnitStats,
+    ox: i64,
+    oy: i64,
+    x: i64,
+    y: i64,
+    // direction, 1024 = 1
+    dx: i64,
+    dy: i64,
+    far: i64,
+    went: i64,
+    // 0 out, 1 hangs, 2 back
+    phase: u8,
+    wait: u8,
+    dmg: u16,
+    hit_ids: [24]u32,
+    hit_n: u8,
+    hit_towers: u8,
+};
+pub var axes: [16]Axe = undefined;
+pub var axe_count: usize = 0;
+
+const axe_speed: i64 = 733; // 550 tiles per minute, like its shot
+const axe_back_speed: i64 = 843; // 15% faster on the way home
+const axe_over: i64 = 2560; // flies this far behind the target
+const axe_hang: u8 = 3;
+const axe_width: i64 = 1200;
+
+fn axeActive(id: u32) bool {
+    for (axes[0..axe_count]) |a| {
+        if (a.owner == id) return true;
+    }
+    return false;
+}
+
+fn throwAxe(u: *Unit, tx: i64, ty: i64) void {
+    if (axe_count >= axes.len) return;
+    var dx = tx - @as(i64, u.x);
+    var dy = ty - @as(i64, u.y);
+    var d: i64 = @intCast(isqrt(@intCast(dx * dx + dy * dy)));
+    if (d == 0) {
+        dx = 0;
+        dy = if (u.team == 0) 1 else -1;
+        d = 1;
+    }
+    axes[axe_count] = .{
+        .owner = u.id,
+        .team = u.team,
+        .src = u.stats,
+        .ox = u.x,
+        .oy = u.y,
+        .x = u.x,
+        .y = u.y,
+        .dx = @divTrunc(dx * 1024, d),
+        .dy = @divTrunc(dy * 1024, d),
+        .far = d + axe_over,
+        .went = 0,
+        .phase = 0,
+        .wait = 0,
+        .dmg = u.stats.damage,
+        .hit_ids = undefined,
+        .hit_n = 0,
+        .hit_towers = 0,
+    };
+    axe_count += 1;
+}
+
+fn axeHits(a: *Axe) void {
+    for (units[0..unit_count]) |*o| {
+        if (o.hp == 0 or o.team == a.team or o.state == .invulnerable or o.state == .invisible) continue;
+        if (!canHit(a.src, o.stats)) continue;
+        var seen = false;
+        for (a.hit_ids[0..a.hit_n]) |id| {
+            if (id == o.id) seen = true;
+        }
+        if (seen) continue;
+        const dx = @as(i64, o.x) - a.x;
+        const dy = @as(i64, o.y) - a.y;
+        const r: i64 = axe_width + @as(i64, o.stats.size);
+        if (dx * dx + dy * dy > r * r) continue;
+        dealDamage(o, a.dmg);
+        if (a.hit_n < a.hit_ids.len) {
+            a.hit_ids[a.hit_n] = o.id;
+            a.hit_n += 1;
+        }
+    }
+    for (&towers, 0..) |*t, ti| {
+        if (t.hp == 0 or t.team == a.team) continue;
+        const bit: u8 = @as(u8, 1) << @as(u3, @intCast(ti));
+        if (a.hit_towers & bit != 0) continue;
+        if (distSqToTower(@intCast(a.x), @intCast(a.y), t) > axe_width * axe_width) continue;
+        t.hp -|= @as(u32, a.dmg);
+        a.hit_towers |= bit;
+    }
+}
+
+fn stepAxes() void {
+    var i: usize = 0;
+    while (i < axe_count) {
+        const a = &axes[i];
+        var done = false;
+        if (a.phase == 0) {
+            a.went += axe_speed;
+            if (a.went >= a.far) a.went = a.far;
+            a.x = a.ox + @divTrunc(a.dx * a.went, 1024);
+            a.y = a.oy + @divTrunc(a.dy * a.went, 1024);
+            axeHits(a);
+            if (a.went >= a.far) {
+                a.phase = 1;
+                a.wait = axe_hang;
+                a.hit_n = 0;
+                a.hit_towers = 0;
+            }
+        } else if (a.phase == 1) {
+            if (a.wait > 0) {
+                a.wait -= 1;
+            } else {
+                a.phase = 2;
+            }
+        } else {
+            var owner: ?*Unit = null;
+            for (units[0..unit_count]) |*o| {
+                if (o.id == a.owner and o.hp != 0) owner = o;
+            }
+            if (owner) |o| {
+                const dx = @as(i64, o.x) - a.x;
+                const dy = @as(i64, o.y) - a.y;
+                const d: i64 = @intCast(isqrt(@intCast(dx * dx + dy * dy)));
+                if (d <= axe_back_speed) {
+                    a.x = o.x;
+                    a.y = o.y;
+                    done = true;
+                } else {
+                    a.x += @divTrunc(dx * axe_back_speed, d);
+                    a.y += @divTrunc(dy * axe_back_speed, d);
+                }
+                axeHits(a);
+            } else {
+                done = true;
+            }
+        }
+        if (done) {
+            axe_count -= 1;
+            axes[i] = axes[axe_count];
+        } else {
+            i += 1;
+        }
+    }
+}
+
 fn attackTower(u: *Unit, t: *Tower) void {
+    if (u.stats.boomerang == 1) {
+        throwAxe(u, @as(i64, t.x), @as(i64, t.y));
+        u.charge_dist = 0;
+        return;
+    }
     // ramping / charging attackers hit harder
     var dmg: u16 = u.stats.damage;
     if (u.stats.ramp_dmg2 > 0 and u.stats.ramp_stage_ticks > 0) {
@@ -1945,6 +2120,11 @@ fn attackTower(u: *Unit, t: *Tower) void {
 }
 
 fn attackUnit(u: *Unit, o: *Unit) void {
+    if (u.stats.boomerang == 1) {
+        throwAxe(u, @as(i64, o.x), @as(i64, o.y));
+        u.charge_dist = 0;
+        return;
+    }
     var dmg: u16 = u.stats.damage;
     if (u.stats.ramp_dmg2 > 0 and u.stats.ramp_stage_ticks > 0) {
         const stage = u.ramp_ticks / @as(u16, u.stats.ramp_stage_ticks);
@@ -2075,7 +2255,12 @@ fn spawnGroup(stats: *const UnitStats, count: u8, wx: u32, wy: u32, team: u8, de
         // a group sits on a grid around the point (4 units: 2 x 2, otherwise 4 per row)
         var ox: i64 = 0;
         var oy: i64 = 0;
-        if (count != 1) {
+        if ((stats == &three_musketeers or stats == &skeletons) and count == 3) {
+            // a triangle around the cell: one in front (towards the enemy), two behind
+            const f: i64 = if (team == 0) 1 else -1;
+            ox = if (i == 0) 0 else if (i == 1) -780 else 780;
+            oy = if (i == 0) f * 900 else -f * 450;
+        } else if (count != 1) {
             const cols: i64 = if (count == 4) 2 else 4;
             const sp: i64 = if (count == 4) 700 else 600;
             const rows = @divTrunc(@as(i64, count) + cols - 1, cols);
@@ -2403,9 +2588,6 @@ fn separate() void {
 // one way of mirroring a ground unit into the frame of the path tables, with the way's length (maxInt = no way)
 const Frame = struct { flip_h: bool, mask: u8, cy: usize, cx: usize, table: *const Dist, lo: usize, hi: usize, cost: u16 };
 
-// cost units are 10 per tile: the other lane has to be at least 3 tiles shorter before a unit changes its mind
-const lane_switch_margin: u16 = 30;
-
 fn frameFor(u: *const Unit, col: usize, row: usize, flip_h: bool) Frame {
     const flip_v = u.team == 1;
     var mask = alive_mask;
@@ -2416,7 +2598,9 @@ fn frameFor(u: *const Unit, col: usize, row: usize, flip_h: bool) Frame {
     const on_lane = cx >= 2 and cx < 5;
     const river_near = cy >= 13 and cy <= 18;
     const jump = (u.stats.can_jump == 1 or u.stats.fly == 1) and river_near and !on_lane;
-    const table: *const Dist = if (jump) &tables_jump[mask] else &tables_lane[mask];
+    // bit 0 = the princess tower of the unit's own side, bit 5 = the king (in the mirrored frame)
+    const v: usize = if (bitSet(mask, 0) or bitSet(mask, 5)) 1 else 0;
+    const table: *const Dist = if (jump) &tables_jump[v][mask] else &tables_lane[v][mask];
     return .{
         .flip_h = flip_h,
         .mask = mask,
@@ -2427,6 +2611,44 @@ fn frameFor(u: *const Unit, col: usize, row: usize, flip_h: bool) Frame {
         .hi = if (jump) 18 else 5,
         .cost = table[cy][cx],
     };
+}
+
+// A body that cannot shove the one in front of it (that one is at least as heavy) goes AROUND it instead of leaning
+// on it for ever (a valkyrie behind her own mega knight, a hog behind an enemy giant). Returns the point to head for.
+// The unit it is after (lock_id) is never a blocker, and bodies it can shove are not either.
+fn aroundBlockers(u: *const Unit, gx: u32, gy: u32) [2]u32 {
+    const dx = @as(i64, gx) - @as(i64, u.x);
+    const dy = @as(i64, gy) - @as(i64, u.y);
+    const d: i64 = @intCast(isqrt(@intCast(dx * dx + dy * dy)));
+    if (d < 200) return .{ gx, gy };
+    const my_mass = pushMass(u.stats.weight);
+    var found = false;
+    var best_along: i64 = std.math.maxInt(i64);
+    var best_side: i64 = 0;
+    for (units[0..unit_count]) |*o| {
+        if (o == u or o.hp == 0 or o.id == u.lock_id) continue;
+        if (o.stats.fly != u.stats.fly or o.stats.is_building == 1 or isDigging(o)) continue;
+        if (pushMass(o.stats.weight) < my_mass) continue;
+        const rx = @as(i64, o.x) - @as(i64, u.x);
+        const ry = @as(i64, o.y) - @as(i64, u.y);
+        const along = @divTrunc(rx * dx + ry * dy, d);
+        if (along <= 0 or along > 3200) continue;
+        const side = @divTrunc(-rx * dy + ry * dx, d); // + : the body is on the left of the way
+        const clear: i64 = @as(i64, u.stats.size) + @as(i64, o.stats.size) + 300;
+        const lat = if (side < 0) -side else side;
+        if (lat >= clear) continue;
+        if (along < best_along) {
+            found = true;
+            best_along = along;
+            best_side = side;
+        }
+    }
+    if (!found) return .{ gx, gy };
+    // go to the side the body is NOT on (dead ahead: by id, so two units do not both dodge the same way)
+    const sgn: i64 = if (best_side > 150) -1 else if (best_side < -150) 1 else if (u.id % 2 == 0) 1 else -1;
+    const nx = @as(i64, u.x) + @divTrunc(dx * 1600, d) + @divTrunc(-dy * 1600 * sgn, d);
+    const ny = @as(i64, u.y) + @divTrunc(dy * 1600, d) + @divTrunc(dx * 1600 * sgn, d);
+    return .{ @intCast(std.math.clamp(nx, 0, 18 * units_tile - 1)), @intCast(std.math.clamp(ny, 0, 32 * units_tile - 1)) };
 }
 
 fn tickUnit(u: *Unit) void {
@@ -2727,6 +2949,8 @@ fn tickUnit(u: *Unit) void {
             if (u.atk_cd > 0) {
                 if (u.slow_ticks == 0 or tick_no % 10 < 7) u.atk_cd -= 1;
                 if (u.rage and tick_no % 10 < 3 and u.atk_cd > 0) u.atk_cd -= 1;
+            } else if (u.stats.boomerang == 1 and axeActive(u.id)) {
+                return; // the axe is not back yet: wait for it (the hit speed has run out meanwhile)
             } else {
                 u.atk_cd = u.stats.hit_ticks;
                 u.cool = u.stats.hit_ticks;
@@ -2766,6 +2990,8 @@ fn tickUnit(u: *Unit) void {
             if (u.atk_cd > 0) {
                 if (u.slow_ticks == 0 or tick_no % 10 < 7) u.atk_cd -= 1;
                 if (u.rage and tick_no % 10 < 3 and u.atk_cd > 0) u.atk_cd -= 1;
+            } else if (u.stats.boomerang == 1 and axeActive(u.id)) {
+                return; // the axe is not back yet: wait for it (the hit speed has run out meanwhile)
             } else {
                 u.atk_cd = u.stats.hit_ticks;
                 u.cool = u.stats.hit_ticks;
@@ -2783,7 +3009,8 @@ fn tickUnit(u: *Unit) void {
         u.lock_id = o.id; // aggro: it stays on this one until it dies or leaves the aggro zone
         const ox = u.x;
         const oy = u.y;
-        moveToward(u, o.x, o.y);
+        const chase_goal = aroundBlockers(u, o.x, o.y);
+        moveToward(u, chase_goal[0], chase_goal[1]);
         if (walkable(u, @as(i64, u.x), @as(i64, u.y))) {
             u.has_tgt = false;
             return;
@@ -2812,14 +3039,10 @@ fn tickUnit(u: *Unit) void {
     const col: usize = u.x / units_tile;
     const row: usize = 31 - u.y / units_tile;
 
-    // the path tables are built for team 0 on the left half: mirror the unit into that frame. Which way to mirror is
-    // not "the half it stands on" but where the way to the NEAREST living enemy tower is shorter (a unit dropped
-    // on the right half next to the middle goes left if that tower is closer; with a princess tower down it goes to
-    // the nearest one that is left, the king's too). Its own half wins unless the other way is clearly shorter.
+    // the path tables are built for team 0 on the left half: mirror the unit into that frame. A unit keeps to the lane
+    // of the half it stands on (see tables_lane: the far princess tower is not its goal)
     const flip_v = u.team == 1;
-    var fr = frameFor(u, col, row, col >= 9);
-    const alt = frameFor(u, col, row, col < 9);
-    if (alt.cost != std.math.maxInt(u16) and (fr.cost == std.math.maxInt(u16) or alt.cost + lane_switch_margin < fr.cost)) fr = alt;
+    const fr = frameFor(u, col, row, col >= 9);
     const flip_h = fr.flip_h;
     const mask = fr.mask;
     var cy = fr.cy;
@@ -2879,7 +3102,8 @@ fn tickUnit(u: *Unit) void {
     }
     u.has_tgt = false;
     if (u.stats.can_jump == 0) pathSteer(u, &target_x, &target_y, flip_h);
-    moveToward(u, target_x, target_y);
+    const walk_goal = aroundBlockers(u, target_x, target_y);
+    moveToward(u, walk_goal[0], walk_goal[1]);
 }
 
 // a rounded rectangle (hx, hy half extents, centre cx, cy) is solid for a round body of radius rc:
@@ -3183,6 +3407,7 @@ pub fn step() void {
     }
     for (units[0..unit_count]) |*u| pushBack(u);
     stepShots();
+    stepAxes();
     updateKings();
     towersAttack();
     handleDeaths();
@@ -3266,6 +3491,7 @@ pub fn reset() void {
     projectile_count = 0;
     blast_count = 0;
     rage_count = 0;
+    axe_count = 0;
     tick_no = 0;
     next_id = 1;
     elixir = [2]u8{ 5, 5 };
@@ -3291,6 +3517,8 @@ pub const Snapshot = struct {
     blast_count: usize,
     rages: [8]Rage,
     rage_count: usize,
+    axes: [16]Axe,
+    axe_count: usize,
     projectiles: [16]Projectile,
     projectile_count: usize,
 };
@@ -3301,6 +3529,8 @@ pub fn save(snap: *Snapshot) void {
     @memcpy(snap.blasts[0..blast_count], blasts[0..blast_count]);
     @memcpy(snap.rages[0..rage_count], rages[0..rage_count]);
     snap.rage_count = rage_count;
+    @memcpy(snap.axes[0..axe_count], axes[0..axe_count]);
+    snap.axe_count = axe_count;
     @memcpy(snap.projectiles[0..projectile_count], projectiles[0..projectile_count]);
     snap.unit_count = unit_count;
     snap.shot_count = shot_count;
@@ -3320,6 +3550,8 @@ pub fn load(snap: *const Snapshot) void {
     shot_count = snap.shot_count;
     blast_count = snap.blast_count;
     rage_count = snap.rage_count;
+    axe_count = snap.axe_count;
+    @memcpy(axes[0..axe_count], snap.axes[0..axe_count]);
     projectile_count = snap.projectile_count;
     @memcpy(units[0..unit_count], snap.units[0..unit_count]);
     @memcpy(shots[0..shot_count], snap.shots[0..shot_count]);

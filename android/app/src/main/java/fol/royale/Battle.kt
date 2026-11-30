@@ -407,7 +407,7 @@ class Battle(private val ink: Ink, private val tokenFor: (Int) -> Bitmap?) {
 
     /** the unit has just hit (melee) or fired (ranged) */
     private fun onHit(u: UV, s: US) {
-        if (u.hidden) return
+        if (u.hidden || u.beam != 0) return
         s.hitAt = now
         s.side = -s.side
         aim(u, s)
@@ -689,6 +689,7 @@ class Battle(private val ink: Ink, private val tokenFor: (Int) -> Bitmap?) {
         if (attacking) {
             val pulse = if (strike < 1f) hitPulse(strike) else 0f
             val push = when {
+                u.beam != 0 -> 0f // a beam is a continuous burn, not a series of blows: no recoil (it shook the dragon)
                 u.building -> 0.12f * pulse
                 rangedUnit -> -0.26f * pulse
                 else -> 0.55f * pulse - 0.22f * easeIn(wind)
@@ -721,7 +722,7 @@ class Battle(private val ink: Ink, private val tokenFor: (Int) -> Bitmap?) {
             else -> 1f
         }
 
-        if (u.rage) ink.ring(c, cx, cy, rad * (1.3f + 0.08f * sin(now * 0.01f)), dp(2f), 0xAAFF5A36.toInt())
+        if (u.rage) ink.ring(c, cx, cy, rad * (1.3f + 0.08f * sin(now * 0.01f)), dp(2.8f), 0xFFFF5FC0.toInt())
         if (u.slowed) ink.ring(c, cx, cy, rad * 1.22f, dp(2.2f), 0xFF7DD3FC.toInt())
 
         val tok = tokenFor(card)
@@ -833,7 +834,7 @@ class Battle(private val ink: Ink, private val tokenFor: (Int) -> Bitmap?) {
                 val start = aimAng + side * 1.25f
                 val th = start - side * (if (spin < 1f) lerp(0f, 6.2832f, spin * spin * (3f - 2f * spin)) else 0f)
                 if (spin < 1f) trail(c, cx, cy, u.rad * 1.4f, start, th, wr * 0.55f, tint, 1f - spin)
-                swingAt(c, cx, cy, u.rad, th, wr * 1.9f, W_DAXE)
+                swingAt(c, cx, cy, u.rad, th, wr * 1.6f, W_DAXE)
             }
             W_CLAP -> {
                 // two spiked balls: they spread while winding up, snap together in front on the hit, then go back to the sides
@@ -964,22 +965,8 @@ class Battle(private val ink: Ink, private val tokenFor: (Int) -> Bitmap?) {
         c.drawPath(path, ink.line)
     }
 
-    /** a haft with a blade on each end (night witch, valkyrie) */
-    private fun doubleAxe(c: Canvas, len: Float) {
-        val w = max(dp(1.4f), len * 0.07f)
-        ink.line.strokeWidth = w * 2.4f + dp(1.5f)
-        ink.line.color = Pal.INK
-        c.drawLine(-len * 0.75f, 0f, len * 0.75f, 0f, ink.line)
-        ink.line.strokeWidth = w * 2.4f
-        ink.line.color = 0xFF9A6A3A.toInt()
-        c.drawLine(-len * 0.75f, 0f, len * 0.75f, 0f, ink.line)
-        // the blades are big crescents (they were small and the axe looked like a stick)
-        axeHead(c, len * 1.05f, w)
-        c.save()
-        c.scale(-1f, 1f)
-        axeHead(c, len * 1.05f, w)
-        c.restore()
-    }
+    /** the axe of the night witch and the valkyrie: the same twin-blade axe as the executioner's */
+    private fun doubleAxe(c: Canvas, len: Float) = twinAxe(c, len)
 
     /** a war hammer: long haft, a broad square head (hog rider) */
     private fun hammer(c: Canvas, len: Float) {
@@ -1156,7 +1143,74 @@ class Battle(private val ink: Ink, private val tokenFor: (Int) -> Bitmap?) {
             }
             // it spins while it flies and hangs still for a moment on the far side
             val turn = (min(t, outT) + max(0f, t - outT - waitT)) * 0.9f
-            shotArt.drawAxeAt(c, x, y, turn)
+            execAxe(c, x, y, turn)
+        }
+    }
+
+    /** the executioner's axe in flight: the twin-blade axe, spinning about its middle */
+    private fun execAxe(c: Canvas, x: Float, y: Float, turn: Float) {
+        val l = tile * 0.85f
+        c.save()
+        c.translate(x, y)
+        c.rotate(deg(turn))
+        c.translate(-l * 0.25f, 0f)
+        twinAxe(c, l)
+        c.restore()
+    }
+
+    /** along +x: a haft with TWO blades at one end, back to back (executioner, valkyrie, night witch) */
+    private fun twinAxe(c: Canvas, l: Float) {
+        val w = max(dp(1.4f), l * 0.07f)
+        ink.line.strokeWidth = w * 2.4f + dp(1.5f)
+        ink.line.color = Pal.INK
+        c.drawLine(-l * 0.3f, 0f, l * 0.72f, 0f, ink.line)
+        ink.line.strokeWidth = w * 2.4f
+        ink.line.color = 0xFF9A6A3A.toInt()
+        c.drawLine(-l * 0.3f, 0f, l * 0.72f, 0f, ink.line)
+        for (sd in intArrayOf(-1, 1)) {
+            path.reset()
+            path.moveTo(l * 0.56f, sd * l * 0.05f)
+            path.lineTo(l * 0.5f, sd * l * 0.4f)
+            path.quadTo(l * 0.74f, sd * l * 0.72f, l * 0.98f, sd * l * 0.4f)
+            path.lineTo(l * 0.86f, sd * l * 0.05f)
+            path.close()
+            ink.fill.shader = null
+            ink.fill.color = Pal.STEEL
+            c.drawPath(path, ink.fill)
+            ink.line.strokeWidth = w
+            ink.line.color = Pal.INK
+            c.drawPath(path, ink.line)
+        }
+        rect.set(l * 0.54f, -l * 0.08f, l * 0.88f, l * 0.08f)
+        ink.slab(c, rect, l * 0.03f, Pal.STEEL_D, 0xFF5F6670.toInt(), dp(1.3f))
+    }
+
+    /** the princess: a handful of burning arrows flying together */
+    private fun fireArrows(c: Canvas, x: Float, y: Float, ox: Float, oy: Float, tx: Float, ty: Float) {
+        val dx = tx - ox
+        val dy = ty - oy
+        val d = hypot(dx, dy)
+        if (d < 1f) return
+        val ux = dx / d
+        val uy = dy / d
+        val px = -uy
+        val py = ux
+        for (k in 0 until 5) {
+            val off = (k - 2) * tile * 0.17f
+            val lag = (abs(k - 2) * 0.2f + (k % 2) * 0.09f) * tile
+            val hx = x - ux * lag + px * off
+            val hy = y - uy * lag + py * off
+            val len = tile * 0.6f
+            val flick = 0.8f + 0.3f * sin(now * 0.03f + k * 1.7f)
+            ink.line.strokeCap = Paint.Cap.ROUND
+            ink.line.strokeWidth = dp(4f) * flick
+            ink.line.color = 0x66FF7A1A
+            c.drawLine(hx - ux * len * 1.5f, hy - uy * len * 1.5f, hx, hy, ink.line)
+            ink.line.strokeWidth = dp(1.7f)
+            ink.line.color = 0xFF5A3A20.toInt()
+            c.drawLine(hx - ux * len, hy - uy * len, hx, hy, ink.line)
+            ink.disc(c, hx + ux * tile * 0.04f, hy + uy * tile * 0.04f, dp(3.2f) * flick, 0xFFFF7A1A.toInt())
+            ink.disc(c, hx + ux * tile * 0.05f, hy + uy * tile * 0.05f, dp(1.7f) * flick, 0xFFFFE08A.toInt())
         }
     }
 
@@ -1170,6 +1224,10 @@ class Battle(private val ink: Ink, private val tokenFor: (Int) -> Bitmap?) {
             val oy = wy(Native.shot(i, 6))
             val tx = wx(Native.shot(i, 7))
             val ty = wy(Native.shot(i, 8))
+            if (Native.shot(i, 9) == 0 && card in 0 until cardN && idOf(card) == "princess") {
+                fireArrows(c, x, y, ox, oy, tx, ty)
+                continue
+            }
             val style = when {
                 Native.shot(i, 9) == 0 && card in 0 until cardN && idOf(card) == "executioner" -> ShotArt.NONE
                 Native.shot(i, 9) == 1 -> if (nearKing(ox, oy)) ShotArt.KING else ShotArt.TOWER
