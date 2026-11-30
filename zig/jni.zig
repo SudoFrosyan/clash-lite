@@ -278,6 +278,8 @@ export fn Java_fol_royale_Native_pendingCount(env: J, obj: J) i32 {
     _ = env;
     _ = obj;
     var n: i32 = 0;
+    // in a replay the whole log is loaded up front: those are not cards waiting to land, show none
+    if (net.mode == .replay) return 0;
     for (net.log[0..net.log_len]) |c| {
         if (c.team == net.me and c.tick >= core.tick_no) n += 1;
     }
@@ -289,6 +291,7 @@ export fn Java_fol_royale_Native_pending(env: J, obj: J, i: i32, field: i32) i32
     _ = env;
     _ = obj;
     var left = i;
+    if (net.mode == .replay) return 0;
     for (net.log[0..net.log_len]) |c| {
         if (c.team != net.me or c.tick < core.tick_no) continue;
         if (left > 0) {
@@ -351,6 +354,25 @@ export fn Java_fol_royale_Native_handKind(env: J, obj: J, slot: i32) i32 {
     _ = obj;
     if (slot < 0 or slot > 4) return 0;
     return @backingInt(core.queue[net.me][@intCast(slot)]);
+}
+
+// the 8 cards of a deck, in the order they are queued (the caller sorts them): side 0 = yours, 1 = the enemy's
+export fn Java_fol_royale_Native_deckKind(env: J, obj: J, side: i32, slot: i32) i32 {
+    _ = env;
+    _ = obj;
+    if (slot < 0 or slot > 7 or side < 0 or side > 1) return 0;
+    const team: usize = if (side == 0) net.me else 1 - net.me;
+    return @backingInt(core.queue[team][@intCast(slot)]);
+}
+
+// puts a card into a deck (side 0 = yours, 1 = the enemy's): the deck builder and replays of matches with a chosen deck
+export fn Java_fol_royale_Native_setDeck(env: J, obj: J, side: i32, slot: i32, kind: i32) void {
+    _ = env;
+    _ = obj;
+    if (slot < 0 or slot > 7 or side < 0 or side > 1) return;
+    if (kind < 0 or kind >= core.unit_defs.len) return;
+    const team: usize = if (side == 0) net.me else 1 - net.me;
+    core.queue[team][@intCast(slot)] = @fromBackingInt(@intCast(kind));
 }
 
 export fn Java_fol_royale_Native_defCount(env: J, obj: J) i32 {
@@ -449,7 +471,7 @@ export fn Java_fol_royale_Native_unitCount(env: J, obj: J) i32 {
 //        16 beam: 0 none, 1..3 = damage stage of the beam it burns on its target (inferno dragon),
 //        17 / 19 x / y of the beam's target, 20 1 while a miner digs (it is not on the field yet),
 //        18 card whose picture is drawn for this unit (goblin gang -> goblins), -1 = none
-// state: 0 walk, 1 attack, 2 stun, 3 invulnerable, 4 invisible
+// state: 0 walk, 1 attack, 2 stun, 3 invulnerable, 4 invisible, 5 crouching before a spirit's jump / the bandit's dash
 // x/y are world units, 1600 per tile, y grows towards the top (row = 31 - y / 1600), team 0 = you
 fn beamStage(u: *const core.Unit) i32 {
     if (!u.has_tgt or u.stats.ramp_dmg2 == 0) return 0;
@@ -474,7 +496,7 @@ export fn Java_fol_royale_Native_unit(env: J, obj: J, i: i32, field: i32) i32 {
         7 => u.shield,
         8 => u.stats.shield,
         9 => u.stats.glyph,
-        10 => @backingInt(u.state),
+        10 => if (u.pre_wind > 0) 5 else @backingInt(u.state),
         11 => u.stats.size,
         12 => u.stats.fly,
         14 => u.stats.is_building,
@@ -561,6 +583,29 @@ export fn Java_fol_royale_Native_blast(env: J, obj: J, i: i32, field: i32) i32 {
         3 => b.left,
         4 => b.total,
         5 => @intCast(b.r),
+        else => 0,
+    };
+}
+
+export fn Java_fol_royale_Native_rageCount(env: J, obj: J) i32 {
+    _ = env;
+    _ = obj;
+    return @intCast(core.rage_count);
+}
+
+// rage zones left by dead lumberjacks: 0 x, 1 y, 2 team, 3 ticks left, 4 ticks in total, 5 radius
+export fn Java_fol_royale_Native_rage(env: J, obj: J, i: i32, field: i32) i32 {
+    _ = env;
+    _ = obj;
+    if (i < 0 or @as(usize, @intCast(i)) >= core.rage_count) return 0;
+    const z = &core.rages[@intCast(i)];
+    return switch (field) {
+        0 => vx(z.x),
+        1 => vy(z.y),
+        2 => vteam(z.team),
+        3 => z.left,
+        4 => z.total,
+        5 => @intCast(core.rage_radius),
         else => 0,
     };
 }

@@ -9,6 +9,13 @@ pub const overtime_ticks: u64 = 2 * 60 * 20;
 pub const elixir_max: u8 = 10;
 pub const elixir_ticks: u8 = 56;
 
+// `speed` in the unit stats is the number from the wiki (Slow 45, Medium 60, Fast 90, Very Fast 120) and means
+// tiles per MINUTE: 60 = 1 tile per second. One tick is 50 ms and a tile is 1600 world units, so 60 has to be
+// 80 units per tick. (Before this it was used as 60 units per tick = 0.75 tile/s, a quarter too slow.)
+// speed_num / speed_den is that factor: the one place to tune the walking speed of everything.
+pub const speed_num: i64 = 4;
+pub const speed_den: i64 = 3;
+
 pub const team1_first_y: u32 = 17;
 pub const team0_last_y: u32 = 14;
 
@@ -140,7 +147,7 @@ pub const knight = UnitStats{
     .hp = 1766,
     .damage = 202,
     .speed = 60,
-    .range = 1200,
+    .range = 1920,
     .first_hit_ticks = 10,
     .hit_ticks = 24,
     .cost = 3,
@@ -151,7 +158,7 @@ pub const giant = UnitStats{
     .hp = 3968,
     .damage = 253,
     .speed = 45,
-    .range = 1200,
+    .range = 1920,
     .first_hit_ticks = 10,
     .hit_ticks = 30,
     .cost = 5,
@@ -168,7 +175,7 @@ pub const mini_pekka = UnitStats{
     .hp = 1390,
     .damage = 755,
     .speed = 90,
-    .range = 1200,
+    .range = 1280,
     .first_hit_ticks = 10,
     .hit_ticks = 32,
     .cost = 4,
@@ -478,6 +485,7 @@ pub const skeletons = UnitStats{
     .hit_ticks = 22,
     .cost = 1,
     .count = 3,
+    .weight = 0,
 };
 
 // Common - Spear Goblins (level 11)
@@ -910,7 +918,7 @@ pub const lumberjack = UnitStats{
     .first_hit_ticks = 8,
     .hit_ticks = 16,
     .cost = 4,
-    .death_rage = 120,
+    .death_rage = 110, // 5.5 s
 };
 
 // Legendary - Mega Knight (level 11)
@@ -1204,6 +1212,8 @@ pub const Unit = struct {
     fly_dx: i32,
     fly_dy: i32,
     leap_wind: u8,
+    // short pause before a spirit's jump / the bandit's dash (it stands there, can be hit, then goes untouchable)
+    pre_wind: u8,
     leap_fly: u8,
     leap_cool: u8,
     leap_x: u32,
@@ -1214,6 +1224,13 @@ pub const Unit = struct {
     rage: bool,
     // id of the unit this one has started hitting: it stays on it until it dies or leaves the aggro zone
     lock_id: u32,
+    // ticks of rage still left after the unit has walked out of the rage zone
+    rage_left: u8,
+    // the swing is on (the wind-up before a hit): it lands even if the target stepped a little away meanwhile
+    committed: bool,
+    // ticks left in which this unit, having just been hitting its target, re-engages it a bit earlier when it runs
+    // away: otherwise a chaser as fast as its prey stays just outside its reach for ever and never gets to hit
+    pursuit: u8,
 
     pub fn init(stats: *const UnitStats, x: u32, y: u32, team: u8) Unit {
         return .{
@@ -1246,6 +1263,7 @@ pub const Unit = struct {
             .fly_dx = 0,
             .fly_dy = 0,
             .leap_wind = 0,
+            .pre_wind = 0,
             .leap_fly = 0,
             .leap_cool = 0,
             .leap_x = 0,
@@ -1254,6 +1272,9 @@ pub const Unit = struct {
             .kb_y = 0,
             .rage = false,
             .lock_id = 0,
+            .rage_left = 0,
+            .committed = false,
+            .pursuit = 0,
         };
     }
 
@@ -1519,6 +1540,7 @@ fn moveToward(u: *Unit, gx: u32, gy: u32) void {
     const d: i64 = @intCast(isqrt(d2));
     var s: i64 = u.stats.speed;
     if (u.stats.charge_range > 0 and u.charge_dist >= u.stats.charge_range) s = u.stats.charge_speed;
+    s = @divTrunc(s * speed_num, speed_den);
     if (u.slow_ticks > 0) s = @divTrunc(s * 7, 10);
     if (u.rage) s = @divTrunc(s * 13, 10);
     const moved: u32 = @intCast(@min(d, s));
@@ -1648,6 +1670,7 @@ fn towersAttack() void {
         }
         if (t.cooldown > 0) {
             if (!slowed or tick_no % 10 < 7) t.cooldown -= 1;
+            if (t.cooldown > 0 and tick_no % 10 < 3 and inRage(@as(i64, t.x), @as(i64, t.y), t.team)) t.cooldown -= 1;
             continue;
         }
         for (units[0..unit_count]) |*u| {
@@ -1665,6 +1688,13 @@ fn towersAttack() void {
 const Target = union(enum) { none, tower: *Tower, unit: *Unit };
 
 const reach_tol: i64 = 400;
+
+// chasing: a unit that has just been hitting a target (pursuit_ticks) starts its next swing when the target is
+// at most chase_engage outside its plain reach; a swing that has begun lands while the target is at most
+// swing_hold outside it (world units, a tile is 1600)
+const chase_engage: i64 = 400;
+const swing_hold: i64 = 1600;
+const pursuit_ticks: u8 = 30;
 
 fn canHit(a: *const UnitStats, b: *const UnitStats) bool {
     if (b.fly == 1 and a.attack_air == 0) return false;
@@ -2018,16 +2048,72 @@ fn spawnGroup(stats: *const UnitStats, count: u8, wx: u32, wy: u32, team: u8, de
     }
 }
 
+// the 16 directions of a ring, every 22.5 degrees, x / y times 1000 (whole numbers only: the simulation must be
+// the same on every phone)
+const ring_dirs = [16][2]i64{
+    .{ 1000, 0 },    .{ 924, 383 },   .{ 707, 707 },   .{ 383, 924 },
+    .{ 0, 1000 },    .{ -383, 924 },  .{ -707, 707 },  .{ -924, 383 },
+    .{ -1000, 0 },   .{ -924, -383 }, .{ -707, -707 }, .{ -383, -924 },
+    .{ 0, -1000 },   .{ 383, -924 },  .{ 707, -707 },  .{ 924, -383 },
+};
+
+// what a spawner (witch, night witch) brings out stands on a ring around her, just clear of her body: the
+// units do not overlap her, so they do not shove her, and they are all round her instead of on one side
+fn spawnRing(stats: *const UnitStats, count: u8, wx: u32, wy: u32, host_size: u16, team: u8, deploy: u8) void {
+    if (count == 0) return;
+    const probe = Unit.init(stats, wx, wy, team);
+    const radius: i64 = @as(i64, host_size) + @as(i64, stats.size) + 60;
+    const n: usize = count;
+    const phase: usize = if (n >= 3) 16 / (2 * n) else 0;
+    var i: usize = 0;
+    while (i < n and unit_count < units.len) : (i += 1) {
+        const k: usize = (16 * i / n + phase) % 16;
+        var ux: i64 = @as(i64, wx);
+        var uy: i64 = @as(i64, wy);
+        // a spot that is the river / a tower: try the opposite and the two side ones, else the middle
+        for ([_]usize{ 0, 8, 4, 12 }) |turn| {
+            const d = ring_dirs[(k + turn) % 16];
+            const cx = @as(i64, wx) + @divTrunc(d[0] * radius, 1000);
+            const cy = @as(i64, wy) + @divTrunc(d[1] * radius, 1000);
+            if (walkable(&probe, cx, cy)) {
+                ux = cx;
+                uy = cy;
+                break;
+            }
+        }
+        units[unit_count] = Unit.init(stats, @intCast(ux), @intCast(uy), team);
+        units[unit_count].deploy = deploy;
+        units[unit_count].id = next_id;
+        next_id += 1;
+        unit_count += 1;
+    }
+}
+
 // a bomb left on the ground that explodes when `left` runs out (balloon): the front-end draws it
 pub const Blast = struct { x: i64, y: i64, team: u8, dmg: u16, r: i64, left: u8, total: u8 };
 pub var blasts: [16]Blast = undefined;
 pub var blast_count: usize = 0;
 
-// rage zone left by a dead lumberjack: +30% speed and attack speed for its team inside the radius
-const rage_radius: i64 = 4800;
-const Rage = struct { x: i64, y: i64, team: u8, left: u8 };
-var rages: [8]Rage = undefined;
-var rage_count: usize = 0;
+// rage zone left by a dead lumberjack (the wiki: radius 3 tiles, 5.5 s, +30% speed and attack speed for its
+// team, friendly troops AND buildings): it also hurts the enemy once, when the bottle breaks. A unit that walks
+// out of the zone keeps the rage for another second.
+pub const rage_radius: i64 = 4800;
+const rage_damage: u16 = 179;
+const rage_tower_damage: u16 = 54;
+const rage_linger: u8 = 20;
+pub const Rage = struct { x: i64, y: i64, team: u8, left: u8, total: u8 };
+pub var rages: [8]Rage = undefined;
+pub var rage_count: usize = 0;
+
+fn inRage(x: i64, y: i64, team: u8) bool {
+    for (rages[0..rage_count]) |z| {
+        if (z.team != team) continue;
+        const dx = x - z.x;
+        const dy = y - z.y;
+        if (dx * dx + dy * dy <= rage_radius * rage_radius) return true;
+    }
+    return false;
+}
 
 fn stepBlasts() void {
     var i: usize = 0;
@@ -2077,8 +2163,13 @@ fn handleDeaths() void {
             }
             if (s.death_spawn) |ds| spawnGroup(ds, s.death_spawn_count, u.x, u.y, u.team, 10, 0);
             if (s.death_rage > 0 and rage_count < rages.len) {
-                rages[rage_count] = .{ .x = u.x, .y = u.y, .team = u.team, .left = s.death_rage };
+                rages[rage_count] = .{ .x = u.x, .y = u.y, .team = u.team, .left = s.death_rage, .total = s.death_rage };
                 rage_count += 1;
+                areaEffect(u.x, u.y, u.team, .{ .r = rage_radius, .dmg = rage_damage }, null);
+                for (&towers) |*t| {
+                    if (t.hp == 0 or t.team == u.team) continue;
+                    if (distSqToTower(u.x, u.y, t) <= rage_radius * rage_radius) t.hp -|= rage_tower_damage;
+                }
             }
         }
     }
@@ -2086,6 +2177,8 @@ fn handleDeaths() void {
 
 const jump_ticks: u8 = 8; // spirits are in the air this long (it used to be 4 ticks)
 const dash_ticks: u8 = 8; // bandit dash
+const spirit_pre_ticks: u8 = 5; // spirit crouches this long before it jumps
+const dash_pre_ticks: u8 = 6; // bandit stops this long before she dashes
 // the mega knight is in the air this long (it used to be 4 ticks)
 const leap_air_ticks: u8 = 10;
 
@@ -2207,10 +2300,18 @@ fn isDigging(u: *const Unit) bool {
     return u.stats.dig_ticks > 0 and u.deploy > 0;
 }
 
+// how hard a body of this weight resists being shoved (weight 0 light ... 4 golem). The overlap of two bodies is
+// shared out by these masses: the one that gives way takes  other / (sum)  of it. So only a really heavy body
+// (3, 4) shoves a light one away almost completely (16 : 1 -> 94% / 6%), a medium one (2) only 80% / 20%,
+// and the lighter of two ordinary bodies (1 against 2) still gives way, but only two thirds of the overlap.
+fn pushMass(w: u8) i64 {
+    const table = [_]i64{ 1, 2, 5, 16, 24 };
+    return table[@min(w, table.len - 1)];
+}
+
 // Overlapping bodies of the same layer (ground / air) are pushed apart along the line between the centres by
-// exactly the overlap. Weight is the pushing strength: the heavier body is not moved at all and the lighter
-// one gives way completely. Bodies of equal weight do not shove each other: both give way half and half, so
-// they just go around one another. Air and ground never push each other; buildings are handled by pushFromSolids.
+// exactly the overlap, shared out by pushMass: bodies of equal weight give way half and half, so they just go
+// around one another. Air and ground never push each other; buildings are handled by pushFromSolids.
 fn separate() void {
     for (0..unit_count) |i| {
         for (i + 1..unit_count) |j| {
@@ -2220,10 +2321,8 @@ fn separate() void {
             if (a.stats.fly != b.stats.fly) continue;
             if (a.stats.is_building == 1 or b.stats.is_building == 1) continue;
             if (isDigging(a) or isDigging(b)) continue;
-            const wa = a.stats.weight;
-            const wb = b.stats.weight;
-            const am = wa <= wb; // a may be moved: it is not heavier than b
-            const bm = wb <= wa;
+            const ma = pushMass(a.stats.weight);
+            const mb = pushMass(b.stats.weight);
             const min_d: i64 = @as(i64, a.stats.size) + @as(i64, b.stats.size);
             const dx = @as(i64, b.x) - @as(i64, a.x);
             const dy = @as(i64, b.y) - @as(i64, a.y);
@@ -2239,16 +2338,11 @@ fn separate() void {
                 px = @divTrunc(dx * (min_d - dist), dist);
                 py = @divTrunc(dy * (min_d - dist), dist);
             }
-            if (am and bm) {
-                const hx = @divTrunc(px, 2);
-                const hy = @divTrunc(py, 2);
-                nudge(a, -hx, -hy);
-                nudge(b, px - hx, py - hy);
-            } else if (am) {
-                nudge(a, -px, -py);
-            } else {
-                nudge(b, px, py);
-            }
+            // a gives way by mb / (ma + mb) of the overlap, b by the rest
+            const ax = @divTrunc(px * mb, ma + mb);
+            const ay = @divTrunc(py * mb, ma + mb);
+            nudge(a, -ax, -ay);
+            nudge(b, px - ax, py - ay);
         }
     }
 }
@@ -2276,12 +2370,13 @@ fn tickUnit(u: *Unit) void {
         }
     }
 
-    u.rage = false;
-    for (rages[0..rage_count]) |z| {
-        const rdx = @as(i64, u.x) - z.x;
-        const rdy = @as(i64, u.y) - z.y;
-        if (z.team == u.team and rdx * rdx + rdy * rdy <= rage_radius * rage_radius) u.rage = true;
+    if (inRage(u.x, u.y, u.team)) {
+        u.rage_left = rage_linger;
+    } else if (u.rage_left > 0) {
+        u.rage_left -= 1;
     }
+    u.rage = u.rage_left > 0;
+    if (u.pursuit > 0) u.pursuit -= 1;
 
     if (u.deploy > 0) {
         u.deploy -= 1;
@@ -2380,6 +2475,7 @@ fn tickUnit(u: *Unit) void {
         u.ramp_ticks = 0;
         u.charge_dist = 0;
         u.leap_wind = 0;
+        u.pre_wind = 0;
         if (u.stats.reset_on_stun == 1) u.reset_cd = true;
         return;
     }
@@ -2388,7 +2484,11 @@ fn tickUnit(u: *Unit) void {
         if (u.spawn_cd > 0) {
             u.spawn_cd -= 1;
         } else {
-            spawnGroup(su, u.stats.spawn_count, u.x, u.y, u.team, 10, 0);
+            if (u.stats.is_building == 1) {
+                spawnGroup(su, u.stats.spawn_count, u.x, u.y, u.team, 10, 0);
+            } else {
+                spawnRing(su, u.stats.spawn_count, u.x, u.y, u.stats.size, u.team, 10);
+            }
             u.spawn_cd = u.stats.spawn_every;
         }
     }
@@ -2416,6 +2516,34 @@ fn tickUnit(u: *Unit) void {
         u.leap_wind -= 1;
         u.state = .walk;
         if (u.leap_wind == 0) u.leap_fly = leap_air_ticks;
+        return;
+    }
+    // pause before a spirit's jump or the bandit's dash; then it re-aims at where the target is now and goes untouchable
+    if (u.pre_wind > 0) {
+        u.pre_wind -= 1;
+        u.state = .walk;
+        if (u.pre_wind == 0) {
+            for (units[0..unit_count]) |*o| {
+                if (u.lock_id == 0 or o.id != u.lock_id or o.hp == 0 or o.team == u.team or o.state == .invulnerable) continue;
+                if (u.stats.dash_min > 0) {
+                    const ex = @as(i64, o.x) - @as(i64, u.x);
+                    const ey = @as(i64, o.y) - @as(i64, u.y);
+                    const ed: i64 = @intCast(isqrt(@intCast(ex * ex + ey * ey)));
+                    if (ed > 1000) {
+                        const lx = @as(i64, o.x) - @divTrunc(ex * 1000, ed);
+                        const ly = @as(i64, o.y) - @divTrunc(ey * 1000, ed);
+                        if (walkable(u, lx, ly)) {
+                            u.jx = @intCast(lx);
+                            u.jy = @intCast(ly);
+                        }
+                    }
+                } else {
+                    u.jx = o.x;
+                    u.jy = o.y;
+                }
+            }
+            u.state = .invulnerable;
+        }
         return;
     }
     if (u.stats.leap_ticks > 0 and u.leap_cool == 0) {
@@ -2448,7 +2576,8 @@ fn tickUnit(u: *Unit) void {
                 const lx = @as(i64, o.x) - @divTrunc(ex * 1000, ed);
                 const ly = @as(i64, o.y) - @divTrunc(ey * 1000, ed);
                 if (walkable(u, lx, ly)) {
-                    u.state = .invulnerable;
+                    u.pre_wind = dash_pre_ticks;
+                    u.state = .walk;
                     u.jump_left = dash_ticks;
                     u.jx = @intCast(lx);
                     u.jy = @intCast(ly);
@@ -2465,7 +2594,15 @@ fn tickUnit(u: *Unit) void {
     var chase: ?*Unit = null;
     if (u.lock_id != 0) {
         if (lockedTarget(u)) |lo| {
-            if (unitReachD2(u, lo, attackReach(u)) != null) {
+            // a swing that has begun is not given up because the target stepped a little away, and a unit that
+            // has just been hitting it starts the next swing a bit before the target is back in plain reach
+            var slack: i64 = 0;
+            if (u.state == .attack and u.committed) {
+                slack = swing_hold;
+            } else if (u.pursuit > 0) {
+                slack = chase_engage;
+            }
+            if (unitReachD2(u, lo, attackReach(u) + slack) != null) {
                 target = .{ .unit = lo };
             } else {
                 chase = lo;
@@ -2481,7 +2618,8 @@ fn tickUnit(u: *Unit) void {
         .tower => |t| {
             u.lock_id = 0;
             if (u.stats.suicide == 1) {
-                u.state = .invulnerable;
+                u.pre_wind = spirit_pre_ticks;
+                u.state = .walk;
                 u.jump_left = jump_ticks;
                 u.jx = u.x;
                 u.jy = u.y;
@@ -2514,13 +2652,16 @@ fn tickUnit(u: *Unit) void {
         },
         .unit => |o| {
             if (u.stats.suicide == 1) {
-                u.state = .invulnerable;
+                u.pre_wind = spirit_pre_ticks;
+                u.state = .walk;
+                u.lock_id = o.id;
                 u.jump_left = jump_ticks;
                 u.jx = o.x;
                 u.jy = o.y;
                 return;
             }
             u.lock_id = o.id;
+            u.pursuit = pursuit_ticks;
             if (u.stats.ramp_dmg2 != 0) {
                 u.has_tgt = true;
                 u.tgt_x = o.x;
@@ -2536,12 +2677,14 @@ fn tickUnit(u: *Unit) void {
                 u.state = .attack;
                 u.atk_cd = if (u.reset_cd) u.stats.hit_ticks else u.stats.first_hit_ticks;
                 u.reset_cd = false;
+                u.committed = true;
             }
             if (u.atk_cd > 0) {
                 if (u.slow_ticks == 0 or tick_no % 10 < 7) u.atk_cd -= 1;
                 if (u.rage and tick_no % 10 < 3 and u.atk_cd > 0) u.atk_cd -= 1;
             } else {
                 u.atk_cd = u.stats.hit_ticks;
+                u.committed = false;
                 attackUnit(u, o);
             }
             return;

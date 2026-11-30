@@ -76,6 +76,12 @@ object Native {
 
     /** slot 0..3 = hand, 4 = next card */
     external fun handKind(slot: Int): Int
+
+    /** the 8 cards of a deck: side 0 = yours, 1 = the enemy's, slot 0..7 (queue order) */
+    external fun deckKind(side: Int, slot: Int): Int
+
+    /** put a card into a deck: side 0 = yours, 1 = the enemy's, slot 0..7 */
+    external fun setDeck(side: Int, slot: Int, kind: Int)
     external fun defCount(): Int
     external fun defCost(i: Int): Int
     external fun defIsSpell(i: Int): Int
@@ -96,6 +102,9 @@ object Native {
     /** bombs on the ground that explode later (balloon): 0 x, 1 y, 2 team, 3 ticks left, 4 delay in total, 5 radius */
     external fun blastCount(): Int
     external fun blast(i: Int, field: Int): Int
+    /** rage zones left by dead lumberjacks: 0 x, 1 y, 2 team, 3 ticks left, 4 ticks in total, 5 radius (world units) */
+    external fun rageCount(): Int
+    external fun rage(i: Int, field: Int): Int
     external fun projectileCount(): Int
     /** spell on its way: 0 x, 1 y, 2 team, 3 card, 4 / 5 start x / y, 6 / 7 landing x / y */
     external fun projectile(i: Int, field: Int): Int

@@ -117,7 +117,7 @@ class ShotArt(private val ink: Ink) {
             DARK -> dark(c)
             BALL -> ball(c, 1f, false)
             KING -> ball(c, 1.5f, true)
-            TOWER -> arrow(c, team, t * 1.15f, false)
+            TOWER -> arrow(c, team, t * 0.72f, false, 0.62f)
             ORB -> orb(c)
         }
         c.restore()
@@ -147,13 +147,14 @@ class ShotArt(private val ink: Ink) {
         c.drawLine(x + size * 0.9f, 0f, x - size * 0.1f, size * 0.8f, ink.line)
     }
 
-    private fun arrow(c: Canvas, team: Int, len: Float, fire: Boolean) {
-        val t = tile
+    // k: size of the whole arrow (the head, the feathers and the shaft width), the tower's arrows are small
+    private fun arrow(c: Canvas, team: Int, len: Float, fire: Boolean, k: Float = 1f) {
+        val t = tile * k
         val h = len / 2f
-        ink.line.strokeWidth = ink.dp(3.8f)
+        ink.line.strokeWidth = ink.dp(3.8f) * k
         ink.line.color = Pal.INK
         c.drawLine(-h, 0f, h, 0f, ink.line)
-        ink.line.strokeWidth = ink.dp(1.9f)
+        ink.line.strokeWidth = ink.dp(1.9f) * k
         ink.line.color = 0xFFB87C42.toInt()
         c.drawLine(-h, 0f, h, 0f, ink.line)
         feathers(c, -h, team, t * 0.1f)
@@ -165,11 +166,11 @@ class ShotArt(private val ink: Ink) {
         ink.fill.shader = null
         ink.fill.color = Pal.STEEL
         c.drawPath(path, ink.fill)
-        ink.line.strokeWidth = ink.dp(1.4f)
+        ink.line.strokeWidth = ink.dp(1.4f) * k
         ink.line.color = Pal.INK
         c.drawPath(path, ink.line)
         if (fire) {
-            for (k in 1..3) ink.disc(c, -h - k * t * 0.15f, sin(now * 0.03f + k) * t * 0.04f, t * 0.12f * (1f - k * 0.2f), Pal.alpha(0xFFFF7A18.toInt(), 0.75f - k * 0.18f))
+            for (j in 1..3) ink.disc(c, -h - j * t * 0.15f, sin(now * 0.03f + j) * t * 0.04f, t * 0.12f * (1f - j * 0.2f), Pal.alpha(0xFFFF7A18.toInt(), 0.75f - j * 0.18f))
             ink.disc(c, h + t * 0.05f, 0f, t * 0.17f, Pal.alpha(0xFFFF6A13.toInt(), 0.85f))
             ink.disc(c, h + t * 0.07f, 0f, t * 0.09f, 0xFFFFD54A.toInt())
         }
@@ -306,9 +307,17 @@ class ShotArt(private val ink: Ink) {
         ink.disc(c, -t * 0.1f, -t * 0.1f, t * 0.05f, 0xFFC6CAD2.toInt())
     }
 
-    private fun axe(c: Canvas) {
+    /** the executioner's axe at a point, turned by `turn` degrees */
+    fun drawAxeAt(c: Canvas, x: Float, y: Float, turn: Float) {
+        c.save()
+        c.translate(x, y)
+        axe(c, turn)
+        c.restore()
+    }
+
+    private fun axe(c: Canvas, turn: Float = (now * 0.9f) % 360f) {
         val t = tile
-        c.rotate((now * 0.9f) % 360f)
+        c.rotate(turn % 360f)
         ink.line.strokeWidth = ink.dp(3.6f)
         ink.line.color = Pal.INK
         c.drawLine(-t * 0.3f, 0f, t * 0.3f, 0f, ink.line)

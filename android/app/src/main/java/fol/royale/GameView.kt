@@ -65,7 +65,7 @@ class GameView(ctx: Context) : View(ctx) {
     private var pressY = 0f
 
     // screens: everything outside a match is drawn and tapped by hand, like the match itself
-    private enum class Screen { MENU, VS, HOST_WAIT, CONNECT, REPLAYS, GAME }
+    private enum class Screen { MENU, VS, HOST_WAIT, CONNECT, REPLAYS, DECK, GAME }
     private var screen = Screen.MENU
     private var vsBot = true
     private var isReplay = false
@@ -74,6 +74,38 @@ class GameView(ctx: Context) : View(ctx) {
     private var lastIp = ""
     private var replayFiles: List<java.io.File> = emptyList()
     private class Btn(val r: RectF, val act: () -> Unit)
+
+    // your own deck for matches against the bot (8 cards, kept between launches); fewer than 8 = a random deck
+    private val myDeck = ArrayList<Int>()
+    private var deckLoaded = false
+    private var startDecks: ByteArray? = null // both decks at the start of a bot match, kept in its replay
+
+    private fun playable(k: Int) = k in 0 until Cards.ids.size && Native.defCost(k) > 0
+
+    private fun loadDeck() {
+        deckLoaded = true
+        val saved = context.getSharedPreferences("fol_royale", android.content.Context.MODE_PRIVATE).getString("deck", "") ?: ""
+        myDeck.clear()
+        for (id in saved.split(",")) {
+            val k = Cards.ids.indexOf(id)
+            if (k >= 0 && playable(k) && k !in myDeck && myDeck.size < 8) myDeck.add(k)
+        }
+    }
+
+    private fun saveDeck() {
+        context.getSharedPreferences("fol_royale", android.content.Context.MODE_PRIVATE).edit()
+            .putString("deck", myDeck.joinToString(",") { Cards.ids[it] }).apply()
+    }
+
+    /** a new game against the bot: random decks from the core, then yours over your own */
+    private fun resetBot() {
+        Native.reset()
+        if (!deckLoaded) loadDeck()
+        if (myDeck.size == 8) {
+            val order = myDeck.shuffled()
+            for (i in 0 until 8) Native.setDeck(0, i, order[i])
+        }
+    }
     private val buttons = ArrayList<Btn>()
     private val replayDir get() = java.io.File(context.filesDir, "replays")
 
@@ -208,9 +240,10 @@ class GameView(ctx: Context) : View(ctx) {
         drawArena(c, alpha)
         drawPanel(c)
         drawTime(c)
-        drawHand(c)
+        if (isReplay) drawReplayDecks(c) else drawHand(c)
         drawElixir(c, dtMs)
         drawOverlay(c)
+        if (!isReplay && vsBot && Native.outcome() != 0) drawEnemyDeckReveal(c)
         postInvalidateOnAnimation()
     }
 
@@ -374,6 +407,76 @@ class GameView(ctx: Context) : View(ctx) {
         }
     }
 
+    // ---- replay: your deck small at the bottom, the enemy's at the top, nothing to pick
+
+    private val miniRects = Array(8) { RectF() }
+
+    private fun sortedDeck(side: Int): IntArray {
+        val a = IntArray(8) { Native.deckKind(side, it) }
+        a.sort()
+        return a
+    }
+
+    private fun drawMini(c: Canvas, r: RectF, kind: Int) {
+        val rad = dp(5f)
+        ink.rrect(c, r, rad, Pal.INK)
+        val d = artFor(kind)
+        if (d != null) {
+            val iw = max(1, d.intrinsicWidth).toFloat()
+            val ih = max(1, d.intrinsicHeight).toFloat()
+            val k = min(r.width() / iw, r.height() / ih)
+            val w = iw * k
+            val h = ih * k
+            val l = r.centerX() - w / 2f
+            val t = r.centerY() - h / 2f
+            d.setBounds(l.toInt(), t.toInt(), (l + w).toInt(), (t + h).toInt())
+            d.draw(c)
+        } else {
+            ink.slab(c, r, rad, Pal.STONE, Pal.STONE_D, dp(1.5f))
+            ink.label(c, glyph(kind), r.centerX(), r.centerY(), r.width() * 0.5f, 0xFFFFFFFF.toInt())
+        }
+        val br = r.width() * 0.2f
+        val dx = r.left + br * 1.0f
+        val dy = r.top + br * 1.6f
+        ink.drop(c, dx, dy, br, Pal.ELIXIR_L, Pal.ELIXIR, Pal.ELIXIR_D)
+        ink.label(c, Native.defCost(kind).toString(), dx, dy + br * 0.1f, br * 1.2f, 0xFFFFFFFF.toInt())
+        ink.outline(c, r, rad, dp(1.6f))
+    }
+
+    /** 8 small cards in a row inside [left, right] with their top at `top` */
+    private fun deckRow(c: Canvas, side: Int, left: Float, right: Float, top: Float, maxW: Float) {
+        val gap = dp(3f)
+        val cw = min(maxW, (right - left - gap * 7) / 8f)
+        val ch = cw * 1.25f
+        val total = cw * 8 + gap * 7
+        val l0 = left + (right - left - total) / 2f
+        val deck = sortedDeck(side)
+        for (i in 0 until 8) {
+            miniRects[i].set(l0 + i * (cw + gap), top, l0 + i * (cw + gap) + cw, top + ch)
+            drawMini(c, miniRects[i], deck[i])
+        }
+    }
+
+    private fun drawReplayDecks(c: Canvas) {
+        val gap = dp(6f)
+        // yours: in the panel, where the hand normally is
+        deckRow(c, 0, gap, width - gap, cardRects[0].top - dp(2f), dp(60f))
+        // the enemy's: a strip at the top of the screen, left of the timer
+        val timerW = tile * 2.7f + tile * 0.4f
+        val avail = width - gap * 2 - timerW
+        val cw = min(dp(34f), (avail - dp(3f) * 7) / 8f)
+        deckRow(c, 1, gap, gap + avail, dp(4f), cw)
+    }
+
+    // after a game against the bot: its deck is shown under the result
+    private fun drawEnemyDeckReveal(c: Canvas) {
+        val w = width.toFloat()
+        val cw = min(dp(40f), (w - dp(30f) - dp(3f) * 7) / 8f)
+        val top = height * 0.28f + dp(70f)
+        ink.label(c, "КОЛОДА ВРАГА", w / 2f, top - dp(10f), dp(11f), Pal.PARCH)
+        deckRow(c, 1, dp(15f), w - dp(15f), top, cw)
+    }
+
     private fun drawCard(c: Canvas, r: RectF, kind: Int, slot: Int, small: Boolean, picked: Boolean, affordable: Boolean) {
         if (slotKind[slot] != kind) {
             // a new card came into this place: it pops in
@@ -490,7 +593,7 @@ class GameView(ctx: Context) : View(ctx) {
                 val again = if (vsBot) "Заново" else "Заново ${Native.againCount()}/2"
                 btn(c, again, rowBtn(1), 1) {
                     if (vsBot) {
-                        Native.reset()
+                        resetBot()
                         newMatch()
                     } else {
                         Native.again()
@@ -614,15 +717,26 @@ class GameView(ctx: Context) : View(ctx) {
         backdrop(c)
         when (screen) {
             Screen.MENU -> {
-                val cy = height * 0.2f
-                ink.swords(c, w, cy, dp(64f))
-                ink.crown(c, w, cy - dp(58f), dp(24f))
-                ink.label(c, "FOL", w, height * 0.255f + dp(14f), dp(54f), Pal.BRASS_L)
-                ink.ribbon(c, w, height * 0.35f, min(width * 0.7f, dp(280f)), dp(58f), Pal.ALLY, Pal.ALLY_D, Pal.ALLY_L)
-                ink.label(c, "ROYALE", w, height * 0.35f, dp(34f), 0xFFFFFFFF.toInt())
-                btn(c, "Против бота", colBtn(0, 3), 0) { Native.reset(); vsBot = true; isReplay = false; newMatch() }
-                btn(c, "Против игрока", colBtn(1, 3), 1) { screen = Screen.VS }
-                btn(c, "Реплеи", colBtn(2, 3), 2) {
+                // the title is one banner: "FOL" in gold and "ROYALE" in white on the same line, centred together
+                val bw = min(width * 0.86f, dp(340f))
+                val bcy = height * 0.24f
+                ink.ribbon(c, w, bcy, bw, dp(76f), Pal.ALLY, Pal.ALLY_D, Pal.ALLY_L)
+                val ts = min(dp(40f), bw / 8.2f)
+                ink.text.textSize = ts
+                ink.text.style = Paint.Style.FILL
+                val wFol = ink.text.measureText("FOL")
+                val wRoy = ink.text.measureText("ROYALE")
+                val gap = ts * 0.32f
+                val x0 = w - (wFol + gap + wRoy) / 2f
+                ink.label(c, "FOL", x0, bcy, ts, Pal.BRASS_L, Pal.INK, Paint.Align.LEFT)
+                ink.label(c, "ROYALE", x0 + wFol + gap, bcy, ts, 0xFFFFFFFF.toInt(), Pal.INK, Paint.Align.LEFT)
+                btn(c, "Против бота", colBtn(0, 4, 0.4f), 0) { resetBot(); vsBot = true; isReplay = false; newMatch() }
+                btn(c, "Против игрока", colBtn(1, 4, 0.4f), 1) { screen = Screen.VS }
+                btn(c, "Колода", colBtn(2, 4, 0.4f), 4) {
+                    if (!deckLoaded) loadDeck()
+                    screen = Screen.DECK
+                }
+                btn(c, "Реплеи", colBtn(3, 4, 0.4f), 2) {
                     replayFiles = replayDir.listFiles()?.sortedByDescending { it.name }?.take(8) ?: emptyList()
                     screen = Screen.REPLAYS
                 }
@@ -672,8 +786,79 @@ class GameView(ctx: Context) : View(ctx) {
                     buttons.add(Btn(RectF(r), { playReplay(f) }))
                 }
             }
+            Screen.DECK -> drawDeckScreen(c)
             Screen.GAME -> {}
         }
+    }
+
+    // ------------------------------------------------------------------ deck builder
+
+    private fun drawDeckScreen(c: Canvas) {
+        if (!deckLoaded) loadDeck()
+        backBtn(c, Screen.MENU)
+        header(c, "Колода", dp(36f))
+        val w = width.toFloat()
+        val gap = dp(3f)
+        val side = dp(8f)
+        val cw = (w - side * 2 - gap * 7) / 8f
+        val ch = cw * 1.25f
+        // the 8 places of your deck
+        val slotTop = dp(80f)
+        for (i in 0 until 8) {
+            val r = RectF(side + i * (cw + gap), slotTop, side + i * (cw + gap) + cw, slotTop + ch)
+            if (i < myDeck.size) {
+                val k = myDeck[i]
+                drawMini(c, r, k)
+                buttons.add(Btn(RectF(r)) {
+                    myDeck.remove(k)
+                    saveDeck()
+                })
+            } else {
+                ink.rrect(c, r, dp(5f), 0x44000000)
+                ink.outline(c, r, dp(5f), dp(1.5f), 0x66FFFFFF)
+            }
+        }
+        var sum = 0
+        for (k in myDeck) sum += Native.defCost(k)
+        val avg = if (myDeck.isEmpty()) "-" else String.format(java.util.Locale.US, "%.1f", sum / myDeck.size.toFloat())
+        val status = if (myDeck.size == 8) "Колода готова   эликсир в среднем $avg" else "${myDeck.size}/8   без полной колоды будет случайная"
+        ink.label(c, status, w / 2f, slotTop + ch + dp(14f), dp(12f), if (myDeck.size == 8) Pal.BRASS_L else Pal.PARCH)
+        // every card: tap to put it in / take it out
+        var idx = 0
+        val gridTop = slotTop + ch + dp(30f)
+        for (k in 0 until Cards.ids.size) {
+            if (!playable(k)) continue
+            val col = idx % 8
+            val row = idx / 8
+            idx++
+            val r = RectF(side + col * (cw + gap), gridTop + row * (ch + gap), side + col * (cw + gap) + cw, gridTop + row * (ch + gap) + ch)
+            drawMini(c, r, k)
+            val chosen = k in myDeck
+            if (chosen) {
+                ink.rrect(c, r, dp(5f), 0x99120C07.toInt())
+                ink.outline(c, r, dp(5f), dp(2.5f), Pal.BRASS)
+            }
+            buttons.add(Btn(RectF(r)) {
+                if (chosen) {
+                    myDeck.remove(k)
+                    saveDeck()
+                } else if (myDeck.size >= 8) {
+                    msg = "В колоде уже 8 карт"
+                    msgUntil = System.currentTimeMillis() + 1200
+                } else {
+                    myDeck.add(k)
+                    saveDeck()
+                }
+            })
+        }
+        val rows = (idx + 7) / 8
+        val bottom = gridTop + rows * (ch + gap)
+        val by = min(height - dp(76f), bottom + dp(12f))
+        btn(c, "Очистить", RectF(w * 0.28f, by, w * 0.72f, by + dp(52f)), 3, dp(17f)) {
+            myDeck.clear()
+            saveDeck()
+        }
+        if (System.currentTimeMillis() < msgUntil) toast(c, msg)
     }
 
     private fun toast(c: Canvas, s: String) {
@@ -696,6 +881,7 @@ class GameView(ctx: Context) : View(ctx) {
     // ------------------------------------------------------------------ flow
 
     private fun newMatch() {
+        startDecks = if (vsBot && !isReplay) ByteArray(16) { Native.deckKind(it / 8, it % 8).toByte() } else null
         selected = -1
         dragging = false
         againSent = false
@@ -756,7 +942,9 @@ class GameView(ctx: Context) : View(ctx) {
 
     private fun saveReplay() {
         val n = Native.replayBuild()
-        val bytes = ByteArray(n) { Native.replayByte(it).toByte() }
+        var bytes = ByteArray(n) { Native.replayByte(it).toByte() }
+        // a match against the bot starts from decks that are not in the log: keep them in front of it
+        startDecks?.let { bytes = byteArrayOf('F'.code.toByte(), 'D'.code.toByte(), 1) + it + bytes }
         try {
             replayDir.mkdirs()
             val name = java.text.SimpleDateFormat("yyyy-MM-dd_HH-mm-ss", java.util.Locale.US).format(java.util.Date())
@@ -766,10 +954,17 @@ class GameView(ctx: Context) : View(ctx) {
     }
 
     private fun playReplay(f: java.io.File) {
-        val bytes = try { f.readBytes() } catch (e: Exception) { return }
+        val raw = try { f.readBytes() } catch (e: Exception) { return }
+        var bytes = raw
+        var decks: ByteArray? = null
+        if (raw.size > 19 && raw[0] == 'F'.code.toByte() && raw[1] == 'D'.code.toByte() && raw[2] == 1.toByte()) {
+            decks = raw.copyOfRange(3, 19)
+            bytes = raw.copyOfRange(19, raw.size)
+        }
         Native.replayClear()
         for (b in bytes) Native.replayPut(b.toInt() and 0xFF)
         if (Native.replayPlay() == 1) {
+            decks?.let { d -> for (i in 0 until 16) Native.setDeck(i / 8, i % 8, d[i].toInt() and 0xFF) }
             vsBot = false
             isReplay = true
             newMatch()
@@ -782,6 +977,7 @@ class GameView(ctx: Context) : View(ctx) {
         x >= arenaL && x < arenaL + 18 * tile && y >= arenaT && y < arenaT + 32 * tile
 
     private fun cardAt(x: Float, y: Float): Int {
+        if (isReplay) return -1
         for (i in 0 until 4) {
             val r = RectF(cardRects[i])
             if (i == selected) r.offset(0f, -dp(12f))
