@@ -773,8 +773,8 @@ pub const golem = UnitStats{
     .love_buildings = 1,
     .weight = 4,
     .size = 1600, // round body, 2 tiles wide
-    .fw = 2, // placement footprint: 2 wide, 1 long
-    .fh = 1,
+    .fw = 2, // placement footprint: 2 x 2
+    .fh = 2,
 };
 
 // Epic - Guards (level 11)
@@ -1000,6 +1000,10 @@ pub const sparky = UnitStats{
     .projectile = 1400,
     .splash = 2880,
     .reset_on_stun = 1,
+    .weight = 3,
+    .size = 1600, // big body like the golem's: 2 x 2 tiles
+    .fw = 2,
+    .fh = 2,
 };
 
 // helper unit (not a card): lava_pup
@@ -1209,6 +1213,8 @@ pub const Unit = struct {
     ramp_ticks: u16,
     ramp_key: usize,
     reset_cd: bool,
+    // ticks left of the cooldown after its last hit: the next target does not make it hit sooner than hit speed allows
+    cool: u8,
     fly_dx: i32,
     fly_dy: i32,
     leap_wind: u8,
@@ -1260,6 +1266,7 @@ pub const Unit = struct {
             .ramp_ticks = 0,
             .ramp_key = 0,
             .reset_cd = false,
+            .cool = 0,
             .fly_dx = 0,
             .fly_dy = 0,
             .leap_wind = 0,
@@ -2462,6 +2469,7 @@ fn tickUnit(u: *Unit) void {
     u.fly_dy = 0;
 
     if (u.slow_ticks > 0) u.slow_ticks -= 1;
+    if (u.cool > 0) u.cool -= 1;
 
     if (u.stats.life_sec != 0 and tick_no % 20 == 0) {
         const lose: u16 = @intCast((@as(u32, u.stats.hp) + u.stats.life_sec - 1) / u.stats.life_sec);
@@ -2638,7 +2646,7 @@ fn tickUnit(u: *Unit) void {
             }
             if (u.state != .attack) {
                 u.state = .attack;
-                u.atk_cd = if (u.reset_cd) u.stats.hit_ticks else u.stats.first_hit_ticks;
+                u.atk_cd = if (u.reset_cd) u.stats.hit_ticks else @max(u.stats.first_hit_ticks, u.cool);
                 u.reset_cd = false;
             }
             if (u.atk_cd > 0) {
@@ -2646,6 +2654,7 @@ fn tickUnit(u: *Unit) void {
                 if (u.rage and tick_no % 10 < 3 and u.atk_cd > 0) u.atk_cd -= 1;
             } else {
                 u.atk_cd = u.stats.hit_ticks;
+                u.cool = u.stats.hit_ticks;
                 attackTower(u, t);
             }
             return;
@@ -2675,7 +2684,7 @@ fn tickUnit(u: *Unit) void {
             }
             if (u.state != .attack) {
                 u.state = .attack;
-                u.atk_cd = if (u.reset_cd) u.stats.hit_ticks else u.stats.first_hit_ticks;
+                u.atk_cd = if (u.reset_cd) u.stats.hit_ticks else @max(u.stats.first_hit_ticks, u.cool);
                 u.reset_cd = false;
                 u.committed = true;
             }
@@ -2684,6 +2693,7 @@ fn tickUnit(u: *Unit) void {
                 if (u.rage and tick_no % 10 < 3 and u.atk_cd > 0) u.atk_cd -= 1;
             } else {
                 u.atk_cd = u.stats.hit_ticks;
+                u.cool = u.stats.hit_ticks;
                 u.committed = false;
                 attackUnit(u, o);
             }

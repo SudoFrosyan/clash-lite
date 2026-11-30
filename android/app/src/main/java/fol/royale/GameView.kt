@@ -30,7 +30,12 @@ import kotlin.math.sin
 class GameView(ctx: Context) : View(ctx) {
     private val density = resources.displayMetrics.density
     private fun dp(v: Float) = v * density
-    private val ink = Ink(density)
+    // the game font: put the .ttf at android/app/src/main/assets/fonts/royale.ttf, without it the system font is used
+    private val ink = Ink(density, try {
+        android.graphics.Typeface.createFromAsset(context.assets, "fonts/royale.ttf")
+    } catch (e: Exception) {
+        null
+    })
     private val arena = Arena(ink)
     private val battle = Battle(ink) { tokenFor(it) }
 
@@ -602,9 +607,7 @@ class GameView(ctx: Context) : View(ctx) {
                 }
             }
         } else if (System.currentTimeMillis() < msgUntil) {
-            rect.set(w * 0.12f, arenaT + dp(10f), w * 0.88f, arenaT + dp(46f))
-            ink.plate(c, rect, dp(10f))
-            ink.label(c, msg, w / 2f, rect.centerY(), dp(14f), Pal.WOOD_D, 0)
+            hint(c, msg, arenaT + 16f * tile)
         }
         if (isReplay && o == 0) {
             rect.set(w - dp(86f), h - dp(88f), w - dp(10f), h - dp(40f))
@@ -861,10 +864,16 @@ class GameView(ctx: Context) : View(ctx) {
         if (System.currentTimeMillis() < msgUntil) toast(c, msg)
     }
 
-    private fun toast(c: Canvas, s: String) {
-        rect.set(width * 0.1f, height * 0.4f - dp(20f), width * 0.9f, height * 0.4f + dp(20f))
-        ink.plate(c, rect, dp(10f))
-        ink.label(c, s, rect.centerX(), rect.centerY(), dp(15f), Pal.WOOD_D, 0)
+    private fun toast(c: Canvas, s: String) = hint(c, s, height * 0.4f)
+
+    /** a hint in the middle of the screen, no plate behind it: white text with a dark outline that rises a little and fades out */
+    private fun hint(c: Canvas, s: String, cy: Float) {
+        val left = (msgUntil - System.currentTimeMillis()).toFloat()
+        val total = 1200f
+        val fade = (left / 350f).coerceIn(0f, 1f)
+        val rise = (1f - (left / total).coerceIn(0f, 1f)) * dp(22f)
+        val size = min(dp(24f), width * 0.9f / max(8, s.length) * 1.9f)
+        ink.label(c, s, width / 2f, cy - rise, size, 0xFFFFFFFF.toInt(), Pal.INK, Paint.Align.CENTER, fade)
     }
 
     /** "2026-11-30_02-45-10" -> "30.11.2026   02:45" */

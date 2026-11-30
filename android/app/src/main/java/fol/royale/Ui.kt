@@ -71,7 +71,7 @@ object Pal {
 }
 
 /** Paints and the small drawing helpers that every screen shares, so the whole app looks like one thing. */
-class Ink(val density: Float) {
+class Ink(val density: Float, font: Typeface? = null) {
     fun dp(v: Float) = v * density
 
     val fill = Paint(Paint.ANTI_ALIAS_FLAG)
@@ -82,7 +82,7 @@ class Ink(val density: Float) {
     }
     val text = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         textAlign = Paint.Align.CENTER
-        typeface = Typeface.create("sans-serif-black", Typeface.NORMAL)
+        typeface = font ?: Typeface.create("sans-serif-black", Typeface.NORMAL)
     }
     val path = Path()
     private val r1 = RectF()
