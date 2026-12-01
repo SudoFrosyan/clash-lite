@@ -138,6 +138,8 @@ pub const UnitStats = struct {
 
 pub const hog_rider = UnitStats{
     .glyph = 'H',
+    .fw = 1, // placement footprint: 1 wide, 2 long
+    .fh = 2,
     .hp = 1697,
     .damage = 317,
     .speed = 120,
@@ -527,6 +529,8 @@ pub const spear_goblins = UnitStats{
 // Rare - Battle Ram (level 11)
 pub const battle_ram = UnitStats{
     .glyph = 'f',
+    .fw = 1, // placement footprint: 1 wide, 3 long
+    .fh = 3,
     .hp = 967,
     .damage = 286,
     .speed = 60,
@@ -680,7 +684,7 @@ pub const balloon = UnitStats{
     .fly = 1,
     .love_buildings = 1,
     .death_damage = 240,
-    .death_radius = 4800,
+    .death_radius = 2400, // the bomb is 3x3 tiles: radius 1.5 tile
     .death_delay = 60,
     .size = 1600, // round body, 2 tiles wide
     .fw = 2, // placement footprint: 2 x 2
@@ -778,6 +782,10 @@ pub const executioner = UnitStats{
 // Epic - Giant Skeleton (level 11)
 pub const giant_skeleton = UnitStats{
     .glyph = '2',
+    // a bomb on death, the same as the balloon's: 3x3 tiles, 3 s fuse
+    .death_damage = 240,
+    .death_radius = 2400,
+    .death_delay = 60,
     .hp = 3361,
     .damage = 276,
     .speed = 60,

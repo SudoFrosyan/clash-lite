@@ -54,8 +54,6 @@ class GameView(ctx: Context) : View(ctx) {
     private val elixRect = RectF()
     private val rect = RectF()
     private var arenaBmp: Bitmap? = null
-    private var panelBmp: Bitmap? = null
-    private var menuBmp: Bitmap? = null
 
     // input
     private var selected = -1
@@ -191,29 +189,6 @@ class GameView(ctx: Context) : View(ctx) {
         battle.tile = tile
         battle.arenaL = arenaL
         battle.arenaT = arenaT
-        panelBmp = ink.woodBitmap(w, max(1, (h - panelTop).toInt()), 11L, dp(34f))
-        buildMenuBackdrop(w, h)
-    }
-
-    private fun buildMenuBackdrop(w: Int, h: Int) {
-        val bmp = Bitmap.createBitmap(max(1, w), max(1, h), Bitmap.Config.ARGB_8888)
-        val cv = Canvas(bmp)
-        val cell = dp(44f)
-        val rnd = java.util.Random(3)
-        var r = 0
-        while (r * cell < h) {
-            var col = 0
-            while (col * cell < w) {
-                ink.grassCell(cv, col * cell, r * cell, cell, col, r, rnd)
-                col++
-            }
-            r++
-        }
-        ink.fill.shader = null
-        ink.fill.color = 0x88140D08.toInt()
-        cv.drawRect(0f, 0f, w.toFloat(), h.toFloat(), ink.fill)
-        ink.vignette(cv, w.toFloat(), h.toFloat(), 0xD0)
-        menuBmp = bmp
     }
 
     // ------------------------------------------------------------------ main loop
@@ -273,7 +248,7 @@ class GameView(ctx: Context) : View(ctx) {
         c.scale(k, k, right - w / 2f, top + h / 2f)
         rect.set(right - w, top, right, top + h)
         if (ot || urgent) ink.plate(c, rect, h * 0.3f, Pal.FOE, Pal.FOE_D) else ink.plate(c, rect, h * 0.3f)
-        val col = if (ot || urgent) 0xFFFFFFFF.toInt() else Pal.WOOD_D
+        val col = if (ot || urgent) 0xFFFFFFFF.toInt() else Pal.PARCH
         ink.label(c, t, rect.centerX(), rect.centerY(), h * 0.6f, col, if (ot || urgent) Pal.INK else 0)
         c.restore()
     }
@@ -329,11 +304,11 @@ class GameView(ctx: Context) : View(ctx) {
             val topRow = 31 - (wyCell - (fh - 1) / 2 + fh - 1)
             val fits = Native.canPlace(kind, col, wyCell) == 0
             rect.set(arenaL + x0 * tile, arenaT + topRow * tile, arenaL + (x0 + fw) * tile, arenaT + (topRow + fh) * tile)
-            ink.rrect(c, rect, tile * 0.3f, if (fits) 0x44FFFFFF else 0x66FF3030)
-            ink.outline(c, rect, tile * 0.3f, dp(2f), if (fits) 0xCCFFFFFF.toInt() else 0xFFFF6B5E.toInt())
+            ink.rrect(c, rect, tile * 0.3f, if (fits) 0x44FFFFFF else 0x66B85D52)
+            ink.outline(c, rect, tile * 0.3f, dp(2f), if (fits) 0xCCFFFFFF.toInt() else 0xFFE3A89E.toInt())
             val cx = rect.centerX()
             val cy = rect.centerY()
-            val rad = tile * 0.5f * max(fw, fh)
+            val rad = previewRad(fw, fh)
             val token = tokenFor(kind)
             ink.disc(c, cx, cy, rad, Pal.alpha(Pal.ALLY, 0.55f))
             if (token != null) {
@@ -353,7 +328,7 @@ class GameView(ctx: Context) : View(ctx) {
             val kind = Native.pending(i, 2)
             val x = battleX(Native.pending(i, 0))
             val y = battleY(Native.pending(i, 1))
-            val rad = tile * 0.5f * max(Native.defFootprint(kind, 0), Native.defFootprint(kind, 1))
+            val rad = previewRad(Native.defFootprint(kind, 0), Native.defFootprint(kind, 1))
             val total = max(1, Native.pending(i, 4))
             val done = (1f - Native.pending(i, 3).toFloat() / total).coerceIn(0f, 1f)
             ink.disc(c, x, y, rad, Pal.alpha(Pal.ALLY, 0.35f))
@@ -376,6 +351,13 @@ class GameView(ctx: Context) : View(ctx) {
         }
     }
 
+    /** the radius a unit is drawn with in the hand's preview and while it is on its way: a unit of one cell is a bit
+     *  bigger than its cell (as on the arena), a bigger one is its footprint */
+    private fun previewRad(fw: Int, fh: Int): Float {
+        val m = max(fw, fh)
+        return if (m <= 1) tile * 0.6f else tile * 0.5f * m
+    }
+
     private fun battleX(v: Int) = arenaL + v / 1600f * tile
     private fun battleY(v: Int) = arenaT + (32f - v / 1600f) * tile
 
@@ -384,24 +366,18 @@ class GameView(ctx: Context) : View(ctx) {
     // ------------------------------------------------------------------ panel with the cards
 
     private fun drawPanel(c: Canvas) {
-        val pb = panelBmp ?: return
-        // soft shadow of the arena edge on the panel, then the wood, then a brass trim
-        c.drawBitmap(pb, 0f, panelTop, null)
-        ink.fill.shader = ink.vgrad(panelTop, panelTop + dp(10f), 0x66000000, 0x00000000)
-        c.drawRect(0f, panelTop, width.toFloat(), panelTop + dp(10f), ink.fill)
+        // a flat panel under the arena, with a hairline where the two meet
         ink.fill.shader = null
-        ink.fill.color = Pal.INK
-        c.drawRect(0f, panelTop - dp(4f), width.toFloat(), panelTop + dp(3f), ink.fill)
-        ink.fill.color = Pal.BRASS_D
-        c.drawRect(0f, panelTop - dp(3f), width.toFloat(), panelTop + dp(1f), ink.fill)
-        ink.fill.color = Pal.BRASS_L
-        c.drawRect(0f, panelTop - dp(3f), width.toFloat(), panelTop - dp(1.5f), ink.fill)
+        ink.fill.color = Pal.WOOD
+        c.drawRect(0f, panelTop, width.toFloat(), height.toFloat(), ink.fill)
+        ink.fill.color = Pal.LINE
+        c.drawRect(0f, panelTop, width.toFloat(), panelTop + dp(1f), ink.fill)
     }
 
     // ------------------------------------------------------------------ cards
 
     private fun drawHand(c: Canvas) {
-        ink.label(c, "ДАЛЕЕ", nextRect.centerX(), nextRect.top - dp(9f), dp(10f), Pal.PARCH)
+        ink.label(c, "ДАЛЕЕ", nextRect.centerX(), nextRect.top - dp(9f), dp(10f), Pal.MUTED, 0)
         val elixir = max(0, Native.elixir(0) - reserved())
         drawCard(c, nextRect, Native.handKind(4), 4, true, false, true)
         for (i in 0 until 4) {
@@ -522,11 +498,9 @@ class GameView(ctx: Context) : View(ctx) {
         ink.drop(c, dx, dy, br, if (affordable) Pal.ELIXIR_L else 0xFFB9A8B3.toInt(), Pal.ELIXIR, if (affordable) Pal.ELIXIR_D else 0xFF6B5A66.toInt())
         ink.label(c, Native.defCost(kind).toString(), dx, dy + br * 0.1f, br * 1.2f, 0xFFFFFFFF.toInt())
         if (picked) {
-            val glow = 0.6f + 0.4f * sin(nowMs * 0.012f)
-            ink.outline(c, r, rad, dp(5f), Pal.alpha(Pal.BRASS_L, 0.5f * glow))
             ink.outline(c, r, rad, dp(3f), Pal.BRASS)
         } else {
-            ink.outline(c, r, rad, dp(2.5f))
+            ink.outline(c, r, rad, dp(1.2f), Pal.LINE)
         }
         c.restore()
     }
@@ -552,7 +526,7 @@ class GameView(ctx: Context) : View(ctx) {
         val bx = elixRect.left + h * 0.95f
         rect.set(bx, elixRect.centerY() - barH / 2f, elixRect.right, elixRect.centerY() + barH / 2f)
         val bar = RectF(rect)
-        ink.pillBar(c, bar, elixShown / 10f, Pal.ELIXIR_L, Pal.ELIXIR_D, 0xFF2A1A22.toInt(), dp(2.5f))
+        ink.pillBar(c, bar, elixShown / 10f, Pal.ELIXIR_L, Pal.ELIXIR_D, 0xFF1C2320.toInt(), dp(2.5f))
         // marks between the ten units
         ink.line.strokeWidth = dp(1.2f)
         ink.line.color = 0x66000000
@@ -621,35 +595,30 @@ class GameView(ctx: Context) : View(ctx) {
             rect.set(w - dp(86f), h - dp(88f), w - dp(10f), h - dp(40f))
             btn(c, "Меню", RectF(rect), 2, dp(15f)) { toMenu() }
         }
-        if (!isReplay && !vsBot && Native.netDesync() == 1) ink.label(c, "РАССИНХРОН", w / 2f, arenaT + dp(64f), dp(13f), 0xFFFF8F82.toInt())
+        if (!isReplay && !vsBot && Native.netDesync() == 1) ink.label(c, "РАССИНХРОН", w / 2f, arenaT + dp(64f), dp(13f), 0xFFE3A89E.toInt())
     }
 
     private fun dots(): String = ".".repeat(1 + ((nowMs / 400L) % 3L).toInt())
 
+    /** the result: one word in its colour, a short rule under it, no banner */
     private fun drawResult(c: Canvas, o: Int) {
         val w = width / 2f
         val t = ((nowMs - overAt) / 420f).coerceIn(0f, 1f)
-        val k = 0.5f + 0.5f * backOut(t)
-        val cy = height * 0.28f
+        val k = 0.6f + 0.4f * backOut(t)
+        val cy = height * 0.26f
+        val word: String
+        val col: Int
+        when (o) {
+            1 -> { word = "ПОБЕДА"; col = Pal.BRASS_L }
+            2 -> { word = "ПОРАЖЕНИЕ"; col = Pal.FOE_L }
+            else -> { word = "НИЧЬЯ"; col = Pal.PARCH }
+        }
         c.save()
         c.scale(k, k, w, cy)
-        val ribW = min(width * 0.7f, dp(280f))
-        when (o) {
-            1 -> {
-                ink.ribbon(c, w, cy, ribW, dp(66f), Pal.ALLY, Pal.ALLY_D, Pal.ALLY_L)
-                ink.crown(c, w, cy - dp(58f), dp(26f))
-                ink.label(c, "ПОБЕДА", w, cy, dp(36f), Pal.BRASS_L)
-            }
-            2 -> {
-                ink.ribbon(c, w, cy, ribW, dp(66f), Pal.FOE, Pal.FOE_D, Pal.FOE_L)
-                ink.label(c, "ПОРАЖЕНИЕ", w, cy, dp(30f), 0xFFFFFFFF.toInt())
-            }
-            else -> {
-                ink.ribbon(c, w, cy, ribW, dp(66f), Pal.STONE, Pal.STONE_D, Pal.STONE_L)
-                ink.swords(c, w, cy - dp(52f), dp(26f))
-                ink.label(c, "НИЧЬЯ", w, cy, dp(36f), 0xFFFFFFFF.toInt())
-            }
-        }
+        ink.label(c, word, w, cy, dp(34f), col, 0)
+        ink.fill.shader = null
+        ink.fill.color = col
+        c.drawRect(w - dp(60f), cy + dp(28f), w + dp(60f), cy + dp(30f), ink.fill)
         c.restore()
     }
 
@@ -657,10 +626,10 @@ class GameView(ctx: Context) : View(ctx) {
 
     /** button number i of n in a column in the lower middle of the screen */
     private fun colBtn(i: Int, n: Int, top: Float = 0.46f): RectF {
-        val bw = width * 0.74f
-        val bh = dp(66f)
+        val bw = width * 0.7f
+        val bh = dp(56f)
         val x = (width - bw) / 2f
-        val y = height * top + i * (bh + dp(14f))
+        val y = height * top + i * (bh + dp(12f))
         return RectF(x, y, x + bw, y + bh)
     }
 
@@ -673,21 +642,22 @@ class GameView(ctx: Context) : View(ctx) {
         return RectF(x, y, x + bw, y + bh)
     }
 
-    /** style: 0 gold, 1 green, 2 wood, 3 red, 4 blue */
+    /** style: 0 gold (the main action), 1 green, 2 neutral surface, 3 red, 4 blue */
     private fun btn(c: Canvas, text: String, r: RectF, style: Int, size: Float = dp(21f), act: () -> Unit) {
         val pressed = pressing && r.contains(pressX, pressY)
         val face: Int
         val light: Int
         val edge: Int
+        val txt: Int
         when (style) {
-            0 -> { face = Pal.BRASS; light = Pal.BRASS_L; edge = Pal.BRASS_D }
-            1 -> { face = Pal.GREEN; light = Pal.GREEN_L; edge = Pal.GREEN_D }
-            3 -> { face = Pal.FOE; light = Pal.FOE_L; edge = Pal.FOE_D }
-            4 -> { face = Pal.ALLY; light = Pal.ALLY_L; edge = Pal.ALLY_D }
-            else -> { face = Pal.WOOD_L; light = Pal.shift(Pal.WOOD_L, 28); edge = Pal.WOOD_D }
+            0 -> { face = Pal.BRASS; light = Pal.BRASS_L; edge = Pal.BRASS_D; txt = Pal.INK }
+            1 -> { face = Pal.GREEN; light = Pal.GREEN_L; edge = Pal.GREEN_D; txt = 0xFFFFFFFF.toInt() }
+            3 -> { face = Pal.FOE; light = Pal.FOE_L; edge = Pal.FOE_D; txt = 0xFFFFFFFF.toInt() }
+            4 -> { face = Pal.ALLY; light = Pal.ALLY_L; edge = Pal.ALLY_D; txt = 0xFFFFFFFF.toInt() }
+            else -> { face = Pal.WOOD_L; light = Pal.shift(Pal.WOOD_L, 6); edge = Pal.LINE; txt = Pal.PARCH }
         }
         val f = ink.button(c, r, face, light, edge, pressed)
-        ink.label(c, text, f.centerX(), f.centerY(), min(size, f.height() * 0.5f), 0xFFFFFFFF.toInt())
+        ink.label(c, text, f.centerX(), f.centerY(), min(size, f.height() * 0.42f), txt, 0)
         buttons.add(Btn(RectF(r), act))
     }
 
@@ -698,29 +668,24 @@ class GameView(ctx: Context) : View(ctx) {
         }
     }
 
-    /** title band across the screen */
+    /** title of a screen: light text with a short gold rule under it */
     private fun header(c: Canvas, text: String, cy: Float) {
-        ink.ribbon(c, width / 2f, cy, min(width * 0.62f, dp(250f)), dp(56f), Pal.ALLY, Pal.ALLY_D, Pal.ALLY_L, false)
-        ink.label(c, text, width / 2f, cy, dp(26f), 0xFFFFFFFF.toInt())
+        ink.label(c, text, width / 2f, cy, dp(22f), Pal.PARCH, 0)
+        ink.fill.shader = null
+        ink.fill.color = Pal.BRASS
+        c.drawRect(width / 2f - dp(20f), cy + dp(22f), width / 2f + dp(20f), cy + dp(24f), ink.fill)
     }
 
     private fun infoPlate(c: Canvas, text: String, sub: String?) {
         rect.set(width * 0.1f, height * 0.26f, width * 0.9f, height * 0.26f + dp(if (sub == null) 70f else 100f))
         ink.plate(c, rect, dp(14f))
-        ink.label(c, text, rect.centerX(), rect.top + dp(35f), dp(24f), Pal.WOOD_D, 0)
-        if (sub != null) ink.label(c, sub, rect.centerX(), rect.top + dp(72f), dp(15f), Pal.WOOD, 0)
+        ink.label(c, text, rect.centerX(), rect.top + dp(35f), dp(20f), Pal.PARCH, 0)
+        if (sub != null) ink.label(c, sub, rect.centerX(), rect.top + dp(72f), dp(14f), Pal.MUTED, 0)
     }
 
+    /** the background of every screen outside a match: plain dark, nothing to look at */
     private fun backdrop(c: Canvas) {
-        val m = menuBmp
-        if (m != null) c.drawBitmap(m, 0f, 0f, null) else c.drawColor(Pal.WOOD_D)
-        // a few motes of light drifting up
-        for (i in 0 until 14) {
-            val sp = 0.00003f * (1f + noise(i * 5))
-            val y = height - ((nowMs * sp + noise(i * 7)) % 1f) * height
-            val x = noise(i * 3) * width + sin(nowMs * 0.0007f + i) * dp(14f)
-            ink.disc(c, x, y, dp(1.5f + 2f * noise(i * 11)), 0x55FFE9A8)
-        }
+        c.drawColor(Pal.WOOD_D)
     }
 
     private fun drawMenus(c: Canvas) {
@@ -728,22 +693,23 @@ class GameView(ctx: Context) : View(ctx) {
         backdrop(c)
         when (screen) {
             Screen.MENU -> {
-                // the title is one banner: "FOL" in gold and "ROYALE" in white on the same line, centred together
-                val bw = min(width * 0.86f, dp(340f))
-                val bcy = height * 0.24f
-                ink.ribbon(c, w, bcy, bw, dp(76f), Pal.ALLY, Pal.ALLY_D, Pal.ALLY_L, false)
-                val ts = min(dp(40f), bw / 8.2f)
+                // the title: "FOL" in gold and "ROYALE" in light text on one line, a hairline under it
+                val bcy = height * 0.22f
+                val ts = min(dp(40f), width * 0.12f)
                 ink.text.textSize = ts
                 ink.text.style = Paint.Style.FILL
                 val wFol = ink.text.measureText("FOL")
                 val wRoy = ink.text.measureText("ROYALE")
-                val gap = ts * 0.32f
+                val gap = ts * 0.3f
                 val x0 = w - (wFol + gap + wRoy) / 2f
-                ink.label(c, "FOL", x0, bcy, ts, Pal.BRASS_L, Pal.INK, Paint.Align.LEFT)
-                ink.label(c, "ROYALE", x0 + wFol + gap, bcy, ts, 0xFFFFFFFF.toInt(), Pal.INK, Paint.Align.LEFT)
+                ink.label(c, "FOL", x0, bcy, ts, Pal.BRASS_L, 0, Paint.Align.LEFT)
+                ink.label(c, "ROYALE", x0 + wFol + gap, bcy, ts, Pal.PARCH, 0, Paint.Align.LEFT)
+                ink.fill.shader = null
+                ink.fill.color = Pal.LINE
+                c.drawRect(w - dp(80f), bcy + ts * 0.7f, w + dp(80f), bcy + ts * 0.7f + dp(1f), ink.fill)
                 btn(c, "Против бота", colBtn(0, 4, 0.4f), 0) { resetBot(); vsBot = true; isReplay = false; newMatch() }
                 btn(c, "Против игрока", colBtn(1, 4, 0.4f), 1) { screen = Screen.VS }
-                btn(c, "Колода", colBtn(2, 4, 0.4f), 4) {
+                btn(c, "Колода", colBtn(2, 4, 0.4f), 2) {
                     if (!deckLoaded) loadDeck()
                     screen = Screen.DECK
                 }
@@ -780,7 +746,7 @@ class GameView(ctx: Context) : View(ctx) {
                     val pressed = pressing && r.contains(pressX, pressY)
                     if (pressed) r.offset(0f, dp(2f))
                     ink.plate(c, r, dp(12f))
-                    ink.label(c, replayTitle(f), r.left + dp(18f), r.centerY(), dp(17f), Pal.WOOD_D, 0, Paint.Align.LEFT)
+                    ink.label(c, replayTitle(f), r.left + dp(18f), r.centerY(), dp(16f), Pal.PARCH, 0, Paint.Align.LEFT)
                     // play triangle
                     ink.path.reset()
                     val px = r.right - dp(32f)

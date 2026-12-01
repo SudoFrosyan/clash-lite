@@ -58,6 +58,8 @@ class Battle(private val ink: Ink, private val tokenFor: (Int) -> Bitmap?) {
     private val weapon = IntArray(cardN)
     private val ranged = BooleanArray(cardN)
     private val shotStyle = IntArray(cardN)
+    // the ring colour of each body: the unit's own colour
+    private val edgeInk = IntArray(cardN)
 
     init {
         for (i in 0 until cardN) {
@@ -83,12 +85,28 @@ class Battle(private val ink: Ink, private val tokenFor: (Int) -> Bitmap?) {
                 else -> false
             }
             shotStyle[i] = ShotArt.styleOf(id)
+            edgeInk[i] = Pal.unitColor(id)
         }
     }
 
     private fun isRanged(card: Int) = card in 0 until cardN && ranged[card]
     private fun weaponOf(card: Int) = if (card in 0 until cardN) weapon[card] else W_NONE
     private fun idOf(card: Int) = if (card in 0 until cardN) Cards.ids[card] else ""
+    private fun edgeOf(card: Int) = if (card in 0 until cardN) edgeInk[card] else Pal.INK
+
+    /**
+     * how big a unit is drawn, as a radius. A 1x1 unit is a token a bit bigger than its cell (the body of a hog or a
+     * ram is the same round token: their length is their real footprint in the core). Skeletons and bats keep the size
+     * from the core, the 2-wide bodies are 2.2 tiles across. Buildings keep their size.
+     */
+    private fun visualRad(card: Int, sizeWorld: Int, building: Boolean): Float {
+        val fromSize = max(sizeWorld / 1600f * tile, tile * 0.28f)
+        if (building) return fromSize
+        return when (idOf(card)) {
+            "skeleton_army", "skeletons", "bats" -> fromSize
+            else -> tile * (if (sizeWorld >= 1600) 1.1f else 0.6f)
+        }
+    }
 
     // ------------------------------------------------------------------ what is on the field this frame
 
@@ -269,7 +287,7 @@ class Battle(private val ink: Ink, private val tokenFor: (Int) -> Bitmap?) {
             u.maxSh = Native.unit(i, 8)
             u.glyph = Native.unit(i, 9)
             u.state = Native.unit(i, 10)
-            u.rad = max(Native.unit(i, 11) / 1600f * tile, tile * 0.28f)
+            u.rad = visualRad(Native.unit(i, 18), Native.unit(i, 11), Native.unit(i, 14) == 1)
             u.fly = Native.unit(i, 12) == 1
             u.building = Native.unit(i, 14) == 1
             u.slowed = Native.unit(i, 15) == 1
@@ -417,9 +435,9 @@ class Battle(private val ink: Ink, private val tokenFor: (Int) -> Bitmap?) {
         val ang = atan2(ay, ax)
         if (isRanged(card)) {
             val fire = when (shotStyle.getOrElse(card) { 0 }) {
-                ShotArt.FIRE, ShotArt.DRAGON, ShotArt.EMBER -> 0xFFFFA23A.toInt()
-                ShotArt.ICE -> 0xFFBFE9FF.toInt()
-                else -> 0xFFFFE9A8.toInt()
+                ShotArt.FIRE, ShotArt.DRAGON, ShotArt.EMBER -> 0xFFE0A35A.toInt()
+                ShotArt.ICE -> 0xFFCFE8F2.toInt()
+                else -> 0xFFEFE0B5.toInt()
             }
             if (idOf(card) == "executioner") {
                 axes.add(AxeFlight(now, u.id, u.x, u.y, ax, ay, max(s.tdist, tile)))
@@ -429,7 +447,7 @@ class Battle(private val ink: Ink, private val tokenFor: (Int) -> Bitmap?) {
             if (idOf(card) == "electro_wizard") {
                 val tx = u.x + ax * s.tdist
                 val ty = u.y + ay * s.tdist
-                fx.bolt(u.x + ax * u.rad, u.y + ay * u.rad, tx, ty, 0xFF9FE0FF.toInt(), 190)
+                fx.bolt(u.x + ax * u.rad, u.y + ay * u.rad, tx, ty, 0xFFA9D3E8.toInt(), 190)
                 fx.star(tx, ty, u.rad * 0.8f, 0xFFFFFFFF.toInt(), 170)
             }
             return
@@ -439,7 +457,7 @@ class Battle(private val ink: Ink, private val tokenFor: (Int) -> Bitmap?) {
         val cx = u.x + ax * reach
         val cy = u.y + ay * reach
         if (u.lock != 0) states[u.lock]?.hurtAt = now
-        val spark = 0xFFFFF0B8.toInt()
+        val spark = 0xFFEDE3BA.toInt()
         when (weaponOf(card)) {
             W_FIST, W_CLUB, W_HAMMER, W_CLAP -> {
                 fx.ring(cx, cy, max(u.rad * 1.7f, tile * 0.9f), 0xCCFFFFFF.toInt(), 300)
@@ -468,8 +486,8 @@ class Battle(private val ink: Ink, private val tokenFor: (Int) -> Bitmap?) {
     /** a unit has left the field (killed, or a spirit that went off) */
     private fun gone(s: US) {
         when (idOf(s.lcard)) {
-            "fire_spirit" -> fx.blast(s.lx, s.ly, max(s.lsplash, s.lrad * 2f), 0xFFFF6A13.toInt(), 0xFFFFD27A.toInt())
-            "ice_spirit" -> fx.blast(s.lx, s.ly, max(s.lsplash, s.lrad * 2f), 0xFF5CB8FF.toInt(), 0xFFE3F6FF.toInt())
+            "fire_spirit" -> fx.blast(s.lx, s.ly, max(s.lsplash, s.lrad * 2f), 0xFFC9652F.toInt(), 0xFFEBC48A.toInt())
+            "ice_spirit" -> fx.blast(s.lx, s.ly, max(s.lsplash, s.lrad * 2f), 0xFF7FB2CC.toInt(), 0xFFE6F2F7.toInt())
             else -> fx.poof(s.lx, s.ly, s.lrad, s.lbuilding)
         }
     }
@@ -607,11 +625,11 @@ class Battle(private val ink: Ink, private val tokenFor: (Int) -> Bitmap?) {
         }
         if (t.frozen) {
             rect.set(x - h, y - h, x + h, y + h)
-            ink.rrect(c, rect, corner, 0x889BE7FF.toInt())
-            ink.outline(c, rect, corner, dp(3f), 0xFF7DD3FC.toInt())
+            ink.rrect(c, rect, corner, 0x887FAFC4.toInt())
+            ink.outline(c, rect, corner, dp(3f), 0xFF8DBCD0.toInt())
         } else if (t.slowed) {
             rect.set(x - h, y - h, x + h, y + h)
-            ink.outline(c, rect, corner, dp(3f), 0xFF7DD3FC.toInt())
+            ink.outline(c, rect, corner, dp(3f), 0xFF8DBCD0.toInt())
         }
         val hurtAge = (now - t.hurtAt).toFloat()
         if (hurtAge < 130f) {
@@ -649,7 +667,7 @@ class Battle(private val ink: Ink, private val tokenFor: (Int) -> Bitmap?) {
             ink.slab(c, rect, sz * 0.3f, Pal.STONE_L, Pal.STONE_D, dp(1.5f))
         }
         val glow = 0.7f + 0.3f * sin(now * 0.008f + idx)
-        ink.disc(c, x, y, h * 0.14f * glow, 0xAAFF7A18.toInt())
+        ink.disc(c, x, y, h * 0.14f * glow, 0xAAD9793A.toInt())
     }
 
     // ------------------------------------------------------------------ units
@@ -670,10 +688,10 @@ class Battle(private val ink: Ink, private val tokenFor: (Int) -> Bitmap?) {
             ink.fill.color = Pal.INK
             c.drawOval(rect, ink.fill)
             rect.inset(dp(1.5f), dp(1.5f))
-            ink.fill.color = 0xFF6D4C41.toInt()
+            ink.fill.color = 0xFF6E5A48.toInt()
             c.drawOval(rect, ink.fill)
             rect.set(u.x - rad * 0.5f, u.y - rad * 0.3f, u.x + rad * 0.5f, u.y + rad * 0.2f)
-            ink.fill.color = 0xFF8D6E63.toInt()
+            ink.fill.color = 0xFF8A7560.toInt()
             c.drawOval(rect, ink.fill)
             return
         }
@@ -722,8 +740,8 @@ class Battle(private val ink: Ink, private val tokenFor: (Int) -> Bitmap?) {
             else -> 1f
         }
 
-        if (u.rage) ink.ring(c, cx, cy, rad * (1.3f + 0.08f * sin(now * 0.01f)), dp(2.8f), 0xFFFF5FC0.toInt())
-        if (u.slowed) ink.ring(c, cx, cy, rad * 1.22f, dp(2.2f), 0xFF7DD3FC.toInt())
+        if (u.rage) ink.ring(c, cx, cy, rad * (1.3f + 0.08f * sin(now * 0.01f)), dp(2.8f), 0xFFB58ACF.toInt())
+        if (u.slowed) ink.ring(c, cx, cy, rad * 1.22f, dp(2.2f), 0xFF8DBCD0.toInt())
 
         val tok = tokenFor(card)
         if (u.building) {
@@ -738,22 +756,16 @@ class Battle(private val ink: Ink, private val tokenFor: (Int) -> Bitmap?) {
                 ink.label(c, u.glyph.toChar().toString(), cx, cy, rad * 1.2f, 0xFFFFFFFF.toInt())
             }
         } else {
-            ink.disc(c, cx, cy, rad + dp(1.4f), Pal.alpha(Pal.INK, a))
-            ink.disc(c, cx, cy, rad, Pal.alpha(Pal.team(u.team), a))
+            // the body: team colour inside, the unit's own colour as its ring
+            drawBody(c, cx, cy, rad, u.team, edgeOf(card), a)
             if (tok != null) {
-                rect2.set(cx - rad * 0.84f, cy - rad * 0.84f, cx + rad * 0.84f, cy + rad * 0.84f)
+                rect2.set(cx - rad * 0.78f, cy - rad * 0.78f, cx + rad * 0.78f, cy + rad * 0.78f)
                 tokenPaint.alpha = (255 * a).toInt()
                 c.drawBitmap(tok, null, rect2, tokenPaint)
                 tokenPaint.alpha = 255
-                ink.ring(c, cx, cy, rad * 0.84f, dp(1.2f), Pal.alpha(Pal.INK, a))
             } else {
                 ink.label(c, u.glyph.toChar().toString(), cx, cy, rad * 1.2f, 0xFFFFFFFF.toInt(), Pal.INK, Paint.Align.CENTER, a)
             }
-            // light on the upper left edge of the team ring
-            rect.set(cx - rad * 0.93f, cy - rad * 0.93f, cx + rad * 0.93f, cy + rad * 0.93f)
-            ink.line.strokeWidth = max(dp(1.2f), rad * 0.1f)
-            ink.line.color = Pal.alpha(Pal.teamL(u.team), a)
-            c.drawArc(rect, 200f, 70f, false, ink.line)
         }
 
         if (attacking && !rangedUnit && !u.building) drawWeapon(c, u, s, cx, cy, sinceHit, strike, wind)
@@ -771,7 +783,7 @@ class Battle(private val ink: Ink, private val tokenFor: (Int) -> Bitmap?) {
             for (k in 0 until 3) {
                 val ang = now * 0.008f + k * 2.0944f
                 ink.disc(c, cx + cos(ang) * rad * 0.7f, cy - rad * 1.05f + sin(ang) * rad * 0.22f, dp(3f), Pal.INK)
-                ink.disc(c, cx + cos(ang) * rad * 0.7f, cy - rad * 1.05f + sin(ang) * rad * 0.22f, dp(2f), 0xFFFFE066.toInt())
+                ink.disc(c, cx + cos(ang) * rad * 0.7f, cy - rad * 1.05f + sin(ang) * rad * 0.22f, dp(2f), 0xFFE6CF7A.toInt())
             }
         }
         c.restore()
@@ -782,15 +794,23 @@ class Battle(private val ink: Ink, private val tokenFor: (Int) -> Bitmap?) {
             val bh = dp(5.5f)
             val top = cy - rad - dp(11f)
             rect.set(cx - bw / 2f, top, cx + bw / 2f, top + bh)
-            ink.pillBar(c, rect, u.hp.toFloat() / u.maxHp, Pal.teamL(u.team), Pal.team(u.team), 0xFF2A1D14.toInt(), dp(1.6f))
+            ink.pillBar(c, rect, u.hp.toFloat() / u.maxHp, Pal.teamL(u.team), Pal.team(u.team), 0xFF1C2320.toInt(), dp(1.6f))
             if (u.maxSh > 0 && u.sh > 0) {
                 rect.set(cx - bw / 2f, top - dp(5f), cx + bw / 2f, top - dp(5f) + dp(4f))
-                ink.pillBar(c, rect, u.sh.toFloat() / u.maxSh, 0xFFE8F4FF.toInt(), 0xFF8FB8D8.toInt(), 0xFF2A1D14.toInt(), dp(1.4f))
+                ink.pillBar(c, rect, u.sh.toFloat() / u.maxSh, 0xFFDDE8EF.toInt(), 0xFF7FA3BC.toInt(), 0xFF1C2320.toInt(), dp(1.4f))
             }
         }
     }
 
     // ------------------------------------------------------------------ weapons
+
+    /** the body of a unit: team colour inside, a thin dark line around, and the ring in the unit's own colour */
+    private fun drawBody(c: Canvas, cx: Float, cy: Float, rad: Float, team: Int, edge: Int, a: Float) {
+        ink.disc(c, cx, cy, rad + dp(1.3f), Pal.alpha(Pal.INK, a))
+        ink.disc(c, cx, cy, rad, Pal.alpha(Pal.team(team), a))
+        val ew = max(dp(2.4f), rad * 0.12f)
+        ink.ring(c, cx, cy, rad - ew / 2f, ew, Pal.alpha(edge, a))
+    }
 
     private fun deg(rad: Float) = rad * 57.29578f
 
@@ -800,7 +820,7 @@ class Battle(private val ink: Ink, private val tokenFor: (Int) -> Bitmap?) {
         val wr = max(u.rad, tile * 0.34f)
         val aimAng = atan2(s.aimY, s.aimX)
         val side = s.side.toFloat()
-        val tint = if (u.team == 0) 0xFFDFF0FF.toInt() else 0xFFFFE0DA.toInt()
+        val tint = if (u.team == 0) 0xFFDCE7EE.toInt() else 0xFFEBD3CE.toInt()
         when (kind) {
             W_DAGGER, W_FIST -> {
                 // thrust: pulled back while winding up, shot forward on the hit, the other hand next time
@@ -813,7 +833,7 @@ class Battle(private val ink: Ink, private val tokenFor: (Int) -> Bitmap?) {
                     val fr = wr * 0.4f
                     val skin = when (idOf(u.card)) {
                         "golem" -> 0xFF8A8F96.toInt()
-                        "ice_golem" -> 0xFFBFE9FF.toInt()
+                        "ice_golem" -> 0xFFCFE8F2.toInt()
                         "giant_skeleton" -> 0xFFEDE6D2.toInt()
                         else -> 0xFFE9B98D.toInt()
                     }
@@ -1036,14 +1056,14 @@ class Battle(private val ink: Ink, private val tokenFor: (Int) -> Bitmap?) {
             val born = ((total - left) / 8f).coerceIn(0f, 1f)
             val r = full * (0.55f + 0.45f * born)
             val pulse = 0.5f + 0.5f * sin(now * 0.006f)
-            ink.disc(c, x, y, r, Pal.alpha(0xFFA93CFF.toInt(), (0.16f + 0.08f * pulse) * fade))
-            ink.ring(c, x, y, r, dp(2.4f), Pal.alpha(0xFFD58CFF.toInt(), 0.85f * fade))
-            ink.ring(c, x, y, r * (0.55f + 0.1f * pulse), dp(1.4f), Pal.alpha(0xFFD58CFF.toInt(), 0.35f * fade))
+            ink.disc(c, x, y, r, Pal.alpha(0xFF8E6BB0.toInt(), (0.16f + 0.08f * pulse) * fade))
+            ink.ring(c, x, y, r, dp(2.4f), Pal.alpha(0xFFC3A6DE.toInt(), 0.85f * fade))
+            ink.ring(c, x, y, r * (0.55f + 0.1f * pulse), dp(1.4f), Pal.alpha(0xFFC3A6DE.toInt(), 0.35f * fade))
             for (k in 0 until 9) {
                 val ph = ((now * 0.0005f) + k * 0.211f) % 1f
                 val a = k * 2.399f
                 val rr = r * (0.2f + 0.7f * ((k * 37 % 10) / 10f))
-                ink.disc(c, x + cos(a) * rr, y + sin(a) * rr * 0.8f - ph * tile * 0.7f, tile * 0.07f * (1f - ph), Pal.alpha(0xFFE9C2FF.toInt(), 0.8f * fade * (1f - ph)))
+                ink.disc(c, x + cos(a) * rr, y + sin(a) * rr * 0.8f - ph * tile * 0.7f, tile * 0.07f * (1f - ph), Pal.alpha(0xFFE2D3EE.toInt(), 0.8f * fade * (1f - ph)))
             }
         }
     }
@@ -1058,14 +1078,14 @@ class Battle(private val ink: Ink, private val tokenFor: (Int) -> Bitmap?) {
             val done = (1f - left.toFloat() / total).coerceIn(0f, 1f)
             val radius = Native.blast(i, 5) / 1600f * tile
             val pulse = 0.5f + 0.5f * sin(now * (if (left < 20) 0.03f else 0.01f))
-            ink.disc(c, x, y, radius, Pal.alpha(0xFFFF5722.toInt(), 0.1f + 0.08f * pulse))
-            ink.ring(c, x, y, radius, dp(1.8f), 0x99FF5722.toInt())
-            ink.ring(c, x, y, radius * done, dp(3f), 0xFFFFA726.toInt())
-            val br = tile * 0.3f
+            ink.disc(c, x, y, radius, Pal.alpha(0xFFC7643A.toInt(), 0.1f + 0.08f * pulse))
+            ink.ring(c, x, y, radius, dp(1.8f), 0x99C7643A.toInt())
+            ink.ring(c, x, y, radius * done, dp(3f), 0xFFE0A35A.toInt())
+            val br = tile * 0.4f
             ink.disc(c, x, y, br + dp(1.5f), Pal.INK)
             ink.disc(c, x, y, br, 0xFF2B2B33.toInt())
             ink.disc(c, x - br * 0.3f, y - br * 0.3f, br * 0.28f, 0xFF7C7F8A.toInt())
-            val spark = if ((left / (if (left < 20) 2 else 5)) % 2 == 0) 0xFFFFE066.toInt() else 0xFFFF6A13.toInt()
+            val spark = if ((left / (if (left < 20) 2 else 5)) % 2 == 0) 0xFFE6CF7A.toInt() else 0xFFC9652F.toInt()
             ink.disc(c, x + br * 0.6f, y - br * 1.05f, br * 0.3f, spark)
         }
     }
@@ -1079,9 +1099,9 @@ class Battle(private val ink: Ink, private val tokenFor: (Int) -> Bitmap?) {
             val sy = u.y - (if (u.fly) u.rad * 0.5f else 0f)
             val flick = 0.85f + 0.15f * sin(now * 0.04f + i)
             val outer = when (u.beam) {
-                1 -> 0xFFFF9800.toInt()
-                2 -> 0xFFFF5722.toInt()
-                else -> 0xFFE53935.toInt()
+                1 -> 0xFFD08A3C.toInt()
+                2 -> 0xFFC7643A.toInt()
+                else -> 0xFFB85D52.toInt()
             }
             ink.line.strokeCap = Paint.Cap.ROUND
             ink.line.color = Pal.alpha(outer, 0.35f)
@@ -1090,11 +1110,11 @@ class Battle(private val ink: Ink, private val tokenFor: (Int) -> Bitmap?) {
             ink.line.color = outer
             ink.line.strokeWidth = dp(2f + u.beam * 1.5f) * flick
             c.drawLine(sx, sy, u.btx, u.bty, ink.line)
-            ink.line.color = 0xFFFFF176.toInt()
+            ink.line.color = 0xFFE8DC8E.toInt()
             ink.line.strokeWidth = dp(0.8f + u.beam * 0.6f)
             c.drawLine(sx, sy, u.btx, u.bty, ink.line)
             ink.disc(c, u.btx, u.bty, dp(3f + u.beam * 1.5f) * flick, Pal.alpha(outer, 0.8f))
-            ink.disc(c, u.btx, u.bty, dp(1.5f + u.beam * 0.8f), 0xFFFFF9C4.toInt())
+            ink.disc(c, u.btx, u.bty, dp(1.5f + u.beam * 0.8f), 0xFFF0EBC8.toInt())
         }
     }
 
@@ -1204,13 +1224,13 @@ class Battle(private val ink: Ink, private val tokenFor: (Int) -> Bitmap?) {
             val flick = 0.8f + 0.3f * sin(now * 0.03f + k * 1.7f)
             ink.line.strokeCap = Paint.Cap.ROUND
             ink.line.strokeWidth = dp(4f) * flick
-            ink.line.color = 0x66FF7A1A
+            ink.line.color = 0x66D9793A
             c.drawLine(hx - ux * len * 1.5f, hy - uy * len * 1.5f, hx, hy, ink.line)
             ink.line.strokeWidth = dp(1.7f)
             ink.line.color = 0xFF5A3A20.toInt()
             c.drawLine(hx - ux * len, hy - uy * len, hx, hy, ink.line)
-            ink.disc(c, hx + ux * tile * 0.04f, hy + uy * tile * 0.04f, dp(3.2f) * flick, 0xFFFF7A1A.toInt())
-            ink.disc(c, hx + ux * tile * 0.05f, hy + uy * tile * 0.05f, dp(1.7f) * flick, 0xFFFFE08A.toInt())
+            ink.disc(c, hx + ux * tile * 0.04f, hy + uy * tile * 0.04f, dp(3.2f) * flick, 0xFFD9793A.toInt())
+            ink.disc(c, hx + ux * tile * 0.05f, hy + uy * tile * 0.05f, dp(1.7f) * flick, 0xFFEBCB8C.toInt())
         }
     }
 
@@ -1250,8 +1270,8 @@ class Battle(private val ink: Ink, private val tokenFor: (Int) -> Bitmap?) {
             val ty = wy(Native.projectile(i, 7))
             val area = if (idOf(Native.projectile(i, 3)) == "zap") tile * 2.5f else tile * 2f
             val pulse = 0.5f + 0.5f * sin(now * 0.02f)
-            ink.disc(c, tx, ty, area, Pal.alpha(0xFF9FE0FF.toInt(), 0.12f + 0.08f * pulse))
-            ink.ring(c, tx, ty, area, dp(2f), Pal.alpha(0xFFBFEFFF.toInt(), 0.5f + 0.3f * pulse))
+            ink.disc(c, tx, ty, area, Pal.alpha(0xFFA9D3E8.toInt(), 0.12f + 0.08f * pulse))
+            ink.ring(c, tx, ty, area, dp(2f), Pal.alpha(0xFFCFE8F2.toInt(), 0.5f + 0.3f * pulse))
             val dx = x - ox
             val dy = y - oy
             val d = hypot(dx, dy)
@@ -1269,14 +1289,14 @@ class Battle(private val ink: Ink, private val tokenFor: (Int) -> Bitmap?) {
                 }
                 path.lineTo(x, y)
                 ink.line.strokeWidth = dp(6f)
-                ink.line.color = 0x669FE0FF
+                ink.line.color = 0x66A9D3E8
                 c.drawPath(path, ink.line)
                 ink.line.strokeWidth = dp(2f)
                 ink.line.color = 0xFFFFFFFF.toInt()
                 c.drawPath(path, ink.line)
             }
-            ink.disc(c, x, y, tile * 0.4f, Pal.alpha(0xFFBFEFFF.toInt(), 0.5f))
-            ink.disc(c, x, y, tile * 0.22f, 0xFFFFF8C4.toInt())
+            ink.disc(c, x, y, tile * 0.4f, Pal.alpha(0xFFCFE8F2.toInt(), 0.5f))
+            ink.disc(c, x, y, tile * 0.22f, 0xFFF0EBC8.toInt())
             ink.disc(c, x, y, tile * 0.1f, 0xFFFFFFFF.toInt())
         }
     }

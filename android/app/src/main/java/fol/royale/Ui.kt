@@ -12,52 +12,130 @@ import android.graphics.Typeface
 import kotlin.math.max
 import kotlin.math.min
 
-/** Every colour of the app lives here: warm wood, stone and brass, everything outlined in dark ink. */
+/**
+ * Every colour of the app. Dark neutral surfaces, one muted gold accent, and muted team colours (steel blue and brick red).
+ * The names are the ones the other files already use; what a name means is in its comment.
+ */
 object Pal {
-    val INK = 0xFF1B130E.toInt()
+    /** outlines and the darkest tone */
+    val INK = 0xFF121614.toInt()
 
-    val WOOD_D = 0xFF3A2616.toInt()
-    val WOOD = 0xFF5C3B22.toInt()
-    val WOOD_L = 0xFF7D5433.toInt()
+    /** the dark surfaces: page background, panel, raised (buttons) */
+    val WOOD_D = 0xFF161B19.toInt()
+    val WOOD = 0xFF212925.toInt()
+    val WOOD_L = 0xFF2D3733.toInt()
+    val SURF = WOOD
+    /** hairlines and borders */
+    val LINE = 0xFF3A4540.toInt()
+    /** secondary text */
+    val MUTED = 0xFF98A29C.toInt()
 
-    val STONE_D = 0xFF6F685B.toInt()
-    val STONE = 0xFF9C9485.toInt()
-    val STONE_L = 0xFFC3BBA9.toInt()
+    val STONE_D = 0xFF4E5552.toInt()
+    val STONE = 0xFF7A827D.toInt()
+    val STONE_L = 0xFFA7AEA8.toInt()
 
-    val PARCH = 0xFFF2E3B8.toInt()
-    val PARCH_D = 0xFFCFB57A.toInt()
+    /** main text on the dark surfaces */
+    val PARCH = 0xFFE8E3D3.toInt()
+    /** border of a plate */
+    val PARCH_D = LINE
 
-    val BRASS = 0xFFEDB53C.toInt()
-    val BRASS_D = 0xFFB87A1B.toInt()
-    val BRASS_L = 0xFFFFDE85.toInt()
+    /** the one accent: muted gold */
+    val BRASS = 0xFFC9A55D.toInt()
+    val BRASS_D = 0xFF8C7340.toInt()
+    val BRASS_L = 0xFFE3CB8F.toInt()
 
-    val ALLY = 0xFF2F86E8.toInt()
-    val ALLY_D = 0xFF1B57A3.toInt()
-    val ALLY_L = 0xFF7DBDFF.toInt()
+    val ALLY = 0xFF4A7BA8.toInt()
+    val ALLY_D = 0xFF2C4D6E.toInt()
+    val ALLY_L = 0xFF9BBBD9.toInt()
 
-    val FOE = 0xFFE2483D.toInt()
-    val FOE_D = 0xFF992821.toInt()
-    val FOE_L = 0xFFFF8F82.toInt()
+    val FOE = 0xFFB85D52.toInt()
+    val FOE_D = 0xFF7A3A33.toInt()
+    val FOE_L = 0xFFE3A89E.toInt()
 
-    val ELIXIR = 0xFFD2328F.toInt()
-    val ELIXIR_D = 0xFF7C1458.toInt()
-    val ELIXIR_L = 0xFFFF86C8.toInt()
+    val ELIXIR = 0xFF9A5590.toInt()
+    val ELIXIR_D = 0xFF62355B.toInt()
+    val ELIXIR_L = 0xFFC992BF.toInt()
 
-    val GREEN = 0xFF5CAB3F.toInt()
-    val GREEN_D = 0xFF356E26.toInt()
-    val GREEN_L = 0xFF9BDB6E.toInt()
+    val GREEN = 0xFF6F9263.toInt()
+    val GREEN_D = 0xFF47613F.toInt()
+    val GREEN_L = 0xFFA9C79A.toInt()
 
-    val STEEL = 0xFFDCE2EA.toInt()
-    val STEEL_D = 0xFF8D97A6.toInt()
+    val STEEL = 0xFFD9DEDB.toInt()
+    val STEEL_D = 0xFF8B9590.toInt()
 
-    val GRASS_A = 0xFF72B85A.toInt()
-    val GRASS_B = 0xFF6AAF53.toInt()
-    val GRASS_D = 0xAA3E7733.toInt()
-    val GRASS_L = 0xAA9CD47E.toInt()
+    /** spells and what they leave on the arena */
+    val EMBER = 0xFFD9793A.toInt()
+    val EMBER_L = 0xFFEBCB8C.toInt()
+    val EMBER_D = 0xFF8A4E27.toInt()
+    val ICE = 0xFF8DBCD0.toInt()
+    val ICE_L = 0xFFDCEEF6.toInt()
+    val RAGE = 0xFF8E6BB0.toInt()
+    val RAGE_L = 0xFFC9B3E0.toInt()
+    val SPARK = 0xFFE6CF7A.toInt()
+
+    /** the grass of the arena: muted sage, two close tones */
+    val GRASS_A = 0xFF5E7B52.toInt()
+    val GRASS_B = 0xFF566F4C.toInt()
+    val GRASS_D = 0xAA2F3F28.toInt()
+    val GRASS_L = 0xAA8CA27A.toInt()
 
     fun team(t: Int) = if (t == 0) ALLY else FOE
     fun teamD(t: Int) = if (t == 0) ALLY_D else FOE_D
     fun teamL(t: Int) = if (t == 0) ALLY_L else FOE_L
+
+    /** the main colour of a unit, drawn as the ring of its body on the arena (by card id) */
+    fun unitColor(id: String): Int = when (id) {
+        "hog_rider" -> 0xFFC08A4A.toInt()
+        "knight" -> 0xFF9AA7B4.toInt()
+        "giant" -> 0xFFB58B5C.toInt()
+        "mini_pekka" -> 0xFF6F93B5.toInt()
+        "musketeer" -> 0xFFB2634E.toInt()
+        "baby_dragon" -> 0xFF7FA070.toInt()
+        "goblins", "goblin_gang", "spear_goblins", "dart_goblin", "gang_spear_goblin" -> 0xFF8BA64F.toInt()
+        "skeleton_army", "skeletons" -> 0xFFDCD6C2.toInt()
+        "ice_wizard" -> 0xFF8DC3DA.toInt()
+        "cannon" -> 0xFF6E747C.toInt()
+        "archers" -> 0xFFB08D62.toInt()
+        "barbarians", "ram_barbarian" -> 0xFFA27A4E.toInt()
+        "bats" -> 0xFF7E6A8F.toInt()
+        "bomber" -> 0xFF8E8A62.toInt()
+        "elite_barbarians" -> 0xFF8E6D44.toInt()
+        "fire_spirit" -> 0xFFD08A4C.toInt()
+        "ice_spirit" -> 0xFFA5D4E6.toInt()
+        "minion_horde", "minions", "mega_minion" -> 0xFF8F7AAE.toInt()
+        "royal_giant" -> 0xFFB8A063.toInt()
+        "skeleton_barrel" -> 0xFF8A7556.toInt()
+        "battle_ram" -> 0xFF8C6B45.toInt()
+        "flying_machine" -> 0xFF9A9E8C.toInt()
+        "furnace" -> 0xFFC0683F.toInt()
+        "ice_golem" -> 0xFF8FC1D2.toInt()
+        "three_musketeers" -> 0xFFB2634E.toInt()
+        "valkyrie" -> 0xFFC2A463.toInt()
+        "wizard" -> 0xFF7F8FC4.toInt()
+        "balloon" -> 0xFFB9574E.toInt()
+        "bowler" -> 0xFFA8885A.toInt()
+        "cannon_cart", "cannon_cart_building" -> 0xFF7A7F86.toInt()
+        "dark_prince" -> 0xFF5F5377.toInt()
+        "executioner" -> 0xFF857768.toInt()
+        "giant_skeleton" -> 0xFFCFC9B5.toInt()
+        "golem" -> 0xFF8D8F8A.toInt()
+        "guards" -> 0xFF9AA5AE.toInt()
+        "pekka" -> 0xFF6F93B5.toInt()
+        "prince" -> 0xFFB59A5C.toInt()
+        "witch" -> 0xFF8E6FA6.toInt()
+        "bandit" -> 0xFF6F6A60.toInt()
+        "electro_wizard" -> 0xFF78B2C2.toInt()
+        "inferno_dragon" -> 0xFFC0603A.toInt()
+        "lava_hound", "lava_pup" -> 0xFFB0553A.toInt()
+        "lumberjack" -> 0xFF8A6842.toInt()
+        "mega_knight" -> 0xFF7F8296.toInt()
+        "miner" -> 0xFF9C7450.toInt()
+        "night_witch" -> 0xFF5E4F80.toInt()
+        "princess" -> 0xFFB58AC0.toInt()
+        "sparky" -> 0xFFC9B35E.toInt()
+        "rage" -> RAGE
+        else -> 0xFF9AA39C.toInt()
+    }
 
     fun shift(color: Int, d: Int): Int {
         val a = color ushr 24
@@ -70,7 +148,7 @@ object Pal {
     fun alpha(color: Int, a: Float): Int = (((color ushr 24) * a.coerceIn(0f, 1f)).toInt() shl 24) or (color and 0xFFFFFF)
 }
 
-/** Paints and the small drawing helpers that every screen shares, so the whole app looks like one thing. */
+/** Paints and the small drawing helpers that every screen shares: flat surfaces, hairline borders, one accent. */
 class Ink(val density: Float, font: Typeface? = null) {
     fun dp(v: Float) = v * density
 
@@ -82,7 +160,7 @@ class Ink(val density: Float, font: Typeface? = null) {
     }
     val text = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         textAlign = Paint.Align.CENTER
-        typeface = font ?: Typeface.create("sans-serif-black", Typeface.NORMAL)
+        typeface = font ?: Typeface.create("sans-serif-medium", Typeface.NORMAL)
     }
     val path = Path()
     private val r1 = RectF()
@@ -91,7 +169,7 @@ class Ink(val density: Float, font: Typeface? = null) {
 
     // ------------------------------------------------------------------ text
 
-    /** text with a dark outline; (x, y) is the middle of the line */
+    /** text, with an optional outline (outline = 0 for none); (x, y) is the middle of the line */
     fun label(
         c: Canvas, s: String, x: Float, y: Float, size: Float, color: Int,
         outline: Int = Pal.INK, align: Paint.Align = Paint.Align.CENTER, a: Float = 1f
@@ -140,7 +218,7 @@ class Ink(val density: Float, font: Typeface? = null) {
     fun vgrad(top: Float, bottom: Float, c1: Int, c2: Int) =
         LinearGradient(0f, top, 0f, bottom, c1, c2, Shader.TileMode.CLAMP)
 
-    /** rounded rect with a vertical gradient and an ink outline */
+    /** rounded rect with a vertical gradient and an outline */
     fun slab(c: Canvas, r: RectF, rad: Float, top: Int, bottom: Int, w: Float = dp(2f)) {
         fill.shader = vgrad(r.top, r.bottom, top, bottom)
         c.drawRoundRect(r, rad, rad, fill)
@@ -150,38 +228,33 @@ class Ink(val density: Float, font: Typeface? = null) {
 
     // ------------------------------------------------------------------ buttons and plates
 
-    /** chunky button with a thick lower edge that sinks when pressed; returns the rect of its face (for the label) */
+    /**
+     * a flat button: `light` at the top fading into `face`, a hairline in `edge`, a soft shadow under it
+     * that goes away when it is pressed; returns the rect of its face (for the label)
+     */
     fun button(c: Canvas, r: RectF, face: Int, light: Int, edge: Int, pressed: Boolean): RectF {
-        val depth = dp(6f)
-        val dy = if (pressed) depth * 0.75f else 0f
-        val rad = min(r.height() * 0.3f, dp(16f))
+        val rad = min(r.height() * 0.3f, dp(12f))
+        val dy = if (pressed) dp(2f) else 0f
         if (!pressed) {
-            r1.set(r.left, r.top + dp(4f), r.right, r.bottom + dp(4f))
-            rrect(c, r1, rad, 0x55000000)
+            r1.set(r.left, r.top + dp(3f), r.right, r.bottom + dp(3f))
+            rrect(c, r1, rad, 0x59000000)
         }
-        r1.set(r.left, r.top + depth, r.right, r.bottom)
-        rrect(c, r1, rad, edge)
-        outline(c, r1, rad, dp(2.5f))
-        faceR.set(r.left, r.top + dy, r.right, r.bottom - depth + dy)
-        slab(c, faceR, rad, light, face, dp(2.5f))
-        val g = max(dp(2f), faceR.height() * 0.07f)
-        r2.set(faceR.left + rad * 0.7f, faceR.top + dp(3.5f), faceR.right - rad * 0.7f, faceR.top + dp(3.5f) + g)
-        rrect(c, r2, g, 0x55FFFFFF)
+        faceR.set(r.left, r.top + dy, r.right, r.bottom + dy)
+        fill.shader = vgrad(faceR.top, faceR.bottom, light, face)
+        c.drawRoundRect(faceR, rad, rad, fill)
+        fill.shader = null
+        outline(c, faceR, rad, dp(1.2f), edge)
         return faceR
     }
 
-    /** parchment plate (timer, toasts, list rows) */
-    fun plate(c: Canvas, r: RectF, rad: Float, face: Int = Pal.PARCH, edge: Int = Pal.PARCH_D) {
-        r1.set(r.left, r.top + dp(3f), r.right, r.bottom + dp(3f))
-        rrect(c, r1, rad, 0x55000000)
-        rrect(c, r, rad, edge)
-        r2.set(r.left + dp(2.5f), r.top + dp(2.5f), r.right - dp(2.5f), r.bottom - dp(2.5f))
-        rrect(c, r2, max(1f, rad - dp(2f)), face)
-        outline(c, r, rad, dp(2.5f))
+    /** a flat card: surface colour and a hairline border (timer, toasts, list rows, info boxes) */
+    fun plate(c: Canvas, r: RectF, rad: Float, face: Int = Pal.WOOD, edge: Int = Pal.LINE) {
+        rrect(c, r, rad, face)
+        outline(c, r, rad, dp(1.2f), edge)
     }
 
-    /** dark pill with a gradient fill, used for hp and elixir */
-    fun pillBar(c: Canvas, r: RectF, frac: Float, top: Int, bottom: Int, back: Int = 0xFF2A1D14.toInt(), border: Float = dp(2f)) {
+    /** a thin bar with a gradient fill, used for hp and elixir */
+    fun pillBar(c: Canvas, r: RectF, frac: Float, top: Int, bottom: Int, back: Int = 0xFF1C2320.toInt(), border: Float = dp(2f)) {
         val rad = r.height() / 2f
         rrect(c, r, rad, back)
         val f = frac.coerceIn(0f, 1f)
@@ -196,8 +269,6 @@ class Ink(val density: Float, font: Typeface? = null) {
             fill.shader = vgrad(r2.top, r2.bottom, top, bottom)
             c.drawRect(r1, fill)
             fill.shader = null
-            fill.color = 0x44FFFFFF
-            c.drawRect(r1.left, r1.top, r1.right, r1.top + r2.height() * 0.36f, fill)
             c.restore()
         }
         outline(c, r, rad, border)
@@ -225,11 +296,11 @@ class Ink(val density: Float, font: Typeface? = null) {
         fill.alpha = 90
         c.drawCircle(cx + r * 0.15f, cy + r * 0.3f, r * 0.7f, fill)
         fill.alpha = 255
-        line.strokeWidth = max(dp(1.5f), r * 0.17f)
+        line.strokeWidth = max(dp(1.2f), r * 0.14f)
         line.color = Pal.INK
         c.drawPath(path, line)
         r1.set(cx - r * 0.62f, cy - r * 0.2f, cx - r * 0.2f, cy + r * 0.5f)
-        fill.color = 0x99FFFFFF.toInt()
+        fill.color = 0x66FFFFFF
         c.drawOval(r1, fill)
     }
 
@@ -246,12 +317,12 @@ class Ink(val density: Float, font: Typeface? = null) {
         fill.shader = vgrad(cy - s * 0.8f, cy + s * 0.6f, Pal.BRASS_L, Pal.BRASS_D)
         c.drawPath(path, fill)
         fill.shader = null
-        line.strokeWidth = max(dp(1.5f), s * 0.12f)
+        line.strokeWidth = max(dp(1.2f), s * 0.1f)
         line.color = Pal.INK
         c.drawPath(path, line)
-        disc(c, cx, cy + s * 0.2f, s * 0.17f, 0xFFE0463C.toInt())
-        disc(c, cx - s * 0.58f, cy + s * 0.32f, s * 0.11f, 0xFF3C8DE8.toInt())
-        disc(c, cx + s * 0.58f, cy + s * 0.32f, s * 0.11f, 0xFF3C8DE8.toInt())
+        disc(c, cx, cy + s * 0.2f, s * 0.17f, Pal.FOE)
+        disc(c, cx - s * 0.58f, cy + s * 0.32f, s * 0.11f, Pal.ALLY)
+        disc(c, cx + s * 0.58f, cy + s * 0.32f, s * 0.11f, Pal.ALLY)
         disc(c, cx, cy - s * 0.78f, s * 0.14f, Pal.BRASS_L)
         disc(c, cx - s * 1.05f, cy - s * 0.38f, s * 0.12f, Pal.BRASS_L)
         disc(c, cx + s * 1.05f, cy - s * 0.38f, s * 0.12f, Pal.BRASS_L)
@@ -299,7 +370,7 @@ class Ink(val density: Float, font: Typeface? = null) {
         c.restore()
     }
 
-    /** banner with two folded tails (tails = false: just the band, the menus use it so no dark stripes hang at the screen edges) */
+    /** a flat band with two short tails (tails = false: just the band) */
     fun ribbon(c: Canvas, cx: Float, cy: Float, w: Float, h: Float, base: Int, dark: Int, light: Int, tails: Boolean = true) {
         val t = h * 0.6f
         val drop = h * 0.2f
@@ -316,14 +387,13 @@ class Ink(val density: Float, font: Typeface? = null) {
             fill.shader = null
             fill.color = dark
             c.drawPath(path, fill)
-            line.strokeWidth = dp(2.5f)
+            line.strokeWidth = dp(1.5f)
             line.color = Pal.INK
             c.drawPath(path, line)
         }
         r1.set(cx - w / 2f, cy - h / 2f, cx + w / 2f, cy + h / 2f)
-        slab(c, r1, h * 0.12f, light, base, dp(2.5f))
-        r2.set(r1.left + dp(5f), r1.top + dp(4f), r1.right - dp(5f), r1.top + dp(4f) + max(dp(2f), h * 0.06f))
-        rrect(c, r2, dp(2f), 0x44FFFFFF)
+        rrect(c, r1, h * 0.12f, base)
+        outline(c, r1, h * 0.12f, dp(1.2f), dark)
     }
 
     // ------------------------------------------------------------------ textures (made once, not per frame)
@@ -346,20 +416,8 @@ class Ink(val density: Float, font: Typeface? = null) {
                 line.color = if (rnd.nextBoolean()) 0x26000000 else 0x14FFFFFF
                 c.drawLine(gx, gy, gx + gl, gy + (rnd.nextFloat() - 0.5f) * dp(3f), line)
             }
-            if (rnd.nextInt(3) == 0) {
-                val kx = rnd.nextFloat() * w
-                val ky = y + ph * (0.3f + 0.4f * rnd.nextFloat())
-                line.strokeWidth = dp(1f)
-                line.color = 0x30000000
-                r1.set(kx - dp(7f), ky - dp(3.5f), kx + dp(7f), ky + dp(3.5f))
-                c.drawOval(r1, line)
-                r1.inset(dp(3f), dp(1.5f))
-                c.drawOval(r1, line)
-            }
             fill.color = 0x70000000
             c.drawRect(0f, y + ph - dp(1.8f), w.toFloat(), min(y + ph, h.toFloat()), fill)
-            fill.color = 0x1AFFFFFF
-            c.drawRect(0f, y, w.toFloat(), y + dp(1.5f), fill)
             y += ph
         }
         return bmp
@@ -376,7 +434,7 @@ class Ink(val density: Float, font: Typeface? = null) {
         fill.shader = null
     }
 
-    /** one cell of grass: two close tones like a mown lawn, a few blades, rarely a flower */
+    /** one cell of grass: two close tones like a mown lawn, a few blades */
     fun grassCell(c: Canvas, l: Float, t: Float, cell: Float, col: Int, row: Int, rnd: java.util.Random) {
         fill.shader = null
         fill.color = if ((col + row) % 2 == 0) Pal.GRASS_A else Pal.GRASS_B
@@ -389,16 +447,6 @@ class Ink(val density: Float, font: Typeface? = null) {
             val h = cell * (0.1f + 0.1f * rnd.nextFloat())
             c.drawLine(bx, by, bx - h * 0.45f, by - h, line)
             c.drawLine(bx, by, bx + h * 0.45f, by - h, line)
-        }
-        if (rnd.nextInt(30) == 0) {
-            val fx = l + (0.2f + 0.6f * rnd.nextFloat()) * cell
-            val fy = t + (0.2f + 0.6f * rnd.nextFloat()) * cell
-            val pet = if (rnd.nextBoolean()) 0xFFFFFFFF.toInt() else 0xFFFFE066.toInt()
-            for (k in 0 until 4) {
-                val a = k * 1.5708f
-                disc(c, fx + kotlin.math.cos(a) * cell * 0.05f, fy + kotlin.math.sin(a) * cell * 0.05f, cell * 0.04f, pet)
-            }
-            disc(c, fx, fy, cell * 0.035f, 0xFFE8A317.toInt())
         }
     }
 }
