@@ -58,6 +58,7 @@ class ShotArt(private val ink: Ink) {
             "goblin_demolisher", "mortar", "bomb_tower" -> BOMB
             "magic_archer", "x_bow" -> ARROW
             "mother_witch", "spirit_empress" -> MAGIC
+            else -> NONE
         }
 
         // how high a shot arcs, as a part of the distance it flies
