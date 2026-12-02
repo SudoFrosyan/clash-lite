@@ -72,7 +72,13 @@ class Battle(private val ink: Ink, private val tokenFor: (Int) -> Bitmap?) {
                 "mega_knight" -> W_CLAP
                 "night_witch" -> W_DAXE
                 "lumberjack", "miner" -> W_AXE
-                "giant", "golem", "ice_golem", "giant_skeleton" -> W_FIST
+                "giant", "golem", "ice_golem", "giant_skeleton", "rune_giant", "goblin_giant", "electro_giant",
+                "elixir_golem", "goblin_machine" -> W_FIST
+                "berserker" -> W_DAXE
+                "ronin", "royal_ghost", "fisherman" -> W_AXE
+                "battle_healer" -> W_CLUB
+                "ram_rider" -> W_HAMMER
+                "phoenix" -> W_CLAW
                 "valkyrie" -> W_SPIN
                 "bats" -> W_CLAW
                 else -> W_NONE
@@ -81,7 +87,9 @@ class Battle(private val ink: Ink, private val tokenFor: (Int) -> Bitmap?) {
                 "musketeer", "baby_dragon", "ice_wizard", "cannon", "archers", "bomber", "minion_horde", "minions",
                 "royal_giant", "spear_goblins", "dart_goblin", "flying_machine", "furnace", "mega_minion",
                 "three_musketeers", "wizard", "bowler", "cannon_cart", "executioner", "witch", "lava_hound",
-                "princess", "sparky", "electro_wizard", "inferno_dragon" -> true
+                "princess", "sparky", "electro_wizard", "inferno_dragon", "skeleton_dragons", "firecracker", "zappies",
+                "goblin_demolisher", "hunter", "electro_dragon", "magic_archer", "mother_witch", "mortar", "tesla",
+                "bomb_tower", "inferno_tower", "x_bow", "spirit_empress" -> true
                 else -> false
             }
             shotStyle[i] = ShotArt.styleOf(id)
@@ -100,11 +108,16 @@ class Battle(private val ink: Ink, private val tokenFor: (Int) -> Bitmap?) {
      * from the core, the 2-wide bodies are 2.2 tiles across. Buildings keep their size.
      */
     private fun visualRad(card: Int, sizeWorld: Int, building: Boolean): Float {
-        val fromSize = max(sizeWorld / 1600f * tile, tile * 0.28f)
-        if (building) return fromSize
+        // buildings: half the footprint, straight from the core
+        if (building) return max(sizeWorld / 1600f * tile, tile * 0.28f)
+        // the token is drawn apart from the real collision radius (core `size`, from the wiki): a 1x1 unit is a token a
+        // little bigger than its cell, the big ones are two cells wide
         return when (idOf(card)) {
-            "skeleton_army", "skeletons", "bats" -> fromSize
-            else -> tile * (if (sizeWorld >= 1600) 1.1f else 0.6f)
+            "skeleton_army" -> tile * 0.28f
+            "skeletons", "bats" -> tile * 0.31f
+            "giant", "royal_giant", "balloon", "bowler", "giant_skeleton", "golem", "pekka", "mega_knight", "sparky",
+            "rune_giant", "goblin_giant", "electro_giant" -> tile * 1.1f
+            else -> tile * 0.6f
         }
     }
 
@@ -353,8 +366,9 @@ class Battle(private val ink: Ink, private val tokenFor: (Int) -> Bitmap?) {
             s.lbuilding = u.building
             s.lsplash = u.splash
             s.lhidden = u.hidden
-            // a building slowly losing hp with time is not being hit: only a real drop shakes and flashes it
-            val realHit = !u.building || s.lastHp - u.hp > u.maxHp * 0.03f
+            // a building slowly losing hp with time (its life timer, 3% of hp per second) is not being hit: only a real
+            // drop (more than 5% of its hp at once) flashes it. A building never shakes or moves (see drawUnit)
+            val realHit = !u.building || s.lastHp - u.hp > u.maxHp * 0.05f
             if (u.hp < s.lastHp && !u.hidden && !u.digging && realHit) {
                 s.hurtAt = now
                 fx.hurt(u.x, u.y, u.rad)
@@ -704,18 +718,18 @@ class Battle(private val ink: Ink, private val tokenFor: (Int) -> Bitmap?) {
         val rangedUnit = isRanged(card)
         val wind = if (u.cd * 50f < 200f) 1f - u.cd * 50f / 200f else 0f
         val strike = if (sinceHit < 200f) sinceHit / 200f else 1f
-        if (attacking) {
+        // a building stands still: no lunge when it fires, no shake when it is hit, no hop (it looked like walking)
+        if (attacking && !u.building) {
             val pulse = if (strike < 1f) hitPulse(strike) else 0f
             val push = when {
                 u.beam != 0 -> 0f // a beam is a continuous burn, not a series of blows: no recoil (it shook the dragon)
-                u.building -> 0.12f * pulse
                 rangedUnit -> -0.26f * pulse
                 else -> 0.55f * pulse - 0.22f * easeIn(wind)
             }
             ox += s.aimX * rad * push
             oy += s.aimY * rad * push
         }
-        if (hurtAge < 170f) {
+        if (hurtAge < 170f && !u.building) {
             val a = rad * 0.11f * (1f - hurtAge / 170f)
             ox += if ((hurtAge / 42f).toInt() % 2 == 0) a else -a
         }

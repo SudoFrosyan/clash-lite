@@ -133,6 +133,28 @@ object Pal {
         "night_witch" -> 0xFF5E4F80.toInt()
         "princess" -> 0xFFB58AC0.toInt()
         "sparky" -> 0xFFC9B35E.toInt()
+        "electro_spirit", "electro_dragon", "electro_giant", "tesla" -> 0xFF6FB3C8.toInt()
+        "skeleton_dragons", "tombstone" -> 0xFFD2CDB8.toInt()
+        "royal_recruits", "royal_hogs", "royal_ghost" -> 0xFF8FA0BC.toInt()
+        "berserker" -> 0xFFB5704E.toInt()
+        "firecracker", "hunter" -> 0xFFC58B52.toInt()
+        "rascals" -> 0xFFB48A5A.toInt()
+        "battle_healer", "heal_spirit" -> 0xFFD8C5A0.toInt()
+        "zappies" -> 0xFF7FB6A8.toInt()
+        "goblin_demolisher", "goblin_giant", "goblin_machine", "goblin_cage", "goblin_hut", "goblin_drill", "suspicious_bush" -> 0xFF86A04E.toInt()
+        "elixir_golem", "elixir_collector" -> 0xFFB06FA0.toInt()
+        "rune_giant" -> 0xFF8C86B8.toInt()
+        "wall_breakers" -> 0xFF9A8F6A.toInt()
+        "ram_rider" -> 0xFF9B7448.toInt()
+        "phoenix" -> 0xFFD07B45.toInt()
+        "magic_archer" -> 0xFF6E9AC0.toInt()
+        "spirit_empress" -> 0xFFB98FC4.toInt()
+        "mother_witch", "cursed_hog" -> 0xFF7E5E9A.toInt()
+        "fisherman" -> 0xFF5F8FA0.toInt()
+        "ronin" -> 0xFFA8554E.toInt()
+        "mortar", "bomb_tower", "x_bow" -> 0xFF777D84.toInt()
+        "inferno_tower" -> 0xFFC0603A.toInt()
+        "barbarian_hut" -> 0xFFA27A4E.toInt()
         "rage" -> RAGE
         else -> 0xFF9AA39C.toInt()
     }
@@ -215,8 +237,9 @@ class Ink(val density: Float, font: Typeface? = null) {
         c.drawCircle(x, y, r, line)
     }
 
+    // no gradients any more: a flat fill in the lower (base) colour; the signature is kept for the callers
     fun vgrad(top: Float, bottom: Float, c1: Int, c2: Int) =
-        LinearGradient(0f, top, 0f, bottom, c1, c2, Shader.TileMode.CLAMP)
+        LinearGradient(0f, top, 0f, bottom, c2, c2, Shader.TileMode.CLAMP)
 
     /** rounded rect with a vertical gradient and an outline */
     fun slab(c: Canvas, r: RectF, rad: Float, top: Int, bottom: Int, w: Float = dp(2f)) {
@@ -235,10 +258,6 @@ class Ink(val density: Float, font: Typeface? = null) {
     fun button(c: Canvas, r: RectF, face: Int, light: Int, edge: Int, pressed: Boolean): RectF {
         val rad = min(r.height() * 0.3f, dp(12f))
         val dy = if (pressed) dp(2f) else 0f
-        if (!pressed) {
-            r1.set(r.left, r.top + dp(3f), r.right, r.bottom + dp(3f))
-            rrect(c, r1, rad, 0x59000000)
-        }
         faceR.set(r.left, r.top + dy, r.right, r.bottom + dy)
         fill.shader = vgrad(faceR.top, faceR.bottom, light, face)
         c.drawRoundRect(faceR, rad, rad, fill)
@@ -289,19 +308,12 @@ class Ink(val density: Float, font: Typeface? = null) {
     /** elixir drop with an outline; (cx, cy) is the middle of the round part */
     fun drop(c: Canvas, cx: Float, cy: Float, r: Float, light: Int = Pal.ELIXIR_L, base: Int = Pal.ELIXIR, dark: Int = Pal.ELIXIR_D) {
         dropPath(path, cx, cy, r)
-        fill.shader = LinearGradient(cx - r, cy - r, cx + r * 0.8f, cy + r * 1.1f, light, dark, Shader.TileMode.CLAMP)
-        c.drawPath(path, fill)
         fill.shader = null
         fill.color = base
-        fill.alpha = 90
-        c.drawCircle(cx + r * 0.15f, cy + r * 0.3f, r * 0.7f, fill)
-        fill.alpha = 255
+        c.drawPath(path, fill)
         line.strokeWidth = max(dp(1.2f), r * 0.14f)
         line.color = Pal.INK
         c.drawPath(path, line)
-        r1.set(cx - r * 0.62f, cy - r * 0.2f, cx - r * 0.2f, cy + r * 0.5f)
-        fill.color = 0x66FFFFFF
-        c.drawOval(r1, fill)
     }
 
     fun crown(c: Canvas, cx: Float, cy: Float, s: Float) {

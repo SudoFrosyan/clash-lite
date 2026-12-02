@@ -52,8 +52,12 @@ class ShotArt(private val ink: Ink) {
             "executioner" -> AXE
             "minions", "minion_horde", "mega_minion" -> DARK
             "cannon", "cannon_cart", "royal_giant" -> BALL
-            "sparky" -> ORB
-            else -> NONE
+            "sparky", "zappies", "electro_dragon", "tesla" -> ORB
+            "firecracker", "hunter" -> BULLET
+            "skeleton_dragons" -> FIRE
+            "goblin_demolisher", "mortar", "bomb_tower" -> BOMB
+            "magic_archer", "x_bow" -> ARROW
+            "mother_witch", "spirit_empress" -> MAGIC
         }
 
         // how high a shot arcs, as a part of the distance it flies

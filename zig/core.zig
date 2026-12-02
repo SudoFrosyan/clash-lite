@@ -16,9 +16,9 @@ pub const elixir_ticks: u8 = 56;
 pub const speed_num: i64 = 4;
 pub const speed_den: i64 = 3;
 
-// flying units walk this much of the speed of the table (they were far too fast: about half)
+// flying units walk at the speed of the table, like everything else (1/1; they used to be halved, that was reverted)
 pub const fly_speed_num: i64 = 1;
-pub const fly_speed_den: i64 = 2;
+pub const fly_speed_den: i64 = 1;
 
 pub const team1_first_y: u32 = 17;
 pub const team0_last_y: u32 = 14;
@@ -134,12 +134,65 @@ pub const UnitStats = struct {
     // thrown axe that flies out through the line, hangs a moment and comes back, hitting on the way out AND back;
     // the next throw waits for it to be back (executioner)
     boomerang: u8 = 0,
+
+    // ---- update 9: the mechanics of the rest of the wiki roster
+    // a ranged unit that cannot hit what is closer than this (mortar, goblin machine's rocket)
+    min_range: u16 = 0,
+    // ticks a building spends being built before it works (mortar, x-bow: 3.5 s); 0 = the normal 1 tick
+    build_ticks: u8 = 0,
+    // elixir the owner gets every spawn_every ticks (elixir collector)
+    gen_elixir: u8 = 0,
+    // the spawner works only while an enemy is this close (goblin hut)
+    spawn_near: u16 = 0,
+    // the spawner dies after its first wave (phoenix egg hatches once)
+    expire_spawn: u8 = 0,
+    // stealth: ticks it stays visible after its last blow before it hides again (royal ghost, 2 s); 0 = at once
+    stealth_delay: u8 = 0,
+    // the opponent gets this much elixir when this unit dies (elixir golem)
+    elixir_on_death: u8 = 0,
+    // shotgun: `pellets` hit at once up to pellet_full away, further out fewer of them arrive (hunter, firecracker)
+    pellets: u8 = 0,
+    pellet_full: u16 = 0,
+    // the blow jumps on to the nearest enemies: chain_hits targets in all, each hop at most chain_range (electro dragon)
+    chain_hits: u8 = 0,
+    chain_range: u16 = 0,
+    // melee attackers take this much back and are stunned (electro giant); a tower that hits it takes reflect_tower
+    reflect_dmg: u16 = 0,
+    reflect_tower: u16 = 0,
+    reflect_stun: u8 = 0,
+    // a second weapon that works on its own while the body does something else (goblin giant's backpack goblins,
+    // ram rider's bola, goblin machine's rocket): its numbers are those of the helper stats, rider_count shots per volley
+    rider: ?*const UnitStats = null,
+    rider_count: u8 = 0,
+    // never aims at towers (the ram rider's bola hits troops only)
+    no_tower: u8 = 0,
+    // enchant (rune giant): up to enchant_max friendly troops within enchant_range deal enchant_bonus extra on every
+    // 3rd blow, for as long as she lives and 5 s after
+    enchant_max: u8 = 0,
+    enchant_range: u16 = 0,
+    enchant_bonus: u16 = 0,
+    // curse (mother witch): a troop hit by it is cursed for this many seconds and turns into a cursed hog for the
+    // cursing team if it dies meanwhile (troops that spawn something when they die are immune)
+    curse: u8 = 0,
+    // parry (ronin): blocks one melee blow and hits the attacker back for double, then needs this many ticks
+    parry_ticks: u8 = 0,
+    // hook (fisherman): a ground troop between hook_min and hook_max away is pulled up to him, every hook_ticks
+    hook_min: u16 = 0,
+    hook_max: u16 = 0,
+    hook_ticks: u8 = 0,
+    // heals friendly troops around it every aura_every ticks while it is hitting (battle healer); spawn_heal once on landing
+    aura_heal: u16 = 0,
+    aura_radius: u16 = 0,
+    aura_every: u8 = 0,
+    spawn_heal: u16 = 0,
+    // a card that comes out in another form when the owner has enough elixir (spirit empress: 6 or more -> dragon)
+    alt_form: ?*const UnitStats = null,
+    // the group stands in one row across the lane (royal recruits)
+    spawn_line: u8 = 0,
 };
 
 pub const hog_rider = UnitStats{
     .glyph = 'H',
-    .fw = 1, // placement footprint: 1 wide, 2 long
-    .fh = 2,
     .hp = 1697,
     .damage = 317,
     .speed = 120,
@@ -147,6 +200,7 @@ pub const hog_rider = UnitStats{
     .first_hit_ticks = 12,
     .hit_ticks = 32,
     .cost = 4,
+    .size = 960, // collision radius 0.6 tiles
     .can_jump = 1,
     .love_buildings = 1,
     .aggro_radius = 15200,
@@ -162,6 +216,7 @@ pub const knight = UnitStats{
     .first_hit_ticks = 10,
     .hit_ticks = 24,
     .cost = 3,
+    .size = 800, // collision radius 0.5 tiles
 };
 
 pub const giant = UnitStats{
@@ -174,9 +229,7 @@ pub const giant = UnitStats{
     .hit_ticks = 30,
     .cost = 5,
     .love_buildings = 1,
-    .size = 1600, // round body, 2 tiles wide
-    .fw = 2, // placement footprint: 2 wide, 1 long
-    .fh = 1,
+    .size = 1200, // collision radius 0.75 tiles
     .aggro_radius = 12000,
     .weight = 3,
 };
@@ -190,6 +243,7 @@ pub const mini_pekka = UnitStats{
     .first_hit_ticks = 10,
     .hit_ticks = 32,
     .cost = 4,
+    .size = 720, // collision radius 0.45 tiles
 };
 
 pub const musketeer = UnitStats{
@@ -201,6 +255,7 @@ pub const musketeer = UnitStats{
     .first_hit_ticks = 14,
     .hit_ticks = 20,
     .cost = 4,
+    .size = 800, // collision radius 0.5 tiles
     .projectile = 1000,
     .attack_air = 1,
     .aggro_radius = 9600,
@@ -216,6 +271,7 @@ pub const baby_dragon = UnitStats{
     .first_hit_ticks = 6,
     .hit_ticks = 30,
     .cost = 4,
+    .size = 800, // collision radius 0.5 tiles
     .projectile = 1000,
     .attack_air = 1,
     .fly = 1,
@@ -231,7 +287,7 @@ pub const goblins = UnitStats{
     .first_hit_ticks = 12,
     .hit_ticks = 22,
     .cost = 2,
-    .size = 400,
+    .size = 800, // collision radius 0.5 tiles
     .count = 4,
     .stagger = 4,
     .weight = 0,
@@ -246,7 +302,7 @@ pub const skeleton_army = UnitStats{
     .first_hit_ticks = 10,
     .hit_ticks = 22,
     .cost = 3,
-    .size = 350,
+    .size = 800, // collision radius 0.5 tiles
     .count = 15,
     .weight = 0,
 };
@@ -260,6 +316,7 @@ pub const ice_wizard = UnitStats{
     .first_hit_ticks = 10,
     .hit_ticks = 34,
     .cost = 3,
+    .size = 800, // collision radius 0.5 tiles
     .projectile = 700,
     .attack_air = 1,
     .splash = 2400,
@@ -318,6 +375,7 @@ pub const archers = UnitStats{
     .first_hit_ticks = 10,
     .hit_ticks = 18,
     .cost = 3,
+    .size = 800, // collision radius 0.5 tiles
     .count = 2,
     .attack_air = 1,
     .projectile = 600,
@@ -333,6 +391,7 @@ pub const barbarians = UnitStats{
     .first_hit_ticks = 8,
     .hit_ticks = 28,
     .cost = 5,
+    .size = 800, // collision radius 0.5 tiles
     .count = 5,
 };
 
@@ -346,6 +405,7 @@ pub const bats = UnitStats{
     .first_hit_ticks = 12,
     .hit_ticks = 26,
     .cost = 2,
+    .size = 800, // collision radius 0.5 tiles
     .count = 5,
     .attack_air = 1,
     .fly = 1,
@@ -361,6 +421,7 @@ pub const bomber = UnitStats{
     .first_hit_ticks = 4,
     .hit_ticks = 36,
     .cost = 2,
+    .size = 800, // collision radius 0.5 tiles
     .projectile = 400,
     .splash = 2400,
 };
@@ -375,6 +436,7 @@ pub const elite_barbarians = UnitStats{
     .first_hit_ticks = 10,
     .hit_ticks = 28,
     .cost = 6,
+    .size = 800, // collision radius 0.5 tiles
     .count = 2,
 };
 
@@ -388,6 +450,7 @@ pub const fire_spirit = UnitStats{
     .first_hit_ticks = 10,
     .hit_ticks = 20,
     .cost = 1,
+    .size = 640, // collision radius 0.4 tiles
     .attack_air = 1,
     .splash = 3680,
     .suicide = 1,
@@ -404,7 +467,7 @@ pub const goblin_gang = UnitStats{
     .hit_ticks = 22,
     .cost = 3,
     .count = 3,
-    .size = 400,
+    .size = 800, // collision radius 0.5 tiles
     .weight = 0,
     .companion = &gang_spear_goblin,
     .companion_count = 3,
@@ -421,6 +484,7 @@ pub const ice_spirit = UnitStats{
     .first_hit_ticks = 10,
     .hit_ticks = 20,
     .cost = 1,
+    .size = 640, // collision radius 0.4 tiles
     .attack_air = 1,
     .splash = 2400,
     .stun = 22,
@@ -437,6 +501,7 @@ pub const minion_horde = UnitStats{
     .first_hit_ticks = 10,
     .hit_ticks = 22,
     .cost = 5,
+    .size = 800, // collision radius 0.5 tiles
     .count = 6,
     .attack_air = 1,
     .fly = 1,
@@ -453,6 +518,7 @@ pub const minions = UnitStats{
     .first_hit_ticks = 10,
     .hit_ticks = 24,
     .cost = 3,
+    .size = 800, // collision radius 0.5 tiles
     .count = 3,
     .attack_air = 1,
     .fly = 1,
@@ -472,9 +538,7 @@ pub const royal_giant = UnitStats{
     .love_buildings = 1,
     .projectile = 1000,
     .weight = 3,
-    .size = 1600, // round body, 2 tiles wide
-    .fw = 2, // placement footprint: 2 wide, 1 long
-    .fh = 1,
+    .size = 1200, // collision radius 0.75 tiles
 };
 
 // Common - Skeleton Barrel (level 11)
@@ -487,6 +551,7 @@ pub const skeleton_barrel = UnitStats{
     .first_hit_ticks = 1,
     .hit_ticks = 22,
     .cost = 3,
+    .size = 800, // collision radius 0.5 tiles
     .count = 1, // ONE flying barrel; the seven skeletons come out when it drops
     .fly = 1,
     .love_buildings = 1,
@@ -507,6 +572,7 @@ pub const skeletons = UnitStats{
     .first_hit_ticks = 10,
     .hit_ticks = 22,
     .cost = 1,
+    .size = 800, // collision radius 0.5 tiles
     .count = 3,
     .weight = 0,
 };
@@ -521,6 +587,7 @@ pub const spear_goblins = UnitStats{
     .first_hit_ticks = 10,
     .hit_ticks = 32,
     .cost = 2,
+    .size = 800, // collision radius 0.5 tiles
     .count = 3,
     .attack_air = 1,
     .projectile = 500,
@@ -529,8 +596,6 @@ pub const spear_goblins = UnitStats{
 // Rare - Battle Ram (level 11)
 pub const battle_ram = UnitStats{
     .glyph = 'f',
-    .fw = 1, // placement footprint: 1 wide, 3 long
-    .fh = 3,
     .hp = 967,
     .damage = 286,
     .speed = 60,
@@ -538,6 +603,7 @@ pub const battle_ram = UnitStats{
     .first_hit_ticks = 4,
     .hit_ticks = 20,
     .cost = 4,
+    .size = 1200, // collision radius 0.75 tiles
     .love_buildings = 1,
     .death_spawn = &ram_barbarian,
     .death_spawn_count = 2,
@@ -557,6 +623,7 @@ pub const dart_goblin = UnitStats{
     .first_hit_ticks = 7,
     .hit_ticks = 16,
     .cost = 3,
+    .size = 800, // collision radius 0.5 tiles
     .aggro_radius = 10400,
     .attack_air = 1,
     .projectile = 800,
@@ -572,6 +639,7 @@ pub const flying_machine = UnitStats{
     .first_hit_ticks = 10,
     .hit_ticks = 22,
     .cost = 4,
+    .size = 800, // collision radius 0.5 tiles
     .aggro_radius = 9600,
     .attack_air = 1,
     .fly = 1,
@@ -588,6 +656,7 @@ pub const furnace = UnitStats{
     .first_hit_ticks = 10,
     .hit_ticks = 36,
     .cost = 4,
+    .size = 1600, // collision radius 1.0 tiles
     .aggro_radius = 9600,
     .attack_air = 1,
     .projectile = 700,
@@ -605,6 +674,7 @@ pub const ice_golem = UnitStats{
     .first_hit_ticks = 20,
     .hit_ticks = 50,
     .cost = 2,
+    .size = 1120, // collision radius 0.7 tiles
     .love_buildings = 1,
     .death_damage = 84,
     .death_radius = 3200,
@@ -621,6 +691,7 @@ pub const mega_minion = UnitStats{
     .first_hit_ticks = 8,
     .hit_ticks = 30,
     .cost = 3,
+    .size = 960, // collision radius 0.6 tiles
     .attack_air = 1,
     .fly = 1,
     .projectile = 1000,
@@ -636,6 +707,7 @@ pub const three_musketeers = UnitStats{
     .first_hit_ticks = 14,
     .hit_ticks = 26,
     .cost = 9,
+    .size = 800, // collision radius 0.5 tiles
     .count = 3,
     .aggro_radius = 9600,
     .attack_air = 1,
@@ -653,6 +725,7 @@ pub const valkyrie = UnitStats{
     .first_hit_ticks = 2,
     .hit_ticks = 30,
     .cost = 4,
+    .size = 800, // collision radius 0.5 tiles
     .splash = 3200,
 };
 
@@ -666,6 +739,7 @@ pub const wizard = UnitStats{
     .first_hit_ticks = 8,
     .hit_ticks = 28,
     .cost = 5,
+    .size = 800, // collision radius 0.5 tiles
     .attack_air = 1,
     .projectile = 600,
     .splash = 2400,
@@ -686,9 +760,7 @@ pub const balloon = UnitStats{
     .death_damage = 240,
     .death_radius = 2400, // the bomb is 3x3 tiles: radius 1.5 tile
     .death_delay = 60,
-    .size = 1600, // round body, 2 tiles wide
-    .fw = 2, // placement footprint: 2 x 2
-    .fh = 2,
+    .size = 480, // collision radius 0.3 tiles
 };
 
 // Epic - Bowler (level 11)
@@ -708,9 +780,7 @@ pub const bowler = UnitStats{
     .shrapnel_range = 11200,
     .shrapnel_width = 2880,
     .weight = 2,
-    .size = 1600, // round body, 2 tiles wide
-    .fw = 2, // placement footprint: 2 wide, 1 long
-    .fh = 1,
+    .size = 1200, // collision radius 0.75 tiles
 };
 
 // Epic - Cannon Cart (level 11)
@@ -723,6 +793,7 @@ pub const cannon_cart = UnitStats{
     .first_hit_ticks = 10,
     .hit_ticks = 18,
     .cost = 5,
+    .size = 960, // collision radius 0.6 tiles
     .projectile = 1000,
     .half_form = &cannon_cart_building,
 };
@@ -757,6 +828,7 @@ pub const dark_prince = UnitStats{
     .first_hit_ticks = 12,
     .hit_ticks = 28,
     .cost = 4,
+    .size = 1200, // collision radius 0.75 tiles
     .splash = 1760,
     .shield = 256,
     .charge_range = 4800,
@@ -774,6 +846,7 @@ pub const executioner = UnitStats{
     .first_hit_ticks = 10,
     .hit_ticks = 18,
     .cost = 5,
+    .size = 960, // collision radius 0.6 tiles
     .attack_air = 1,
     .projectile = 550,
     .boomerang = 1,
@@ -794,9 +867,7 @@ pub const giant_skeleton = UnitStats{
     .hit_ticks = 26,
     .cost = 6,
     .weight = 3,
-    .size = 1600, // round body, 2 tiles wide
-    .fw = 2, // placement footprint: 2 wide, 1 long
-    .fh = 1,
+    .size = 1600, // collision radius 1.0 tiles
 };
 
 // Epic - Golem (level 11)
@@ -811,9 +882,7 @@ pub const golem = UnitStats{
     .cost = 8,
     .love_buildings = 1,
     .weight = 4,
-    .size = 1600, // round body, 2 tiles wide
-    .fw = 2, // placement footprint: 2 x 2
-    .fh = 2,
+    .size = 1200, // collision radius 0.75 tiles
 };
 
 // Epic - Guards (level 11)
@@ -826,6 +895,7 @@ pub const guards = UnitStats{
     .first_hit_ticks = 10,
     .hit_ticks = 20,
     .cost = 3,
+    .size = 800, // collision radius 0.5 tiles
     .count = 3,
     .shield = 256,
 };
@@ -841,9 +911,7 @@ pub const pekka = UnitStats{
     .hit_ticks = 36,
     .cost = 7,
     .weight = 2,
-    .size = 1600, // round body, 2 tiles wide
-    .fw = 2, // placement footprint: 2 wide, 1 long
-    .fh = 1,
+    .size = 1200, // collision radius 0.75 tiles
 };
 
 // Epic - Prince (level 11)
@@ -856,6 +924,7 @@ pub const prince = UnitStats{
     .first_hit_ticks = 10,
     .hit_ticks = 28,
     .cost = 5,
+    .size = 1040, // collision radius 0.65 tiles
     .charge_range = 3200,
     .charge_speed = 120,
     .charge_damage = 782,
@@ -871,6 +940,7 @@ pub const witch = UnitStats{
     .first_hit_ticks = 14,
     .hit_ticks = 22,
     .cost = 5,
+    .size = 800, // collision radius 0.5 tiles
     .attack_air = 1,
     .projectile = 600,
     .splash = 2400,
@@ -890,6 +960,7 @@ pub const bandit = UnitStats{
     .first_hit_ticks = 8,
     .hit_ticks = 20,
     .cost = 3,
+    .size = 960, // collision radius 0.6 tiles
     .dash_min = 4800, // 3 tiles
     .dash_max = 9600, // 6 tiles
 };
@@ -904,6 +975,7 @@ pub const electro_wizard = UnitStats{
     .first_hit_ticks = 12,
     .hit_ticks = 36,
     .cost = 4,
+    .size = 800, // collision radius 0.5 tiles
     .attack_air = 1,
     .stun = 10,
     .multi = 1,
@@ -922,6 +994,7 @@ pub const inferno_dragon = UnitStats{
     .first_hit_ticks = 8,
     .hit_ticks = 8,
     .cost = 4,
+    .size = 800, // collision radius 0.5 tiles
     .attack_air = 1,
     .fly = 1,
     .ramp_dmg2 = 120,
@@ -938,7 +1011,7 @@ pub const lava_hound = UnitStats{
     .first_hit_ticks = 20,
     .hit_ticks = 26,
     .cost = 7,
-    .size = 600,
+    .size = 1200, // collision radius 0.75 tiles
     .fly = 1,
     .love_buildings = 1,
     .weight = 3,
@@ -957,6 +1030,7 @@ pub const lumberjack = UnitStats{
     .first_hit_ticks = 8,
     .hit_ticks = 16,
     .cost = 4,
+    .size = 800, // collision radius 0.5 tiles
     .death_rage = 110, // 5.5 s
 };
 
@@ -974,9 +1048,7 @@ pub const mega_knight = UnitStats{
     .leap_ticks = 20,
     .leap_min = 4800,
     .weight = 2,
-    .size = 1600, // round body, 2 tiles wide
-    .fw = 2, // placement footprint: 2 wide, 1 long
-    .fh = 1,
+    .size = 1200, // collision radius 0.75 tiles
 };
 
 // Legendary - Miner (level 11)
@@ -989,6 +1061,7 @@ pub const miner = UnitStats{
     .first_hit_ticks = 10,
     .hit_ticks = 26,
     .cost = 3,
+    .size = 800, // collision radius 0.5 tiles
     .dig_ticks = 20, // 1 s underground, placed anywhere
 };
 
@@ -1002,6 +1075,7 @@ pub const night_witch = UnitStats{
     .first_hit_ticks = 15,
     .hit_ticks = 26,
     .cost = 4,
+    .size = 800, // collision radius 0.5 tiles
     .spawn_unit = &bats,
     .spawn_count = 2, // two bats every 5 s, the first wave after 1 s, one more bat when she dies
     .spawn_every = 100,
@@ -1020,6 +1094,7 @@ pub const princess_stats = UnitStats{
     .first_hit_ticks = 6,
     .hit_ticks = 60,
     .cost = 3,
+    .size = 800, // collision radius 0.5 tiles
     .aggro_radius = 14400,
     .attack_air = 1,
     .projectile = 600,
@@ -1041,9 +1116,7 @@ pub const sparky = UnitStats{
     .reset_on_stun = 1,
     .recoil = 1200, // the wiki: she is thrown back 0.75 tile by every shot
     .weight = 3,
-    .size = 1600, // big body like the golem's: 2 x 2 tiles
-    .fw = 2,
-    .fh = 2,
+    .size = 1600, // collision radius 1.0 tiles
 };
 
 // helper unit (not a card): lava_pup
@@ -1056,6 +1129,7 @@ pub const lava_pup = UnitStats{
     .first_hit_ticks = 20,
     .hit_ticks = 34,
     .cost = 0,
+    .size = 720, // collision radius 0.45 tiles
     .attack_air = 1,
     .fly = 1,
     .projectile = 500,
@@ -1071,6 +1145,7 @@ pub const ram_barbarian = UnitStats{
     .first_hit_ticks = 8,
     .hit_ticks = 26,
     .cost = 0,
+    .size = 800, // collision radius 0.5 tiles
     .icon = &barbarians,
 };
 
@@ -1084,11 +1159,947 @@ pub const gang_spear_goblin = UnitStats{
     .first_hit_ticks = 10,
     .hit_ticks = 34,
     .cost = 0,
-    .size = 400,
+    .size = 800, // collision radius 0.5 tiles
     .attack_air = 1,
     .weight = 0,
     .projectile = 500,
     .icon = &spear_goblins,
+};
+
+// ================================================================ update 9: the rest of the wiki roster
+// Numbers are the wiki's level-11 ones. Ranges are tiles * 1600 (melee: Short 0.5 = 800, Medium 1.2 = 1920,
+// Long 1.6 = 2560), hit speeds are seconds * 20 ticks. Helper stats (cost 0) are not cards: they are what a card
+// spawns, shoots with or turns into; `icon` gives them the picture of their card.
+
+// ---------------------------------------------------------------- Common
+// Electro Spirit: jumps on the target and zaps up to 9 enemies around it, stunning each for 0.5 s
+pub const electro_spirit = UnitStats{
+    .glyph = 'E',
+    .hp = 215,
+    .damage = 99,
+    .speed = 120,
+    .range = 4000,
+    .first_hit_ticks = 10,
+    .hit_ticks = 20,
+    .cost = 1,
+    .size = 640, // collision radius 0.4 tiles
+    .attack_air = 1,
+    .splash = 6400,
+    .stun = 10,
+    .suicide = 1,
+    .chain = 9,
+};
+
+// Skeleton Dragons: two flying dragons with splash fire
+pub const skeleton_dragons = UnitStats{
+    .glyph = 'Z',
+    .hp = 560,
+    .damage = 161,
+    .speed = 90,
+    .range = 5600,
+    .first_hit_ticks = 8,
+    .hit_ticks = 40,
+    .cost = 4,
+    .size = 1440, // collision radius 0.9 tiles
+    .count = 2,
+    .attack_air = 1,
+    .fly = 1,
+    .projectile = 500,
+    .splash = 2400,
+};
+
+// Royal Recruits: six shielded spearmen standing in one row across the lane
+pub const royal_recruits = UnitStats{
+    .glyph = 'L',
+    .hp = 547,
+    .damage = 133,
+    .speed = 60,
+    .range = 2560,
+    .first_hit_ticks = 10,
+    .hit_ticks = 26,
+    .cost = 7,
+    .size = 800, // collision radius 0.5 tiles
+    .count = 6,
+    .shield = 240,
+    .spawn_line = 1,
+};
+
+// Berserker: a fast hitter, the shortest hit speed of all the troops (0.6 s)
+pub const berserker = UnitStats{
+    .glyph = 'b',
+    .hp = 896,
+    .damage = 102,
+    .speed = 90,
+    .range = 1280,
+    .first_hit_ticks = 4,
+    .hit_ticks = 12,
+    .cost = 2,
+    .size = 800, // collision radius 0.5 tiles
+};
+
+// Firecracker: five sparks per shot: all of them hit close up, fewer and fewer from afar; the shot throws her back
+pub const firecracker = UnitStats{
+    .glyph = 'k',
+    .hp = 304,
+    .damage = 64,
+    .speed = 90,
+    .range = 9600,
+    .first_hit_ticks = 13,
+    .hit_ticks = 60,
+    .cost = 3,
+    .size = 800, // collision radius 0.5 tiles
+    .attack_air = 1,
+    .projectile = 550,
+    .pellets = 5,
+    .pellet_full = 3200,
+    .recoil = 800,
+};
+
+pub const rascal_girl = UnitStats{
+    .glyph = 'l',
+    .hp = 261,
+    .damage = 125,
+    .speed = 60,
+    .range = 8000,
+    .first_hit_ticks = 8,
+    .hit_ticks = 20,
+    .cost = 0,
+    .size = 800, // collision radius 0.5 tiles
+    .attack_air = 1,
+    .projectile = 800,
+    .weight = 0,
+    .icon = &spear_goblins, // not &rascals: the rascals point at her (a loop)
+};
+
+// Rascals: one tough boy with two girls with slings behind him
+pub const rascals = UnitStats{
+    .glyph = 'q',
+    .hp = 1868,
+    .damage = 217,
+    .speed = 60,
+    .range = 1280,
+    .first_hit_ticks = 10,
+    .hit_ticks = 30,
+    .cost = 5,
+    .size = 1200, // collision radius 0.75 tiles
+    .companion = &rascal_girl,
+    .companion_count = 2,
+};
+
+// ---------------------------------------------------------------- Rare
+// Royal Hogs: four hogs that jump the river and go for buildings
+pub const royal_hogs = UnitStats{
+    .glyph = 'h',
+    .hp = 837,
+    .damage = 74,
+    .speed = 120,
+    .range = 1120,
+    .first_hit_ticks = 8,
+    .hit_ticks = 24,
+    .cost = 5,
+    .size = 960, // collision radius 0.6 tiles
+    .count = 4,
+    .can_jump = 1,
+    .love_buildings = 1,
+    .aggro_radius = 15200,
+};
+
+// Battle Healer: heals the troops round her for 200 when she lands and 100 per second while she is hitting
+pub const battle_healer = UnitStats{
+    .glyph = '+',
+    .hp = 1920,
+    .damage = 268,
+    .speed = 60,
+    .range = 2560,
+    .first_hit_ticks = 6,
+    .hit_ticks = 40,
+    .cost = 4,
+    .size = 800, // collision radius 0.5 tiles
+    .aura_heal = 25,
+    .aura_radius = 4800,
+    .aura_every = 5,
+    .spawn_heal = 200,
+};
+
+// Zappies: three zappers, every hit stuns for 0.5 s
+pub const zappies = UnitStats{
+    .glyph = 'z',
+    .hp = 529,
+    .damage = 117,
+    .speed = 60,
+    .range = 7200,
+    .first_hit_ticks = 16,
+    .hit_ticks = 44,
+    .cost = 4,
+    .size = 960, // collision radius 0.6 tiles
+    .count = 3,
+    .attack_air = 1,
+    .projectile = 800,
+    .stun = 10,
+};
+
+// Goblin Demolisher: lobs splash bombs at ground targets; at half hp he turns into a kamikaze that runs at buildings
+pub const goblin_demolisher = UnitStats{
+    .glyph = 'J',
+    .hp = 1300,
+    .damage = 186,
+    .speed = 60,
+    .range = 8000,
+    .first_hit_ticks = 10,
+    .hit_ticks = 24,
+    .cost = 4,
+    .size = 960, // collision radius 0.6 tiles
+    .projectile = 400,
+    .splash = 2400,
+    .half_form = &demolisher_kamikaze,
+};
+
+// the kamikaze form: very fast, burns 65 hp per second, blows up where it stops (404 in a 2.5 tile radius)
+pub const demolisher_kamikaze = UnitStats{
+    .glyph = 'X',
+    .hp = 650,
+    .damage = 1,
+    .speed = 120,
+    .range = 800,
+    .first_hit_ticks = 4,
+    .hit_ticks = 10,
+    .cost = 0,
+    .size = 960, // collision radius 0.6 tiles
+    .love_buildings = 1,
+    .die_on_hit = 1,
+    .death_damage = 404,
+    .death_radius = 4000,
+    .life_sec = 10,
+    .aggro_radius = 15200,
+    .icon = &goblins, // not &goblin_demolisher: that one points at this form (a loop)
+};
+
+// Heal Spirit: jumps, hurts a little and heals the friendly troops around the spot for 400
+pub const heal_spirit = UnitStats{
+    .glyph = '0',
+    .hp = 215,
+    .damage = 110,
+    .speed = 120,
+    .range = 4000,
+    .first_hit_ticks = 10,
+    .hit_ticks = 20,
+    .cost = 1,
+    .size = 640, // collision radius 0.4 tiles
+    .attack_air = 1,
+    .splash = 2400,
+    .suicide = 1,
+    .heal = 400,
+    .heal_radius = 4000,
+};
+
+pub const bush_goblin = UnitStats{
+    .glyph = '9',
+    .hp = 304,
+    .damage = 256,
+    .speed = 60,
+    .range = 1280,
+    .first_hit_ticks = 8,
+    .hit_ticks = 28,
+    .cost = 0,
+    .size = 800, // collision radius 0.5 tiles
+    .weight = 0,
+    .icon = &goblins,
+};
+
+// Suspicious Bush: invisible while it walks, goes for buildings, and pops into two goblins when it is hit or arrives
+pub const suspicious_bush = UnitStats{
+    .glyph = '*',
+    .hp = 81,
+    .damage = 1,
+    .speed = 60,
+    .range = 800,
+    .first_hit_ticks = 4,
+    .hit_ticks = 10,
+    .cost = 2,
+    .size = 800, // collision radius 0.5 tiles
+    .stealth = 1,
+    .love_buildings = 1,
+    .die_on_hit = 1,
+    .aggro_radius = 15200,
+    .death_spawn = &bush_goblin,
+    .death_spawn_count = 2,
+};
+
+pub const elixir_blob = UnitStats{
+    .glyph = '6',
+    .hp = 360,
+    .damage = 64,
+    .speed = 90,
+    .range = 1280,
+    .first_hit_ticks = 16,
+    .hit_ticks = 22,
+    .cost = 0,
+    .size = 640, // collision radius 0.4 tiles
+    .love_buildings = 1,
+    .weight = 0,
+    .icon = &golem, // the golem's picture: &elixir_golem would be a loop
+};
+
+pub const elixir_golemite = UnitStats{
+    .glyph = '3',
+    .hp = 762,
+    .damage = 128,
+    .speed = 60,
+    .range = 1280,
+    .first_hit_ticks = 16,
+    .hit_ticks = 22,
+    .cost = 0,
+    .size = 800, // collision radius 0.5 tiles
+    .love_buildings = 1,
+    .death_spawn = &elixir_blob,
+    .death_spawn_count = 2,
+    .elixir_on_death = 1,
+    .icon = &golem,
+};
+
+// Elixir Golem: splits in two golemites, each of them in two blobs; the opponent gets elixir for what dies
+// (whole elixir only: 1 for the golem... 1 for each golemite, none for the blobs)
+pub const elixir_golem = UnitStats{
+    .glyph = '$',
+    .hp = 1569,
+    .damage = 253,
+    .speed = 45,
+    .range = 1280,
+    .first_hit_ticks = 16,
+    .hit_ticks = 22,
+    .cost = 3,
+    .love_buildings = 1,
+    .size = 960, // collision radius 0.6 tiles
+    .weight = 2,
+    .death_spawn = &elixir_golemite,
+    .death_spawn_count = 2,
+    .elixir_on_death = 1,
+};
+
+// ---------------------------------------------------------------- Epic
+// Rune Giant: enchants the 2 nearest friendly troops: every 3rd blow of theirs hits for 220 more
+pub const rune_giant = UnitStats{
+    .glyph = '^',
+    .hp = 2662,
+    .damage = 120,
+    .speed = 60,
+    .range = 1920,
+    .first_hit_ticks = 10,
+    .hit_ticks = 30,
+    .cost = 4,
+    .love_buildings = 1,
+    .size = 1200, // collision radius 0.75 tiles
+    .weight = 3,
+    .aggro_radius = 12000,
+    .enchant_max = 2,
+    .enchant_range = 13600,
+    .enchant_bonus = 220,
+};
+
+// the spear goblins of the goblin giant's backpack (they shoot from his back and jump down when he dies) and of the goblin hut
+pub const hut_spear_goblin = UnitStats{
+    .glyph = '-',
+    .hp = 133,
+    .damage = 81,
+    .speed = 120,
+    .range = 8000,
+    .first_hit_ticks = 10,
+    .hit_ticks = 34,
+    .cost = 0,
+    .size = 800, // collision radius 0.5 tiles
+    .attack_air = 1,
+    .projectile = 500,
+    .weight = 0,
+    .icon = &spear_goblins,
+};
+
+// Goblin Giant: goes for buildings with two spear goblins on his back that keep shooting on their own
+pub const goblin_giant = UnitStats{
+    .glyph = ',',
+    .hp = 3022,
+    .damage = 176,
+    .speed = 60,
+    .range = 1920,
+    .first_hit_ticks = 16,
+    .hit_ticks = 30,
+    .cost = 6,
+    .love_buildings = 1,
+    .size = 1200, // collision radius 0.75 tiles
+    .weight = 3,
+    .aggro_radius = 12000,
+    .rider = &hut_spear_goblin,
+    .rider_count = 2,
+    .death_spawn = &hut_spear_goblin,
+    .death_spawn_count = 2,
+};
+
+// Hunter: a shotgun, ten pellets of 84: all of them close up, half of them at the far end of his range
+pub const hunter = UnitStats{
+    .glyph = 'u',
+    .hp = 885,
+    .damage = 84,
+    .speed = 60,
+    .range = 6400,
+    .first_hit_ticks = 14,
+    .hit_ticks = 44,
+    .cost = 4,
+    .size = 960, // collision radius 0.6 tiles
+    .attack_air = 1,
+    .projectile = 550,
+    .pellets = 10,
+    .pellet_full = 3200,
+};
+
+// Electro Dragon: a lightning that jumps on through 3 targets, each stunned for 0.5 s
+pub const electro_dragon = UnitStats{
+    .glyph = 'e',
+    .hp = 1049,
+    .damage = 192,
+    .speed = 60,
+    .range = 5600,
+    .first_hit_ticks = 16,
+    .hit_ticks = 46,
+    .cost = 5,
+    .size = 960, // collision radius 0.6 tiles
+    .attack_air = 1,
+    .fly = 1,
+    .stun = 10,
+    .chain_hits = 3,
+    .chain_range = 4000,
+};
+
+// Wall Breakers: two kamikaze runners, 302 in a 1.5 tile radius where they blow up
+pub const wall_breakers = UnitStats{
+    .glyph = '"',
+    .hp = 330,
+    .damage = 1,
+    .speed = 120,
+    .range = 800,
+    .first_hit_ticks = 4,
+    .hit_ticks = 10,
+    .cost = 2,
+    .size = 640, // collision radius 0.4 tiles
+    .count = 2,
+    .love_buildings = 1,
+    .die_on_hit = 1,
+    .death_damage = 302,
+    .death_radius = 2400,
+    .aggro_radius = 15200,
+    .weight = 0,
+};
+
+// Electro Giant: whoever hits him in melee takes 192 back and is stunned; a tower that shoots him takes 97 and is stunned
+pub const electro_giant = UnitStats{
+    .glyph = '<',
+    .hp = 3952,
+    .damage = 163,
+    .speed = 45,
+    .range = 1920,
+    .first_hit_ticks = 20,
+    .hit_ticks = 36,
+    .cost = 7,
+    .love_buildings = 1,
+    .size = 1200, // collision radius 0.75 tiles
+    .weight = 3,
+    .aggro_radius = 12000,
+    .reflect_dmg = 192,
+    .reflect_tower = 97,
+    .reflect_stun = 10,
+};
+
+// ---------------------------------------------------------------- Legendary
+// the bola of the ram rider: 104, slows the troop it hits, never aims at towers
+pub const ram_rider_bola = UnitStats{
+    .glyph = '\'',
+    .damage = 104,
+    .range = 8800,
+    .first_hit_ticks = 8,
+    .hit_ticks = 22,
+    .cost = 0,
+    .attack_air = 1,
+    .projectile = 600,
+    .slow = 40,
+    .no_tower = 1,
+};
+
+// Ram Rider: the ram charges at buildings (double damage after a run-up), the rider on it throws a bola at troops
+pub const ram_rider = UnitStats{
+    .glyph = '}',
+    .hp = 1766,
+    .damage = 271,
+    .speed = 60,
+    .range = 1280,
+    .first_hit_ticks = 12,
+    .hit_ticks = 36,
+    .cost = 5,
+    .love_buildings = 1,
+    .weight = 2,
+    .size = 960, // collision radius 0.6 tiles
+    .aggro_radius = 15200,
+    .charge_range = 5600,
+    .charge_speed = 120,
+    .charge_damage = 542,
+    .rider = &ram_rider_bola,
+    .rider_count = 1,
+};
+
+// the egg of the phoenix: 240 hp, hatches into a new phoenix after 3.8 s (a ground target meanwhile)
+pub const phoenix_reborn = UnitStats{
+    .glyph = 'p',
+    .hp = 1052,
+    .damage = 217,
+    .speed = 60,
+    .range = 2560,
+    .first_hit_ticks = 10,
+    .hit_ticks = 20,
+    .cost = 0,
+    .size = 960, // collision radius 0.6 tiles
+    .attack_air = 1,
+    .fly = 1,
+    .death_damage = 163,
+    .death_radius = 2400,
+    .icon = &baby_dragon, // a flyer's picture: &phoenix would be a loop through the egg
+};
+
+pub const phoenix_egg = UnitStats{
+    .glyph = 'o',
+    .hp = 240,
+    .cost = 0,
+    .size = 800, // collision radius 0.5 tiles
+    .love_buildings = 1,
+    .weight = 0,
+    .spawn_unit = &phoenix_reborn,
+    .spawn_first = 76,
+    .spawn_every = 76,
+    .expire_spawn = 1,
+    .icon = &baby_dragon,
+};
+
+// Phoenix: flies, dies in a fire (163 round her) and lays an egg that hatches into a phoenix that lays no more
+pub const phoenix = UnitStats{
+    .glyph = 'p',
+    .hp = 1052,
+    .damage = 217,
+    .speed = 60,
+    .range = 2560,
+    .first_hit_ticks = 10,
+    .hit_ticks = 20,
+    .cost = 4,
+    .size = 960, // collision radius 0.6 tiles
+    .attack_air = 1,
+    .fly = 1,
+    .death_damage = 163,
+    .death_radius = 2400,
+    .death_spawn = &phoenix_egg,
+    .death_spawn_count = 1,
+};
+
+// Royal Ghost: invisible 2 s after his last blow; invisible troops cannot be aimed at, not even by the towers
+pub const royal_ghost = UnitStats{
+    .glyph = ']',
+    .hp = 1210,
+    .damage = 261,
+    .speed = 90,
+    .range = 1920,
+    .first_hit_ticks = 12,
+    .hit_ticks = 36,
+    .cost = 3,
+    .size = 960, // collision radius 0.6 tiles
+    .stealth = 1,
+    .stealth_delay = 40,
+};
+
+// Magic Archer: the arrow does not stop at its target, it goes through everything on the line up to 11 tiles
+pub const magic_archer = UnitStats{
+    .glyph = '{',
+    .hp = 529,
+    .damage = 133,
+    .speed = 60,
+    .range = 11200,
+    .first_hit_ticks = 14,
+    .hit_ticks = 22,
+    .cost = 4,
+    .size = 960, // collision radius 0.6 tiles
+    .attack_air = 1,
+    .projectile = 1000,
+    .shrapnel_range = 17600,
+    .shrapnel_width = 800,
+    .aggro_radius = 11200,
+};
+
+// Spirit Empress: 3 elixir = a swordswoman on the ground; with 6 elixir or more in hand she comes out on her dragon
+pub const spirit_empress = UnitStats{
+    .glyph = ')',
+    .hp = 1121,
+    .damage = 320,
+    .speed = 90,
+    .range = 1920,
+    .first_hit_ticks = 6,
+    .hit_ticks = 24,
+    .cost = 3,
+    .size = 800, // collision radius 0.5 tiles
+    .alt_form = &spirit_empress_dragon,
+};
+
+pub const spirit_empress_dragon = UnitStats{
+    .glyph = '`',
+    .hp = 1121,
+    .damage = 320,
+    .speed = 60,
+    .range = 8000,
+    .first_hit_ticks = 12,
+    .hit_ticks = 28,
+    .cost = 6,
+    .size = 800, // collision radius 0.5 tiles
+    .attack_air = 1,
+    .fly = 1,
+    .projectile = 700,
+    .icon = &baby_dragon, // &spirit_empress would be a loop
+};
+
+// the rocket of the goblin machine: 304 (152 on a tower) in a 1.5 tile radius, between 2.5 and 5 tiles away
+pub const goblin_machine_rocket = UnitStats{
+    .glyph = '/',
+    .damage = 304,
+    .tower_damage = 152,
+    .range = 8000,
+    .min_range = 4000,
+    .first_hit_ticks = 30,
+    .hit_ticks = 70,
+    .cost = 0,
+    .attack_air = 1,
+    .projectile = 250,
+    .splash = 2400,
+};
+
+// Goblin Machine: a fist for what is close, and a rocket launcher on its own timer for what is not
+pub const goblin_machine = UnitStats{
+    .glyph = '|',
+    .hp = 2150,
+    .damage = 212,
+    .speed = 60,
+    .range = 1920,
+    .first_hit_ticks = 10,
+    .hit_ticks = 24,
+    .cost = 5,
+    .weight = 2,
+    .size = 1200, // collision radius 0.75 tiles
+    .rider = &goblin_machine_rocket,
+    .rider_count = 1,
+};
+
+pub const cursed_hog = UnitStats{
+    .glyph = '~',
+    .hp = 629,
+    .damage = 53,
+    .speed = 120,
+    .range = 1200,
+    .first_hit_ticks = 5,
+    .hit_ticks = 24,
+    .cost = 0,
+    .size = 960, // collision radius 0.6 tiles
+    .can_jump = 1,
+    .love_buildings = 1,
+    .aggro_radius = 15200,
+    .icon = &mother_witch,
+};
+
+// Mother Witch: what she hits is cursed for 5 s; if it dies meanwhile it comes back as a cursed hog on her side
+pub const mother_witch = UnitStats{
+    .glyph = '\\',
+    .hp = 529,
+    .damage = 133,
+    .speed = 60,
+    .range = 8800,
+    .first_hit_ticks = 6,
+    .hit_ticks = 20,
+    .cost = 4,
+    .size = 800, // collision radius 0.5 tiles
+    .attack_air = 1,
+    .projectile = 600,
+    .curse = 5,
+};
+
+// Fisherman: his hook pulls a ground troop 3.5..7 tiles away right up to him (not the heavy ones, not the flying ones)
+pub const fisherman = UnitStats{
+    .glyph = '?',
+    .hp = 870,
+    .damage = 194,
+    .speed = 60,
+    .range = 1920,
+    .first_hit_ticks = 2,
+    .hit_ticks = 26,
+    .cost = 3,
+    .size = 800, // collision radius 0.5 tiles
+    .hook_min = 5600,
+    .hook_max = 11200,
+    .hook_ticks = 26,
+};
+
+// Ronin: parries one melee blow in 3.5 s and hits the attacker back for double what it would have done
+pub const ronin = UnitStats{
+    .glyph = '|',
+    .hp = 1779,
+    .damage = 371,
+    .speed = 90,
+    .range = 1920,
+    .first_hit_ticks = 8,
+    .hit_ticks = 26,
+    .cost = 5,
+    .size = 800, // collision radius 0.5 tiles
+    .parry_ticks = 70,
+};
+
+// ---------------------------------------------------------------- buildings (3 x 3 tiles; tesla, goblin drill 2 x 2)
+// Mortar: lobs a 266 shell 3.5..11.5 tiles away at the ground, slowly; 3.5 s to build
+pub const mortar = UnitStats{
+    .glyph = 'M',
+    .hp = 1369,
+    .damage = 266,
+    .range = 18400,
+    .min_range = 5600,
+    .first_hit_ticks = 20,
+    .hit_ticks = 100,
+    .cost = 4,
+    .projectile = 300,
+    .splash = 3200,
+    .size = 2400,
+    .fw = 3,
+    .fh = 3,
+    .is_building = 1,
+    .weight = 2,
+    .life_sec = 30,
+    .build_ticks = 70,
+};
+
+// Tesla: hides under the ground until an enemy is in range
+pub const tesla = UnitStats{
+    .glyph = 'T',
+    .hp = 1152,
+    .damage = 220,
+    .range = 8800,
+    .first_hit_ticks = 10,
+    .hit_ticks = 22,
+    .cost = 4,
+    .attack_air = 1,
+    .size = 1600,
+    .fw = 2,
+    .fh = 2,
+    .is_building = 1,
+    .weight = 2,
+    .life_sec = 25,
+    .stealth = 1,
+};
+
+pub const goblin_brawler = UnitStats{
+    .glyph = 'B',
+    .hp = 1080,
+    .damage = 337,
+    .speed = 90,
+    .range = 1280,
+    .first_hit_ticks = 4,
+    .hit_ticks = 22,
+    .cost = 0,
+    .size = 800, // collision radius 0.5 tiles
+    .icon = &goblins, // &goblin_cage would be a loop
+};
+
+// Goblin Cage: does not fight; when it falls or its time is up the goblin brawler inside is let out
+pub const goblin_cage = UnitStats{
+    .glyph = 'C',
+    .hp = 780,
+    .cost = 4,
+    .love_buildings = 1,
+    .size = 2400,
+    .fw = 3,
+    .fh = 3,
+    .is_building = 1,
+    .weight = 2,
+    .life_sec = 20,
+    .death_spawn = &goblin_brawler,
+    .death_spawn_count = 1,
+};
+
+// Goblin Hut: a spear goblin every 2.2 s, but only while an enemy is within 6 tiles
+pub const goblin_hut = UnitStats{
+    .glyph = 'H',
+    .hp = 1227,
+    .cost = 4,
+    .size = 2400,
+    .fw = 3,
+    .fh = 3,
+    .is_building = 1,
+    .weight = 2,
+    .life_sec = 30,
+    .spawn_unit = &hut_spear_goblin,
+    .spawn_count = 1,
+    .spawn_every = 44,
+    .spawn_first = 10,
+    .spawn_near = 9600,
+};
+
+// Tombstone: a skeleton every 4 s, four more when it falls
+pub const tombstone = UnitStats{
+    .glyph = 'S',
+    .hp = 528,
+    .cost = 3,
+    .size = 2400,
+    .fw = 3,
+    .fh = 3,
+    .is_building = 1,
+    .weight = 2,
+    .life_sec = 30,
+    .spawn_unit = &skeletons,
+    .spawn_count = 1,
+    .spawn_every = 80,
+    .spawn_first = 20,
+    .death_spawn = &skeletons,
+    .death_spawn_count = 4,
+};
+
+// Bomb Tower: 222 splash at the ground; when it falls it leaves a bomb (222, 3 s)
+pub const bomb_tower = UnitStats{
+    .glyph = 'B',
+    .hp = 1356,
+    .damage = 222,
+    .range = 9600,
+    .first_hit_ticks = 10,
+    .hit_ticks = 36,
+    .cost = 4,
+    .projectile = 500,
+    .splash = 2400,
+    .size = 2400,
+    .fw = 3,
+    .fh = 3,
+    .is_building = 1,
+    .weight = 2,
+    .life_sec = 30,
+    .death_damage = 222,
+    .death_radius = 2400,
+    .death_delay = 60,
+};
+
+// Inferno Tower: the beam grows 43 -> 158 -> 847 per hit the longer it stays on one target; a stun starts it over
+pub const inferno_tower = UnitStats{
+    .glyph = 'I',
+    .hp = 1748,
+    .damage = 43,
+    .range = 9600,
+    .first_hit_ticks = 8,
+    .hit_ticks = 8,
+    .cost = 5,
+    .attack_air = 1,
+    .size = 2400,
+    .fw = 3,
+    .fh = 3,
+    .is_building = 1,
+    .weight = 2,
+    .life_sec = 30,
+    .ramp_dmg2 = 158,
+    .ramp_dmg3 = 847,
+};
+
+pub const hut_barbarian = UnitStats{
+    .glyph = 'b',
+    .hp = 716,
+    .damage = 192,
+    .speed = 60,
+    .range = 1120,
+    .first_hit_ticks = 8,
+    .hit_ticks = 26,
+    .cost = 0,
+    .size = 800, // collision radius 0.5 tiles
+    .icon = &barbarians,
+};
+
+// Barbarian Hut: two barbarians every 15 s
+pub const barbarian_hut = UnitStats{
+    .glyph = 'N',
+    .hp = 1164,
+    .cost = 6,
+    .size = 2400,
+    .fw = 3,
+    .fh = 3,
+    .is_building = 1,
+    .weight = 2,
+    .life_sec = 30,
+    .spawn_unit = &hut_barbarian,
+    .spawn_count = 2,
+    .spawn_every = 300,
+    .spawn_first = 20,
+};
+
+// Elixir Collector: 1 elixir every 13.75 s, 8 over its 110 s
+pub const elixir_collector = UnitStats{
+    .glyph = 'V',
+    .hp = 1070,
+    .cost = 6,
+    .size = 2400,
+    .fw = 3,
+    .fh = 3,
+    .is_building = 1,
+    .weight = 2,
+    .life_sec = 110,
+    .gen_elixir = 1,
+    .spawn_every = 275,
+};
+
+// X-Bow: 61 a shot, five a second, 11.5 tiles at the ground; 3.5 s to build
+pub const x_bow = UnitStats{
+    .glyph = 'X',
+    .hp = 1600,
+    .damage = 61,
+    .range = 18400,
+    .first_hit_ticks = 8,
+    .hit_ticks = 8,
+    .cost = 6,
+    .projectile = 1000,
+    .size = 2400,
+    .fw = 3,
+    .fh = 3,
+    .is_building = 1,
+    .weight = 2,
+    .life_sec = 30,
+    .build_ticks = 70,
+};
+
+pub const drill_goblin = UnitStats{
+    .glyph = 'O',
+    .hp = 202,
+    .damage = 120,
+    .speed = 120,
+    .range = 800,
+    .first_hit_ticks = 8,
+    .hit_ticks = 22,
+    .cost = 0,
+    .size = 800, // collision radius 0.5 tiles
+    .weight = 0,
+    .icon = &goblins,
+};
+
+// Goblin Drill: dug in anywhere on the field (hits what is round it for 84 and throws it back when it comes up),
+// a goblin every 3 s, two more when it falls
+pub const goblin_drill = UnitStats{
+    .glyph = 'D',
+    .hp = 1313,
+    .cost = 4,
+    .size = 1600,
+    .fw = 2,
+    .fh = 2,
+    .is_building = 1,
+    .weight = 2,
+    .life_sec = 16,
+    .dig_ticks = 20,
+    .spawn_damage = 84,
+    .spawn_radius = 3200,
+    .tower_damage = 26,
+    .knockback = 1600,
+    .spawn_unit = &drill_goblin,
+    .spawn_count = 1,
+    .spawn_every = 60,
+    .spawn_first = 16,
+    .death_spawn = &drill_goblin,
+    .death_spawn_count = 2,
 };
 
 pub const Kind = enum(u8) {
@@ -1148,6 +2159,45 @@ pub const Kind = enum(u8) {
     princess = 0x35,
     sparky = 0x36,
     rage = 0x37,
+    electro_spirit = 0x38,
+    skeleton_dragons = 0x39,
+    royal_recruits = 0x3A,
+    berserker = 0x3B,
+    firecracker = 0x3C,
+    rascals = 0x3D,
+    royal_hogs = 0x3E,
+    battle_healer = 0x3F,
+    zappies = 0x40,
+    goblin_demolisher = 0x41,
+    heal_spirit = 0x42,
+    suspicious_bush = 0x43,
+    elixir_golem = 0x44,
+    rune_giant = 0x45,
+    goblin_giant = 0x46,
+    hunter = 0x47,
+    electro_dragon = 0x48,
+    wall_breakers = 0x49,
+    electro_giant = 0x4A,
+    ram_rider = 0x4B,
+    phoenix = 0x4C,
+    royal_ghost = 0x4D,
+    magic_archer = 0x4E,
+    spirit_empress = 0x4F,
+    goblin_machine = 0x50,
+    mother_witch = 0x51,
+    fisherman = 0x52,
+    ronin = 0x53,
+    mortar = 0x54,
+    tesla = 0x55,
+    goblin_cage = 0x56,
+    goblin_hut = 0x57,
+    tombstone = 0x58,
+    bomb_tower = 0x59,
+    inferno_tower = 0x5A,
+    barbarian_hut = 0x5B,
+    elixir_collector = 0x5C,
+    x_bow = 0x5D,
+    goblin_drill = 0x5E,
 };
 
 pub const UnitDef = struct { name: []const u8, alias: []const u8, stats: *const UnitStats };
@@ -1209,6 +2259,45 @@ pub const unit_defs = [_]UnitDef{
     .{ .name = "princess", .alias = "pri", .stats = &princess_stats },
     .{ .name = "sparky", .alias = "sp", .stats = &sparky },
     .{ .name = "rage", .alias = "ra", .stats = &rage_card },
+    .{ .name = "electro_spirit", .alias = "es", .stats = &electro_spirit },
+    .{ .name = "skeleton_dragons", .alias = "sd", .stats = &skeleton_dragons },
+    .{ .name = "royal_recruits", .alias = "rr", .stats = &royal_recruits },
+    .{ .name = "berserker", .alias = "bk", .stats = &berserker },
+    .{ .name = "firecracker", .alias = "fc", .stats = &firecracker },
+    .{ .name = "rascals", .alias = "rs", .stats = &rascals },
+    .{ .name = "royal_hogs", .alias = "rh", .stats = &royal_hogs },
+    .{ .name = "battle_healer", .alias = "bh", .stats = &battle_healer },
+    .{ .name = "zappies", .alias = "zp", .stats = &zappies },
+    .{ .name = "goblin_demolisher", .alias = "gd", .stats = &goblin_demolisher },
+    .{ .name = "heal_spirit", .alias = "hs", .stats = &heal_spirit },
+    .{ .name = "suspicious_bush", .alias = "sbu", .stats = &suspicious_bush },
+    .{ .name = "elixir_golem", .alias = "eg", .stats = &elixir_golem },
+    .{ .name = "rune_giant", .alias = "rug", .stats = &rune_giant },
+    .{ .name = "goblin_giant", .alias = "ggi", .stats = &goblin_giant },
+    .{ .name = "hunter", .alias = "hu", .stats = &hunter },
+    .{ .name = "electro_dragon", .alias = "ed", .stats = &electro_dragon },
+    .{ .name = "wall_breakers", .alias = "wb", .stats = &wall_breakers },
+    .{ .name = "electro_giant", .alias = "egi", .stats = &electro_giant },
+    .{ .name = "ram_rider", .alias = "rar", .stats = &ram_rider },
+    .{ .name = "phoenix", .alias = "ph", .stats = &phoenix },
+    .{ .name = "royal_ghost", .alias = "rgh", .stats = &royal_ghost },
+    .{ .name = "magic_archer", .alias = "ma", .stats = &magic_archer },
+    .{ .name = "spirit_empress", .alias = "se", .stats = &spirit_empress },
+    .{ .name = "goblin_machine", .alias = "gm", .stats = &goblin_machine },
+    .{ .name = "mother_witch", .alias = "mw", .stats = &mother_witch },
+    .{ .name = "fisherman", .alias = "fi", .stats = &fisherman },
+    .{ .name = "ronin", .alias = "ro", .stats = &ronin },
+    .{ .name = "mortar", .alias = "mo", .stats = &mortar },
+    .{ .name = "tesla", .alias = "te", .stats = &tesla },
+    .{ .name = "goblin_cage", .alias = "gc", .stats = &goblin_cage },
+    .{ .name = "goblin_hut", .alias = "gh", .stats = &goblin_hut },
+    .{ .name = "tombstone", .alias = "to", .stats = &tombstone },
+    .{ .name = "bomb_tower", .alias = "bt", .stats = &bomb_tower },
+    .{ .name = "inferno_tower", .alias = "it", .stats = &inferno_tower },
+    .{ .name = "barbarian_hut", .alias = "bha", .stats = &barbarian_hut },
+    .{ .name = "elixir_collector", .alias = "ec", .stats = &elixir_collector },
+    .{ .name = "x_bow", .alias = "xb", .stats = &x_bow },
+    .{ .name = "goblin_drill", .alias = "gdr", .stats = &goblin_drill },
 };
 
 pub var queue = [2][8]Kind{
@@ -1279,6 +2368,18 @@ pub const Unit = struct {
     // ticks left in which this unit, having just been hitting its target, re-engages it a bit earlier when it runs
     // away: otherwise a chaser as fast as its prey stays just outside its reach for ever and never gets to hit
     pursuit: u8,
+    // update 9
+    rider_cd: u8 = 0,
+    hide_ticks: u8 = 0,
+    curse_ticks: u16 = 0,
+    curse_team: u8 = 0,
+    parry_cd: u8 = 0,
+    hook_cd: u8 = 0,
+    aura_cd: u8 = 0,
+    ench_src: u32 = 0,
+    ench_left: u16 = 0,
+    ench_cnt: u8 = 0,
+    ench_bonus: u16 = 0,
 
     pub fn init(stats: *const UnitStats, x: u32, y: u32, team: u8) Unit {
         return .{
@@ -1818,9 +2919,11 @@ fn pickTarget(u: *Unit) Target {
     var best: Target = .none;
     var best_d2: i64 = std.math.maxInt(i64);
     const r: i64 = attackReach(u);
+    const mr: i64 = u.stats.min_range;
     for (&towers) |*t| {
-        if (t.hp == 0 or t.team == u.team) continue;
+        if (t.hp == 0 or t.team == u.team or u.stats.no_tower == 1) continue;
         const d2 = distSqToTower(u.x, u.y, t);
+        if (d2 < mr * mr) continue;
         if (d2 <= r * r and d2 < best_d2) {
             best = .{ .tower = t };
             best_d2 = d2;
@@ -1830,6 +2933,7 @@ fn pickTarget(u: *Unit) Target {
         if (o == u or o.hp == 0 or o.team == u.team) continue;
         if (o.state == .invulnerable or o.state == .invisible) continue;
         if (!canHit(u.stats, o.stats)) continue;
+        if (mr > 0 and aggroD2(u, o) < mr * mr) continue;
         if (unitReachD2(u, o, r)) |d2| {
             if (d2 < best_d2) {
                 best = .{ .unit = o };
@@ -1865,6 +2969,8 @@ fn lockedTarget(u: *const Unit) ?*Unit {
         if (o.hp == 0 or o.team == u.team) return null;
         if (o.state == .invulnerable or o.state == .invisible) return null;
         if (!canHit(u.stats, o.stats)) return null;
+        const lmr: i64 = u.stats.min_range;
+        if (lmr > 0 and aggroD2(u, o) < lmr * lmr) return null;
         if (inAggro(u, o) or unitReachD2(u, o, attackReach(u)) != null) return o;
         return null;
     }
@@ -2102,6 +3208,194 @@ fn stepAxes() void {
     }
 }
 
+// ---------------------------------------------------------------- update 9 mechanics
+
+// a melee blow: no shot, short reach (parry and reflect work on these only)
+fn isMelee(s: *const UnitStats) bool {
+    return s.projectile == 0 and s.range <= 2560 and s.is_spell == 0;
+}
+
+// curse: marks a troop that does not spawn anything when it dies
+fn applyCurse(o: *Unit, secs: u8, team: u8) void {
+    if (secs == 0 or o.stats.is_building == 1 or o.stats.death_spawn != null) return;
+    o.curse_ticks = @as(u16, secs) * 20;
+    o.curse_team = team;
+}
+
+// shotgun: how many of the pellets reach a target `d` away
+fn pelletDmg(u: *const Unit, tx: i64, ty: i64, dmg: u16) u16 {
+    const s = u.stats;
+    if (s.pellets == 0) return dmg;
+    const dx = tx - @as(i64, u.x);
+    const dy = ty - @as(i64, u.y);
+    const d: i64 = @intCast(isqrt(@intCast(dx * dx + dy * dy)));
+    const full: i64 = s.pellet_full;
+    var n: i64 = s.pellets;
+    if (full > 0 and d > full) n = @max(1, @divTrunc(n * full, d));
+    return @intCast(@min(65535, @as(i64, dmg) * n));
+}
+
+// ronin: the first melee blow after the cooldown is blocked and goes back double
+fn parried(u: *Unit, o: *Unit) bool {
+    if (o.stats.parry_ticks == 0 or o.parry_cd != 0 or !isMelee(u.stats)) return false;
+    o.parry_cd = o.stats.parry_ticks;
+    dealDamage(u, u.stats.damage *| 2);
+    return true;
+}
+
+// electro dragon: after the first target the blow jumps to the nearest other enemy (within chain_range of the last one)
+fn chainFrom(u: *Unit, first: *Unit, dmg: u16) void {
+    var hit: [max_units]bool = @splat(false);
+    for (units[0..unit_count], 0..) |*q, i| {
+        if (q == first) hit[i] = true;
+    }
+    var cur: *Unit = first;
+    const r: i64 = u.stats.chain_range;
+    var n: u8 = 1;
+    while (n < u.stats.chain_hits) : (n += 1) {
+        var best: ?usize = null;
+        var best_d2: i64 = std.math.maxInt(i64);
+        for (units[0..unit_count], 0..) |*q, i| {
+            if (hit[i] or q.hp == 0 or q.team == u.team or q.state == .invulnerable or q.state == .invisible) continue;
+            if (!canHit(u.stats, q.stats)) continue;
+            const dx = @as(i64, q.x) - @as(i64, cur.x);
+            const dy = @as(i64, q.y) - @as(i64, cur.y);
+            const d2 = dx * dx + dy * dy;
+            if (d2 <= r * r and d2 < best_d2) {
+                best = i;
+                best_d2 = d2;
+            }
+        }
+        const bi = best orelse break;
+        hit[bi] = true;
+        dealDamage(&units[bi], dmg);
+        if (u.stats.stun > units[bi].stun_ticks) units[bi].stun_ticks = u.stats.stun;
+        cur = &units[bi];
+    }
+}
+
+// battle healer: friendly troops (not buildings) within `radius` get `amount` hp back, up to their maximum
+fn healAround(u: *const Unit, amount: u16, radius: u16) void {
+    const r: i64 = radius;
+    for (units[0..unit_count]) |*o| {
+        if (o.hp == 0 or o.team != u.team or o.stats.is_building == 1) continue;
+        const dx = @as(i64, o.x) - @as(i64, u.x);
+        const dy = @as(i64, o.y) - @as(i64, u.y);
+        if (dx * dx + dy * dy <= r * r) o.hp = @min(o.stats.hp, o.hp +| amount);
+    }
+}
+
+// rune giant: every 3rd blow of an enchanted troop hits for its bonus on top
+fn enchantHit(u: *Unit, tu: ?*Unit, tt: ?*Tower) void {
+    u.ench_cnt += 1;
+    if (u.ench_cnt < 3) return;
+    u.ench_cnt = 0;
+    if (tu) |o| {
+        dealDamage(o, u.ench_bonus);
+    } else if (tt) |t| {
+        t.hp -|= @as(u32, u.ench_bonus);
+    }
+}
+
+// the giant keeps its two enchanted troops topped up (nearest friendly troops first) and renews the 5 s timer
+fn runeEnchant(u: *Unit) void {
+    var mine: u8 = 0;
+    for (units[0..unit_count]) |*o| {
+        if (o.hp != 0 and o.ench_src == u.id) {
+            o.ench_left = 100;
+            mine += 1;
+        }
+    }
+    const r: i64 = u.stats.enchant_range;
+    while (mine < u.stats.enchant_max) {
+        var best: ?*Unit = null;
+        var best_d2: i64 = std.math.maxInt(i64);
+        for (units[0..unit_count]) |*o| {
+            if (o == u or o.hp == 0 or o.team != u.team or o.stats.is_building == 1 or o.ench_src != 0) continue;
+            if (o.stats.damage == 0 and o.stats.rider == null) continue;
+            const dx = @as(i64, o.x) - @as(i64, u.x);
+            const dy = @as(i64, o.y) - @as(i64, u.y);
+            const d2 = dx * dx + dy * dy;
+            if (d2 <= r * r and d2 < best_d2) {
+                best = o;
+                best_d2 = d2;
+            }
+        }
+        const b = best orelse break;
+        b.ench_src = u.id;
+        b.ench_left = 100;
+        b.ench_bonus = u.stats.enchant_bonus;
+        b.ench_cnt = 0;
+        mine += 1;
+    }
+}
+
+fn enemyWithin(u: *const Unit, r: i64) bool {
+    for (units[0..unit_count]) |*o| {
+        if (o.hp == 0 or o.team == u.team or o.state == .invisible or o.state == .invulnerable) continue;
+        const dx = @as(i64, o.x) - @as(i64, u.x);
+        const dy = @as(i64, o.y) - @as(i64, u.y);
+        if (dx * dx + dy * dy <= r * r) return true;
+    }
+    return false;
+}
+
+// a second weapon (backpack goblins, bola, rocket launcher) on its own timer: aims like a unit with the helper's stats
+fn riderFire(u: *Unit) void {
+    const rs = u.stats.rider orelse return;
+    if (u.rider_cd > 0) {
+        u.rider_cd -= 1;
+        return;
+    }
+    var probe = Unit.init(rs, u.x, u.y, u.team);
+    switch (pickTarget(&probe)) {
+        .none => {},
+        .unit => |o| {
+            var k: u8 = 0;
+            while (k < u.stats.rider_count) : (k += 1) _ = fireShot(u.x, u.y, u.team, rs, rs.damage, rs.projectile, o, null);
+            u.rider_cd = rs.hit_ticks;
+        },
+        .tower => |t| {
+            const td: u16 = if (rs.tower_damage > 0) rs.tower_damage else rs.damage;
+            var k: u8 = 0;
+            while (k < u.stats.rider_count) : (k += 1) _ = fireShot(u.x, u.y, u.team, rs, td, rs.projectile, null, t);
+            u.rider_cd = rs.hit_ticks;
+        },
+    }
+}
+
+// fisherman: the nearest ground troop in hook range is dragged up to his reach (the push is spent like a knockback)
+fn hookPull(u: *Unit) bool {
+    var best: ?*Unit = null;
+    var best_d2: i64 = std.math.maxInt(i64);
+    const lo: i64 = u.stats.hook_min;
+    const hi: i64 = u.stats.hook_max;
+    for (units[0..unit_count]) |*o| {
+        if (o.hp == 0 or o.team == u.team or o.stats.fly == 1 or o.stats.is_building == 1) continue;
+        if (o.state == .invulnerable or o.state == .invisible or o.stats.weight > 2) continue;
+        const dx = @as(i64, o.x) - @as(i64, u.x);
+        const dy = @as(i64, o.y) - @as(i64, u.y);
+        const d2 = dx * dx + dy * dy;
+        if (d2 < lo * lo or d2 > hi * hi or d2 >= best_d2) continue;
+        best = o;
+        best_d2 = d2;
+    }
+    const o = best orelse return false;
+    const dx = @as(i64, o.x) - @as(i64, u.x);
+    const dy = @as(i64, o.y) - @as(i64, u.y);
+    const d: i64 = @intCast(isqrt(@intCast(best_d2)));
+    if (d == 0) return false;
+    const stay: i64 = @as(i64, u.stats.range) + @as(i64, o.stats.size);
+    const pull = @divTrunc(@max(0, d - stay), 400) * 400;
+    if (pull == 0) return false;
+    o.kb_x = @intCast(@divTrunc(-dx * pull, d));
+    o.kb_y = @intCast(@divTrunc(-dy * pull, d));
+    o.state = .walk;
+    o.has_tgt = false;
+    o.lock_id = 0;
+    return true;
+}
+
 fn attackTower(u: *Unit, t: *Tower) void {
     if (u.stats.boomerang == 1) {
         throwAxe(u, @as(i64, t.x), @as(i64, t.y));
@@ -2116,12 +3410,14 @@ fn attackTower(u: *Unit, t: *Tower) void {
     } else if (u.stats.charge_range > 0 and u.charge_dist >= u.stats.charge_range) {
         dmg = u.stats.charge_damage;
     }
+    dmg = pelletDmg(u, @as(i64, t.x), @as(i64, t.y), dmg);
     if (!(u.stats.projectile > 0 and fireShot(u.x, u.y, u.team, u.stats, dmg, u.stats.projectile, null, t))) {
         t.hp -|= @as(u32, dmg);
         if (u.stats.slow > t.slow) t.slow = u.stats.slow;
         if (u.stats.stun > t.stun) t.stun = u.stats.stun;
         if (u.stats.multi > 0) t.hp -|= @as(u32, dmg);
     }
+    if (u.ench_src != 0) enchantHit(u, null, t);
     u.charge_dist = 0;
     if (u.stats.recoil > 0) recoilFrom(u, @as(i64, t.x), @as(i64, t.y));
     if (u.stats.die_on_hit == 1) u.hp = 0;
@@ -2133,6 +3429,10 @@ fn attackUnit(u: *Unit, o: *Unit) void {
         u.charge_dist = 0;
         return;
     }
+    if (parried(u, o)) {
+        u.charge_dist = 0;
+        return;
+    }
     var dmg: u16 = u.stats.damage;
     if (u.stats.ramp_dmg2 > 0 and u.stats.ramp_stage_ticks > 0) {
         const stage = u.ramp_ticks / @as(u16, u.stats.ramp_stage_ticks);
@@ -2140,6 +3440,7 @@ fn attackUnit(u: *Unit, o: *Unit) void {
     } else if (u.stats.charge_range > 0 and u.charge_dist >= u.stats.charge_range) {
         dmg = u.stats.charge_damage;
     }
+    dmg = pelletDmg(u, @as(i64, o.x), @as(i64, o.y), dmg);
     if (!(u.stats.projectile > 0 and fireShot(u.x, u.y, u.team, u.stats, dmg, u.stats.projectile, o, null))) {
         if (u.stats.splash > 0) {
             areaEffect(@intCast(o.x), @intCast(o.y), u.team, .{ .r = u.stats.splash, .dmg = dmg, .slow = u.stats.slow }, u.stats);
@@ -2147,6 +3448,8 @@ fn attackUnit(u: *Unit, o: *Unit) void {
             if (u.stats.slow > o.slow_ticks) o.slow_ticks = u.stats.slow;
             dealDamage(o, dmg);
             if (u.stats.stun > o.stun_ticks) o.stun_ticks = u.stats.stun;
+            applyCurse(o, u.stats.curse, u.team);
+            if (u.stats.chain_hits > 1) chainFrom(u, o, dmg);
             if (u.stats.multi > 0) {
                 // a second target in range takes the second hit, otherwise the first target takes both
                 var second: ?*Unit = null;
@@ -2169,6 +3472,12 @@ fn attackUnit(u: *Unit, o: *Unit) void {
             }
         }
     }
+    // electro giant: a melee attacker takes the reflected damage and is stunned
+    if (o.stats.reflect_dmg > 0 and u.hp != 0 and isMelee(u.stats)) {
+        dealDamage(u, o.stats.reflect_dmg);
+        if (o.stats.reflect_stun > u.stun_ticks) u.stun_ticks = o.stats.reflect_stun;
+    }
+    if (u.ench_src != 0) enchantHit(u, o, null);
     u.charge_dist = 0;
     if (u.stats.recoil > 0) recoilFrom(u, @as(i64, o.x), @as(i64, o.y));
     if (u.stats.die_on_hit == 1) u.hp = 0;
@@ -2210,6 +3519,8 @@ fn stepShots() void {
                 }
                 if (plain) dealDamage(o, sh.dmg);
                 if (sh.src) |s| {
+                    if (plain and s.stun > o.stun_ticks) o.stun_ticks = s.stun;
+                    applyCurse(o, s.curse, sh.team);
                     if (s.knockback > 0) {
                         const kx = sh.tx - sh.ox;
                         const ky = sh.ty - sh.oy;
@@ -2268,6 +3579,9 @@ fn spawnGroup(stats: *const UnitStats, count: u8, wx: u32, wy: u32, team: u8, de
             const f: i64 = if (team == 0) 1 else -1;
             ox = if (i == 0) 0 else if (i == 1) -780 else 780;
             oy = if (i == 0) f * 900 else -f * 450;
+        } else if (stats.spawn_line == 1 and count > 1) {
+            // royal recruits: one row across the lane, 1.5 tiles apart
+            ox = (@as(i64, i) * 2 - (@as(i64, count) - 1)) * 750;
         } else if (count != 1) {
             const cols: i64 = if (count == 4) 2 else 4;
             const sp: i64 = if (count == 4) 700 else 600;
@@ -2403,6 +3717,10 @@ fn handleDeaths() void {
                 }
             }
             if (s.death_spawn) |ds| spawnGroup(ds, s.death_spawn_count, u.x, u.y, u.team, 10, 0);
+            // the opponent is paid in elixir for the elixir golem and its parts
+            if (s.elixir_on_death > 0) elixir[1 - u.team] = @min(elixir_max, elixir[1 - u.team] +| s.elixir_on_death);
+            // cursed by the mother witch: it comes back as a cursed hog of the team that cursed it
+            if (u.curse_ticks > 0 and s.is_building == 0 and s.death_spawn == null) spawnGroup(&cursed_hog, 1, u.x, u.y, u.curse_team, 10, 0);
             if (s.death_rage > 0 and rage_count < rages.len) {
                 rages[rage_count] = .{ .x = u.x, .y = u.y, .team = u.team, .left = s.death_rage, .total = s.death_rage };
                 rage_count += 1;
@@ -2659,6 +3977,50 @@ fn aroundBlockers(u: *const Unit, gx: u32, gy: u32) [2]u32 {
     return .{ @intCast(std.math.clamp(nx, 0, 18 * units_tile - 1)), @intCast(std.math.clamp(ny, 0, 32 * units_tile - 1)) };
 }
 
+// ---------------------------------------------------------------- chasing across the river
+// The river is the two rows y = 15, 16 (world y 24000 .. 27200); a ground walker that sees an enemy on the other
+// bank must not walk at it in a straight line (that is the water: it used to step to the bank, get its step
+// refused and fall back to the lane path, and the two kept taking turns - the unit seemed to speed up and slow
+// down). It goes to the nearer bridge, over it, and only then straight at the target.
+const river_lo: i64 = 24000;
+const river_hi: i64 = 27200;
+const bridge_xs = [2]i64{ 5600, 23200 };
+const bridge_reach: i64 = 1600; // how far off the bridge's axis it may still step straight onto it
+
+// 0 = below the river, 1 = above it, -1 = in the river / on a bridge
+fn riverSide(y: i64) i8 {
+    if (y < river_lo) return 0;
+    if (y >= river_hi) return 1;
+    return -1;
+}
+
+fn absI(v: i64) i64 {
+    return if (v < 0) -v else v;
+}
+
+// the point to walk to instead of the target itself, or null: go straight (same bank, or a target in the water)
+fn bridgeGoal(u: *const Unit, tx: u32, ty: u32) ?[2]u32 {
+    if (u.stats.fly == 1 or u.stats.can_jump == 1) return null;
+    const us = riverSide(u.y);
+    const ts = riverSide(ty);
+    if (ts < 0 or us == ts) return null;
+    const ux: i64 = u.x;
+    const target_x: i64 = tx;
+    var bx: i64 = bridge_xs[0];
+    if (us < 0) {
+        // already on a bridge: the one it is on
+        if (absI(ux - bridge_xs[1]) < absI(ux - bridge_xs[0])) bx = bridge_xs[1];
+    } else {
+        const c0 = absI(ux - bridge_xs[0]) + absI(target_x - bridge_xs[0]);
+        const c1 = absI(ux - bridge_xs[1]) + absI(target_x - bridge_xs[1]);
+        if (c1 < c0) bx = bridge_xs[1];
+    }
+    const exit_y: i64 = if (ts == 0) river_lo - 800 else river_hi + 800;
+    if (us < 0 or absI(ux - bx) <= bridge_reach) return .{ @intCast(bx), @intCast(exit_y) };
+    const entry_y: i64 = if (us == 0) river_lo - 800 else river_hi + 800;
+    return .{ @intCast(bx), @intCast(entry_y) };
+}
+
 fn tickUnit(u: *Unit) void {
     const ldx: i64 = @as(i64, u.x) - @as(i64, u.prev_x); // how it moved last tick
     const ldy: i64 = @as(i64, u.y) - @as(i64, u.prev_y);
@@ -2689,21 +4051,30 @@ fn tickUnit(u: *Unit) void {
     }
     u.rage = u.rage_left > 0;
     if (u.pursuit > 0) u.pursuit -= 1;
+    if (u.curse_ticks > 0) u.curse_ticks -= 1;
+    if (u.parry_cd > 0) u.parry_cd -= 1;
+    if (u.hide_ticks > 0) u.hide_ticks -= 1;
+    if (u.ench_left > 0) {
+        u.ench_left -= 1;
+        if (u.ench_left == 0) u.ench_src = 0;
+    }
 
     if (u.deploy > 0) {
         u.deploy -= 1;
         // a miner digs instead of the normal wait: underground nothing can hit it and it pushes nobody
         u.state = if (u.stats.dig_ticks > 0 and u.deploy > 0) .invulnerable else if (u.stats.stealth == 1) .invisible else .walk;
         if (u.deploy == 0 and u.stats.spawn_damage > 0) {
-            areaEffect(@intCast(u.x), @intCast(u.y), u.team, .{ .r = u.stats.spawn_radius, .dmg = u.stats.spawn_damage, .slow = u.stats.spawn_slow, .stun = u.stats.spawn_stun }, u.stats);
+            areaEffect(@intCast(u.x), @intCast(u.y), u.team, .{ .r = u.stats.spawn_radius, .dmg = u.stats.spawn_damage, .slow = u.stats.spawn_slow, .stun = u.stats.spawn_stun, .knock = u.stats.knockback }, u.stats);
             const sr: i64 = u.stats.spawn_radius;
             for (&towers) |*t| {
                 if (t.hp == 0 or t.team == u.team) continue;
                 if (distSqToTower(u.x, u.y, t) > sr * sr) continue;
+                t.hp -|= u.stats.tower_damage;
                 if (u.stats.spawn_slow > t.slow) t.slow = u.stats.spawn_slow;
                 if (u.stats.spawn_stun > t.stun) t.stun = u.stats.spawn_stun;
             }
         }
+        if (u.deploy == 0 and u.stats.spawn_heal > 0) healAround(u, u.stats.spawn_heal, u.stats.aura_radius);
         return;
     }
 
@@ -2793,18 +4164,41 @@ fn tickUnit(u: *Unit) void {
         return;
     }
 
-    if (u.stats.spawn_unit) |su| {
+    // periodic spawner / elixir producer; a goblin hut works only while an enemy is near, an egg hatches once
+    if (u.stats.spawn_unit != null or u.stats.gen_elixir > 0) {
         if (u.spawn_cd > 0) {
             u.spawn_cd -= 1;
-        } else {
-            if (u.stats.is_building == 1) {
-                spawnGroup(su, u.stats.spawn_count, u.x, u.y, u.team, 10, 0);
-            } else {
-                spawnRing(su, u.stats.spawn_count, u.x, u.y, u.stats.size, u.team, 10);
+        } else if (u.stats.spawn_near == 0 or enemyWithin(u, u.stats.spawn_near)) {
+            if (u.stats.gen_elixir > 0) elixir[u.team] = @min(elixir_max, elixir[u.team] +| u.stats.gen_elixir);
+            if (u.stats.spawn_unit) |su| {
+                if (u.stats.is_building == 1) {
+                    spawnGroup(su, u.stats.spawn_count, u.x, u.y, u.team, 10, 0);
+                } else {
+                    spawnRing(su, u.stats.spawn_count, u.x, u.y, u.stats.size, u.team, 10);
+                }
             }
             u.spawn_cd = u.stats.spawn_every;
+            if (u.stats.expire_spawn == 1) u.hp = 0;
         }
     }
+    if (u.stats.rider != null) riderFire(u);
+    if (u.stats.enchant_max > 0) runeEnchant(u);
+    if (u.stats.hook_ticks > 0) {
+        if (u.hook_cd > 0) {
+            u.hook_cd -= 1;
+        } else if (u.state != .attack and hookPull(u)) {
+            u.hook_cd = u.stats.hook_ticks;
+        }
+    }
+    if (u.stats.aura_heal > 0 and u.state == .attack) {
+        if (u.aura_cd > 0) {
+            u.aura_cd -= 1;
+        } else {
+            u.aura_cd = u.stats.aura_every;
+            healAround(u, u.stats.aura_heal, u.stats.aura_radius);
+        }
+    }
+    if (u.hp == 0) return;
 
     // leap: wind up, fly for 4 ticks, land with double area damage and knockback
     if (u.leap_cool > 0) u.leap_cool -= 1;
@@ -2930,6 +4324,7 @@ fn tickUnit(u: *Unit) void {
         .none => {},
         .tower => |t| {
             u.lock_id = 0;
+            u.hide_ticks = u.stats.stealth_delay;
             if (u.stats.suicide == 1) {
                 u.pre_wind = spirit_pre_ticks;
                 u.state = .walk;
@@ -2977,6 +4372,7 @@ fn tickUnit(u: *Unit) void {
                 return;
             }
             u.lock_id = o.id;
+            u.hide_ticks = u.stats.stealth_delay;
             u.pursuit = pursuit_ticks;
             if (u.stats.ramp_dmg2 != 0) {
                 u.has_tgt = true;
@@ -3010,21 +4406,31 @@ fn tickUnit(u: *Unit) void {
         },
     }
     u.ramp_ticks = 0;
-    u.state = if (u.stats.stealth == 1) .invisible else .walk;
+    u.state = if (u.stats.stealth == 1 and u.hide_ticks == 0) .invisible else .walk;
     if (u.stats.is_building == 1) return;
 
     if (chase orelse findAggro(u)) |o| {
         u.lock_id = o.id; // aggro: it stays on this one until it dies or leaves the aggro zone
         const ox = u.x;
         const oy = u.y;
-        const chase_goal = aroundBlockers(u, o.x, o.y);
-        moveToward(u, chase_goal[0], chase_goal[1]);
-        if (walkable(u, @as(i64, u.x), @as(i64, u.y))) {
-            u.has_tgt = false;
-            return;
+        var goal_x: u32 = o.x;
+        var goal_y: u32 = o.y;
+        if (bridgeGoal(u, o.x, o.y)) |bg| {
+            goal_x = bg[0];
+            goal_y = bg[1];
         }
-        u.x = ox;
-        u.y = oy;
+        const chase_goal = aroundBlockers(u, goal_x, goal_y);
+        // a straight way that is not walkable (water, a tower) is not tried: the unit takes the lane path this tick
+        // and the next ones, instead of stepping at the obstacle and being refused every other tick
+        if (u.stats.fly == 1 or lineClear(u, chase_goal[0], chase_goal[1])) {
+            moveToward(u, chase_goal[0], chase_goal[1]);
+            if (walkable(u, @as(i64, u.x), @as(i64, u.y))) {
+                u.has_tgt = false;
+                return;
+            }
+            u.x = ox;
+            u.y = oy;
+        }
     }
 
     // flyers ignore the grid and the lanes: straight to the nearest enemy tower (nothing can block them)
@@ -3341,7 +4747,11 @@ pub fn place(kind: Kind, x: u32, y: u32, team: u8) PlaceResult {
     for (queue[team][0..4], 0..) |k, i| {
         if (k == kind) slot = i;
     }
-    const stats = unit_defs[@backingInt(kind)].stats;
+    var stats = unit_defs[@backingInt(kind)].stats;
+    // a card with a second form (spirit empress): with enough elixir in hand it comes out in that form
+    if (stats.alt_form) |af| {
+        if (elixir[team] >= af.cost) stats = af;
+    }
     // where the body ends up: a spell lands on the cell, a unit in the middle of its footprint
     var wx: u32 = x * units_tile + units_tile / 2;
     var wy: u32 = y * units_tile + units_tile / 2;
@@ -3368,7 +4778,8 @@ pub fn place(kind: Kind, x: u32, y: u32, team: u8) PlaceResult {
         }
     } else {
         // a miner digs (dig_ticks) instead of the normal one tick wait after it landed
-        spawnGroup(stats, stats.count, wx, wy, team, if (stats.dig_ticks > 0) stats.dig_ticks else 1, 0);
+        const wait: u8 = if (stats.dig_ticks > 0) stats.dig_ticks else if (stats.build_ticks > 0) stats.build_ticks else 1;
+        spawnGroup(stats, stats.count, wx, wy, team, wait, 0);
         if (stats.companion) |c| {
             const back: i64 = if (team == 0) -1000 else 1000;
             spawnGroup(c, stats.companion_count, wx, wy, team, 1, back);
