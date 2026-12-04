@@ -2092,7 +2092,7 @@ pub const minion_horde_evolution = blk: { var s = minion_horde; s.evo_of = &mini
 pub const mortar_evolution = blk: { var s = mortar; s.evo_of = &mortar; s.evo_cycles = 2; s.evo = EVO_MORTAR; s.variant = 1; s.icon = null; break :blk s; };
 pub const musketeer_evolution = blk: { var s = musketeer; s.evo_of = &musketeer; s.evo_cycles = 2; s.evo = EVO_MUSKETEER; s.variant = 1; s.icon = null; break :blk s; };
 pub const pekka_evolution = blk: { var s = pekka; s.evo_of = &pekka; s.evo_cycles = 1; s.evo = EVO_PEKKA; s.variant = 1; s.icon = null; break :blk s; };
-pub const princess_evolution = blk: { var s = princess; s.evo_of = &princess; s.evo_cycles = 2; s.evo = EVO_PRINCESS; s.variant = 1; s.icon = null; break :blk s; };
+pub const princess_evolution = blk: { var s = princess_stats; s.evo_of = &princess_stats; s.evo_cycles = 2; s.evo = EVO_PRINCESS; s.variant = 1; s.icon = null; break :blk s; };
 pub const royal_ghost_evolution = blk: { var s = royal_ghost; s.evo_of = &royal_ghost; s.evo_cycles = 2; s.evo = EVO_GHOST; s.variant = 1; s.icon = null; break :blk s; };
 pub const royal_giant_evolution = blk: { var s = royal_giant; s.evo_of = &royal_giant; s.evo_cycles = 1; s.evo = EVO_ROYAL_GIANT; s.variant = 1; s.icon = null; break :blk s; };
 pub const royal_hogs_evolution = blk: { var s = royal_hogs; s.evo_of = &royal_hogs; s.evo_cycles = 2; s.variant = 1; s.icon = null; break :blk s; };
@@ -6223,7 +6223,7 @@ pub fn check(kind: Kind, x: u32, y: u32, team: u8) PlaceResult {
 }
 
 // how many times each evolution card of a team has been played since it was last evolved (see place)
-pub var evo_plays = [_][256]u8{[_]u8{0} ** 256} ** 2;
+pub var evo_plays: [2][256]u8 = @splat(@splat(0));
 
 // 0 = not an evolution card, otherwise how many plays are still needed before the next one is the evolved one + 1
 // (1 = the next play is evolved)
@@ -6431,7 +6431,7 @@ pub fn reset() void {
     next_id = 1;
     elixir = [2]u8{ 5, 5 };
     elixir_timer = [2]u8{ 0, 0 };
-    evo_plays = [_][256]u8{[_]u8{0} ** 256} ** 2;
+    evo_plays = @splat(@splat(0));
     alive_mask = 0b111111;
 }
 
