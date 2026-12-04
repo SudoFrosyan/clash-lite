@@ -52,13 +52,6 @@ class Arena(private val ink: Ink) {
             }
         }
         rivers = list.toIntArray()
-        // the sides sink a little, so the lawn does not end in a hard line at the edge of the screen
-        val edge = tile * 0.5f
-        ink.fill.shader = LinearGradient(0f, 0f, edge, 0f, 0x55000000, 0x00000000, Shader.TileMode.CLAMP)
-        c.drawRect(0f, 0f, edge, bh.toFloat(), ink.fill)
-        ink.fill.shader = LinearGradient(bw - edge, 0f, bw.toFloat(), 0f, 0x00000000, 0x55000000, Shader.TileMode.CLAMP)
-        c.drawRect(bw - edge, 0f, bw.toFloat(), bh.toFloat(), ink.fill)
-        ink.fill.shader = null
         return bmp
     }
 

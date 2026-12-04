@@ -4,14 +4,11 @@
 // core.check / core.place, so it is as deterministic as the core itself: the same seed and the same match always give
 // the same moves. There is no floating point and no clock.
 //
-// How to wire it (the glue that calls the core, jni.zig, was not in the archive):
-//   at the start of a match, for the bot's side:
-//       ai.setupDeck(team, seed);          // fills core.queue[team] with a sensible deck (call BEFORE core.snapshotInitial())
-//       core.snapshotInitial();            // as before
-//       ai.reset(team, seed);              // forgets the previous match
-//   every tick, before core.step():
-//       ai.think(team);
-// The same ai.setupDeck can also be used to give the player a random but sensible deck.
+// How it is wired (jni.zig and net.zig):
+//   net.makeDeck builds a random but sensible deck with ai.buildDeck (also used for the player without a deck of his own),
+//   jni.zig sets `ai.place_fn = &net.submit`, so that the bot's cards go through the same command log as the player's
+//   (they land place_delay ticks later and end up in the replay),
+//   at the start of a match against the bot: ai.reset(1, seed); every tick, before net.step(): ai.think(1).
 
 const std = @import("std");
 const core = @import("core.zig");
@@ -39,6 +36,10 @@ pub fn roleOf(s: *const core.UnitStats) Role {
 
 // cards the bot never puts in a deck: they do nothing without the player's own plan
 fn banned(k: core.Kind) bool {
+    // evolutions and heroes are cards of the same name: the bot plays the plain ones
+    if (core.unit_defs[@backingInt(k)].stats.variant != 0) return true;
+    // champions need the ability button, which the bot does not press
+    if (core.unit_defs[@backingInt(k)].stats.champ != 0) return true;
     return switch (k) {
         .elixir_collector, .goblin_cage, .rage, .suspicious_bush => true,
         else => false,
@@ -254,6 +255,15 @@ fn hpOf(s: *const core.UnitStats) i64 {
     return (@as(i64, s.hp) + @as(i64, s.shield)) * n;
 }
 
+/// how a card is played: by default straight into the core; jni.zig puts net.submit here (command log, delay, replay)
+pub const PlaceFn = *const fn (core.Kind, u32, u32, u8) core.PlaceResult;
+
+fn placeNow(k: core.Kind, x: u32, y: u32, team: u8) core.PlaceResult {
+    return core.place(k, x, y, team);
+}
+
+pub var place_fn: PlaceFn = &placeNow;
+
 fn tryPlace(k: core.Kind, tx: i32, ty: i32, team: u8) bool {
     const offs = [_][2]i32{
         .{ 0, 0 },  .{ 1, 0 },  .{ -1, 0 }, .{ 0, -fwd(team) }, .{ 0, fwd(team) }, .{ 2, 0 },  .{ -2, 0 },
@@ -265,7 +275,7 @@ fn tryPlace(k: core.Kind, tx: i32, ty: i32, team: u8) bool {
         const y = ty + o[1];
         if (x < 0 or y < 0) continue;
         if (core.check(k, @intCast(x), @intCast(y), team) == .ok) {
-            return core.place(k, @intCast(x), @intCast(y), team) == .ok;
+            return place_fn(k, @intCast(x), @intCast(y), team) == .ok;
         }
     }
     return false;

@@ -19,7 +19,7 @@ import kotlin.math.sqrt
  * The simulation (zig) only says where things are and when a unit is about to hit; this file turns that into
  * wind-ups, lunges, swings, flying arrows and so on. It never changes the game.
  */
-class Battle(private val ink: Ink, private val tokenFor: (Int) -> Bitmap?) {
+class Battle(private val ink: Ink, private val tokenFor: (Int) -> Bitmap) {
     companion object {
         const val W_NONE = 0
         const val W_BLADE = 1
@@ -63,7 +63,8 @@ class Battle(private val ink: Ink, private val tokenFor: (Int) -> Bitmap?) {
 
     init {
         for (i in 0 until cardN) {
-            val id = Cards.ids[i]
+            // an evolution / hero looks and shoots like its plain card
+            val id = Cards.ids[Cards.base(i).coerceAtLeast(0)]
             weapon[i] = when (id) {
                 "knight", "prince", "barbarians", "elite_barbarians", "mini_pekka", "pekka" -> W_BLADE
                 "goblins", "goblin_gang", "skeletons", "skeleton_army", "guards", "bandit" -> W_DAGGER
@@ -99,7 +100,7 @@ class Battle(private val ink: Ink, private val tokenFor: (Int) -> Bitmap?) {
 
     private fun isRanged(card: Int) = card in 0 until cardN && ranged[card]
     private fun weaponOf(card: Int) = if (card in 0 until cardN) weapon[card] else W_NONE
-    private fun idOf(card: Int) = if (card in 0 until cardN) Cards.ids[card] else ""
+    private fun idOf(card: Int) = if (card in 0 until cardN) Cards.ids[Cards.base(card).coerceAtLeast(0)] else ""
     private fun edgeOf(card: Int) = if (card in 0 until cardN) edgeInk[card] else Pal.INK
 
     /**
@@ -133,7 +134,6 @@ class Battle(private val ink: Ink, private val tokenFor: (Int) -> Bitmap?) {
         var maxHp = 1
         var sh = 0
         var maxSh = 0
-        var glyph = 0
         var state = 0
         var rad = 0f
         var fly = false
@@ -298,7 +298,6 @@ class Battle(private val ink: Ink, private val tokenFor: (Int) -> Bitmap?) {
             u.maxHp = max(1, Native.unit(i, 6))
             u.sh = Native.unit(i, 7)
             u.maxSh = Native.unit(i, 8)
-            u.glyph = Native.unit(i, 9)
             u.state = Native.unit(i, 10)
             u.rad = visualRad(Native.unit(i, 18), Native.unit(i, 11), Native.unit(i, 14) == 1)
             u.fly = Native.unit(i, 12) == 1
@@ -761,25 +760,17 @@ class Battle(private val ink: Ink, private val tokenFor: (Int) -> Bitmap?) {
         if (u.building) {
             rect.set(cx - rad, cy - rad, cx + rad, cy + rad)
             ink.slab(c, rect, rad * 0.28f, Pal.teamL(u.team), Pal.team(u.team), dp(2.5f))
-            if (tok != null) {
-                rect2.set(cx - rad * 0.68f, cy - rad * 0.68f, cx + rad * 0.68f, cy + rad * 0.68f)
-                tokenPaint.alpha = 255
-                c.drawBitmap(tok, null, rect2, tokenPaint)
-                ink.ring(c, cx, cy, rad * 0.68f, dp(1.3f), Pal.INK)
-            } else {
-                ink.label(c, u.glyph.toChar().toString(), cx, cy, rad * 1.2f, 0xFFFFFFFF.toInt())
-            }
+            rect2.set(cx - rad * 0.68f, cy - rad * 0.68f, cx + rad * 0.68f, cy + rad * 0.68f)
+            tokenPaint.alpha = 255
+            c.drawBitmap(tok, null, rect2, tokenPaint)
+            ink.ring(c, cx, cy, rad * 0.68f, dp(1.3f), Pal.INK)
         } else {
             // the body: team colour inside, the unit's own colour as its ring
             drawBody(c, cx, cy, rad, u.team, edgeOf(card), a)
-            if (tok != null) {
-                rect2.set(cx - rad * 0.78f, cy - rad * 0.78f, cx + rad * 0.78f, cy + rad * 0.78f)
-                tokenPaint.alpha = (255 * a).toInt()
-                c.drawBitmap(tok, null, rect2, tokenPaint)
-                tokenPaint.alpha = 255
-            } else {
-                ink.label(c, u.glyph.toChar().toString(), cx, cy, rad * 1.2f, 0xFFFFFFFF.toInt(), Pal.INK, Paint.Align.CENTER, a)
-            }
+            rect2.set(cx - rad * 0.78f, cy - rad * 0.78f, cx + rad * 0.78f, cy + rad * 0.78f)
+            tokenPaint.alpha = (255 * a).toInt()
+            c.drawBitmap(tok, null, rect2, tokenPaint)
+            tokenPaint.alpha = 255
         }
 
         if (attacking && !rangedUnit && !u.building) drawWeapon(c, u, s, cx, cy, sinceHit, strike, wind)

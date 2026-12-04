@@ -8,6 +8,7 @@
 // cells) and everything that comes in is turned back. Kotlin never sees the difference.
 const core = @import("core.zig");
 const net = @import("net.zig");
+const ai = @import("ai.zig");
 
 const J = ?*anyopaque;
 
@@ -30,52 +31,11 @@ fn vteam(t: u8) i32 {
 // ---------------------------------------------------------------- bot
 // Seeds are NOT made here: Kotlin passes fresh OS entropy (SecureRandom), nothing time based.
 // Three independent streams, so seeing the bot play or your own deck tells nothing about the enemy deck:
-// one stream per deck and one for the bot.
-// (With a real server the shuffle has to happen on the server and the client must never get the
-// enemy deck or any seed - only its own hand and the cards the enemy has already played.)
-
-var rng_state: u64 = 88172645463325252; // bot stream
-var bot_next: u64 = 40;
-
-fn rndBelow(n: u64) u64 {
-    return net.nextBelow(&rng_state, n);
-}
-
-// plays a random card of team 1 every 2..5 seconds (like every card, it lands place_delay ticks later)
-fn botPlay() void {
-    if (core.tick_no < bot_next) return;
-    bot_next = core.tick_no + 40 + rndBelow(60);
-    const slot: usize = @intCast(rndBelow(4));
-    const kind = core.queue[1][slot];
-    if (core.unit_defs[@backingInt(kind)].stats.is_spell == 1) {
-        var n: u64 = 0;
-        for (core.units[0..core.unit_count]) |*u| {
-            if (u.team == 0) n += 1;
-        }
-        if (n == 0) return;
-        var pick = rndBelow(n);
-        for (core.units[0..core.unit_count]) |*u| {
-            if (u.team != 0) continue;
-            if (pick == 0) {
-                _ = net.submit(kind, u.x / core.units_tile, u.y / core.units_tile, 1);
-                return;
-            }
-            pick -= 1;
-        }
-        return;
-    }
-    var tries: usize = 0;
-    while (tries < 30) : (tries += 1) {
-        const x: u32 = @intCast(rndBelow(18));
-        const y: u32 = @intCast(core.team1_first_y + rndBelow(32 - core.team1_first_y));
-        switch (net.submit(kind, x, y, 1)) {
-            .ok, .no_elixir => return,
-            else => {},
-        }
-    }
-}
-
-// ---------------------------------------------------------------- game control
+// one stream per deck and one for the bot (ai.zig keeps its own state, seeded by ai.reset).
+// The bot is ai.zig: it builds its deck (net.makeDeck -> ai.buildDeck) and plays through net.submit, so its cards
+// are in the command log, land place_delay ticks later and are in the replay like the player's.
+// (With a real server the shuffle happens on the server and the client never gets the enemy deck or any seed -
+// only its own hand and the cards the enemy has already played.)
 
 // against the bot. The three seeds come from Kotlin (SecureRandom): deck of the player, deck of the bot,
 // bot behaviour. boot() also remembers the start state of the arena, it runs once per process.
@@ -83,25 +43,27 @@ export fn Java_fol_royale_Native_boot(env: J, obj: J, deck0: i64, deck1: i64, bo
     _ = env;
     _ = obj;
     core.snapshotInitial();
+    ai.place_fn = &net.submit;
     net.startBot(@bitCast(deck0), @bitCast(deck1));
-    rng_state = net.streamFrom(@bitCast(bot));
-    bot_next = 40;
+    ai.reset(1, @bitCast(bot));
 }
 
 // new game against the bot: restore the arena, deal new decks from the new seeds
 export fn Java_fol_royale_Native_resetWith(env: J, obj: J, deck0: i64, deck1: i64, bot: i64) void {
     _ = env;
     _ = obj;
+    ai.place_fn = &net.submit;
     net.startBot(@bitCast(deck0), @bitCast(deck1));
-    rng_state = net.streamFrom(@bitCast(bot));
-    bot_next = 40;
+    ai.reset(1, @bitCast(bot));
 }
+
+// ---------------------------------------------------------------- game control
 
 // one tick. Does nothing while a client still waits for the host, or after the match is over.
 export fn Java_fol_royale_Native_step(env: J, obj: J) void {
     _ = env;
     _ = obj;
-    if (net.mode == .bot and core.outcome() == .running) botPlay();
+    if (net.mode == .bot and net.started and core.outcome() == .running) ai.think(1);
     net.step();
 }
 
@@ -212,7 +174,44 @@ export fn Java_fol_royale_Native_elixir(env: J, obj: J, team: i32) i32 {
 // Kotlin owns the socket: bytes from it go to netFeed (call it on the same thread as step), bytes to send
 // are taken with netTx until it returns -1. See net.zig for the packets.
 
-// host: the client has connected, the match starts now (seeds = SecureRandom)
+// your own deck for the next match (hosting, joining, through the server): netDeckClear, then netDeckPut for
+// the 8 slots. Fewer than 8 good different cards = no deck of your own, a random one is dealt.
+export fn Java_fol_royale_Native_netDeckClear(env: J, obj: J) void {
+    _ = env;
+    _ = obj;
+    net.stageClear();
+}
+
+export fn Java_fol_royale_Native_netDeckPut(env: J, obj: J, slot: i32, kind: i32) void {
+    _ = env;
+    _ = obj;
+    if (slot < 0 or slot > 7 or kind < 0 or kind > 254) return;
+    net.stagePut(@intCast(slot), @intCast(kind));
+}
+
+// match through the lobby server (its START packet): team 0 / 1 and the seed; mirror = 1 when both play the staged deck
+export fn Java_fol_royale_Native_netServer(env: J, obj: J, team: i32, seed: i64, mirror: i32) void {
+    _ = env;
+    _ = obj;
+    net.startServer(if (team == 1) 1 else 0, @bitCast(seed), mirror != 0);
+}
+
+// the server refused my card (REJECT): take its see-through token away
+export fn Java_fol_royale_Native_netReject(env: J, obj: J, kind: i32) void {
+    _ = env;
+    _ = obj;
+    if (kind < 0 or kind > 255) return;
+    net.reject(@intCast(kind));
+}
+
+// team of this phone in the common frame (host 0, client 1; through the server 0 or 1): replays are kept in this frame
+export fn Java_fol_royale_Native_netTeam(env: J, obj: J) i32 {
+    _ = env;
+    _ = obj;
+    return net.me;
+}
+
+// host: the client has connected, the match starts as soon as it has sent its deck (seeds = SecureRandom)
 export fn Java_fol_royale_Native_netHost(env: J, obj: J, seed0: i64, seed1: i64) void {
     _ = env;
     _ = obj;
@@ -238,14 +237,14 @@ export fn Java_fol_royale_Native_netTx(env: J, obj: J) i32 {
     return net.txPop();
 }
 
-// 0 waiting for the match to start, 1 running (always 1 against the bot)
+// 0 waiting for the match to start (a host waits for the deck of the client), 1 running (always 1 against the bot)
 export fn Java_fol_royale_Native_netState(env: J, obj: J) i32 {
     _ = env;
     _ = obj;
     return if (net.started) 1 else 0;
 }
 
-// 0 bot, 1 host, 2 client, 3 replay
+// 0 bot, 1 host, 2 client, 3 replay, 4 through the server
 export fn Java_fol_royale_Native_netMode(env: J, obj: J) i32 {
     _ = env;
     _ = obj;
@@ -281,7 +280,7 @@ export fn Java_fol_royale_Native_pendingCount(env: J, obj: J) i32 {
     // in a replay the whole log is loaded up front: those are not cards waiting to land, show none
     if (net.mode == .replay) return 0;
     for (net.log[0..net.log_len]) |c| {
-        if (c.team == net.me and c.tick >= core.tick_no) n += 1;
+        if (c.team == net.me and c.x != core.ab_x and c.tick >= core.tick_no) n += 1;
     }
     return n;
 }
@@ -293,7 +292,7 @@ export fn Java_fol_royale_Native_pending(env: J, obj: J, i: i32, field: i32) i32
     var left = i;
     if (net.mode == .replay) return 0;
     for (net.log[0..net.log_len]) |c| {
-        if (c.team != net.me or c.tick < core.tick_no) continue;
+        if (c.team != net.me or c.x == core.ab_x or c.tick < core.tick_no) continue;
         if (left > 0) {
             left -= 1;
             continue;
@@ -311,6 +310,78 @@ export fn Java_fol_royale_Native_pending(env: J, obj: J, i: i32, field: i32) i32
         };
     }
     return 0;
+}
+
+// ---------------------------------------------------------------- ability buttons (update 13 champions, update 16 heroes)
+// The buttons: abilityKind(n) says which card of yours is the n-th one with a troop on the arena that has a button (-1 = no
+// more; at most two, the hero places), abilityInfo(kind, field) the details, abilityPress(kind) presses it. The press lands
+// 20 ticks later (like a card), the elixir is taken then.
+
+// the n-th card of your deck whose button is on the arena, in the order of the card numbers (so a button does not jump to
+// another place when the cards of the cycle change); -1 if there is none
+export fn Java_fol_royale_Native_abilityKind(env: J, obj: J, n: i32) i32 {
+    _ = env;
+    _ = obj;
+    if (!net.started or n < 0) return -1;
+    var found: [8]i32 = undefined;
+    var cnt: usize = 0;
+    for (core.queue[net.me]) |k| {
+        if (!core.hasButton(core.unit_defs[@backingInt(k)].stats)) continue;
+        if (core.abilityWait(k, net.me) < 0) continue;
+        found[cnt] = @backingInt(k);
+        cnt += 1;
+    }
+    // small insertion sort
+    var a: usize = 1;
+    while (a < cnt) : (a += 1) {
+        var b = a;
+        while (b > 0 and found[b - 1] > found[b]) : (b -= 1) {
+            const t = found[b];
+            found[b] = found[b - 1];
+            found[b - 1] = t;
+        }
+    }
+    return if (@as(usize, @intCast(n)) < cnt) found[@intCast(n)] else -1;
+}
+
+// field: 0 elixir cost, 1 ticks of cooldown left, 2 cooldown in total, 3 ticks until my press lands (0 = none on its way),
+// 4 ticks of the effect left (cloak) or of the delay before it, 5 souls (skeleton king), 6 1 when the button can be pressed
+// right now, 7 1 when the ability is spent (a hero, the goblinstein: one use)
+export fn Java_fol_royale_Native_abilityInfo(env: J, obj: J, kind: i32, field: i32) i32 {
+    _ = env;
+    _ = obj;
+    if (kind < 0 or kind >= core.unit_defs.len) return 0;
+    const k: core.Kind = @fromBackingInt(@intCast(kind));
+    const st = core.unit_defs[@intCast(kind)].stats;
+    const u = core.abilityUnit(k, net.me);
+    return switch (field) {
+        0 => st.ab_cost,
+        1 => if (u) |q| @intCast(q.ab_cool) else 0,
+        2 => @intCast(st.ab_cooldown),
+        3 => @intCast(net.abilityPending(k)),
+        4 => if (u) |q| @intCast(q.ab_left + q.ab_delay) else 0,
+        5 => if (u) |q| q.souls else 0,
+        6 => if (u != null and net.mode != .replay and core.outcome() == .running and net.abilityPending(k) == 0 and core.abilityWait(k, net.me) == 0 and core.elixir[net.me] >= st.ab_cost) 1 else 0,
+        7 => if (u) |q| (if (q.ab_used) @as(i32, 1) else 0) else 0,
+        else => 0,
+    };
+}
+
+// 1 = the press is on its way, 0 = nothing happened
+export fn Java_fol_royale_Native_abilityPress(env: J, obj: J, kind: i32) i32 {
+    _ = env;
+    _ = obj;
+    if (kind < 0 or kind >= core.unit_defs.len) return 0;
+    const k: core.Kind = @fromBackingInt(@intCast(kind));
+    return if (net.submitAbility(k, net.me)) 1 else 0;
+}
+
+// the server refused the press of champion `kind`
+export fn Java_fol_royale_Native_netRejectAbility(env: J, obj: J, kind: i32) void {
+    _ = env;
+    _ = obj;
+    if (kind < 0 or kind > 255) return;
+    net.rejectAbility(@intCast(kind));
 }
 
 // builds the replay file of this match from the command log; returns its length, read it with replayByte
@@ -388,6 +459,22 @@ export fn Java_fol_royale_Native_defCost(env: J, obj: J, i: i32) i32 {
     return core.unit_defs[@intCast(i)].stats.cost;
 }
 
+/// 0 = not an evolution card; 1 = the next play is evolved; n>1 = plays left before that
+export fn Java_fol_royale_Native_evoLeft(env: J, obj: J, i: i32, team: i32) i32 {
+    _ = env;
+    _ = obj;
+    if (i < 0 or i >= core.unit_defs.len or team < 0 or team > 1) return 0;
+    return core.evoLeft(@enumFromInt(@as(u8, @intCast(i))), @intCast(team));
+}
+
+/// plays already made in the current evolution cycle
+export fn Java_fol_royale_Native_evoDone(env: J, obj: J, i: i32, team: i32) i32 {
+    _ = env;
+    _ = obj;
+    if (i < 0 or i >= core.unit_defs.len or team < 0 or team > 1) return 0;
+    return core.evo_plays[@intCast(team)][@intCast(i)];
+}
+
 export fn Java_fol_royale_Native_defIsSpell(env: J, obj: J, i: i32) i32 {
     _ = env;
     _ = obj;
@@ -410,13 +497,6 @@ export fn Java_fol_royale_Native_defAnywhere(env: J, obj: J, i: i32) i32 {
     _ = obj;
     if (i < 0 or i >= core.unit_defs.len) return 0;
     return if (core.unit_defs[@intCast(i)].stats.dig_ticks > 0) 1 else 0;
-}
-
-export fn Java_fol_royale_Native_defGlyph(env: J, obj: J, i: i32) i32 {
-    _ = env;
-    _ = obj;
-    if (i < 0 or i >= core.unit_defs.len) return '?';
-    return core.unit_defs[@intCast(i)].stats.glyph;
 }
 
 // ---------------------------------------------------------------- arena
@@ -467,14 +547,14 @@ export fn Java_fol_royale_Native_unitCount(env: J, obj: J) i32 {
 }
 
 // field: 0 x, 1 y, 2 prevX, 3 prevY, 4 team, 5 hp, 6 maxHp, 7 shield, 8 maxShield,
-//        9 glyph, 10 state, 11 size, 12 fly, 13 kind (-1 for helper units), 14 isBuilding, 15 slowed,
+//        9 unused, 10 state, 11 size, 12 fly, 13 kind (-1 for helper units), 14 isBuilding, 15 slowed,
 //        16 beam: 0 none, 1..3 = damage stage of the beam it burns on its target (inferno dragon),
 //        17 / 19 x / y of the beam's target, 20 1 while a miner digs (it is not on the field yet),
 //        18 card whose picture is drawn for this unit (goblin gang -> goblins), -1 = none
 // state: 0 walk, 1 attack, 2 stun, 3 invulnerable, 4 invisible, 5 crouching before a spirit's jump / the bandit's dash
 // x/y are world units, 1600 per tile, y grows towards the top (row = 31 - y / 1600), team 0 = you
 fn beamStage(u: *const core.Unit) i32 {
-    if (!u.has_tgt or u.stats.ramp_dmg2 == 0) return 0;
+    if (!u.has_tgt or u.stats.ramp_dmg2 == 0 or u.stats.champ != 0) return 0; // the miner's blows are not a beam
     const per: u16 = @max(1, @as(u16, u.stats.ramp_stage_ticks));
     const stage: u16 = @min(u.ramp_ticks / per, 2);
     return @as(i32, stage) + 1;
@@ -495,8 +575,8 @@ export fn Java_fol_royale_Native_unit(env: J, obj: J, i: i32, field: i32) i32 {
         6 => u.stats.hp,
         7 => u.shield,
         8 => u.stats.shield,
-        9 => u.stats.glyph,
-        10 => if (u.pre_wind > 0) 5 else @backingInt(u.state),
+        // the cloaked queen counts as invisible: the enemy does not see her, you see her see-through
+        10 => if (u.pre_wind > 0) 5 else if (u.stats.champ == core.CH_QUEEN and u.ab_left > 0) 4 else @backingInt(u.state),
         11 => u.stats.size,
         12 => u.stats.fly,
         14 => u.stats.is_building,
@@ -515,8 +595,7 @@ export fn Java_fol_royale_Native_unit(env: J, obj: J, i: i32, field: i32) i32 {
         26 => if (u.rage) 1 else 0,
         13, 18 => blk: {
             const base = if (field == 18) (u.stats.icon orelse u.stats) else u.stats;
-            // the building form of the cannon cart is drawn with the cart's picture
-            const st = if (base == &core.cannon_cart_building) &core.cannon_cart else base;
+            const st = pictureOf(base);
             for (core.unit_defs, 0..) |d, k| {
                 if (d.stats == st) break :blk @as(i32, @intCast(k));
             }
@@ -532,10 +611,20 @@ export fn Java_fol_royale_Native_shotCount(env: J, obj: J) i32 {
     return @intCast(core.shot_count);
 }
 
+// helper units whose card points back at them (an icon would make the two declarations depend on each other) get
+// the picture of that card here: the cart's building form, the goblinstein's monster, the lava hound's pups
+fn pictureOf(base: *const core.UnitStats) *const core.UnitStats {
+    if (base == &core.cannon_cart_building) return &core.cannon_cart;
+    if (base == &core.goblinstein_monster) return &core.goblinstein;
+    if (base == &core.lava_pup) return &core.lava_hound;
+    if (base == &core.wall_runner) return &core.wall_breakers_evolution;
+    return base;
+}
+
 // index of the card whose picture / look stands for these stats (goblin gang -> goblins, cannon cart building -> cart), -1 if none
 fn cardOf(stats: *const core.UnitStats) i32 {
     const base = stats.icon orelse stats;
-    const st = if (base == &core.cannon_cart_building) &core.cannon_cart else base;
+    const st = pictureOf(base);
     for (core.unit_defs, 0..) |d, k| {
         if (d.stats == st) return @intCast(k);
     }
@@ -605,7 +694,7 @@ export fn Java_fol_royale_Native_rage(env: J, obj: J, i: i32, field: i32) i32 {
         2 => vteam(z.team),
         3 => z.left,
         4 => z.total,
-        5 => @intCast(core.rage_radius),
+        5 => @intCast(z.r),
         else => 0,
     };
 }

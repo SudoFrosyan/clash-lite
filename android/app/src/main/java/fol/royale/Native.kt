@@ -20,7 +20,27 @@ object Native {
     external fun step()
 
     // ---- play against a player (Zig keeps the match, Kotlin only moves the bytes of the socket)
-    /** host: a client has connected, the match starts now */
+    /** your own deck for the next friendly fight / online match: netDeckClear, then the 8 cards (fewer than 8 = a random deck) */
+    external fun netDeckClear()
+    external fun netDeckPut(slot: Int, kind: Int)
+    /** a match through the lobby server (its START packet): team 0 / 1, the seed, mirror = 1 when both play the staged deck */
+    external fun netServer(team: Int, seed: Long, mirror: Int)
+    /** the server refused your card `kind`: its see-through token goes away */
+    external fun netReject(kind: Int)
+    /** the server refused the ability button of champion `kind` */
+    external fun netRejectAbility(kind: Int)
+
+    // ---- champion / hero abilities (update 13, 16): the press lands 20 ticks later, like a card
+    /** the n-th (0, 1) card of your deck whose champion / hero is on the arena now, by card number (-1 = none): its button is shown */
+    external fun abilityKind(n: Int): Int
+    /** field: 0 elixir cost, 1 ticks of cooldown left, 2 cooldown in total, 3 ticks until your press lands (0 = none on its way),
+     *  4 ticks of the effect left, 5 souls (skeleton king), 6 1 when the button can be pressed now, 7 1 when the ability is spent (one use) */
+    external fun abilityInfo(kind: Int, field: Int): Int
+    /** 1 = the press is on its way, 0 = refused (cooling down, no elixir, a press is already on its way) */
+    external fun abilityPress(kind: Int): Int
+    /** team of this phone in the common frame (host 0, client 1, server match 0 or 1); replays are kept in this frame */
+    external fun netTeam(): Int
+    /** host: a client has connected; the match starts as soon as it has sent its deck (netState() becomes 1) */
     fun host() = netHost(rnd.nextLong(), rnd.nextLong())
     external fun netHost(seed0: Long, seed1: Long)
     /** client: connected to the host, the match starts when its packet arrives (netState() == 1) */
@@ -29,9 +49,9 @@ object Native {
     external fun netFeed(b: Int)
     /** next byte for the socket, -1 when nothing is waiting */
     external fun netTx(): Int
-    /** 0 waiting for the match to start, 1 running */
+    /** 0 waiting for the match to start (a host waits for the deck of the client), 1 running */
     external fun netState(): Int
-    /** 0 bot, 1 host, 2 client, 3 replay */
+    /** 0 bot, 1 host, 2 client, 3 replay, 4 through the server */
     external fun netMode(): Int
     /** 1 if the two simulations may have drifted apart */
     external fun netDesync(): Int
@@ -84,15 +104,16 @@ object Native {
     external fun setDeck(side: Int, slot: Int, kind: Int)
     external fun defCount(): Int
     external fun defCost(i: Int): Int
+    external fun evoLeft(i: Int, team: Int): Int
+    external fun evoDone(i: Int, team: Int): Int
     external fun defIsSpell(i: Int): Int
-    external fun defGlyph(i: Int): Int
 
     external fun cell(row: Int, col: Int): Int
     external fun towerCount(): Int
     /** 0 x, 1 y, 2 half, 3 hp, 4 maxHp, 5 team, 6 king, 7 active, 8 frozen, 9 slowed */
     external fun tower(i: Int, field: Int): Int
     external fun unitCount(): Int
-    /** 0 x, 1 y, 2 prevX, 3 prevY, 4 team, 5 hp, 6 maxHp, 7 shield, 8 maxShield, 9 glyph, 10 state, 11 size, 12 fly, 13 kind, 14 isBuilding, 15 slowed,
+    /** 0 x, 1 y, 2 prevX, 3 prevY, 4 team, 5 hp, 6 maxHp, 7 shield, 8 maxShield, 9 unused, 10 state, 11 size, 12 fly, 13 kind, 14 isBuilding, 15 slowed,
      *  16 beam stage (0 none, 1..3), 17 / 19 x / y of the beam target, 20 1 while a miner digs, 18 card whose picture to draw (-1 none),
      *  21 id, 22 ticks until its next hit, 23 ticks between hits, 24 id of the unit it is hitting (0 = none or a tower), 25 splash radius, 26 1 while raging */
     external fun unit(i: Int, field: Int): Int

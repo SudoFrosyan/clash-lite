@@ -155,6 +155,8 @@ object Pal {
         "mortar", "bomb_tower", "x_bow" -> 0xFF777D84.toInt()
         "inferno_tower" -> 0xFFC0603A.toInt()
         "barbarian_hut" -> 0xFFA27A4E.toInt()
+        "little_prince" -> 0xFFC9A14A.toInt()
+        "goblinstein" -> 0xFF86A04E.toInt()
         "rage" -> RAGE
         else -> 0xFF9AA39C.toInt()
     }
@@ -171,7 +173,7 @@ object Pal {
 }
 
 /** Paints and the small drawing helpers that every screen shares: flat surfaces, hairline borders, one accent. */
-class Ink(val density: Float, font: Typeface? = null) {
+class Ink(val density: Float, font: Typeface) {
     fun dp(v: Float) = v * density
 
     val fill = Paint(Paint.ANTI_ALIAS_FLAG)
@@ -182,7 +184,7 @@ class Ink(val density: Float, font: Typeface? = null) {
     }
     val text = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         textAlign = Paint.Align.CENTER
-        typeface = font ?: Typeface.create("sans-serif-medium", Typeface.NORMAL)
+        typeface = font
     }
     val path = Path()
     private val r1 = RectF()

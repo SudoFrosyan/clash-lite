@@ -35,7 +35,6 @@ var elixir_timer = [2]u8{ 0, 0 };
 
 pub const UnitStats = struct {
     cost: u8,
-    glyph: u8 = '?',
     hp: u16 = 0,
     damage: u16 = 0,
     speed: u16 = 0,
@@ -189,10 +188,81 @@ pub const UnitStats = struct {
     alt_form: ?*const UnitStats = null,
     // the group stands in one row across the lane (royal recruits)
     spawn_line: u8 = 0,
+    // update 10: evolutions and heroes
+    // damage taken is cut by this percent while the unit is not hitting (evolved knight)
+    idle_cut: u8 = 0,
+    // percent of the damage dealt that comes back as hp (may go up to double hp: bats, pekka)
+    lifesteal: u8 = 0,
+    // hero ability id (0 = none); the button (ab_cost elixir) fires it once (see useAbility / heroFire)
+    hero: u8 = 0,
+    // 1 = evolved version, 2 = hero version (shown by the client as a frame on the card and the unit)
+    variant: u8 = 0,
+    // update 17: an evolution card: the plain card it comes from, and how many times that has to be played before the next
+    // play is the evolved one (the wiki's cycles: with 2, every 3rd play is evolved). See place().
+    evo_of: ?*const UnitStats = null,
+    evo_cycles: u8 = 0,
+    // update 12: id of the evolution mechanic (EVO_* below), 0 = none
+    evo: u8 = 0,
+    // a rolling spell (barbarian barrel): rolls this far from where it is put, `splash` is the half width,
+    // `companion` comes out where it stops
+    roll: u16 = 0,
+
+    // ---- update 13: champions. One card, one ability that the player fires with a button (not by itself like a
+    // hero's); the button costs `ab_cost` elixir and then needs `ab_cooldown` ticks to come back
+    champ: u8 = 0,
+    ab_cost: u8 = 0,
+    ab_cooldown: u16 = 0,
+
+    // update 18: nothing can aim at it (shadow skeletons, the lumberjack's ghost); spells and splash still reach it
+    shadow: u8 = 0,
 };
 
+// update 12: evolution mechanics (the numbers are the wiki's, level 11)
+pub const EVO_BARBARIANS: u8 = 1;
+pub const EVO_ELITE: u8 = 2;
+pub const EVO_PEKKA: u8 = 3;
+pub const EVO_ARCHERS: u8 = 4;
+pub const EVO_BOMBER: u8 = 5;
+pub const EVO_VALKYRIE: u8 = 6;
+pub const EVO_ROYAL_GIANT: u8 = 7;
+pub const EVO_MEGA_KNIGHT: u8 = 8;
+pub const EVO_TESLA: u8 = 9;
+pub const EVO_WIZARD: u8 = 10;
+pub const EVO_GOBLIN_GIANT: u8 = 11;
+pub const EVO_MUSKETEER: u8 = 12;
+pub const EVO_CANNON: u8 = 13;
+pub const EVO_DART: u8 = 14;
+pub const EVO_HUNTER: u8 = 15;
+pub const EVO_INFERNO: u8 = 16;
+pub const EVO_SKEL_BARREL: u8 = 17;
+pub const EVO_FURNACE: u8 = 18;
+pub const EVO_SKELETONS: u8 = 19;
+pub const EVO_ICE_SPIRIT: u8 = 20;
+pub const EVO_EXECUTIONER: u8 = 21;
+pub const EVO_PRINCESS: u8 = 22;
+pub const EVO_MORTAR: u8 = 23;
+pub const EVO_ZAP: u8 = 24;
+pub const EVO_GIANT: u8 = 25;
+pub const EVO_WITCH: u8 = 26;
+pub const EVO_DRILL: u8 = 27;
+pub const EVO_GHOST: u8 = 28;
+pub const EVO_LUMBER: u8 = 29;
+pub const EVO_GERRY: u8 = 30;
+pub const EVO_SHADOW: u8 = 31;
+pub const EVO_LJ_GHOST: u8 = 32;
+
+// update 16: the heroes work with the button too (see useAbility). Ids of the hero abilities are in heroFire; the
+// goblins' one is special: the banner the last goblin drops carries it (goblin_banner)
+pub const HERO_GOBLINS: u8 = 7;
+
+fn pct16(v: u16, p: u32) u16 {
+    return @intCast(@min(@as(u32, 65535), @as(u32, v) * p / 100));
+}
+fn pct8(v: u8, p: u32) u8 {
+    return @intCast(@min(@as(u32, 255), @as(u32, v) * p / 100));
+}
+
 pub const hog_rider = UnitStats{
-    .glyph = 'H',
     .hp = 1697,
     .damage = 317,
     .speed = 120,
@@ -208,7 +278,6 @@ pub const hog_rider = UnitStats{
 };
 
 pub const knight = UnitStats{
-    .glyph = 'K',
     .hp = 1766,
     .damage = 202,
     .speed = 60,
@@ -220,7 +289,6 @@ pub const knight = UnitStats{
 };
 
 pub const giant = UnitStats{
-    .glyph = 'G',
     .hp = 3968,
     .damage = 253,
     .speed = 45,
@@ -235,7 +303,6 @@ pub const giant = UnitStats{
 };
 
 pub const mini_pekka = UnitStats{
-    .glyph = 'P',
     .hp = 1390,
     .damage = 755,
     .speed = 90,
@@ -247,7 +314,6 @@ pub const mini_pekka = UnitStats{
 };
 
 pub const musketeer = UnitStats{
-    .glyph = 'M',
     .hp = 721,
     .damage = 217,
     .speed = 60,
@@ -263,7 +329,6 @@ pub const musketeer = UnitStats{
 };
 
 pub const baby_dragon = UnitStats{
-    .glyph = 'D',
     .hp = 1152,
     .damage = 168,
     .speed = 90,
@@ -279,7 +344,6 @@ pub const baby_dragon = UnitStats{
 };
 
 pub const goblins = UnitStats{
-    .glyph = 'O',
     .hp = 202,
     .damage = 125,
     .speed = 120,
@@ -294,7 +358,6 @@ pub const goblins = UnitStats{
 };
 
 pub const skeleton_army = UnitStats{
-    .glyph = 'S',
     .hp = 81,
     .damage = 81,
     .speed = 90,
@@ -308,7 +371,6 @@ pub const skeleton_army = UnitStats{
 };
 
 pub const ice_wizard = UnitStats{
-    .glyph = 'I',
     .hp = 688,
     .damage = 89,
     .speed = 60,
@@ -328,7 +390,6 @@ pub const ice_wizard = UnitStats{
 };
 
 pub const cannon = UnitStats{
-    .glyph = 'C',
     .hp = 824,
     .damage = 212,
     .range = 8800,
@@ -357,7 +418,6 @@ pub const zap = UnitStats{
 // also hurts the enemy once when it breaks (same numbers as the lumberjack's)
 pub const rage_card = UnitStats{
     .cost = 2,
-    .glyph = '@',
     .damage = 179,
     .tower_damage = 54,
     .splash = 4800,
@@ -367,7 +427,6 @@ pub const rage_card = UnitStats{
 
 // Common - Archers (level 11)
 pub const archers = UnitStats{
-    .glyph = 'A',
     .hp = 304,
     .damage = 112,
     .speed = 60,
@@ -383,7 +442,6 @@ pub const archers = UnitStats{
 
 // Common - Barbarians (level 11)
 pub const barbarians = UnitStats{
-    .glyph = 'B',
     .hp = 716,
     .damage = 192,
     .speed = 60,
@@ -397,7 +455,6 @@ pub const barbarians = UnitStats{
 
 // Common - Bats (level 11)
 pub const bats = UnitStats{
-    .glyph = 'T',
     .hp = 81,
     .damage = 81,
     .speed = 120,
@@ -413,7 +470,6 @@ pub const bats = UnitStats{
 
 // Common - Bomber (level 11)
 pub const bomber = UnitStats{
-    .glyph = 'R',
     .hp = 304,
     .damage = 212,
     .speed = 60,
@@ -428,7 +484,6 @@ pub const bomber = UnitStats{
 
 // Common - Elite Barbarians (level 11)
 pub const elite_barbarians = UnitStats{
-    .glyph = 'N',
     .hp = 1341,
     .damage = 384,
     .speed = 90,
@@ -442,7 +497,6 @@ pub const elite_barbarians = UnitStats{
 
 // Common - Fire Spirit (level 11)
 pub const fire_spirit = UnitStats{
-    .glyph = 'F',
     .hp = 215,
     .damage = 207,
     .speed = 120,
@@ -458,7 +512,6 @@ pub const fire_spirit = UnitStats{
 
 // Common - Goblin Gang (level 11)
 pub const goblin_gang = UnitStats{
-    .glyph = 'Q',
     .hp = 202,
     .damage = 120,
     .speed = 120,
@@ -476,7 +529,6 @@ pub const goblin_gang = UnitStats{
 
 // Common - Ice Spirit (level 11)
 pub const ice_spirit = UnitStats{
-    .glyph = 'U',
     .hp = 215,
     .damage = 110,
     .speed = 120,
@@ -493,7 +545,6 @@ pub const ice_spirit = UnitStats{
 
 // Common - Minion Horde (level 11)
 pub const minion_horde = UnitStats{
-    .glyph = 'V',
     .hp = 230,
     .damage = 107,
     .speed = 90,
@@ -510,7 +561,6 @@ pub const minion_horde = UnitStats{
 
 // Common - Minions (level 11)
 pub const minions = UnitStats{
-    .glyph = 'W',
     .hp = 230,
     .damage = 107,
     .speed = 90,
@@ -527,7 +577,6 @@ pub const minions = UnitStats{
 
 // Common - Royal Giant (level 11)
 pub const royal_giant = UnitStats{
-    .glyph = 'Y',
     .hp = 3164,
     .damage = 307,
     .speed = 45,
@@ -543,7 +592,6 @@ pub const royal_giant = UnitStats{
 
 // Common - Skeleton Barrel (level 11)
 pub const skeleton_barrel = UnitStats{
-    .glyph = 'a',
     .hp = 532,
     .damage = 0,
     .speed = 90,
@@ -564,7 +612,6 @@ pub const skeleton_barrel = UnitStats{
 
 // Common - Skeletons (level 11)
 pub const skeletons = UnitStats{
-    .glyph = 'c',
     .hp = 81,
     .damage = 81,
     .speed = 90,
@@ -579,7 +626,6 @@ pub const skeletons = UnitStats{
 
 // Common - Spear Goblins (level 11)
 pub const spear_goblins = UnitStats{
-    .glyph = 'd',
     .hp = 133,
     .damage = 81,
     .speed = 120,
@@ -595,7 +641,6 @@ pub const spear_goblins = UnitStats{
 
 // Rare - Battle Ram (level 11)
 pub const battle_ram = UnitStats{
-    .glyph = 'f',
     .hp = 967,
     .damage = 286,
     .speed = 60,
@@ -615,7 +660,6 @@ pub const battle_ram = UnitStats{
 
 // Rare - Dart Goblin (level 11)
 pub const dart_goblin = UnitStats{
-    .glyph = 'g',
     .hp = 261,
     .damage = 156,
     .speed = 120,
@@ -631,7 +675,6 @@ pub const dart_goblin = UnitStats{
 
 // Rare - Flying Machine (level 11)
 pub const flying_machine = UnitStats{
-    .glyph = 'i',
     .hp = 614,
     .damage = 171,
     .speed = 90,
@@ -648,7 +691,6 @@ pub const flying_machine = UnitStats{
 
 // Rare - Furnace (level 11)
 pub const furnace = UnitStats{
-    .glyph = 'j',
     .hp = 727,
     .damage = 179,
     .speed = 60,
@@ -666,7 +708,6 @@ pub const furnace = UnitStats{
 
 // Rare - Ice Golem (level 11)
 pub const ice_golem = UnitStats{
-    .glyph = 'm',
     .hp = 1315,
     .damage = 92,
     .speed = 45,
@@ -683,7 +724,6 @@ pub const ice_golem = UnitStats{
 
 // Rare - Mega Minion (level 11)
 pub const mega_minion = UnitStats{
-    .glyph = 'n',
     .hp = 837,
     .damage = 312,
     .speed = 60,
@@ -699,7 +739,6 @@ pub const mega_minion = UnitStats{
 
 // Rare - Three Musketeers (level 11)
 pub const three_musketeers = UnitStats{
-    .glyph = 'r',
     .hp = 883,
     .damage = 204,
     .speed = 60,
@@ -717,7 +756,6 @@ pub const three_musketeers = UnitStats{
 
 // Rare - Valkyrie (level 11)
 pub const valkyrie = UnitStats{
-    .glyph = 's',
     .hp = 1907,
     .damage = 266,
     .speed = 60,
@@ -731,7 +769,6 @@ pub const valkyrie = UnitStats{
 
 // Rare - Wizard (level 11)
 pub const wizard = UnitStats{
-    .glyph = 't',
     .hp = 832,
     .damage = 281,
     .speed = 60,
@@ -747,7 +784,6 @@ pub const wizard = UnitStats{
 
 // Epic - Balloon (level 11)
 pub const balloon = UnitStats{
-    .glyph = 'v',
     .hp = 1679,
     .damage = 640,
     .speed = 60,
@@ -765,7 +801,6 @@ pub const balloon = UnitStats{
 
 // Epic - Bowler (level 11)
 pub const bowler = UnitStats{
-    .glyph = 'w',
     .hp = 2081,
     .damage = 289,
     .speed = 45,
@@ -785,7 +820,6 @@ pub const bowler = UnitStats{
 
 // Epic - Cannon Cart (level 11)
 pub const cannon_cart = UnitStats{
-    .glyph = 'x',
     .hp = 1809,
     .damage = 212,
     .speed = 60,
@@ -802,7 +836,6 @@ pub const cannon_cart = UnitStats{
 // building that keeps the hp it had and loses it steadily (hp / life_sec per second). Its picture is the
 // cart's (jni.zig maps it back, a pointer to the cart here would be a dependency loop).
 pub const cannon_cart_building = UnitStats{
-    .glyph = 'x',
     .hp = 904, // half of the cart: the health bar of the building
     .damage = 212,
     .range = 8800,
@@ -820,7 +853,6 @@ pub const cannon_cart_building = UnitStats{
 
 // Epic - Dark Prince (level 11)
 pub const dark_prince = UnitStats{
-    .glyph = 'y',
     .hp = 1200,
     .damage = 266,
     .speed = 60,
@@ -838,7 +870,6 @@ pub const dark_prince = UnitStats{
 
 // Epic - Executioner (level 11)
 pub const executioner = UnitStats{
-    .glyph = '1',
     .hp = 1280,
     .damage = 168,
     .speed = 60,
@@ -854,7 +885,6 @@ pub const executioner = UnitStats{
 
 // Epic - Giant Skeleton (level 11)
 pub const giant_skeleton = UnitStats{
-    .glyph = '2',
     // a bomb on death, the same as the balloon's: 3x3 tiles, 3 s fuse
     .death_damage = 240,
     .death_radius = 2400,
@@ -872,7 +902,6 @@ pub const giant_skeleton = UnitStats{
 
 // Epic - Golem (level 11)
 pub const golem = UnitStats{
-    .glyph = '4',
     .hp = 5120,
     .damage = 312,
     .speed = 45,
@@ -887,7 +916,6 @@ pub const golem = UnitStats{
 
 // Epic - Guards (level 11)
 pub const guards = UnitStats{
-    .glyph = '5',
     .hp = 81,
     .damage = 117,
     .speed = 90,
@@ -902,7 +930,6 @@ pub const guards = UnitStats{
 
 // Epic - P.E.K.K.A. (level 11)
 pub const pekka = UnitStats{
-    .glyph = '7',
     .hp = 3760,
     .damage = 842,
     .speed = 45,
@@ -916,7 +943,6 @@ pub const pekka = UnitStats{
 
 // Epic - Prince (level 11)
 pub const prince = UnitStats{
-    .glyph = '8',
     .hp = 1920,
     .damage = 391,
     .speed = 60,
@@ -932,7 +958,6 @@ pub const prince = UnitStats{
 
 // Epic - Witch (level 11)
 pub const witch = UnitStats{
-    .glyph = '#',
     .hp = 839,
     .damage = 135,
     .speed = 60,
@@ -952,7 +977,6 @@ pub const witch = UnitStats{
 
 // Legendary - Bandit (level 11)
 pub const bandit = UnitStats{
-    .glyph = '%',
     .hp = 906,
     .damage = 194,
     .speed = 90,
@@ -967,7 +991,6 @@ pub const bandit = UnitStats{
 
 // Legendary - Electro Wizard (level 11)
 pub const electro_wizard = UnitStats{
-    .glyph = '&',
     .hp = 714,
     .damage = 115,
     .speed = 90,
@@ -986,7 +1009,6 @@ pub const electro_wizard = UnitStats{
 
 // Legendary - Inferno Dragon (level 11)
 pub const inferno_dragon = UnitStats{
-    .glyph = '=',
     .hp = 1295,
     .damage = 35,
     .speed = 60,
@@ -1003,7 +1025,6 @@ pub const inferno_dragon = UnitStats{
 
 // Legendary - Lava Hound (level 11)
 pub const lava_hound = UnitStats{
-    .glyph = '!',
     .hp = 3581,
     .damage = 53,
     .speed = 45,
@@ -1022,7 +1043,6 @@ pub const lava_hound = UnitStats{
 
 // Legendary - Lumberjack (level 11)
 pub const lumberjack = UnitStats{
-    .glyph = '~',
     .hp = 1282,
     .damage = 256,
     .speed = 120,
@@ -1036,7 +1056,6 @@ pub const lumberjack = UnitStats{
 
 // Legendary - Mega Knight (level 11)
 pub const mega_knight = UnitStats{
-    .glyph = ':',
     .hp = 3993,
     .damage = 268,
     .speed = 60,
@@ -1053,7 +1072,6 @@ pub const mega_knight = UnitStats{
 
 // Legendary - Miner (level 11)
 pub const miner = UnitStats{
-    .glyph = ';',
     .hp = 1210,
     .damage = 194,
     .speed = 90,
@@ -1067,7 +1085,6 @@ pub const miner = UnitStats{
 
 // Legendary - Night Witch (level 11)
 pub const night_witch = UnitStats{
-    .glyph = '>',
     .hp = 906,
     .damage = 314,
     .speed = 60,
@@ -1086,7 +1103,6 @@ pub const night_witch = UnitStats{
 
 // Legendary - Princess (level 11)
 pub const princess_stats = UnitStats{
-    .glyph = '/',
     .hp = 261,
     .damage = 168,
     .speed = 60,
@@ -1103,7 +1119,6 @@ pub const princess_stats = UnitStats{
 
 // Legendary - Sparky (level 11)
 pub const sparky = UnitStats{
-    .glyph = '_',
     .hp = 1451,
     .damage = 1331,
     .speed = 45,
@@ -1121,7 +1136,6 @@ pub const sparky = UnitStats{
 
 // helper unit (not a card): lava_pup
 pub const lava_pup = UnitStats{
-    .glyph = '.',
     .hp = 217,
     .damage = 81,
     .speed = 60,
@@ -1137,7 +1151,6 @@ pub const lava_pup = UnitStats{
 
 // helper unit (not a card): ram_barbarian
 pub const ram_barbarian = UnitStats{
-    .glyph = '(',
     .hp = 716,
     .damage = 192,
     .speed = 60,
@@ -1151,7 +1164,6 @@ pub const ram_barbarian = UnitStats{
 
 // helper unit (not a card): gang_spear_goblin
 pub const gang_spear_goblin = UnitStats{
-    .glyph = '[',
     .hp = 133,
     .damage = 81,
     .speed = 120,
@@ -1174,7 +1186,6 @@ pub const gang_spear_goblin = UnitStats{
 // ---------------------------------------------------------------- Common
 // Electro Spirit: jumps on the target and zaps up to 9 enemies around it, stunning each for 0.5 s
 pub const electro_spirit = UnitStats{
-    .glyph = 'E',
     .hp = 215,
     .damage = 99,
     .speed = 120,
@@ -1192,7 +1203,6 @@ pub const electro_spirit = UnitStats{
 
 // Skeleton Dragons: two flying dragons with splash fire
 pub const skeleton_dragons = UnitStats{
-    .glyph = 'Z',
     .hp = 560,
     .damage = 161,
     .speed = 90,
@@ -1210,7 +1220,6 @@ pub const skeleton_dragons = UnitStats{
 
 // Royal Recruits: six shielded spearmen standing in one row across the lane
 pub const royal_recruits = UnitStats{
-    .glyph = 'L',
     .hp = 547,
     .damage = 133,
     .speed = 60,
@@ -1226,7 +1235,6 @@ pub const royal_recruits = UnitStats{
 
 // Berserker: a fast hitter, the shortest hit speed of all the troops (0.6 s)
 pub const berserker = UnitStats{
-    .glyph = 'b',
     .hp = 896,
     .damage = 102,
     .speed = 90,
@@ -1239,7 +1247,6 @@ pub const berserker = UnitStats{
 
 // Firecracker: five sparks per shot: all of them hit close up, fewer and fewer from afar; the shot throws her back
 pub const firecracker = UnitStats{
-    .glyph = 'k',
     .hp = 304,
     .damage = 64,
     .speed = 90,
@@ -1256,7 +1263,6 @@ pub const firecracker = UnitStats{
 };
 
 pub const rascal_girl = UnitStats{
-    .glyph = 'l',
     .hp = 261,
     .damage = 125,
     .speed = 60,
@@ -1273,7 +1279,6 @@ pub const rascal_girl = UnitStats{
 
 // Rascals: one tough boy with two girls with slings behind him
 pub const rascals = UnitStats{
-    .glyph = 'q',
     .hp = 1868,
     .damage = 217,
     .speed = 60,
@@ -1289,7 +1294,6 @@ pub const rascals = UnitStats{
 // ---------------------------------------------------------------- Rare
 // Royal Hogs: four hogs that jump the river and go for buildings
 pub const royal_hogs = UnitStats{
-    .glyph = 'h',
     .hp = 837,
     .damage = 74,
     .speed = 120,
@@ -1306,7 +1310,6 @@ pub const royal_hogs = UnitStats{
 
 // Battle Healer: heals the troops round her for 200 when she lands and 100 per second while she is hitting
 pub const battle_healer = UnitStats{
-    .glyph = '+',
     .hp = 1920,
     .damage = 268,
     .speed = 60,
@@ -1323,7 +1326,6 @@ pub const battle_healer = UnitStats{
 
 // Zappies: three zappers, every hit stuns for 0.5 s
 pub const zappies = UnitStats{
-    .glyph = 'z',
     .hp = 529,
     .damage = 117,
     .speed = 60,
@@ -1340,7 +1342,6 @@ pub const zappies = UnitStats{
 
 // Goblin Demolisher: lobs splash bombs at ground targets; at half hp he turns into a kamikaze that runs at buildings
 pub const goblin_demolisher = UnitStats{
-    .glyph = 'J',
     .hp = 1300,
     .damage = 186,
     .speed = 60,
@@ -1356,7 +1357,6 @@ pub const goblin_demolisher = UnitStats{
 
 // the kamikaze form: very fast, burns 65 hp per second, blows up where it stops (404 in a 2.5 tile radius)
 pub const demolisher_kamikaze = UnitStats{
-    .glyph = 'X',
     .hp = 650,
     .damage = 1,
     .speed = 120,
@@ -1376,7 +1376,6 @@ pub const demolisher_kamikaze = UnitStats{
 
 // Heal Spirit: jumps, hurts a little and heals the friendly troops around the spot for 400
 pub const heal_spirit = UnitStats{
-    .glyph = '0',
     .hp = 215,
     .damage = 110,
     .speed = 120,
@@ -1393,7 +1392,6 @@ pub const heal_spirit = UnitStats{
 };
 
 pub const bush_goblin = UnitStats{
-    .glyph = '9',
     .hp = 304,
     .damage = 256,
     .speed = 60,
@@ -1408,7 +1406,6 @@ pub const bush_goblin = UnitStats{
 
 // Suspicious Bush: invisible while it walks, goes for buildings, and pops into two goblins when it is hit or arrives
 pub const suspicious_bush = UnitStats{
-    .glyph = '*',
     .hp = 81,
     .damage = 1,
     .speed = 60,
@@ -1426,7 +1423,6 @@ pub const suspicious_bush = UnitStats{
 };
 
 pub const elixir_blob = UnitStats{
-    .glyph = '6',
     .hp = 360,
     .damage = 64,
     .speed = 90,
@@ -1441,7 +1437,6 @@ pub const elixir_blob = UnitStats{
 };
 
 pub const elixir_golemite = UnitStats{
-    .glyph = '3',
     .hp = 762,
     .damage = 128,
     .speed = 60,
@@ -1460,7 +1455,6 @@ pub const elixir_golemite = UnitStats{
 // Elixir Golem: splits in two golemites, each of them in two blobs; the opponent gets elixir for what dies
 // (whole elixir only: 1 for the golem... 1 for each golemite, none for the blobs)
 pub const elixir_golem = UnitStats{
-    .glyph = '$',
     .hp = 1569,
     .damage = 253,
     .speed = 45,
@@ -1479,7 +1473,6 @@ pub const elixir_golem = UnitStats{
 // ---------------------------------------------------------------- Epic
 // Rune Giant: enchants the 2 nearest friendly troops: every 3rd blow of theirs hits for 220 more
 pub const rune_giant = UnitStats{
-    .glyph = '^',
     .hp = 2662,
     .damage = 120,
     .speed = 60,
@@ -1498,7 +1491,6 @@ pub const rune_giant = UnitStats{
 
 // the spear goblins of the goblin giant's backpack (they shoot from his back and jump down when he dies) and of the goblin hut
 pub const hut_spear_goblin = UnitStats{
-    .glyph = '-',
     .hp = 133,
     .damage = 81,
     .speed = 120,
@@ -1515,7 +1507,6 @@ pub const hut_spear_goblin = UnitStats{
 
 // Goblin Giant: goes for buildings with two spear goblins on his back that keep shooting on their own
 pub const goblin_giant = UnitStats{
-    .glyph = ',',
     .hp = 3022,
     .damage = 176,
     .speed = 60,
@@ -1535,7 +1526,6 @@ pub const goblin_giant = UnitStats{
 
 // Hunter: a shotgun, ten pellets of 84: all of them close up, half of them at the far end of his range
 pub const hunter = UnitStats{
-    .glyph = 'u',
     .hp = 885,
     .damage = 84,
     .speed = 60,
@@ -1552,7 +1542,6 @@ pub const hunter = UnitStats{
 
 // Electro Dragon: a lightning that jumps on through 3 targets, each stunned for 0.5 s
 pub const electro_dragon = UnitStats{
-    .glyph = 'e',
     .hp = 1049,
     .damage = 192,
     .speed = 60,
@@ -1570,7 +1559,6 @@ pub const electro_dragon = UnitStats{
 
 // Wall Breakers: two kamikaze runners, 302 in a 1.5 tile radius where they blow up
 pub const wall_breakers = UnitStats{
-    .glyph = '"',
     .hp = 330,
     .damage = 1,
     .speed = 120,
@@ -1590,7 +1578,6 @@ pub const wall_breakers = UnitStats{
 
 // Electro Giant: whoever hits him in melee takes 192 back and is stunned; a tower that shoots him takes 97 and is stunned
 pub const electro_giant = UnitStats{
-    .glyph = '<',
     .hp = 3952,
     .damage = 163,
     .speed = 45,
@@ -1610,7 +1597,6 @@ pub const electro_giant = UnitStats{
 // ---------------------------------------------------------------- Legendary
 // the bola of the ram rider: 104, slows the troop it hits, never aims at towers
 pub const ram_rider_bola = UnitStats{
-    .glyph = '\'',
     .damage = 104,
     .range = 8800,
     .first_hit_ticks = 8,
@@ -1624,7 +1610,6 @@ pub const ram_rider_bola = UnitStats{
 
 // Ram Rider: the ram charges at buildings (double damage after a run-up), the rider on it throws a bola at troops
 pub const ram_rider = UnitStats{
-    .glyph = '}',
     .hp = 1766,
     .damage = 271,
     .speed = 60,
@@ -1645,7 +1630,6 @@ pub const ram_rider = UnitStats{
 
 // the egg of the phoenix: 240 hp, hatches into a new phoenix after 3.8 s (a ground target meanwhile)
 pub const phoenix_reborn = UnitStats{
-    .glyph = 'p',
     .hp = 1052,
     .damage = 217,
     .speed = 60,
@@ -1662,7 +1646,6 @@ pub const phoenix_reborn = UnitStats{
 };
 
 pub const phoenix_egg = UnitStats{
-    .glyph = 'o',
     .hp = 240,
     .cost = 0,
     .size = 800, // collision radius 0.5 tiles
@@ -1677,7 +1660,6 @@ pub const phoenix_egg = UnitStats{
 
 // Phoenix: flies, dies in a fire (163 round her) and lays an egg that hatches into a phoenix that lays no more
 pub const phoenix = UnitStats{
-    .glyph = 'p',
     .hp = 1052,
     .damage = 217,
     .speed = 60,
@@ -1696,7 +1678,6 @@ pub const phoenix = UnitStats{
 
 // Royal Ghost: invisible 2 s after his last blow; invisible troops cannot be aimed at, not even by the towers
 pub const royal_ghost = UnitStats{
-    .glyph = ']',
     .hp = 1210,
     .damage = 261,
     .speed = 90,
@@ -1711,7 +1692,6 @@ pub const royal_ghost = UnitStats{
 
 // Magic Archer: the arrow does not stop at its target, it goes through everything on the line up to 11 tiles
 pub const magic_archer = UnitStats{
-    .glyph = '{',
     .hp = 529,
     .damage = 133,
     .speed = 60,
@@ -1729,7 +1709,6 @@ pub const magic_archer = UnitStats{
 
 // Spirit Empress: 3 elixir = a swordswoman on the ground; with 6 elixir or more in hand she comes out on her dragon
 pub const spirit_empress = UnitStats{
-    .glyph = ')',
     .hp = 1121,
     .damage = 320,
     .speed = 90,
@@ -1742,7 +1721,6 @@ pub const spirit_empress = UnitStats{
 };
 
 pub const spirit_empress_dragon = UnitStats{
-    .glyph = '`',
     .hp = 1121,
     .damage = 320,
     .speed = 60,
@@ -1759,7 +1737,6 @@ pub const spirit_empress_dragon = UnitStats{
 
 // the rocket of the goblin machine: 304 (152 on a tower) in a 1.5 tile radius, between 2.5 and 5 tiles away
 pub const goblin_machine_rocket = UnitStats{
-    .glyph = '/',
     .damage = 304,
     .tower_damage = 152,
     .range = 8000,
@@ -1774,7 +1751,6 @@ pub const goblin_machine_rocket = UnitStats{
 
 // Goblin Machine: a fist for what is close, and a rocket launcher on its own timer for what is not
 pub const goblin_machine = UnitStats{
-    .glyph = '|',
     .hp = 2150,
     .damage = 212,
     .speed = 60,
@@ -1789,7 +1765,6 @@ pub const goblin_machine = UnitStats{
 };
 
 pub const cursed_hog = UnitStats{
-    .glyph = '~',
     .hp = 629,
     .damage = 53,
     .speed = 120,
@@ -1806,7 +1781,6 @@ pub const cursed_hog = UnitStats{
 
 // Mother Witch: what she hits is cursed for 5 s; if it dies meanwhile it comes back as a cursed hog on her side
 pub const mother_witch = UnitStats{
-    .glyph = '\\',
     .hp = 529,
     .damage = 133,
     .speed = 60,
@@ -1822,7 +1796,6 @@ pub const mother_witch = UnitStats{
 
 // Fisherman: his hook pulls a ground troop 3.5..7 tiles away right up to him (not the heavy ones, not the flying ones)
 pub const fisherman = UnitStats{
-    .glyph = '?',
     .hp = 870,
     .damage = 194,
     .speed = 60,
@@ -1838,7 +1811,6 @@ pub const fisherman = UnitStats{
 
 // Ronin: parries one melee blow in 3.5 s and hits the attacker back for double what it would have done
 pub const ronin = UnitStats{
-    .glyph = '|',
     .hp = 1779,
     .damage = 371,
     .speed = 90,
@@ -1853,7 +1825,6 @@ pub const ronin = UnitStats{
 // ---------------------------------------------------------------- buildings (3 x 3 tiles; tesla, goblin drill 2 x 2)
 // Mortar: lobs a 266 shell 3.5..11.5 tiles away at the ground, slowly; 3.5 s to build
 pub const mortar = UnitStats{
-    .glyph = 'M',
     .hp = 1369,
     .damage = 266,
     .range = 18400,
@@ -1874,7 +1845,6 @@ pub const mortar = UnitStats{
 
 // Tesla: hides under the ground until an enemy is in range
 pub const tesla = UnitStats{
-    .glyph = 'T',
     .hp = 1152,
     .damage = 220,
     .range = 8800,
@@ -1892,7 +1862,6 @@ pub const tesla = UnitStats{
 };
 
 pub const goblin_brawler = UnitStats{
-    .glyph = 'B',
     .hp = 1080,
     .damage = 337,
     .speed = 90,
@@ -1906,7 +1875,6 @@ pub const goblin_brawler = UnitStats{
 
 // Goblin Cage: does not fight; when it falls or its time is up the goblin brawler inside is let out
 pub const goblin_cage = UnitStats{
-    .glyph = 'C',
     .hp = 780,
     .cost = 4,
     .love_buildings = 1,
@@ -1922,7 +1890,6 @@ pub const goblin_cage = UnitStats{
 
 // Goblin Hut: a spear goblin every 2.2 s, but only while an enemy is within 6 tiles
 pub const goblin_hut = UnitStats{
-    .glyph = 'H',
     .hp = 1227,
     .cost = 4,
     .size = 2400,
@@ -1940,7 +1907,6 @@ pub const goblin_hut = UnitStats{
 
 // Tombstone: a skeleton every 4 s, four more when it falls
 pub const tombstone = UnitStats{
-    .glyph = 'S',
     .hp = 528,
     .cost = 3,
     .size = 2400,
@@ -1959,7 +1925,6 @@ pub const tombstone = UnitStats{
 
 // Bomb Tower: 222 splash at the ground; when it falls it leaves a bomb (222, 3 s)
 pub const bomb_tower = UnitStats{
-    .glyph = 'B',
     .hp = 1356,
     .damage = 222,
     .range = 9600,
@@ -1981,7 +1946,6 @@ pub const bomb_tower = UnitStats{
 
 // Inferno Tower: the beam grows 43 -> 158 -> 847 per hit the longer it stays on one target; a stun starts it over
 pub const inferno_tower = UnitStats{
-    .glyph = 'I',
     .hp = 1748,
     .damage = 43,
     .range = 9600,
@@ -2000,7 +1964,6 @@ pub const inferno_tower = UnitStats{
 };
 
 pub const hut_barbarian = UnitStats{
-    .glyph = 'b',
     .hp = 716,
     .damage = 192,
     .speed = 60,
@@ -2014,7 +1977,6 @@ pub const hut_barbarian = UnitStats{
 
 // Barbarian Hut: two barbarians every 15 s
 pub const barbarian_hut = UnitStats{
-    .glyph = 'N',
     .hp = 1164,
     .cost = 6,
     .size = 2400,
@@ -2031,7 +1993,6 @@ pub const barbarian_hut = UnitStats{
 
 // Elixir Collector: 1 elixir every 13.75 s, 8 over its 110 s
 pub const elixir_collector = UnitStats{
-    .glyph = 'V',
     .hp = 1070,
     .cost = 6,
     .size = 2400,
@@ -2046,7 +2007,6 @@ pub const elixir_collector = UnitStats{
 
 // X-Bow: 61 a shot, five a second, 11.5 tiles at the ground; 3.5 s to build
 pub const x_bow = UnitStats{
-    .glyph = 'X',
     .hp = 1600,
     .damage = 61,
     .range = 18400,
@@ -2064,7 +2024,6 @@ pub const x_bow = UnitStats{
 };
 
 pub const drill_goblin = UnitStats{
-    .glyph = 'O',
     .hp = 202,
     .damage = 120,
     .speed = 120,
@@ -2080,7 +2039,6 @@ pub const drill_goblin = UnitStats{
 // Goblin Drill: dug in anywhere on the field (hits what is round it for 84 and throws it back when it comes up),
 // a goblin every 3 s, two more when it falls
 pub const goblin_drill = UnitStats{
-    .glyph = 'D',
     .hp = 1313,
     .cost = 4,
     .size = 1600,
@@ -2101,6 +2059,322 @@ pub const goblin_drill = UnitStats{
     .death_spawn = &drill_goblin,
     .death_spawn_count = 2,
 };
+
+// ---- update 10: evolutions (same card, new trick) and heroes (card + one ability that fires by itself)
+// hero helpers
+pub const hero_turret = UnitStats{ .cost = 0, .hp = 700, .damage = 48, .range = 4800, .first_hit_ticks = 4, .hit_ticks = 5, .size = 480, .is_building = 1, .life_sec = 12, .icon = &cannon };
+pub const tomb_queen = UnitStats{ .cost = 0, .hp = 1600, .damage = 160, .speed = 60, .range = 4800, .first_hit_ticks = 10, .hit_ticks = 24, .size = 600, .love_buildings = 1, .aggro_radius = 15200, .icon = &knight };
+pub const knight_evolution = blk: { var s = knight; s.evo_of = &knight; s.evo_cycles = 2; s.idle_cut = 60; s.variant = 1; s.icon = null; break :blk s; };
+pub const archers_evolution = blk: { var s = archers; s.evo_of = &archers; s.evo_cycles = 2; s.range += 1600; s.evo = EVO_ARCHERS; s.variant = 1; s.icon = null; break :blk s; };
+pub const baby_dragon_evolution = blk: { var s = baby_dragon; s.evo_of = &baby_dragon; s.evo_cycles = 2; s.variant = 1; s.icon = null; break :blk s; };
+pub const barbarians_evolution = blk: { var s = barbarians; s.evo_of = &barbarians; s.evo_cycles = 1; s.evo = EVO_BARBARIANS; s.variant = 1; s.icon = null; break :blk s; };
+pub const bats_evolution = blk: { var s = bats; s.evo_of = &bats; s.evo_cycles = 2; s.hp = pct16(s.hp, 150); s.lifesteal = 100; s.variant = 1; s.icon = null; break :blk s; };
+pub const battle_ram_evolution = blk: { var s = battle_ram; s.evo_of = &battle_ram; s.evo_cycles = 2; s.variant = 1; s.icon = null; break :blk s; };
+pub const bomber_evolution = blk: { var s = bomber; s.evo_of = &bomber; s.evo_cycles = 2; s.evo = EVO_BOMBER; s.variant = 1; s.icon = null; break :blk s; };
+pub const cannon_evolution = blk: { var s = cannon; s.evo_of = &cannon; s.evo_cycles = 2; s.evo = EVO_CANNON; s.variant = 1; s.icon = null; break :blk s; };
+pub const dart_goblin_evolution = blk: { var s = dart_goblin; s.evo_of = &dart_goblin; s.evo_cycles = 2; s.evo = EVO_DART; s.variant = 1; s.icon = null; break :blk s; };
+pub const electro_dragon_evolution = blk: { var s = electro_dragon; s.evo_of = &electro_dragon; s.evo_cycles = 1; s.chain_hits = 24; s.chain_range = 6400; s.variant = 1; s.icon = null; break :blk s; };
+pub const electro_giant_evolution = blk: { var s = electro_giant; s.evo_of = &electro_giant; s.evo_cycles = 1; s.variant = 1; s.icon = null; break :blk s; };
+pub const elite_barbarians_evolution = blk: { var s = elite_barbarians; s.evo_of = &elite_barbarians; s.evo_cycles = 1; s.evo = EVO_ELITE; s.variant = 1; s.icon = null; break :blk s; };
+pub const executioner_evolution = blk: { var s = executioner; s.evo_of = &executioner; s.evo_cycles = 1; s.evo = EVO_EXECUTIONER; s.variant = 1; s.icon = null; break :blk s; };
+pub const firecracker_evolution = blk: { var s = firecracker; s.evo_of = &firecracker; s.evo_cycles = 2; s.variant = 1; s.icon = null; break :blk s; };
+pub const furnace_evolution = blk: { var s = furnace; s.evo_of = &furnace; s.evo_cycles = 2; s.evo = EVO_FURNACE; s.variant = 1; s.icon = null; break :blk s; };
+pub const giant_evolution = blk: { var s = giant; s.evo_of = &giant; s.evo_cycles = 1; s.evo = EVO_GIANT; s.variant = 1; s.icon = null; break :blk s; };
+pub const goblin_cage_evolution = blk: { var s = goblin_cage; s.evo_of = &goblin_cage; s.evo_cycles = 2; s.variant = 1; s.icon = null; break :blk s; };
+pub const goblin_drill_evolution = blk: { var s = goblin_drill; s.evo_of = &goblin_drill; s.evo_cycles = 2; s.evo = EVO_DRILL; s.variant = 1; s.icon = null; break :blk s; };
+pub const goblin_giant_evolution = blk: { var s = goblin_giant; s.evo_of = &goblin_giant; s.evo_cycles = 1; s.evo = EVO_GOBLIN_GIANT; s.variant = 1; s.icon = null; break :blk s; };
+pub const hunter_evolution = blk: { var s = hunter; s.evo_of = &hunter; s.evo_cycles = 2; s.evo = EVO_HUNTER; s.variant = 1; s.icon = null; break :blk s; };
+pub const ice_spirit_evolution = blk: { var s = ice_spirit; s.evo_of = &ice_spirit; s.evo_cycles = 2; s.splash += 800; s.evo = EVO_ICE_SPIRIT; s.variant = 1; s.icon = null; break :blk s; };
+pub const inferno_dragon_evolution = blk: { var s = inferno_dragon; s.evo_of = &inferno_dragon; s.evo_cycles = 2; s.evo = EVO_INFERNO; s.variant = 1; s.icon = null; break :blk s; };
+pub const lumberjack_evolution = blk: { var s = lumberjack; s.evo_of = &lumberjack; s.evo_cycles = 2; s.evo = EVO_LUMBER; s.variant = 1; s.icon = null; break :blk s; };
+pub const mega_knight_evolution = blk: { var s = mega_knight; s.evo_of = &mega_knight; s.evo_cycles = 1; s.evo = EVO_MEGA_KNIGHT; s.variant = 1; s.icon = null; break :blk s; };
+pub const minion_horde_evolution = blk: { var s = minion_horde; s.evo_of = &minion_horde; s.evo_cycles = 1; s.variant = 1; s.icon = null; break :blk s; };
+pub const mortar_evolution = blk: { var s = mortar; s.evo_of = &mortar; s.evo_cycles = 2; s.evo = EVO_MORTAR; s.variant = 1; s.icon = null; break :blk s; };
+pub const musketeer_evolution = blk: { var s = musketeer; s.evo_of = &musketeer; s.evo_cycles = 2; s.evo = EVO_MUSKETEER; s.variant = 1; s.icon = null; break :blk s; };
+pub const pekka_evolution = blk: { var s = pekka; s.evo_of = &pekka; s.evo_cycles = 1; s.evo = EVO_PEKKA; s.variant = 1; s.icon = null; break :blk s; };
+pub const princess_evolution = blk: { var s = princess; s.evo_of = &princess; s.evo_cycles = 2; s.evo = EVO_PRINCESS; s.variant = 1; s.icon = null; break :blk s; };
+pub const royal_ghost_evolution = blk: { var s = royal_ghost; s.evo_of = &royal_ghost; s.evo_cycles = 2; s.evo = EVO_GHOST; s.variant = 1; s.icon = null; break :blk s; };
+pub const royal_giant_evolution = blk: { var s = royal_giant; s.evo_of = &royal_giant; s.evo_cycles = 1; s.evo = EVO_ROYAL_GIANT; s.variant = 1; s.icon = null; break :blk s; };
+pub const royal_hogs_evolution = blk: { var s = royal_hogs; s.evo_of = &royal_hogs; s.evo_cycles = 2; s.variant = 1; s.icon = null; break :blk s; };
+pub const royal_recruits_evolution = blk: { var s = royal_recruits; s.evo_of = &royal_recruits; s.evo_cycles = 1; s.variant = 1; s.icon = null; break :blk s; };
+pub const skeleton_army_evolution = blk: { var s = skeleton_army; s.evo_of = &skeleton_army; s.evo_cycles = 2; s.evo = EVO_GERRY; s.companion = &general_gerry; s.companion_count = 1; s.variant = 1; s.icon = null; break :blk s; };
+pub const skeleton_barrel_evolution = blk: { var s = skeleton_barrel; s.evo_of = &skeleton_barrel; s.evo_cycles = 2; s.hp = pct16(s.hp, 125); s.evo = EVO_SKEL_BARREL; s.variant = 1; s.icon = null; break :blk s; };
+pub const skeletons_evolution = blk: { var s = skeletons; s.evo_of = &skeletons; s.evo_cycles = 2; s.evo = EVO_SKELETONS; s.variant = 1; s.icon = null; break :blk s; };
+pub const tesla_evolution = blk: { var s = tesla; s.evo_of = &tesla; s.evo_cycles = 2; s.evo = EVO_TESLA; s.variant = 1; s.icon = null; break :blk s; };
+pub const valkyrie_evolution = blk: { var s = valkyrie; s.evo_of = &valkyrie; s.evo_cycles = 2; s.evo = EVO_VALKYRIE; s.variant = 1; s.icon = null; break :blk s; };
+pub const wall_breakers_evolution = blk: { var s = wall_breakers; s.evo_of = &wall_breakers; s.evo_cycles = 2; s.death_spawn = &wall_runner; s.death_spawn_count = 1; s.variant = 1; s.icon = null; break :blk s; };
+pub const witch_evolution = blk: { var s = witch; s.evo_of = &witch; s.evo_cycles = 1; s.evo = EVO_WITCH; s.variant = 1; s.icon = null; break :blk s; };
+pub const wizard_evolution = blk: { var s = wizard; s.evo_of = &wizard; s.evo_cycles = 1; s.shield = pct16(s.hp, 25); s.evo = EVO_WIZARD; s.variant = 1; s.icon = null; break :blk s; };
+// update 18: helpers of the evolutions (numbers: the wiki, level 11)
+// the runner that comes out of a wall breaker's barrel
+pub const wall_runner = UnitStats{ .cost = 0, .hp = 164, .damage = 1, .speed = 120, .range = 800, .first_hit_ticks = 4, .hit_ticks = 10, .size = 640, .love_buildings = 1, .die_on_hit = 1, .death_damage = 196, .death_radius = 2400, .aggro_radius = 15200, .weight = 0 };
+// a royal ghost's souldier
+pub const souldier = UnitStats{ .cost = 0, .hp = 81, .damage = 81, .speed = 90, .range = 1920, .first_hit_ticks = 12, .hit_ticks = 36, .size = 800, .icon = &royal_ghost };
+// general gerry (a guard with a shield and a long spear) and the shadows his dead skeletons leave
+pub const general_gerry = UnitStats{ .cost = 0, .hp = 81, .damage = 81, .speed = 90, .range = 2560, .first_hit_ticks = 10, .hit_ticks = 20, .size = 800, .shield = 81, .icon = &guards };
+pub const skeleton_shadow = UnitStats{ .cost = 0, .hp = 65000, .damage = 81, .speed = 60, .range = 800, .first_hit_ticks = 10, .hit_ticks = 22, .size = 800, .weight = 0, .shadow = 1, .evo = EVO_SHADOW, .icon = &skeleton_army };
+// the lumberjack's ghost: cannot be hit, 5.5 s
+pub const lumberjack_ghost = blk: { var s = lumberjack; s.hp = 65000; s.death_rage = 0; s.shadow = 1; s.evo = EVO_LJ_GHOST; s.icon = &lumberjack; break :blk s; };
+
+pub const zap_evolution = blk: { var s = zap; s.evo_of = &zap; s.evo_cycles = 2; s.evo = EVO_ZAP; s.variant = 1; s.icon = null; break :blk s; };
+pub const knight_hero = blk: { var s = knight; s.ab_cost = 2; s.hero = 1;  s.variant = 2; s.icon = null; break :blk s; };
+pub const giant_hero = blk: { var s = giant; s.ab_cost = 2; s.hero = 2;  s.variant = 2; s.icon = null; break :blk s; };
+pub const mini_pekka_hero = blk: { var s = mini_pekka; s.ab_cost = 1; s.hero = 3;  s.variant = 2; s.icon = null; break :blk s; };
+pub const musketeer_hero = blk: { var s = musketeer; s.ab_cost = 3; s.hero = 4;  s.variant = 2; s.icon = null; break :blk s; };
+pub const ice_golem_hero = blk: { var s = ice_golem; s.ab_cost = 2; s.hero = 5;  s.variant = 2; s.icon = null; break :blk s; };
+pub const wizard_hero = blk: { var s = wizard; s.ab_cost = 1; s.hero = 6;  s.variant = 2; s.icon = null; break :blk s; };
+pub const goblins_hero = blk: { var s = goblins; s.ab_cost = 1; s.hero = HERO_GOBLINS; s.variant = 2; s.icon = null; break :blk s; };
+pub const mega_minion_hero = blk: { var s = mega_minion; s.ab_cost = 2; s.hero = 8;  s.variant = 2; s.icon = null; break :blk s; };
+pub const magic_archer_hero = blk: { var s = magic_archer; s.ab_cost = 2; s.hero = 9;  s.variant = 2; s.icon = null; break :blk s; };
+pub const balloon_hero = blk: { var s = balloon; s.ab_cost = 2; s.hero = 10;  s.variant = 2; s.icon = null; break :blk s; };
+pub const bowler_hero = blk: { var s = bowler; s.ab_cost = 2; s.hero = 11;  s.variant = 2; s.icon = null; break :blk s; };
+pub const dark_prince_hero = blk: { var s = dark_prince; s.ab_cost = 3; s.hero = 12;  s.variant = 2; s.icon = null; break :blk s; };
+pub const tombstone_hero = blk: { var s = tombstone; s.ab_cost = 5; s.hero = 13;  s.variant = 2; s.icon = null; break :blk s; };
+pub const berserker_hero = blk: { var s = berserker; s.ab_cost = 3; s.hero = 14;  s.variant = 2; s.icon = null; break :blk s; };
+pub const valkyrie_hero = blk: { var s = valkyrie; s.ab_cost = 3; s.hero = 15;  s.variant = 2; s.icon = null; break :blk s; };
+pub const electro_wizard_hero = blk: { var s = electro_wizard; s.ab_cost = 1; s.hero = 16;  s.variant = 2; s.icon = null; break :blk s; };
+pub const ice_wizard_hero = blk: { var s = ice_wizard; s.ab_cost = 1; s.hero = 17;  s.variant = 2; s.icon = null; break :blk s; };
+
+// Epic - Barbarian Barrel (level 11): rolls 4.5 tiles, 2.6 wide, then a barbarian comes out of it. Hero form:
+// the barbarian can roll the barrel a second time (ability 18) and heals half of the damage it does
+pub const barrel_barbarian = UnitStats{ .cost = 0, .hp = 716, .damage = 192, .speed = 60, .range = 800, .first_hit_ticks = 8, .hit_ticks = 26, .size = 800, .icon = &barbarians };
+pub const barrel_barbarian_hero = blk: { var s = barrel_barbarian; s.hero = 18; s.ab_cost = 1; s.variant = 2; break :blk s; };
+pub const barbarian_barrel = UnitStats{ .cost = 2, .damage = 232, .tower_damage = 116, .splash = 2080, .roll = 7200, .is_spell = 1, .companion = &barrel_barbarian, .companion_count = 1 };
+pub const barbarian_barrel_hero = blk: { var s = barbarian_barrel; s.ab_cost = 1; s.companion = &barrel_barbarian_hero; s.variant = 2; break :blk s; };
+
+// ---------------------------------------------------------------- update 13: champions (wiki, level 11)
+// A champion has ONE ability and the player fires it with a button: net.zig puts a command in the log, it lands
+// 20 ticks later (the same delay as a card), then core.useAbility works it. The elixir of the ability is taken
+// when it lands. Only one champion per deck (server.zig checks that).
+pub const CH_QUEEN: u8 = 1;
+pub const CH_KING: u8 = 2;
+pub const CH_GOLD: u8 = 3;
+pub const CH_MONK: u8 = 4;
+pub const CH_MINER: u8 = 5;
+pub const CH_BOSS: u8 = 6;
+pub const CH_PRINCE: u8 = 7;
+pub const CH_GOBLINSTEIN: u8 = 8;
+// command cell: a command with x = ab_x is "press the ability of this champion", not a card on a cell
+pub const ab_x: u8 = 255;
+
+// Archer Queen, 5 elixir. 1000 hp, 225 damage every 1.2 s, range 5, medium speed. Cloaking Cape (1 elixir): 3.5 s
+// invisible (nothing can aim at her, not even the towers), +200% damage per second = a hit every 0.4 s.
+// Cooldown 11 s.
+pub const queen_cloak_ticks: u16 = 70;
+pub const queen_cloak_hit: u8 = 8;
+pub const archer_queen = UnitStats{
+    .hp = 1000,
+    .damage = 225,
+    .speed = 60,
+    .range = 8000,
+    .first_hit_ticks = 10,
+    .hit_ticks = 24,
+    .cost = 5,
+    .size = 800, // collision radius 0.5 tiles
+    .attack_air = 1,
+    .projectile = 600,
+    .champ = CH_QUEEN,
+    .ab_cost = 1,
+    .ab_cooldown = 220,
+};
+
+// Skeleton King, 4 elixir. 2298 hp, 204 area damage every 1.6 s, melee, medium speed. Soul Summoning (2 elixir):
+// every troop that dies while he is on the arena gives him a soul (20 at most); the ability brings out one
+// skeleton per soul, 6 at least. Cooldown 20 s. (The wiki gives no delay for it.)
+pub const king_souls_min: u8 = 6;
+pub const king_souls_max: u8 = 20;
+// Golden Knight, 4 elixir. 1799 hp, 161 damage every 0.9 s, melee, medium speed (the page I found says medium).
+// Dashing Dash (1 elixir): he dashes from enemy to enemy, up to 10 different ground ones, each at most 6 tiles from the
+// last place, 310 damage each, and cannot be hurt while he does it (a dash every 4 ticks). Cooldown 8 s.
+pub const gold_dash_ticks: u16 = 4;
+pub const gold_dash_range: i64 = 9600;
+pub const gold_dash_dmg: u16 = 310;
+pub const golden_knight = UnitStats{
+    .hp = 1799,
+    .damage = 161,
+    .speed = 60,
+    .range = 1920,
+    .first_hit_ticks = 8,
+    .hit_ticks = 18,
+    .cost = 4,
+    .size = 800, // collision radius 0.5 tiles
+    .champ = CH_GOLD,
+    .ab_cost = 1,
+    .ab_cooldown = 160,
+};
+
+// Monk, 5 elixir. 2214 hp, hits every 0.8 s (first one after 0.2 s), 140 damage; every 3rd blow is the combo: 422 and a
+// push. Pensive Protection (1 elixir): 1 s after the press (the wiki's activation delay) he guards for 4 s: damage taken
+// is cut by 65% and every shot that FLIES at him (a tower's arrow, a ranged troop's projectile) is thrown back at
+// whoever fired it; a flying spell that lands within 2 tiles of him goes to the closest crown tower of its caster.
+// Cooldown 17 s after it ends. What does not fly (melee, rolling, instant spells) is not reflected, only cut.
+pub const monk_delay_ticks: u8 = 20;
+pub const monk_guard_ticks: u16 = 80;
+pub const monk_combo_dmg: u16 = 422;
+pub const monk = UnitStats{
+    .hp = 2214,
+    .damage = 140,
+    .speed = 60,
+    .range = 1920,
+    .first_hit_ticks = 4,
+    .hit_ticks = 16,
+    .cost = 5,
+    .size = 900, // collision radius 0.56 tiles
+    .weight = 2,
+    .champ = CH_MONK,
+    .ab_cost = 1,
+    .ab_cooldown = 440, // 1 s + 4 s + 17 s
+};
+
+// Mighty Miner, 4 elixir. 2250 hp, melee 1.6 tiles, a blow every 0.4 s, medium speed. The damage grows on one target:
+// 40, then 200 after 2.25 s, then 400 after another 2.25 s (it starts again on a new target).
+// Explosive Escape (1 elixir): 1 s after the press (the wiki's delay) he drops a bomb where he stands (334 damage, a 1.8
+// tile push, ground and air, it goes off 1 s later) and digs to the mirror place across the arena (about 0.5 s, nothing
+// can hurt him meanwhile). Cooldown 13 s after it ends. The bomb radius is not on the wiki: 2 tiles.
+pub const miner_delay_ticks: u8 = 20;
+pub const miner_dig_ticks: u16 = 10;
+pub const mighty_miner = UnitStats{
+    .hp = 2250,
+    .damage = 40,
+    .speed = 60,
+    .range = 2560,
+    .first_hit_ticks = 8,
+    .hit_ticks = 8,
+    .cost = 4,
+    .size = 900, // collision radius 0.56 tiles
+    .weight = 2,
+    .ramp_dmg2 = 200,
+    .ramp_dmg3 = 400,
+    .ramp_stage_ticks = 45,
+    .champ = CH_MINER,
+    .ab_cost = 1,
+    .ab_cooldown = 290, // 1 s + 0.5 s + 13 s
+};
+
+// Boss Bandit, 6 elixir. 2803 hp, 268 damage every 1.2 s, melee 0.8 tiles, fast. Dashes like the bandit onto a ground enemy
+// 3.5 - 6 tiles away for a double blow (537). Getaway Grenade (1 elixir): 1 s after the press (the wiki's delay) she is
+// invisible for 1 s and then jumps 6 tiles back towards her own side. Only when she is at half hp or less; no other
+// cooldown (3 s here so that two presses do not overlap).
+pub const boss_delay_ticks: u8 = 20;
+pub const boss_hide_ticks: u16 = 20;
+pub const boss_bandit = UnitStats{
+    .hp = 2803,
+    .damage = 268,
+    .speed = 90,
+    .range = 1280,
+    .first_hit_ticks = 10,
+    .hit_ticks = 24,
+    .cost = 6,
+    .size = 1000, // collision radius 0.625 tiles
+    .weight = 2,
+    .dash_min = 5600, // 3.5 tiles
+    .dash_max = 9600, // 6 tiles
+    .champ = CH_BOSS,
+    .ab_cost = 1,
+    .ab_cooldown = 60,
+};
+
+pub const skeleton_king = UnitStats{
+    .hp = 2298,
+    .damage = 204,
+    .speed = 60,
+    .range = 1920,
+    .first_hit_ticks = 12,
+    .hit_ticks = 32,
+    .cost = 4,
+    .size = 1000, // collision radius 0.625 tiles
+    .splash = 2400,
+    .weight = 2,
+    .champ = CH_KING,
+    .ab_cost = 2,
+    .ab_cooldown = 400,
+};
+
+// Little Prince, 3 elixir. 698 hp, range 5.5 tiles, air and ground, medium speed. He shoots faster the longer he stands
+// still: 104 a shot every 1.2 s, after 3 shots every 0.6 s, after 3 more every 0.4 s (the first shot comes after 0.4 s);
+// a step starts him over. Royal Rescue (3 elixir, 30 s cooldown): 1 s after the press (0.944 s on the wiki) Guardienne
+// charges 4 tiles straight ahead of him, 256 damage and a 2.5 tile push to every ground troop and building she meets, and
+// stays as a fighter (1600 hp, 217 damage every 1.2 s, melee). The sweet spot of the push (0 - 2 tiles) is not done:
+// everything is pushed the same.
+pub const prince_delay_ticks: u8 = 19;
+pub const prince_dash_len: i64 = 6400;
+pub const prince_dash_half: i64 = 1600;
+pub const prince_dash_dmg: u16 = 256;
+pub const prince_push: u16 = 4000;
+pub const guardienne = UnitStats{
+    .cost = 0,
+    .hp = 1600,
+    .damage = 217,
+    .speed = 60,
+    .range = 1920,
+    .first_hit_ticks = 10,
+    .hit_ticks = 24,
+    .size = 800,
+    .icon = &little_prince,
+};
+pub const little_prince = UnitStats{
+    .hp = 698,
+    .damage = 104,
+    .speed = 60,
+    .range = 8800,
+    .first_hit_ticks = 8,
+    .hit_ticks = 24,
+    .cost = 3,
+    .size = 800, // collision radius 0.5 tiles
+    .attack_air = 1,
+    .projectile = 800,
+    .champ = CH_PRINCE,
+    .ab_cost = 3,
+    .ab_cooldown = 600 + 19 + 10, // 30 s after the charge
+};
+
+// Goblinstein, 5 elixir: the Doctor (721 hp, 92 damage every 1.8 s, range 5.5, air and ground, every hit stuns 0.5 s) and
+// the Monster (2240 hp, 128 damage every 1.5 s, melee, goes for buildings only). Lightning Link (2 elixir, ONE use since
+// the balance update of 4/8/2026): 1 s after the press an electric link joins the Doctor and the Monster for 3.5 s and
+// shocks everything (air and ground) within 2 tiles of the link every 0.5 s, 107 damage, 23 to a crown tower. If the
+// Monster is dead the link goes to the antenna it dropped where it died.
+pub const link_delay_ticks: u8 = 20;
+pub const link_ticks: u16 = 70;
+pub const link_pulse_ticks: u16 = 10;
+pub const link_reach: i64 = 3200;
+pub const link_dmg: u16 = 107;
+pub const link_tower_dmg: u16 = 23;
+pub const goblinstein_monster = UnitStats{
+    .cost = 0,
+    .hp = 2240,
+    .damage = 128,
+    .speed = 60,
+    .range = 1920,
+    .first_hit_ticks = 16,
+    .hit_ticks = 30,
+    .size = 1100,
+    .love_buildings = 1,
+    .aggro_radius = 12000,
+    .weight = 2,
+    // no icon here: goblinstein points at this one, the picture is looked up in jni (cardOf)
+};
+pub const goblinstein = UnitStats{
+    .hp = 721,
+    .damage = 92,
+    .speed = 60,
+    .range = 8800,
+    .first_hit_ticks = 10,
+    .hit_ticks = 36,
+    .cost = 5,
+    .size = 800, // collision radius 0.5 tiles
+    .attack_air = 1,
+    .projectile = 1000,
+    .stun = 10,
+    .companion = &goblinstein_monster,
+    .companion_count = 1,
+    .champ = CH_GOBLINSTEIN,
+    .ab_cost = 2,
+    .ab_cooldown = 0,
+};
+
+// the banner the last goblin of a hero goblins card drops (Banner Brigade): stays 5 s, nothing aims at it; the button turns
+// it into 2 goblins
+pub const goblin_banner = UnitStats{ .cost = 0, .hp = 100, .size = 480, .is_building = 1, .life_sec = 5, .stealth = 1, .hero = HERO_GOBLINS, .icon = &goblins_hero };
 
 pub const Kind = enum(u8) {
     hog_rider = 0x00,
@@ -2198,6 +2472,75 @@ pub const Kind = enum(u8) {
     elixir_collector = 0x5C,
     x_bow = 0x5D,
     goblin_drill = 0x5E,
+    knight_evolution = 0x5F,
+    archers_evolution = 0x60,
+    baby_dragon_evolution = 0x61,
+    barbarians_evolution = 0x62,
+    bats_evolution = 0x63,
+    battle_ram_evolution = 0x64,
+    bomber_evolution = 0x65,
+    cannon_evolution = 0x66,
+    dart_goblin_evolution = 0x67,
+    electro_dragon_evolution = 0x68,
+    electro_giant_evolution = 0x69,
+    elite_barbarians_evolution = 0x6A,
+    executioner_evolution = 0x6B,
+    firecracker_evolution = 0x6C,
+    furnace_evolution = 0x6D,
+    giant_evolution = 0x6E,
+    goblin_cage_evolution = 0x6F,
+    goblin_drill_evolution = 0x70,
+    goblin_giant_evolution = 0x71,
+    hunter_evolution = 0x72,
+    ice_spirit_evolution = 0x73,
+    inferno_dragon_evolution = 0x74,
+    lumberjack_evolution = 0x75,
+    mega_knight_evolution = 0x76,
+    minion_horde_evolution = 0x77,
+    mortar_evolution = 0x78,
+    musketeer_evolution = 0x79,
+    pekka_evolution = 0x7A,
+    princess_evolution = 0x7B,
+    royal_ghost_evolution = 0x7C,
+    royal_giant_evolution = 0x7D,
+    royal_hogs_evolution = 0x7E,
+    royal_recruits_evolution = 0x7F,
+    skeleton_army_evolution = 0x80,
+    skeleton_barrel_evolution = 0x81,
+    skeletons_evolution = 0x82,
+    tesla_evolution = 0x83,
+    valkyrie_evolution = 0x84,
+    wall_breakers_evolution = 0x85,
+    witch_evolution = 0x86,
+    wizard_evolution = 0x87,
+    zap_evolution = 0x88,
+    knight_hero = 0x89,
+    giant_hero = 0x8A,
+    mini_pekka_hero = 0x8B,
+    musketeer_hero = 0x8C,
+    ice_golem_hero = 0x8D,
+    wizard_hero = 0x8E,
+    goblins_hero = 0x8F,
+    mega_minion_hero = 0x90,
+    magic_archer_hero = 0x91,
+    balloon_hero = 0x92,
+    bowler_hero = 0x93,
+    dark_prince_hero = 0x94,
+    tombstone_hero = 0x95,
+    berserker_hero = 0x96,
+    valkyrie_hero = 0x97,
+    electro_wizard_hero = 0x98,
+    ice_wizard_hero = 0x99,
+    barbarian_barrel = 0x9A,
+    barbarian_barrel_hero = 0x9B,
+    archer_queen = 0x9C,
+    skeleton_king = 0x9D,
+    golden_knight = 0x9E,
+    monk = 0x9F,
+    mighty_miner = 0xA0,
+    boss_bandit = 0xA1,
+    little_prince = 0xA2,
+    goblinstein = 0xA3,
 };
 
 pub const UnitDef = struct { name: []const u8, alias: []const u8, stats: *const UnitStats };
@@ -2298,6 +2641,75 @@ pub const unit_defs = [_]UnitDef{
     .{ .name = "elixir_collector", .alias = "ec", .stats = &elixir_collector },
     .{ .name = "x_bow", .alias = "xb", .stats = &x_bow },
     .{ .name = "goblin_drill", .alias = "gdr", .stats = &goblin_drill },
+    .{ .name = "knight_evolution", .alias = "k_e", .stats = &knight_evolution },
+    .{ .name = "archers_evolution", .alias = "a_e", .stats = &archers_evolution },
+    .{ .name = "baby_dragon_evolution", .alias = "bd_e", .stats = &baby_dragon_evolution },
+    .{ .name = "barbarians_evolution", .alias = "b_e", .stats = &barbarians_evolution },
+    .{ .name = "bats_evolution", .alias = "ba_e", .stats = &bats_evolution },
+    .{ .name = "battle_ram_evolution", .alias = "br_e", .stats = &battle_ram_evolution },
+    .{ .name = "bomber_evolution", .alias = "bo_e", .stats = &bomber_evolution },
+    .{ .name = "cannon_evolution", .alias = "c_e", .stats = &cannon_evolution },
+    .{ .name = "dart_goblin_evolution", .alias = "dg_e", .stats = &dart_goblin_evolution },
+    .{ .name = "electro_dragon_evolution", .alias = "ed_e", .stats = &electro_dragon_evolution },
+    .{ .name = "electro_giant_evolution", .alias = "egi_e", .stats = &electro_giant_evolution },
+    .{ .name = "elite_barbarians_evolution", .alias = "eb_e", .stats = &elite_barbarians_evolution },
+    .{ .name = "executioner_evolution", .alias = "e_e", .stats = &executioner_evolution },
+    .{ .name = "firecracker_evolution", .alias = "fc_e", .stats = &firecracker_evolution },
+    .{ .name = "furnace_evolution", .alias = "fu_e", .stats = &furnace_evolution },
+    .{ .name = "giant_evolution", .alias = "g_e", .stats = &giant_evolution },
+    .{ .name = "goblin_cage_evolution", .alias = "gc_e", .stats = &goblin_cage_evolution },
+    .{ .name = "goblin_drill_evolution", .alias = "gdr_e", .stats = &goblin_drill_evolution },
+    .{ .name = "goblin_giant_evolution", .alias = "ggi_e", .stats = &goblin_giant_evolution },
+    .{ .name = "hunter_evolution", .alias = "hu_e", .stats = &hunter_evolution },
+    .{ .name = "ice_spirit_evolution", .alias = "is_e", .stats = &ice_spirit_evolution },
+    .{ .name = "inferno_dragon_evolution", .alias = "id_e", .stats = &inferno_dragon_evolution },
+    .{ .name = "lumberjack_evolution", .alias = "l_e", .stats = &lumberjack_evolution },
+    .{ .name = "mega_knight_evolution", .alias = "mk_e", .stats = &mega_knight_evolution },
+    .{ .name = "minion_horde_evolution", .alias = "mh_e", .stats = &minion_horde_evolution },
+    .{ .name = "mortar_evolution", .alias = "mo_e", .stats = &mortar_evolution },
+    .{ .name = "musketeer_evolution", .alias = "m_e", .stats = &musketeer_evolution },
+    .{ .name = "pekka_evolution", .alias = "p_e", .stats = &pekka_evolution },
+    .{ .name = "princess_evolution", .alias = "pri_e", .stats = &princess_evolution },
+    .{ .name = "royal_ghost_evolution", .alias = "rgh_e", .stats = &royal_ghost_evolution },
+    .{ .name = "royal_giant_evolution", .alias = "rg_e", .stats = &royal_giant_evolution },
+    .{ .name = "royal_hogs_evolution", .alias = "rh_e", .stats = &royal_hogs_evolution },
+    .{ .name = "royal_recruits_evolution", .alias = "rr_e", .stats = &royal_recruits_evolution },
+    .{ .name = "skeleton_army_evolution", .alias = "sa_e", .stats = &skeleton_army_evolution },
+    .{ .name = "skeleton_barrel_evolution", .alias = "sb_e", .stats = &skeleton_barrel_evolution },
+    .{ .name = "skeletons_evolution", .alias = "s_e", .stats = &skeletons_evolution },
+    .{ .name = "tesla_evolution", .alias = "te_e", .stats = &tesla_evolution },
+    .{ .name = "valkyrie_evolution", .alias = "v_e", .stats = &valkyrie_evolution },
+    .{ .name = "wall_breakers_evolution", .alias = "wb_e", .stats = &wall_breakers_evolution },
+    .{ .name = "witch_evolution", .alias = "wi_e", .stats = &witch_evolution },
+    .{ .name = "wizard_evolution", .alias = "w_e", .stats = &wizard_evolution },
+    .{ .name = "zap_evolution", .alias = "z_e", .stats = &zap_evolution },
+    .{ .name = "knight_hero", .alias = "k_h", .stats = &knight_hero },
+    .{ .name = "giant_hero", .alias = "g_h", .stats = &giant_hero },
+    .{ .name = "mini_pekka_hero", .alias = "mp_h", .stats = &mini_pekka_hero },
+    .{ .name = "musketeer_hero", .alias = "m_h", .stats = &musketeer_hero },
+    .{ .name = "ice_golem_hero", .alias = "ig_h", .stats = &ice_golem_hero },
+    .{ .name = "wizard_hero", .alias = "w_h", .stats = &wizard_hero },
+    .{ .name = "goblins_hero", .alias = "gb_h", .stats = &goblins_hero },
+    .{ .name = "mega_minion_hero", .alias = "mm_h", .stats = &mega_minion_hero },
+    .{ .name = "magic_archer_hero", .alias = "ma_h", .stats = &magic_archer_hero },
+    .{ .name = "balloon_hero", .alias = "bal_h", .stats = &balloon_hero },
+    .{ .name = "bowler_hero", .alias = "bow_h", .stats = &bowler_hero },
+    .{ .name = "dark_prince_hero", .alias = "dp_h", .stats = &dark_prince_hero },
+    .{ .name = "tombstone_hero", .alias = "to_h", .stats = &tombstone_hero },
+    .{ .name = "berserker_hero", .alias = "bk_h", .stats = &berserker_hero },
+    .{ .name = "valkyrie_hero", .alias = "v_h", .stats = &valkyrie_hero },
+    .{ .name = "electro_wizard_hero", .alias = "ew_h", .stats = &electro_wizard_hero },
+    .{ .name = "ice_wizard_hero", .alias = "iw_h", .stats = &ice_wizard_hero },
+    .{ .name = "barbarian_barrel", .alias = "bbar", .stats = &barbarian_barrel },
+    .{ .name = "barbarian_barrel_hero", .alias = "bbar_h", .stats = &barbarian_barrel_hero },
+    .{ .name = "archer_queen", .alias = "aq", .stats = &archer_queen },
+    .{ .name = "skeleton_king", .alias = "sk", .stats = &skeleton_king },
+    .{ .name = "golden_knight", .alias = "gk", .stats = &golden_knight },
+    .{ .name = "monk", .alias = "mnk", .stats = &monk },
+    .{ .name = "mighty_miner", .alias = "mm2", .stats = &mighty_miner },
+    .{ .name = "boss_bandit", .alias = "bb", .stats = &boss_bandit },
+    .{ .name = "little_prince", .alias = "lp", .stats = &little_prince },
+    .{ .name = "goblinstein", .alias = "gs", .stats = &goblinstein },
 };
 
 pub var queue = [2][8]Kind{
@@ -2380,6 +2792,31 @@ pub const Unit = struct {
     ench_left: u16 = 0,
     ench_cnt: u8 = 0,
     ench_bonus: u16 = 0,
+    ab_used: bool = false,
+    ab_left: u16 = 0,
+    // update 13 (champions): ticks until the button works again, souls the skeleton king has collected
+    ab_cool: u16 = 0,
+    souls: u8 = 0,
+    // update 13: ticks before the ability starts (monk), dashes done and who was hit (golden knight)
+    ab_delay: u8 = 0,
+    dash_n: u8 = 0,
+    dash_hit: [10]u32 = @splat(0),
+    dmg_add_pct: u16 = 0,
+    // update 12: state of the evolution mechanic (counters, cooldowns) and of the poison / refreeze put on this unit
+    evo_a: u16 = 0,
+    evo_n: u8 = 0,
+    poison_lvl: u8 = 0,
+    poison_hits: u8 = 0,
+    refreeze: u8 = 0,
+    refreeze_dmg: u16 = 0,
+    // update 16: shots in a row without moving (little prince: the more, the faster he shoots); where the goblinstein's
+    // antenna is (the monster's last place: the link ends there when the monster is dead)
+    rapid: u8 = 0,
+    ant_x: u32 = 0,
+    ant_y: u32 = 0,
+    ant_ok: bool = false,
+    // update 18: the unit that made this one (witch -> her skeletons, general gerry -> his skeletons and shadows)
+    owner: u32 = 0,
 
     pub fn init(stats: *const UnitStats, x: u32, y: u32, team: u8) Unit {
         return .{
@@ -2834,10 +3271,10 @@ fn towersAttack() void {
             continue;
         }
         for (units[0..unit_count]) |*u| {
-            if (u.hp == 0 or u.state == .invulnerable or u.state == .invisible) continue;
+            if (u.hp == 0 or u.state == .invulnerable or hidden(u)) continue;
             if (t.team == u.team) continue;
             if (inTowerZone(u.x, u.y, t, @as(i64, u.stats.size))) {
-                if (!fireShot(t.x, t.y, t.team, null, tower_damage, t.shot_speed, u, null)) dealDamage(u, tower_damage);
+                if (!fireShot(t.x, t.y, t.team, null, tower_damage, t.shot_speed, u, null, 0, t)) dealDamage(u, tower_damage);
                 t.cooldown = t.period - 1;
                 break;
             }
@@ -2931,7 +3368,7 @@ fn pickTarget(u: *Unit) Target {
     }
     for (units[0..unit_count]) |*o| {
         if (o == u or o.hp == 0 or o.team == u.team) continue;
-        if (o.state == .invulnerable or o.state == .invisible) continue;
+        if (o.state == .invulnerable or hidden(o)) continue;
         if (!canHit(u.stats, o.stats)) continue;
         if (mr > 0 and aggroD2(u, o) < mr * mr) continue;
         if (unitReachD2(u, o, r)) |d2| {
@@ -2949,7 +3386,7 @@ fn findAggro(u: *Unit) ?*Unit {
     var best_d2: i64 = std.math.maxInt(i64);
     for (units[0..unit_count]) |*o| {
         if (o == u or o.hp == 0 or o.team == u.team) continue;
-        if (o.state == .invulnerable or o.state == .invisible) continue;
+        if (o.state == .invulnerable or hidden(o)) continue;
         if (!canHit(u.stats, o.stats)) continue;
         if (!inAggro(u, o)) continue;
         const d2 = aggroD2(u, o);
@@ -2967,7 +3404,7 @@ fn lockedTarget(u: *const Unit) ?*Unit {
     for (units[0..unit_count]) |*o| {
         if (o.id != u.lock_id) continue;
         if (o.hp == 0 or o.team == u.team) return null;
-        if (o.state == .invulnerable or o.state == .invisible) return null;
+        if (o.state == .invulnerable or hidden(o)) return null;
         if (!canHit(u.stats, o.stats)) return null;
         const lmr: i64 = u.stats.min_range;
         if (lmr > 0 and aggroD2(u, o) < lmr * lmr) return null;
@@ -3009,12 +3446,14 @@ fn areaEffect(cx: i64, cy: i64, team: u8, a: Area, filter: ?*const UnitStats) vo
     }
 }
 
-pub const Shot = struct { ox: i64, oy: i64, x: i64, y: i64, tx: i64, ty: i64, speed: i64, team: u8, src: ?*const UnitStats, dmg: u16, unit_id: u32, tower: ?*Tower };
+// from_id / from_tower: who fired it (a troop id, or the tower); the guarding monk sends the shot back to them.
+// bounced: the shot has been thrown back once already (it is not bounced again)
+pub const Shot = struct { ox: i64, oy: i64, x: i64, y: i64, tx: i64, ty: i64, speed: i64, team: u8, src: ?*const UnitStats, dmg: u16, unit_id: u32, tower: ?*Tower, from_id: u32 = 0, from_tower: ?*Tower = null, bounced: bool = false };
 
 pub var shots: [64]Shot = undefined;
 pub var shot_count: usize = 0;
 
-fn fireShot(ox: u32, oy: u32, team: u8, src: ?*const UnitStats, dmg: u16, tpm: u16, tu: ?*Unit, tt: ?*Tower) bool {
+fn fireShot(ox: u32, oy: u32, team: u8, src: ?*const UnitStats, dmg: u16, tpm: u16, tu: ?*Unit, tt: ?*Tower, from_id: u32, from_tower: ?*Tower) bool {
     if (shot_count >= shots.len) return false;
     var tx: i64 = 0;
     var ty: i64 = 0;
@@ -3028,7 +3467,7 @@ fn fireShot(ox: u32, oy: u32, team: u8, src: ?*const UnitStats, dmg: u16, tpm: u
         tx = t.x;
         ty = t.y;
     }
-    shots[shot_count] = .{ .ox = ox, .oy = oy, .x = ox, .y = oy, .tx = tx, .ty = ty, .speed = @divTrunc(@as(i64, tpm) * 4, 3), .team = team, .src = src, .dmg = dmg, .unit_id = id, .tower = tt };
+    shots[shot_count] = .{ .ox = ox, .oy = oy, .x = ox, .y = oy, .tx = tx, .ty = ty, .speed = @divTrunc(@as(i64, tpm) * 4, 3), .team = team, .src = src, .dmg = dmg, .unit_id = id, .tower = tt, .from_id = from_id, .from_tower = from_tower };
     shot_count += 1;
     return true;
 }
@@ -3076,6 +3515,8 @@ pub const Axe = struct {
     hit_ids: [24]u32,
     hit_n: u8,
     hit_towers: u8,
+    // evolved executioner: thrown from 2.5 tiles or closer, the way out also pushes back
+    smash: bool,
 };
 pub var axes: [16]Axe = undefined;
 pub var axe_count: usize = 0;
@@ -3121,13 +3562,15 @@ fn throwAxe(u: *Unit, tx: i64, ty: i64) void {
         .hit_ids = undefined,
         .hit_n = 0,
         .hit_towers = 0,
+        .smash = u.stats.evo == EVO_EXECUTIONER and d <= 4000,
     };
+    axes[axe_count].dmg = if (axes[axe_count].smash) pct16(u.stats.damage, 135) else u.stats.damage;
     axe_count += 1;
 }
 
 fn axeHits(a: *Axe) void {
     for (units[0..unit_count]) |*o| {
-        if (o.hp == 0 or o.team == a.team or o.state == .invulnerable or o.state == .invisible) continue;
+        if (o.hp == 0 or o.team == a.team or o.state == .invulnerable or hidden(o)) continue;
         if (!canHit(a.src, o.stats)) continue;
         var seen = false;
         for (a.hit_ids[0..a.hit_n]) |id| {
@@ -3139,6 +3582,7 @@ fn axeHits(a: *Axe) void {
         const r: i64 = axe_width + @as(i64, o.stats.size);
         if (dx * dx + dy * dy > r * r) continue;
         dealDamage(o, a.dmg);
+        if (a.smash and a.phase == 0) knockAlong(o, a.dx, a.dy, 1024, 1600);
         if (a.hit_n < a.hit_ids.len) {
             a.hit_ids[a.hit_n] = o.id;
             a.hit_n += 1;
@@ -3256,7 +3700,7 @@ fn chainFrom(u: *Unit, first: *Unit, dmg: u16) void {
         var best: ?usize = null;
         var best_d2: i64 = std.math.maxInt(i64);
         for (units[0..unit_count], 0..) |*q, i| {
-            if (hit[i] or q.hp == 0 or q.team == u.team or q.state == .invulnerable or q.state == .invisible) continue;
+            if (hit[i] or q.hp == 0 or q.team == u.team or q.state == .invulnerable or hidden(q)) continue;
             if (!canHit(u.stats, q.stats)) continue;
             const dx = @as(i64, q.x) - @as(i64, cur.x);
             const dy = @as(i64, q.y) - @as(i64, cur.y);
@@ -3332,7 +3776,7 @@ fn runeEnchant(u: *Unit) void {
 
 fn enemyWithin(u: *const Unit, r: i64) bool {
     for (units[0..unit_count]) |*o| {
-        if (o.hp == 0 or o.team == u.team or o.state == .invisible or o.state == .invulnerable) continue;
+        if (o.hp == 0 or o.team == u.team or hidden(o) or o.state == .invulnerable) continue;
         const dx = @as(i64, o.x) - @as(i64, u.x);
         const dy = @as(i64, o.y) - @as(i64, u.y);
         if (dx * dx + dy * dy <= r * r) return true;
@@ -3352,13 +3796,13 @@ fn riderFire(u: *Unit) void {
         .none => {},
         .unit => |o| {
             var k: u8 = 0;
-            while (k < u.stats.rider_count) : (k += 1) _ = fireShot(u.x, u.y, u.team, rs, rs.damage, rs.projectile, o, null);
+            while (k < u.stats.rider_count) : (k += 1) _ = fireShot(u.x, u.y, u.team, rs, rs.damage, rs.projectile, o, null, u.id, null);
             u.rider_cd = rs.hit_ticks;
         },
         .tower => |t| {
             const td: u16 = if (rs.tower_damage > 0) rs.tower_damage else rs.damage;
             var k: u8 = 0;
-            while (k < u.stats.rider_count) : (k += 1) _ = fireShot(u.x, u.y, u.team, rs, td, rs.projectile, null, t);
+            while (k < u.stats.rider_count) : (k += 1) _ = fireShot(u.x, u.y, u.team, rs, td, rs.projectile, null, t, u.id, null);
             u.rider_cd = rs.hit_ticks;
         },
     }
@@ -3372,7 +3816,7 @@ fn hookPull(u: *Unit) bool {
     const hi: i64 = u.stats.hook_max;
     for (units[0..unit_count]) |*o| {
         if (o.hp == 0 or o.team == u.team or o.stats.fly == 1 or o.stats.is_building == 1) continue;
-        if (o.state == .invulnerable or o.state == .invisible or o.stats.weight > 2) continue;
+        if (o.state == .invulnerable or hidden(o) or o.stats.weight > 2) continue;
         const dx = @as(i64, o.x) - @as(i64, u.x);
         const dy = @as(i64, o.y) - @as(i64, u.y);
         const d2 = dx * dx + dy * dy;
@@ -3397,6 +3841,7 @@ fn hookPull(u: *Unit) bool {
 }
 
 fn attackTower(u: *Unit, t: *Tower) void {
+    if (u.stats.champ == CH_PRINCE) u.rapid +|= 1;
     if (u.stats.boomerang == 1) {
         throwAxe(u, @as(i64, t.x), @as(i64, t.y));
         u.charge_dist = 0;
@@ -3411,25 +3856,32 @@ fn attackTower(u: *Unit, t: *Tower) void {
         dmg = u.stats.charge_damage;
     }
     dmg = pelletDmg(u, @as(i64, t.x), @as(i64, t.y), dmg);
-    if (!(u.stats.projectile > 0 and fireShot(u.x, u.y, u.team, u.stats, dmg, u.stats.projectile, null, t))) {
+    if (u.stats.evo == EVO_INFERNO and u.ramp_ticks >= 400) dmg = dmg *| 2;
+    if (!(u.stats.projectile > 0 and fireShot(u.x, u.y, u.team, u.stats, dmg, u.stats.projectile, null, t, u.id, null))) {
         t.hp -|= @as(u32, dmg);
         if (u.stats.slow > t.slow) t.slow = u.stats.slow;
         if (u.stats.stun > t.stun) t.stun = u.stats.stun;
         if (u.stats.multi > 0) t.hp -|= @as(u32, dmg);
     }
     if (u.ench_src != 0) enchantHit(u, null, t);
+    evoAttack(u, null, t);
     u.charge_dist = 0;
     if (u.stats.recoil > 0) recoilFrom(u, @as(i64, t.x), @as(i64, t.y));
     if (u.stats.die_on_hit == 1) u.hp = 0;
 }
 
 fn attackUnit(u: *Unit, o: *Unit) void {
+    if (u.stats.champ == CH_PRINCE) u.rapid +|= 1;
     if (u.stats.boomerang == 1) {
         throwAxe(u, @as(i64, o.x), @as(i64, o.y));
         u.charge_dist = 0;
         return;
     }
     if (parried(u, o)) {
+        u.charge_dist = 0;
+        return;
+    }
+    if (evoSniper(u, o)) {
         u.charge_dist = 0;
         return;
     }
@@ -3441,7 +3893,26 @@ fn attackUnit(u: *Unit, o: *Unit) void {
         dmg = u.stats.charge_damage;
     }
     dmg = pelletDmg(u, @as(i64, o.x), @as(i64, o.y), dmg);
-    if (!(u.stats.projectile > 0 and fireShot(u.x, u.y, u.team, u.stats, dmg, u.stats.projectile, o, null))) {
+    if (u.stats.evo == EVO_INFERNO and u.ramp_ticks >= 400) dmg = dmg *| 2;
+    dmg = evoPower(u, o, dmg);
+    if (u.dmg_add_pct > 0) dmg = pct16(dmg, 100 + @as(u32, u.dmg_add_pct));
+    // monk: every 3rd blow is the combo, more damage and a push
+    var monk_combo = false;
+    if (u.stats.champ == CH_MONK) {
+        u.evo_n += 1;
+        if (u.evo_n >= 3) {
+            u.evo_n = 0;
+            monk_combo = true;
+            dmg = monk_combo_dmg;
+        }
+    }
+    if (u.stats.hero == 9 and u.ab_left > 0) {
+        // hero magic archer: the next shot after the dodge is a triple one
+        dmg = pct16(dmg, 300);
+        u.ab_left = 0;
+    }
+    if (u.stats.lifesteal > 0) u.hp = @intCast(@min(@as(u32, u.stats.hp) * 2, @as(u32, u.hp) + @as(u32, dmg) * u.stats.lifesteal / 100));
+    if (!(u.stats.projectile > 0 and fireShot(u.x, u.y, u.team, u.stats, dmg, u.stats.projectile, o, null, u.id, null))) {
         if (u.stats.splash > 0) {
             areaEffect(@intCast(o.x), @intCast(o.y), u.team, .{ .r = u.stats.splash, .dmg = dmg, .slow = u.stats.slow }, u.stats);
         } else {
@@ -3456,7 +3927,7 @@ fn attackUnit(u: *Unit, o: *Unit) void {
                 var second_d2: i64 = std.math.maxInt(i64);
                 for (units[0..unit_count]) |*q| {
                     if (q == o or q == u or q.hp == 0 or q.team == u.team) continue;
-                    if (q.state == .invulnerable or q.state == .invisible or !canHit(u.stats, q.stats)) continue;
+                    if (q.state == .invulnerable or hidden(q) or !canHit(u.stats, q.stats)) continue;
                     const qx = @as(i64, u.x) - @as(i64, q.x);
                     const qy = @as(i64, u.y) - @as(i64, q.y);
                     const qd2 = qx * qx + qy * qy;
@@ -3478,9 +3949,49 @@ fn attackUnit(u: *Unit, o: *Unit) void {
         if (o.stats.reflect_stun > u.stun_ticks) u.stun_ticks = o.stats.reflect_stun;
     }
     if (u.ench_src != 0) enchantHit(u, o, null);
+    if (monk_combo) knockAlong(o, @as(i64, o.x) - @as(i64, u.x), @as(i64, o.y) - @as(i64, u.y), vecLen(@as(i64, o.x) - @as(i64, u.x), @as(i64, o.y) - @as(i64, u.y)), 2000);
+    evoAttack(u, o, null);
     u.charge_dist = 0;
     if (u.stats.recoil > 0) recoilFrom(u, @as(i64, o.x), @as(i64, o.y));
     if (u.stats.die_on_hit == 1) u.hp = 0;
+}
+
+// the shot `s` hit a guarding monk: it flies back from him to the one who fired it (a troop, or a tower, which takes a
+// quarter of the damage). If the shooter is gone the shot just ends.
+fn bounceShot(s: Shot, mk: *const Unit) void {
+    var b = s;
+    b.ox = mk.x;
+    b.oy = mk.y;
+    b.x = mk.x;
+    b.y = mk.y;
+    b.team = mk.team;
+    b.bounced = true;
+    b.from_id = mk.id;
+    b.from_tower = null;
+    b.unit_id = 0;
+    b.tower = null;
+    if (s.from_id != 0) {
+        for (units[0..unit_count]) |*o| {
+            if (o.id != s.from_id or o.hp == 0) continue;
+            b.unit_id = o.id;
+            b.tx = o.x;
+            b.ty = o.y;
+            break;
+        }
+        if (b.unit_id == 0) return;
+    } else if (s.from_tower) |ft| {
+        if (ft.hp == 0) return;
+        b.tower = ft;
+        b.tx = ft.x;
+        b.ty = ft.y;
+        b.dmg = pct16(s.dmg, 25);
+    } else {
+        return;
+    }
+    if (shot_count < shots.len) {
+        shots[shot_count] = b;
+        shot_count += 1;
+    }
 }
 
 fn stepShots() void {
@@ -3507,6 +4018,15 @@ fn stepShots() void {
         const dy = sh.ty - sh.y;
         const d: i64 = @intCast(isqrt(@intCast(dx * dx + dy * dy)));
         if (d <= reach) {
+            // a monk that is guarding sends a flying shot back to whoever fired it (once)
+            if (target) |mk| {
+                if (!sh.bounced and mk.stats.champ == CH_MONK and mk.ab_left > 0) {
+                    bounceShot(sh.*, mk);
+                    shot_count -= 1;
+                    shots[i] = shots[shot_count];
+                    continue;
+                }
+            }
             if (target) |o| {
                 var plain = true;
                 if (sh.src) |s| {
@@ -3557,9 +4077,25 @@ const look_steps: usize = 6;
 
 // every hit on a unit goes through here: invulnerable units take nothing,
 // the shield absorbs damage first and the excess is lost (never reaches hp)
-fn dealDamage(o: *Unit, dmg: u16) void {
+fn dealDamage(o: *Unit, dmg_in: u16) void {
     if (o.state == .invulnerable) return;
+    var dmg = dmg_in;
+    // evolved knight: takes much less while it is not hitting
+    if (o.stats.idle_cut > 0 and o.cool == 0 and o.state != .attack) dmg = pct16(dmg, 100 - @as(u32, o.stats.idle_cut));
+    // champions: the golden knight cannot be hurt while he dashes, the guarding monk takes 35%
+    if ((o.stats.champ == CH_GOLD or o.stats.champ == CH_MINER) and o.ab_left > 0) return;
+    if (o.stats.champ == CH_MONK and o.ab_left > 0) dmg = pct16(dmg, 35);
+    // hero berserker: cannot drop below 1 hp while the ability lasts
+    if (o.stats.hero == 14 and o.ab_left > 0 and o.shield == 0) {
+        o.hp = @max(@as(u16, 1), o.hp -| dmg);
+        return;
+    }
     if (o.shield > 0) {
+        if (o.stats.evo == EVO_WIZARD and dmg >= o.shield) {
+            o.shield = 0;
+            evoFirewall(o);
+            return;
+        }
         o.shield -|= dmg;
         return;
     }
@@ -3645,7 +4181,7 @@ fn spawnRing(stats: *const UnitStats, count: u8, wx: u32, wy: u32, host_size: u1
 }
 
 // a bomb left on the ground that explodes when `left` runs out (balloon): the front-end draws it
-pub const Blast = struct { x: i64, y: i64, team: u8, dmg: u16, r: i64, left: u8, total: u8 };
+pub const Blast = struct { x: i64, y: i64, team: u8, dmg: u16, r: i64, left: u8, total: u8, knock: i64 = 0, stun: u8 = 0, tdmg: u16 = 0 };
 pub var blasts: [16]Blast = undefined;
 pub var blast_count: usize = 0;
 
@@ -3656,7 +4192,7 @@ pub const rage_radius: i64 = 4800;
 const rage_damage: u16 = 179;
 const rage_tower_damage: u16 = 54;
 const rage_linger: u8 = 20;
-pub const Rage = struct { x: i64, y: i64, team: u8, left: u8, total: u8 };
+pub const Rage = struct { x: i64, y: i64, team: u8, left: u8, total: u8, r: i64 = rage_radius };
 pub var rages: [8]Rage = undefined;
 pub var rage_count: usize = 0;
 
@@ -3665,7 +4201,7 @@ fn inRage(x: i64, y: i64, team: u8) bool {
         if (z.team != team) continue;
         const dx = x - z.x;
         const dy = y - z.y;
-        if (dx * dx + dy * dy <= rage_radius * rage_radius) return true;
+        if (dx * dx + dy * dy <= z.r * z.r) return true;
     }
     return false;
 }
@@ -3676,10 +4212,13 @@ fn stepBlasts() void {
         blasts[i].left -= 1;
         if (blasts[i].left == 0) {
             const b = blasts[i];
-            areaEffect(b.x, b.y, b.team, .{ .r = b.r, .dmg = b.dmg }, null);
+            areaEffect(b.x, b.y, b.team, .{ .r = b.r, .dmg = b.dmg, .knock = b.knock, .stun = b.stun }, null);
             for (&towers) |*t| {
                 if (t.hp == 0 or t.team == b.team) continue;
-                if (distSqToTower(@intCast(b.x), @intCast(b.y), t) <= b.r * b.r) t.hp -|= b.dmg;
+                if (distSqToTower(@intCast(b.x), @intCast(b.y), t) <= b.r * b.r) {
+                    t.hp -|= if (b.tdmg > 0) b.tdmg else b.dmg;
+                    if (b.stun > t.stun) t.stun = b.stun;
+                }
             }
             blast_count -= 1;
             blasts[i] = blasts[blast_count];
@@ -3687,6 +4226,15 @@ fn stepBlasts() void {
             i += 1;
         }
     }
+}
+
+// the goblin `u` fell: if no hero goblin (and no banner) of its team is left on the arena, a banner is put where it stood
+fn dropBanner(u: *const Unit) void {
+    for (units[0..unit_count]) |*o| {
+        if (o == u or o.hp == 0 or o.team != u.team) continue;
+        if (o.stats.hero == HERO_GOBLINS) return; // a goblin is still alive, or the banner of the other one is standing
+    }
+    spawnGroup(&goblin_banner, 1, u.x, u.y, u.team, 1, 0);
 }
 
 // death damage and death spawns, once per dead unit
@@ -3701,6 +4249,11 @@ fn handleDeaths() void {
             u.dead_done = true;
             again = true;
             const s = u.stats;
+            if (s.is_building == 0 and s.champ != CH_KING) collectSoul();
+            // a hero that dies while its ability is on its way gets the elixir back
+            if (s.hero != 0 and u.ab_delay > 0) elixir[u.team] = @min(elixir_max, elixir[u.team] +| s.ab_cost);
+            // hero goblins: the last one of them to fall drops the banner
+            if (s.hero == HERO_GOBLINS and s != &goblin_banner) dropBanner(u);
             if (s.death_damage > 0 or s.death_slow > 0) {
                 if (s.death_delay > 0 and blast_count < blasts.len) {
                     blasts[blast_count] = .{ .x = u.x, .y = u.y, .team = u.team, .dmg = s.death_damage, .r = s.death_radius, .left = s.death_delay, .total = s.death_delay };
@@ -3717,6 +4270,30 @@ fn handleDeaths() void {
                 }
             }
             if (s.death_spawn) |ds| spawnGroup(ds, s.death_spawn_count, u.x, u.y, u.team, 10, 0);
+            // evolved witch: a skeleton of hers that falls heals her (9% of her hp, up to 124%)
+            if (u.owner != 0 and s.evo != EVO_SHADOW) {
+                for (units[0..unit_count]) |*w| {
+                    if (w.id != u.owner) continue;
+                    if (w.hp != 0 and w.stats.evo == EVO_WITCH) {
+                        const cap: u32 = @as(u32, w.stats.hp) * 124 / 100;
+                        w.hp = @intCast(@min(cap, @as(u32, w.hp) + @as(u32, w.stats.hp) * 9 / 100));
+                    }
+                    break;
+                }
+            }
+            // evolved skeleton army: while general gerry lives a fallen skeleton leaves its shadow
+            if (s.evo == EVO_GERRY and u.owner != 0 and unit_count < units.len) {
+                var alive = false;
+                for (units[0..unit_count]) |*g| {
+                    if (g.id == u.owner and g.hp != 0) alive = true;
+                }
+                if (alive) {
+                    spawnGroup(&skeleton_shadow, 1, u.x, u.y, u.team, 1, 0);
+                    units[unit_count - 1].owner = u.owner;
+                }
+            }
+            // evolved lumberjack: his ghost stands up where he fell
+            if (s.evo == EVO_LUMBER) spawnGroup(&lumberjack_ghost, 1, u.x, u.y, u.team, 1, 0);
             // the opponent is paid in elixir for the elixir golem and its parts
             if (s.elixir_on_death > 0) elixir[1 - u.team] = @min(elixir_max, elixir[1 - u.team] +| s.elixir_on_death);
             // cursed by the mother witch: it comes back as a cursed hog of the team that cursed it
@@ -3780,6 +4357,20 @@ fn explode(u: *Unit) void {
             t.hp -|= s.damage;
             if (s.stun > t.stun) t.stun = s.stun;
             if (s.slow > t.slow) t.slow = s.slow;
+        }
+    }
+    if (s.evo == EVO_ICE_SPIRIT) {
+        // frost blast: the same freeze and damage once more 3 s later
+        const fr: i64 = s.splash;
+        for (units[0..unit_count]) |*o| {
+            if (o.hp == 0 or o.team == u.team or o.state == .invulnerable) continue;
+            if (!canHit(s, o.stats)) continue;
+            const fdx = @as(i64, o.x) - x;
+            const fdy = @as(i64, o.y) - y;
+            if (fdx * fdx + fdy * fdy <= fr * fr) {
+                o.refreeze = 60;
+                o.refreeze_dmg = s.damage;
+            }
         }
     }
     if (s.heal > 0) {
@@ -4021,12 +4612,811 @@ fn bridgeGoal(u: *const Unit, tx: u32, ty: u32) ?[2]u32 {
     return .{ @intCast(bx), @intCast(entry_y) };
 }
 
+// ---------------------------------------------------------------- update 12: evolution mechanics
+// (wiki, level 11). The unit's `evo` says which one it is, evo_a / evo_n are its counters.
+const ground_filter = UnitStats{ .cost = 0 };
+
+fn vecLen(dx: i64, dy: i64) i64 {
+    const l: i64 = @intCast(isqrt(@intCast(dx * dx + dy * dy)));
+    return if (l == 0) 1 else l;
+}
+
+// one bomb: area damage on troops, a smaller one on towers
+fn bombAt(team: u8, x: i64, y: i64, r: i64, dmg: u16, tdmg: u16, knock: i64) void {
+    if (x < 0 or y < 0) return;
+    areaEffect(x, y, team, .{ .r = r, .dmg = dmg, .knock = knock }, null);
+    for (&towers) |*t| {
+        if (t.hp == 0 or t.team == team) continue;
+        if (distSqToTower(@intCast(x), @intCast(y), t) <= r * r) t.hp -|= @as(u32, tdmg);
+    }
+}
+
+// archers: +25% on a troop 4.5 - 6 tiles away
+fn evoPower(u: *const Unit, o: *const Unit, dmg: u16) u16 {
+    if (u.stats.evo != EVO_ARCHERS) return dmg;
+    const dx = @as(i64, o.x) - @as(i64, u.x);
+    const dy = @as(i64, o.y) - @as(i64, u.y);
+    const d2 = dx * dx + dy * dy;
+    if (d2 >= 7200 * 7200 and d2 <= 9600 * 9600) return pct16(dmg, 125);
+    return dmg;
+}
+
+// musketeer: 3 sniper shots, +80%, they go through everything on a strip 2 tiles each side of the target
+// and as far as the end of the arena (no towers)
+fn evoSniper(u: *Unit, o: *Unit) bool {
+    if (u.stats.evo != EVO_MUSKETEER or u.evo_n >= 3) return false;
+    u.evo_n += 1;
+    const dmg = pct16(u.stats.damage, 180);
+    const cx: i64 = o.x;
+    for (units[0..unit_count]) |*q| {
+        if (q.hp == 0 or q.team == u.team or q.state == .invulnerable or hidden(q)) continue;
+        const dx = @as(i64, q.x) - cx;
+        if (dx > 3200 or dx < -3200) continue;
+        if (u.team == 0) {
+            if (q.y < u.y) continue;
+        } else {
+            if (q.y > u.y) continue;
+        }
+        dealDamage(q, dmg);
+    }
+    return true;
+}
+
+// the shield of the evolved wizard breaks: damage and a 3 tile push all around
+fn evoFirewall(o: *Unit) void {
+    areaEffect(@as(i64, o.x), @as(i64, o.y), o.team, .{ .r = 4800, .dmg = o.stats.damage, .knock = 4800 }, null);
+}
+
+// called after every blow of an evolved unit
+fn evoAttack(u: *Unit, o: ?*Unit, t: ?*Tower) void {
+    const e = u.stats.evo;
+    if (e == 0) return;
+    const ux: i64 = u.x;
+    const uy: i64 = u.y;
+    switch (e) {
+        // blade rage: every blow gives 5 s of rage (+30% speed and hit speed), the timer restarts on every blow
+        EVO_BARBARIANS => u.rage_left = 100,
+        // butterfly: the one it has just killed heals it, over its full hp up to +66%
+        EVO_PEKKA => {
+            var killed: u32 = 0;
+            if (o) |q| {
+                if (q.hp == 0) killed = q.stats.hp;
+            } else if (t) |tw| {
+                if (tw.hp == 0) killed = 800;
+            }
+            if (killed > 0) {
+                const cap: u32 = @as(u32, u.stats.hp) * 166 / 100;
+                u.hp = @intCast(@min(cap, @as(u32, u.hp) + killed / 2));
+            }
+        },
+        // bouncing boom: the bomb jumps on twice, 2.5 tiles apart
+        EVO_BOMBER => {
+            if (o) |q| {
+                const dx = @as(i64, q.x) - ux;
+                const dy = @as(i64, q.y) - uy;
+                const l = vecLen(dx, dy);
+                var k: i64 = 1;
+                while (k <= 2) : (k += 1) {
+                    areaEffect(@as(i64, q.x) + @divTrunc(dx * 4000 * k, l), @as(i64, q.y) + @divTrunc(dy * 4000 * k, l), u.team, .{ .r = u.stats.splash, .dmg = u.stats.damage }, u.stats);
+                }
+            }
+        },
+        // whirlwind: every blow pulls troops within 5.5 tiles in and hits them a little
+        EVO_VALKYRIE => {
+            for (units[0..unit_count]) |*q| {
+                if (q.hp == 0 or q.team == u.team or q.stats.is_building == 1 or q.state == .invulnerable) continue;
+                const dx = ux - @as(i64, q.x);
+                const dy = uy - @as(i64, q.y);
+                const d2 = dx * dx + dy * dy;
+                if (d2 > 8800 * 8800 or d2 < 2400 * 2400) continue;
+                const l = vecLen(dx, dy);
+                knockAlong(q, dx, dy, l, @intCast(@min(l - 1600, 4800)));
+                dealDamage(q, u.stats.damage / 6);
+            }
+        },
+        // shockwave: 2.5 tiles around it, ground only, a little damage and 1 tile back
+        EVO_ROYAL_GIANT => areaEffect(ux, uy, u.team, .{ .r = 4000, .dmg = u.stats.damage / 8, .knock = 1600 }, &ground_filter),
+        // uppercut: the first and every second blow throws the target 4 tiles towards its own crown towers
+        EVO_MEGA_KNIGHT => {
+            if (o) |q| {
+                if (u.evo_n == 0) {
+                    u.evo_n = 1;
+                    var bx: i64 = 0;
+                    var by: i64 = 0;
+                    var bd: i64 = std.math.maxInt(i64);
+                    for (&towers) |*tw| {
+                        if (tw.hp == 0 or tw.team == u.team) continue;
+                        const dd = distSqToTower(q.x, q.y, tw);
+                        if (dd < bd) {
+                            bd = dd;
+                            bx = tw.x;
+                            by = tw.y;
+                        }
+                    }
+                    if (bd != std.math.maxInt(i64)) {
+                        const dx = bx - @as(i64, q.x);
+                        const dy = by - @as(i64, q.y);
+                        knockAlong(q, dx, dy, vecLen(dx, dy), 6400);
+                    }
+                } else {
+                    u.evo_n = 0;
+                }
+            }
+        },
+        // skele-cloning: every blow makes one more skeleton, up to 8
+        EVO_SKELETONS => {
+            var n: u8 = 0;
+            for (units[0..unit_count]) |*q| {
+                if (q.hp != 0 and q.team == u.team and q.stats == u.stats) n += 1;
+            }
+            if (n < 8) spawnGroup(u.stats, 1, u.x +| 400, u.y, u.team, 5, 0);
+        },
+        // obnoxious darts: poison until the target dies, stage 2 after 4 darts, stage 3 after 7
+        EVO_DART => {
+            if (o) |q| {
+                q.poison_hits +|= 1;
+                q.poison_lvl = if (q.poison_hits >= 7) 3 else if (q.poison_hits >= 4) 2 else 1;
+            }
+        },
+        // frostbite fire: the 1st, 3rd, 5th ... shot slows everything 3 tiles around the target for 5.5 s
+        EVO_PRINCESS => {
+            if (u.evo_n % 2 == 0) {
+                if (o) |q| areaEffect(@as(i64, q.x), @as(i64, q.y), u.team, .{ .r = 4800, .dmg = 0, .slow = 110 }, u.stats);
+            }
+            u.evo_n +%= 1;
+        },
+        // enraged: every blow makes the trail of rage wider
+        EVO_GIANT => u.evo_n +|= 1,
+        // hauntourage: the first blow after he has been hidden calls two souldiers, who hit where they land
+        EVO_GHOST => {
+            if (u.evo_n == 0) {
+                u.evo_n = 1;
+                areaEffect(ux, uy, u.team, .{ .r = 2400, .dmg = 81 }, null);
+                spawnGroup(&souldier, 2, u.x, u.y, u.team, 4, 0);
+            }
+        },
+        // green siege: a goblin comes out with the shell
+        EVO_MORTAR => {
+            const px: u32 = if (o) |q| q.x else if (t) |tw| tw.x else u.x;
+            const py: u32 = if (o) |q| q.y else if (t) |tw| tw.y else u.y;
+            spawnGroup(&goblins, 1, px, py, u.team, 10, 0);
+        },
+        else => {},
+    }
+}
+
+// every tick of an evolved unit; also poison and the second freeze that other units put on this one
+fn evoTick(u: *Unit) void {
+    if (u.refreeze > 0) {
+        u.refreeze -= 1;
+        if (u.refreeze == 0) {
+            dealDamage(u, u.refreeze_dmg);
+            if (u.stun_ticks < 22) u.stun_ticks = 22;
+        }
+    }
+    if (u.poison_lvl > 0 and tick_no % 20 == 0) {
+        const dps: u16 = switch (u.poison_lvl) {
+            1 => 51,
+            2 => 115,
+            else => 307,
+        };
+        dealDamage(u, dps);
+    }
+    const e = u.stats.evo;
+    if (e == 0 or u.deploy > 0) return;
+    const ux: i64 = u.x;
+    const uy: i64 = u.y;
+    switch (e) {
+        // elite spears: a ground troop 3.5 - 5 tiles away gets a spear, a rage trail stays on the way; a new spear after 5 s
+        EVO_ELITE => {
+            if (u.evo_a > 0) {
+                u.evo_a -= 1;
+            } else {
+                var best: ?*Unit = null;
+                var bd: i64 = std.math.maxInt(i64);
+                for (units[0..unit_count]) |*o| {
+                    if (o.hp == 0 or o.team == u.team or o.stats.fly == 1 or o.stats.is_building == 1) continue;
+                    if (o.state == .invulnerable or hidden(o)) continue;
+                    const dx = @as(i64, o.x) - ux;
+                    const dy = @as(i64, o.y) - uy;
+                    const d2 = dx * dx + dy * dy;
+                    if (d2 < 5600 * 5600 or d2 > 8000 * 8000) continue;
+                    if (d2 < bd) {
+                        bd = d2;
+                        best = o;
+                    }
+                }
+                if (best) |o| {
+                    dealDamage(o, u.stats.damage);
+                    u.evo_a = 100;
+                    var k: i64 = 1;
+                    while (k <= 2 and rage_count < rages.len) : (k += 1) {
+                        rages[rage_count] = .{ .x = ux + @divTrunc((@as(i64, o.x) - ux) * k, 3), .y = uy + @divTrunc((@as(i64, o.y) - uy) * k, 3), .team = u.team, .left = 60, .total = 60 };
+                        rage_count += 1;
+                    }
+                }
+            }
+        },
+        // pulsating voltage: every time it comes out of the ground
+        EVO_TESLA => {
+            if (u.state == .invisible) {
+                u.evo_n = 1;
+            } else if (u.evo_n == 1) {
+                u.evo_n = 0;
+                areaEffect(ux, uy, u.team, .{ .r = 9600, .dmg = u.stats.damage, .stun = 10 }, null);
+            }
+        },
+        // tricky sack: from 50% hp a goblin every 2.2 s, 2.5 tiles behind
+        EVO_GOBLIN_GIANT => {
+            if (@as(u32, u.hp) * 2 <= @as(u32, u.stats.hp)) {
+                if (u.evo_a > 0) {
+                    u.evo_a -= 1;
+                } else {
+                    u.evo_a = 44;
+                    const back: i64 = if (u.team == 0) -4000 else 4000;
+                    const gy: i64 = @max(@as(i64, 1600), @min(@as(i64, 49600), uy + back));
+                    spawnGroup(&goblins, 1, u.x, @intCast(gy), u.team, 8, 0);
+                }
+            }
+        },
+        // netting trap: the closest troop within 4 tiles can neither move nor attack for 3 s, every 5 s
+        EVO_HUNTER => {
+            if (u.evo_a > 0) {
+                u.evo_a -= 1;
+            } else {
+                var best: ?*Unit = null;
+                var bd: i64 = std.math.maxInt(i64);
+                for (units[0..unit_count]) |*o| {
+                    if (o.hp == 0 or o.team == u.team or o.stats.is_building == 1) continue;
+                    if (o.state == .invulnerable or hidden(o)) continue;
+                    const dx = @as(i64, o.x) - ux;
+                    const dy = @as(i64, o.y) - uy;
+                    const d2 = dx * dx + dy * dy;
+                    if (d2 > 6400 * 6400 or d2 >= bd) continue;
+                    bd = d2;
+                    best = o;
+                }
+                if (best) |o| {
+                    if (o.stun_ticks < 60) o.stun_ticks = 60;
+                    u.evo_a = 100;
+                }
+            }
+        },
+        // double trouble: at 75% hp the first barrel drops
+        EVO_SKEL_BARREL => {
+            if (u.evo_n == 0 and @as(u32, u.hp) * 4 <= @as(u32, u.stats.hp) * 3) {
+                u.evo_n = 1;
+                areaEffect(ux, uy, u.team, .{ .r = u.stats.death_radius, .dmg = u.stats.death_damage }, null);
+                if (u.stats.death_spawn) |ds| spawnGroup(ds, u.stats.death_spawn_count, u.x, u.y, u.team, 10, 0);
+            }
+        },
+        // enraged: from 50% hp a trail of rage every 1.4 s (1.5 s long, 2 tiles wide, +0.5 for every blow, up to 3.5)
+        EVO_GIANT => {
+            if (@as(u32, u.hp) * 2 <= @as(u32, u.stats.hp)) {
+                if (u.evo_a > 0) {
+                    u.evo_a -= 1;
+                } else {
+                    u.evo_a = 29;
+                    if (rage_count < rages.len) {
+                        const rr: i64 = 3200 + 800 * @as(i64, @min(u.evo_n, 3));
+                        rages[rage_count] = .{ .x = ux, .y = uy, .team = u.team, .left = 30, .total = 30, .r = rr };
+                        rage_count += 1;
+                    }
+                }
+            }
+        },
+        // hauntourage: hidden again, the next blow calls the souldiers again
+        EVO_GHOST => {
+            if (u.state == .invisible) u.evo_n = 0;
+        },
+        // whack-a-drill: at 66% and 33% hp it leaves a goblin, goes under and comes up 90 degrees round the nearest
+        // enemy crown tower (or on the same spot if none is close)
+        EVO_DRILL => {
+            const hp100 = @as(u32, u.hp) * 100;
+            const full: u32 = u.stats.hp;
+            const stage: u8 = if (hp100 <= full * 33) 2 else if (hp100 <= full * 66) 1 else 0;
+            if (stage > u.evo_n) {
+                u.evo_n = stage;
+                spawnGroup(&drill_goblin, 1, u.x, u.y, u.team, 10, 0);
+                var best: ?*Tower = null;
+                var bd: i64 = std.math.maxInt(i64);
+                for (&towers) |*tw| {
+                    if (tw.hp == 0 or tw.team == u.team) continue;
+                    const dd = distSqToTower(u.x, u.y, tw);
+                    if (dd < bd) {
+                        bd = dd;
+                        best = tw;
+                    }
+                }
+                if (best) |tw| {
+                    if (bd <= 9600 * 9600) {
+                        const tx: i64 = tw.x;
+                        const ty: i64 = tw.y;
+                        const dx = ux - tx;
+                        const dy = uy - ty;
+                        const ax = tx + dy;
+                        const ay = ty - dx;
+                        const bx = tx - dy;
+                        const by = ty + dx;
+                        const mid: i64 = 14400;
+                        const a_first = @abs(ax - mid) <= @abs(bx - mid);
+                        const fx = if (a_first) ax else bx;
+                        const fy = if (a_first) ay else by;
+                        const sx = if (a_first) bx else ax;
+                        const sy = if (a_first) by else ay;
+                        if (walkable(u, fx, fy)) {
+                            u.x = @intCast(fx);
+                            u.y = @intCast(fy);
+                        } else if (walkable(u, sx, sy)) {
+                            u.x = @intCast(sx);
+                            u.y = @intCast(sy);
+                        }
+                        u.prev_x = u.x;
+                        u.prev_y = u.y;
+                    }
+                }
+                // under the ground for a moment: nothing can hit it (the digging state of the card)
+                u.deploy = 20;
+            }
+        },
+        // the shadows of general gerry's skeletons live as long as he does
+        EVO_SHADOW => {
+            var alive = false;
+            for (units[0..unit_count]) |*g| {
+                if (g.id == u.owner and g.hp != 0) alive = true;
+            }
+            if (!alive) u.hp = 0;
+        },
+        // the lumberjack's ghost fades after 5.5 s
+        EVO_LJ_GHOST => {
+            if (u.evo_n == 0) {
+                u.evo_n = 1;
+                u.evo_a = 110;
+            }
+            if (u.evo_a > 0) u.evo_a -= 1 else u.hp = 0;
+        },
+        // hot spawn: a fire spirit every 2.4 s while it is attacking
+        EVO_FURNACE => {
+            if (u.state == .attack and u.spawn_cd > 48) u.spawn_cd = 48;
+        },
+        else => {},
+    }
+}
+
+// a unit that has just come out of its deploy wait
+fn evoDeploy(u: *Unit) void {
+    switch (u.stats.evo) {
+        EVO_TESLA => areaEffect(@as(i64, u.x), @as(i64, u.y), u.team, .{ .r = 9600, .dmg = u.stats.damage, .stun = 10 }, null),
+        // barrage carnage: 9 bombs, 4 behind it and 5 in front, 2 tiles wide each, damage and a 1 tile push
+        EVO_CANNON => {
+            const f: i64 = if (u.team == 0) 1 else -1;
+            const bx = [_]i64{ -3200, 3200, -1600, 1600, 0, -3200, 3200, -1600, 1600 };
+            const by = [_]i64{ -1600, -1600, -4800, -4800, 4000, 4000, 4000, 8000, 8000 };
+            for (bx, 0..) |dx, i| {
+                bombAt(u.team, @as(i64, u.x) + dx, @as(i64, u.y) + f * by[i], 3200, 304, 89, 1600);
+            }
+        },
+        else => {},
+    }
+}
+
+// ---------------------------------------------------------------- update 13: champion abilities
+
+// cloaked (the queen's cape) or hiding (royal ghost, bush ...): nothing aims at it
+fn hidden(o: *const Unit) bool {
+    return o.state == .invisible or o.stats.shadow == 1 or ((o.stats.champ == CH_QUEEN or o.stats.champ == CH_BOSS) and o.ab_left > 0);
+}
+
+// ticks between two hits: the cloaked queen shoots three times as fast
+fn hitTicks(u: *const Unit) u8 {
+    if (u.stats.champ == CH_QUEEN and u.ab_left > 0) return queen_cloak_hit;
+    if (u.stats.champ == CH_PRINCE) return if (u.rapid >= 6) 8 else if (u.rapid >= 3) 12 else 24;
+    return u.stats.hit_ticks;
+}
+
+// one dash of the golden knight: to the nearest ground troop within 6 tiles that he has not hit yet
+fn goldDash(u: *Unit) bool {
+    var best: ?*Unit = null;
+    var bd: i64 = 0;
+    for (units[0..unit_count]) |*o| {
+        if (o.hp == 0 or o.team == u.team or o.stats.fly == 1 or o.stats.is_building == 1 or o.state == .invulnerable or hidden(o)) continue;
+        var seen = false;
+        for (u.dash_hit[0..u.dash_n]) |id| {
+            if (id == o.id) seen = true;
+        }
+        if (seen) continue;
+        const dx = @as(i64, o.x) - @as(i64, u.x);
+        const dy = @as(i64, o.y) - @as(i64, u.y);
+        const d2 = dx * dx + dy * dy;
+        if (d2 > gold_dash_range * gold_dash_range) continue;
+        if (best == null or d2 < bd) {
+            best = o;
+            bd = d2;
+        }
+    }
+    const o = best orelse return false;
+    if (u.dash_n >= u.dash_hit.len) return false;
+    u.dash_hit[u.dash_n] = o.id;
+    u.dash_n += 1;
+    u.x = o.x;
+    u.y = o.y;
+    dealDamage(o, gold_dash_dmg);
+    return true;
+}
+
+// the delay of a champion ability has run out
+fn champStart(u: *Unit) void {
+    switch (u.stats.champ) {
+        CH_MONK => u.ab_left = monk_guard_ticks,
+        CH_MINER => {
+            if (blast_count < blasts.len) {
+                blasts[blast_count] = .{ .x = u.x, .y = u.y, .team = u.team, .dmg = 334, .r = 3200, .left = 20, .total = 20, .knock = 2800 };
+                blast_count += 1;
+            }
+            u.ab_left = miner_dig_ticks;
+        },
+        CH_BOSS => u.ab_left = boss_hide_ticks,
+        CH_PRINCE => royalRescue(u),
+        CH_GOBLINSTEIN => {
+            u.ab_left = link_ticks;
+            linkPulse(u);
+        },
+        else => {},
+    }
+}
+
+// Royal Rescue: Guardienne charges 4 tiles ahead of the prince (a 2 tile wide lane): every ground troop and building in it
+// takes the damage and is pushed on ahead of her, then she stays where the charge ended
+fn royalRescue(u: *Unit) void {
+    const f: i64 = if (u.team == 0) 1 else -1;
+    const x0: i64 = u.x;
+    const y0: i64 = u.y;
+    for (units[0..unit_count]) |*o| {
+        if (o.hp == 0 or o.team == u.team or o.stats.fly == 1 or o.state == .invulnerable or hidden(o)) continue;
+        const sz: i64 = o.stats.size;
+        const dx = @as(i64, o.x) - x0;
+        const dy = (@as(i64, o.y) - y0) * f;
+        if (dx > prince_dash_half + sz or dx < -(prince_dash_half + sz) or dy < -sz or dy > prince_dash_len + sz) continue;
+        dealDamage(o, prince_dash_dmg);
+        knockAlong(o, 0, f * 1000, 1000, prince_push);
+    }
+    // she stops at the end of the lane; if that is water or a wall, as far as she can get
+    const probe = Unit.init(&guardienne, u.x, u.y, u.team);
+    var len: i64 = prince_dash_len;
+    var ey: i64 = y0 + f * len;
+    while (len > 0 and !walkable(&probe, x0, ey)) {
+        len -= 800;
+        ey = y0 + f * len;
+    }
+    ey = @max(800, @min(50400, ey));
+    spawnGroup(&guardienne, 1, u.x, @intCast(ey), u.team, 6, 0);
+}
+
+// distance squared from the point p to the segment a - b
+fn segDistSq(px: i64, py: i64, ax: i64, ay: i64, bx: i64, by: i64) i64 {
+    const abx = bx - ax;
+    const aby = by - ay;
+    const apx = px - ax;
+    const apy = py - ay;
+    const len2 = abx * abx + aby * aby;
+    const dot = apx * abx + apy * aby;
+    if (len2 == 0 or dot <= 0) return apx * apx + apy * apy;
+    if (dot >= len2) {
+        const ex = px - bx;
+        const ey = py - by;
+        return ex * ex + ey * ey;
+    }
+    const qx = ax + @divTrunc(abx * dot, len2);
+    const qy = ay + @divTrunc(aby * dot, len2);
+    const ex = px - qx;
+    const ey = py - qy;
+    return ex * ex + ey * ey;
+}
+
+// one shock of the lightning link: the doctor to the monster (or its antenna), everything within 2 tiles of that line
+fn linkPulse(u: *Unit) void {
+    if (!u.ant_ok) return;
+    const ax: i64 = u.x;
+    const ay: i64 = u.y;
+    const bx: i64 = u.ant_x;
+    const by: i64 = u.ant_y;
+    for (units[0..unit_count]) |*o| {
+        if (o.hp == 0 or o.team == u.team or o.state == .invulnerable or hidden(o)) continue;
+        const r: i64 = link_reach + @as(i64, o.stats.size);
+        if (segDistSq(@as(i64, o.x), @as(i64, o.y), ax, ay, bx, by) > r * r) continue;
+        dealDamage(o, link_dmg);
+    }
+    for (&towers) |*t| {
+        if (t.hp == 0 or t.team == u.team) continue;
+        const r: i64 = link_reach + t.half;
+        if (segDistSq(@as(i64, t.x), @as(i64, t.y), ax, ay, bx, by) > r * r) continue;
+        t.hp -|= @as(u32, link_tower_dmg);
+    }
+}
+
+fn champJump(u: *Unit) void {
+    var nx: i64 = u.x;
+    var ny: i64 = u.y;
+    switch (u.stats.champ) {
+        CH_MINER => nx = 28800 - @as(i64, u.x),
+        CH_BOSS => ny = @as(i64, u.y) + (if (u.team == 0) @as(i64, -9600) else 9600),
+        else => return,
+    }
+    ny = @max(800, @min(50400, ny));
+    if (walkable(u, nx, ny)) {
+        u.x = @intCast(nx);
+        u.y = @intCast(ny);
+    }
+    u.lock_id = 0;
+    u.ramp_ticks = 0;
+    u.has_tgt = false;
+}
+
+fn champTick(u: *Unit) void {
+    if (u.stats.champ == 0) return;
+    if (u.ab_cool > 0) u.ab_cool -= 1;
+    // goblinstein: remember where his monster is (a dead monster leaves its antenna there)
+    if (u.stats.champ == CH_GOBLINSTEIN) {
+        for (units[0..unit_count]) |*m| {
+            if (m.hp == 0 or m.team != u.team or m.stats != &goblinstein_monster) continue;
+            u.ant_x = m.x;
+            u.ant_y = m.y;
+            u.ant_ok = true;
+            break;
+        }
+    }
+    // monk: the guard starts when the activation delay runs out
+    if (u.ab_delay > 0) {
+        u.ab_delay -= 1;
+        if (u.ab_delay == 0) champStart(u);
+        return;
+    }
+    if (u.ab_left > 0) {
+        // the jump of the miner (to the mirror place) and of the boss (6 tiles back) at the end of their hiding
+        if (u.ab_left == 1) champJump(u);
+        if (u.stats.champ == CH_GOLD and u.ab_left % gold_dash_ticks == 0 and !goldDash(u)) {
+            u.ab_left = 0;
+            return;
+        }
+        if (u.stats.champ == CH_GOBLINSTEIN and u.ab_left % link_pulse_ticks == 0 and u.ab_left != link_ticks) linkPulse(u);
+        u.ab_left -= 1;
+    }
+}
+
+// the hero ability a card carries: its own, or the one of the troop that comes out of it (barbarian barrel)
+fn heroOf(st: *const UnitStats) u8 {
+    if (st.hero != 0) return st.hero;
+    if (st.companion) |c| return c.hero;
+    return 0;
+}
+
+// does the card have an ability button (a champion, a hero)
+pub fn hasButton(st: *const UnitStats) bool {
+    return st.champ != 0 or heroOf(st) != 0;
+}
+
+// the troop of `kind` that `team` has on the arena (alive and landed) and that the button belongs to: the champion, the
+// hero, the banner of the goblins. null if there is none. If there are several, the one played last.
+pub fn abilityUnit(kind: Kind, team: u8) ?*Unit {
+    const st = unit_defs[@backingInt(kind)].stats;
+    const h = heroOf(st);
+    if (st.champ == 0 and h == 0) return null;
+    var best: ?*Unit = null;
+    for (units[0..unit_count]) |*u| {
+        if (u.hp == 0 or u.team != team or u.deploy > 0) continue;
+        if (st.champ != 0) {
+            if (u.stats.champ != st.champ) continue;
+        } else {
+            if (u.stats.hero != h) continue;
+            // the goblins: the press belongs to the banner, not to the goblins themselves
+            if ((h == HERO_GOBLINS) != (u.stats == &goblin_banner)) continue;
+        }
+        if (best == null or u.id > best.?.id) best = u;
+    }
+    return best;
+}
+
+// 0 = the button works, otherwise ticks it still has to wait; -1 = no such troop on the arena
+pub fn abilityWait(kind: Kind, team: u8) i32 {
+    const u = abilityUnit(kind, team) orelse return -1;
+    // a hero and the goblinstein have one use, then the button is spent
+    if (u.ab_used or u.ab_delay > 0) return 1;
+    // the boss bandit may use it only at half hp or less
+    if (u.stats.champ == CH_BOSS and @as(u32, u.hp) * 2 > @as(u32, u.stats.hp)) return 1;
+    return u.ab_cool;
+}
+
+// the button landed (net.zig, 20 ticks after it was pressed). false = nothing happened (the troop is dead, the ability is
+// cooling down or spent, or there is not enough elixir): both phones decide the same way
+pub fn useAbility(kind: Kind, team: u8) bool {
+    if (team > 1) return false;
+    const u = abilityUnit(kind, team) orelse return false;
+    const card = unit_defs[@backingInt(kind)].stats;
+    if (abilityWait(kind, team) != 0 or u.ab_left > 0 or u.ab_delay > 0 or elixir[team] < card.ab_cost) return false;
+    elixir[team] -= card.ab_cost;
+    if (u.stats.champ == 0) {
+        heroPress(u);
+        return true;
+    }
+    const st = u.stats;
+    u.ab_cool = st.ab_cooldown;
+    switch (st.champ) {
+        // cloaking cape: invisible, the next shot comes at once instead of waiting out the slow swing
+        CH_QUEEN => {
+            u.ab_left = queen_cloak_ticks;
+            if (u.atk_cd > queen_cloak_hit) u.atk_cd = queen_cloak_hit;
+            if (u.cool > queen_cloak_hit) u.cool = queen_cloak_hit;
+            u.lock_id = 0;
+        },
+        // soul summoning: a skeleton for every soul, 6 at least
+        CH_KING => {
+            const n: u8 = @max(king_souls_min, @min(king_souls_max, u.souls));
+            u.souls = 0;
+            spawnGroup(&skeletons, n, u.x, u.y, u.team, 10, 0);
+        },
+        // dashing dash: ten dashes, one every 4 ticks
+        CH_GOLD => {
+            u.dash_n = 0;
+            u.dash_hit = @splat(0);
+            u.ab_left = 10 * gold_dash_ticks;
+        },
+        // the rest start after their delay
+        CH_MONK => u.ab_delay = monk_delay_ticks,
+        CH_MINER => u.ab_delay = miner_delay_ticks,
+        CH_BOSS => u.ab_delay = boss_delay_ticks,
+        CH_PRINCE => u.ab_delay = prince_delay_ticks,
+        CH_GOBLINSTEIN => {
+            u.ab_used = true; // one use only
+            u.ab_delay = link_delay_ticks;
+        },
+        else => {},
+    }
+    return true;
+}
+
+// a troop died: every skeleton king on the arena (either side) takes its soul
+fn collectSoul() void {
+    for (units[0..unit_count]) |*k| {
+        if (k.hp == 0 or k.stats.champ != CH_KING) continue;
+        if (k.souls < king_souls_max) k.souls += 1;
+    }
+}
+
+// ticks between the press of a hero's button and its effect (the wiki: 1 s for most of them, 2.5 s for the bowler)
+fn heroDelay(h: u8) u8 {
+    return switch (h) {
+        1, 2, 3, 4, 5, 6 => 20,
+        11 => 50,
+        else => 0,
+    };
+}
+
+// the button of a hero landed: the ability is spent at once, the effect comes after its delay
+fn heroPress(u: *Unit) void {
+    u.ab_used = true;
+    const d = heroDelay(u.stats.hero);
+    if (d == 0) heroFire(u) else u.ab_delay = d;
+}
+
+fn heroTick(u: *Unit) void {
+    if (u.stats.hero == 0 or u.deploy > 0) return;
+    if (u.ab_left > 0) u.ab_left -= 1;
+    if (u.ab_delay > 0) {
+        u.ab_delay -= 1;
+        if (u.ab_delay == 0) heroFire(u);
+    }
+}
+
+fn heroFire(u: *Unit) void {
+    const h = u.stats.hero;
+    const ux: i64 = u.x;
+    const uy: i64 = u.y;
+    switch (h) {
+        HERO_GOBLINS => { // banner: two more goblins come out a little behind it, the banner is spent
+            const back: i64 = if (u.team == 0) -1000 else 1000;
+            spawnGroup(&goblins, 2, u.x, u.y, u.team, 5, back);
+            u.hp = 0;
+        },
+        1 => { // knight: shield and taunt, 7.5 tiles
+            u.shield = 700;
+            u.ab_left = 100;
+            for (units[0..unit_count]) |*o| {
+                if (o.hp == 0 or o.team == u.team) continue;
+                const dx = @as(i64, o.x) - ux;
+                const dy = @as(i64, o.y) - uy;
+                if (dx * dx + dy * dy <= 12000 * 12000) o.lock_id = u.id;
+            }
+        },
+        2 => { // giant: throws the strongest enemy troop within 2 tiles across the arena
+            var best: ?*Unit = null;
+            for (units[0..unit_count]) |*o| {
+                if (o.hp == 0 or o.team == u.team or o.stats.is_building == 1 or o.state == .invulnerable) continue;
+                const dx = @as(i64, o.x) - ux;
+                const dy = @as(i64, o.y) - uy;
+                if (dx * dx + dy * dy > 3200 * 3200) continue;
+                if (best == null or o.hp > best.?.hp) best = o;
+            }
+            if (best) |o| {
+                const ny: i64 = 51200 - @as(i64, o.y);
+                if (walkable(o, @as(i64, o.x), ny)) o.y = @intCast(ny);
+                if (o.stats.fly == 0) dealDamage(o, 250);
+                o.has_tgt = false;
+                o.lock_id = 0;
+            }
+        },
+        3 => u.dmg_add_pct = 70, // mini pekka: pancakes
+        4 => { // musketeer: auto turret in front
+            const f: i64 = if (u.team == 0) 1600 else -1600;
+            const ty: i64 = @max(1600, @min(49600, uy + f));
+            if (unit_count < units.len) spawnGroup(&hero_turret, 1, u.x, @intCast(ty), u.team, 3, 0);
+        },
+        5, 17 => areaEffect(ux, uy, u.team, .{ .r = 4800, .dmg = if (h == 5) 220 else 160, .slow = 60 }, null), // snowstorm
+        6 => { // wizard: fire tornadoes
+            u.dmg_add_pct = 50;
+            areaEffect(ux, uy, u.team, .{ .r = 4800, .dmg = 200 }, null);
+        },
+        8 => { // mega minion: warps to the weakest enemy and hits it
+            var best: ?*Unit = null;
+            for (units[0..unit_count]) |*o| {
+                if (o.hp == 0 or o.team == u.team or o.state == .invulnerable or hidden(o)) continue;
+                if (best == null or o.hp < best.?.hp) best = o;
+            }
+            if (best) |o| {
+                u.x = o.x;
+                u.y = o.y;
+                dealDamage(o, 320);
+            }
+        },
+        9 => u.ab_left = 400, // magic archer: next shot is a triple
+        10 => { // balloon: the skeletrooper lands on the nearest ground enemy
+            var best: ?*Unit = null;
+            var bd: i64 = 0;
+            for (units[0..unit_count]) |*o| {
+                if (o.hp == 0 or o.team == u.team or o.stats.fly == 1 or o.state == .invulnerable or hidden(o)) continue;
+                const dx = @as(i64, o.x) - ux;
+                const dy = @as(i64, o.y) - uy;
+                const d = dx * dx + dy * dy;
+                if (best == null or d < bd) {
+                    best = o;
+                    bd = d;
+                }
+            }
+            if (best) |o| areaEffect(@intCast(o.x), @intCast(o.y), u.team, .{ .r = 1600, .dmg = 300 }, null);
+        },
+        11 => areaEffect(ux, uy, u.team, .{ .r = 6000, .dmg = 250, .knock = 2400 }, null), // bowler: boulders
+        12 => u.dmg_add_pct = 60, // dark prince: dismounted
+        13 => if (unit_count < units.len) spawnGroup(&tomb_queen, 1, u.x, u.y, u.team, 3, 0),
+        14 => { // berserker: bear spirit
+            u.ab_left = 120;
+            u.dmg_add_pct = 50;
+        },
+        15 => { // valkyrie: whirlwind
+            u.shield = 300;
+            areaEffect(ux, uy, u.team, .{ .r = 3200, .dmg = 220 }, null);
+        },
+        16 => areaEffect(ux, uy, u.team, .{ .r = 4800, .dmg = 150, .stun = 20 }, null), // electro wizard
+        18 => { // barbarian barrel: the barrel rolls a second time, the barbarian heals half of its damage
+            const f: i64 = if (u.team == 0) 1 else -1;
+            const dealt = rollDamage(u.team, ux, uy, f, 4800, 2080, 232, 116);
+            u.hp = @intCast(@min(@as(u32, u.stats.hp), @as(u32, u.hp) + dealt / 2));
+        },
+        else => {},
+    }
+}
+
 fn tickUnit(u: *Unit) void {
     const ldx: i64 = @as(i64, u.x) - @as(i64, u.prev_x); // how it moved last tick
     const ldy: i64 = @as(i64, u.y) - @as(i64, u.prev_y);
     u.prev_x = u.x;
     u.prev_y = u.y;
     if (u.hp == 0) return;
+    // little prince: a step puts his fast shooting back to the slow start
+    if (u.stats.champ == CH_PRINCE and (ldx != 0 or ldy != 0)) u.rapid = 0;
+    heroTick(u);
+    champTick(u);
+    // dashing / digging / hiding: he does nothing else
+    if ((u.stats.champ == CH_GOLD or u.stats.champ == CH_MINER or u.stats.champ == CH_BOSS) and u.ab_left > 0) return;
+    evoTick(u);
     u.has_tgt = false; // set again below by a unit that burns a beam (inferno dragon)
 
     // cannon cart: at half hp or less it turns into its building form and stays where it is
@@ -4075,6 +5465,7 @@ fn tickUnit(u: *Unit) void {
             }
         }
         if (u.deploy == 0 and u.stats.spawn_heal > 0) healAround(u, u.stats.spawn_heal, u.stats.aura_radius);
+        if (u.deploy == 0 and u.stats.evo != 0) evoDeploy(u);
         return;
     }
 
@@ -4174,7 +5565,11 @@ fn tickUnit(u: *Unit) void {
                 if (u.stats.is_building == 1) {
                     spawnGroup(su, u.stats.spawn_count, u.x, u.y, u.team, 10, 0);
                 } else {
+                    const first = unit_count;
                     spawnRing(su, u.stats.spawn_count, u.x, u.y, u.stats.size, u.team, 10);
+                    if (u.stats.evo == EVO_WITCH) {
+                        for (units[first..unit_count]) |*q| q.owner = u.id;
+                    }
                 }
             }
             u.spawn_cd = u.stats.spawn_every;
@@ -4346,7 +5741,7 @@ fn tickUnit(u: *Unit) void {
             }
             if (u.state != .attack) {
                 u.state = .attack;
-                u.atk_cd = if (u.reset_cd) u.stats.hit_ticks else @max(u.stats.first_hit_ticks, u.cool);
+                u.atk_cd = if (u.reset_cd) hitTicks(u) else @max(u.stats.first_hit_ticks, u.cool);
                 u.reset_cd = false;
             }
             if (u.atk_cd > 0) {
@@ -4355,8 +5750,8 @@ fn tickUnit(u: *Unit) void {
             } else if (u.stats.boomerang == 1 and axeActive(u.id)) {
                 return; // the axe is not back yet: wait for it (the hit speed has run out meanwhile)
             } else {
-                u.atk_cd = u.stats.hit_ticks;
-                u.cool = u.stats.hit_ticks;
+                u.atk_cd = hitTicks(u);
+                u.cool = hitTicks(u);
                 attackTower(u, t);
             }
             return;
@@ -4378,16 +5773,18 @@ fn tickUnit(u: *Unit) void {
                 u.has_tgt = true;
                 u.tgt_x = o.x;
                 u.tgt_y = o.y;
+                u.evo_a = 0;
                 if (u.ramp_key != o.id) {
                     u.ramp_key = o.id;
-                    u.ramp_ticks = 0;
+                    // evolved inferno dragon keeps its stage on the next troop
+                    if (u.stats.evo != EVO_INFERNO) u.ramp_ticks = 0;
                 } else {
                     u.ramp_ticks +|= 1;
                 }
             }
             if (u.state != .attack) {
                 u.state = .attack;
-                u.atk_cd = if (u.reset_cd) u.stats.hit_ticks else @max(u.stats.first_hit_ticks, u.cool);
+                u.atk_cd = if (u.reset_cd) hitTicks(u) else @max(u.stats.first_hit_ticks, u.cool);
                 u.reset_cd = false;
                 u.committed = true;
             }
@@ -4397,15 +5794,21 @@ fn tickUnit(u: *Unit) void {
             } else if (u.stats.boomerang == 1 and axeActive(u.id)) {
                 return; // the axe is not back yet: wait for it (the hit speed has run out meanwhile)
             } else {
-                u.atk_cd = u.stats.hit_ticks;
-                u.cool = u.stats.hit_ticks;
+                u.atk_cd = hitTicks(u);
+                u.cool = hitTicks(u);
                 u.committed = false;
                 attackUnit(u, o);
             }
             return;
         },
     }
-    u.ramp_ticks = 0;
+    if (u.stats.evo == EVO_INFERNO) {
+        // the stage is kept for 7 s without a target
+        u.evo_a +|= 1;
+        if (u.evo_a > 140) u.ramp_ticks = 0;
+    } else {
+        u.ramp_ticks = 0;
+    }
     u.state = if (u.stats.stealth == 1 and u.hide_ticks == 0) .invisible else .walk;
     if (u.stats.is_building == 1) return;
 
@@ -4634,17 +6037,61 @@ fn removeDead() void {
     unit_count = w;
 }
 
-pub const Projectile = struct { ox: u32, oy: u32, tx: u32, ty: u32, total: u16, left: u16, team: u8, kind: Kind };
+pub const Projectile = struct { ox: u32, oy: u32, tx: u32, ty: u32, total: u16, left: u16, team: u8, kind: Kind, bounced: bool = false };
 
 pub var projectiles: [16]Projectile = undefined;
 pub var projectile_count: usize = 0;
 
+// a strip `len` long and 2 * hw wide from (x0, y0) forwards (f = +1 / -1 along y): ground troops and towers in it
+// take damage; returns the damage done to troops
+fn rollDamage(team: u8, x0: i64, y0: i64, f: i64, len: i64, hw: i64, dmg: u16, tdmg: u16) u32 {
+    var total: u32 = 0;
+    for (units[0..unit_count]) |*o| {
+        if (o.hp == 0 or o.team == team or o.state == .invulnerable or hidden(o) or o.stats.fly == 1) continue;
+        const sz: i64 = o.stats.size;
+        const dx = @as(i64, o.x) - x0;
+        const dy = (@as(i64, o.y) - y0) * f;
+        if (dx > hw + sz or dx < -(hw + sz) or dy < -sz or dy > len + sz) continue;
+        dealDamage(o, dmg);
+        total +|= dmg;
+    }
+    for (&towers) |*t| {
+        if (t.hp == 0 or t.team == team) continue;
+        const dx = @as(i64, t.x) - x0;
+        const dy = (@as(i64, t.y) - y0) * f;
+        if (dx > hw + t.half or dx < -(hw + t.half) or dy < -t.half or dy > len + t.half) continue;
+        t.hp -|= @as(u32, tdmg);
+    }
+    return total;
+}
+
+fn rollBarrel(stats: *const UnitStats, wx: u32, wy: u32, team: u8) void {
+    const f: i64 = if (team == 0) 1 else -1;
+    const len: i64 = stats.roll;
+    _ = rollDamage(team, @as(i64, wx), @as(i64, wy), f, len, @as(i64, stats.splash), stats.damage, stats.tower_damage);
+    // the barbarian comes out where the barrel stops; not in the river: on the bank beyond it
+    var ey: i64 = @as(i64, wy) + f * len;
+    const tile = @divTrunc(ey, units_tile);
+    if (tile == 15 or tile == 16) ey = (if (f > 0) @as(i64, 17) else @as(i64, 14)) * units_tile + units_tile / 2;
+    ey = @max(@as(i64, 1600), @min(@as(i64, 49600), ey));
+    if (stats.companion) |c| spawnGroup(c, stats.companion_count, wx, @intCast(ey), team, 5, 0);
+}
+
 fn applySpell(stats: *const UnitStats, wx: u32, wy: u32, team: u8) void {
+    if (stats.roll > 0) {
+        rollBarrel(stats, wx, wy, team);
+        return;
+    }
     if (stats.rage_zone > 0 and rage_count < rages.len) {
         rages[rage_count] = .{ .x = wx, .y = wy, .team = team, .left = stats.rage_zone, .total = stats.rage_zone };
         rage_count += 1;
     }
     areaEffect(wx, wy, team, .{ .r = stats.splash, .dmg = stats.damage, .stun = stats.stun, .slow = stats.slow, .knock = stats.knockback }, null);
+    // evolved zap: the zone stays and pulses once more, half a tile wider, with the same damage and stun
+    if (stats.evo == EVO_ZAP and blast_count < blasts.len) {
+        blasts[blast_count] = .{ .x = wx, .y = wy, .team = team, .dmg = stats.damage, .r = @as(i64, stats.splash) + 800, .left = 20, .total = 20, .stun = stats.stun, .tdmg = stats.tower_damage };
+        blast_count += 1;
+    }
     const r: i64 = stats.splash;
     for (&towers) |*t| {
         if (t.hp == 0 or t.team == team) continue;
@@ -4655,13 +6102,47 @@ fn applySpell(stats: *const UnitStats, wx: u32, wy: u32, team: u8) void {
     }
 }
 
+// a flying spell that comes down within 2 tiles of a guarding monk goes back, from him to the closest crown tower of
+// the one who cast it. true = the spell was taken by the monk (sent back, or ended because nothing is left to hit)
+const monk_spell_reach: i64 = 3200;
+fn monkBounceSpell(p: Projectile) bool {
+    if (p.bounced) return false;
+    for (units[0..unit_count]) |*m| {
+        if (m.hp == 0 or m.team == p.team or m.stats.champ != CH_MONK or m.ab_left == 0) continue;
+        const dx = @as(i64, p.tx) - @as(i64, m.x);
+        const dy = @as(i64, p.ty) - @as(i64, m.y);
+        if (dx * dx + dy * dy > monk_spell_reach * monk_spell_reach) continue;
+        var best: ?*Tower = null;
+        var bd: i64 = 0;
+        for (&towers) |*t| {
+            if (t.hp == 0 or t.team != p.team) continue;
+            const tx = @as(i64, t.x) - @as(i64, m.x);
+            const ty = @as(i64, t.y) - @as(i64, m.y);
+            const d2 = tx * tx + ty * ty;
+            if (best == null or d2 < bd) {
+                best = t;
+                bd = d2;
+            }
+        }
+        const t = best orelse return true;
+        if (projectile_count >= projectiles.len) return true;
+        const sp: i64 = @divTrunc(@as(i64, unit_defs[@backingInt(p.kind)].stats.projectile) * 4, 3);
+        const d: i64 = @intCast(isqrt(@intCast(bd)));
+        const left: u16 = @intCast(@max(1, @divTrunc(d + sp - 1, sp)));
+        projectiles[projectile_count] = .{ .ox = m.x, .oy = m.y, .tx = t.x, .ty = t.y, .total = left, .left = left, .team = m.team, .kind = p.kind, .bounced = true };
+        projectile_count += 1;
+        return true;
+    }
+    return false;
+}
+
 fn stepProjectiles() void {
     var i: usize = 0;
     while (i < projectile_count) {
         const p = projectiles[i];
         projectiles[i].left -= 1;
         if (projectiles[i].left == 0) {
-            applySpell(unit_defs[@backingInt(p.kind)].stats, p.tx, p.ty, p.team);
+            if (!monkBounceSpell(p)) applySpell(unit_defs[@backingInt(p.kind)].stats, p.tx, p.ty, p.team);
             projectile_count -= 1;
             projectiles[i] = projectiles[projectile_count];
         } else {
@@ -4736,8 +6217,21 @@ pub fn check(kind: Kind, x: u32, y: u32, team: u8) PlaceResult {
         if (unit_count + stats.count + stats.companion_count > units.len) return .bad_position;
         if (!footprintFree(stats, team, @intCast(x), @intCast(y))) return .bad_position;
     }
+    if (stats.roll > 0 and !canDeploy(team, @intCast(x), @intCast(y))) return .enemy_side;
     if (stats.projectile != 0 and projectile_count >= projectiles.len) return .bad_position;
     return .ok;
+}
+
+// how many times each evolution card of a team has been played since it was last evolved (see place)
+pub var evo_plays = [_][256]u8{[_]u8{0} ** 256} ** 2;
+
+// 0 = not an evolution card, otherwise how many plays are still needed before the next one is the evolved one + 1
+// (1 = the next play is evolved)
+pub fn evoLeft(kind: Kind, team: u8) u8 {
+    const st = unit_defs[@backingInt(kind)].stats;
+    if (st.evo_of == null) return 0;
+    const n = evo_plays[team][@backingInt(kind)];
+    return if (n >= st.evo_cycles) 1 else st.evo_cycles - n + 1;
 }
 
 pub fn place(kind: Kind, x: u32, y: u32, team: u8) PlaceResult {
@@ -4748,6 +6242,10 @@ pub fn place(kind: Kind, x: u32, y: u32, team: u8) PlaceResult {
         if (k == kind) slot = i;
     }
     var stats = unit_defs[@backingInt(kind)].stats;
+    // an evolution card comes out as its plain card until it has been played `evo_cycles` times, the next play is the evolved one
+    const is_evo_card = stats.evo_of != null;
+    const evolved_now = is_evo_card and evo_plays[team][@backingInt(kind)] >= stats.evo_cycles;
+    if (is_evo_card and !evolved_now) stats = stats.evo_of.?;
     // a card with a second form (spirit empress): with enough elixir in hand it comes out in that form
     if (stats.alt_form) |af| {
         if (elixir[team] >= af.cost) stats = af;
@@ -4763,6 +6261,10 @@ pub fn place(kind: Kind, x: u32, y: u32, team: u8) PlaceResult {
     }
     if (elixir[team] < stats.cost) return .no_elixir;
     elixir[team] -= stats.cost;
+    if (is_evo_card) {
+        const ep = &evo_plays[team][@backingInt(kind)];
+        ep.* = if (evolved_now) 0 else ep.* + 1;
+    }
     if (stats.is_spell == 1) {
         if (stats.projectile == 0) {
             applySpell(stats, wx, wy, team);
@@ -4779,10 +6281,24 @@ pub fn place(kind: Kind, x: u32, y: u32, team: u8) PlaceResult {
     } else {
         // a miner digs (dig_ticks) instead of the normal one tick wait after it landed
         const wait: u8 = if (stats.dig_ticks > 0) stats.dig_ticks else if (stats.build_ticks > 0) stats.build_ticks else 1;
+        const first_unit = unit_count;
         spawnGroup(stats, stats.count, wx, wy, team, wait, 0);
+        defer {
+            // general gerry is the last one placed: the skeletons belong to him
+            if (stats.evo == EVO_GERRY and unit_count > first_unit + 1) {
+                const gid = units[unit_count - 1].id;
+                for (units[first_unit .. unit_count - 1]) |*q| q.owner = gid;
+            }
+        }
         if (stats.companion) |c| {
-            const back: i64 = if (team == 0) -1000 else 1000;
-            spawnGroup(c, stats.companion_count, wx, wy, team, 1, back);
+            if (stats == &goblinstein) {
+                // the monster stands beside the doctor, 1 tile towards the middle of the arena
+                const side: i64 = if (wx < 14400) 1600 else -1600;
+                spawnGroup(c, stats.companion_count, @intCast(@as(i64, wx) + side), wy, team, 1, 0);
+            } else {
+                const back: i64 = if (team == 0) -1000 else 1000;
+                spawnGroup(c, stats.companion_count, wx, wy, team, 1, back);
+            }
         }
     }
     const played = queue[team][slot];
@@ -4915,6 +6431,7 @@ pub fn reset() void {
     next_id = 1;
     elixir = [2]u8{ 5, 5 };
     elixir_timer = [2]u8{ 0, 0 };
+    evo_plays = [_][256]u8{[_]u8{0} ** 256} ** 2;
     alive_mask = 0b111111;
 }
 
@@ -4928,6 +6445,7 @@ pub const Snapshot = struct {
     next_id: u32,
     elixir: [2]u8,
     elixir_timer: [2]u8,
+    evo_plays: [2][256]u8,
     towers: @TypeOf(towers),
     queue: @TypeOf(queue),
     shots: [64]Shot,
@@ -4960,6 +6478,7 @@ pub fn save(snap: *Snapshot) void {
     snap.next_id = next_id;
     snap.elixir = elixir;
     snap.elixir_timer = elixir_timer;
+    snap.evo_plays = evo_plays;
     snap.towers = towers;
     snap.queue = queue;
 }
@@ -4982,6 +6501,7 @@ pub fn load(snap: *const Snapshot) void {
     next_id = snap.next_id;
     elixir = snap.elixir;
     elixir_timer = snap.elixir_timer;
+    evo_plays = snap.evo_plays;
     towers = snap.towers;
     queue = snap.queue;
 }
