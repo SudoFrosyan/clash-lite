@@ -584,7 +584,7 @@ pub fn think(team: u8) void {
         }
         if (core.tick_no < b.seen_tick) return;
         // the fight is already won: my own troops there carry more hp than the attackers
-        if (friendlyHpNear(team, th.cx, th.cy, 6400) > th.hp * 3 / 2) return;
+        if (friendlyHpNear(team, th.cx, th.cy, 6400) > @divTrunc(th.hp * 3, 2)) return;
         if (defend(team, b, th)) {
             b.next_tick = core.tick_no + 10 + next(&b.rng) % 10;
         }
