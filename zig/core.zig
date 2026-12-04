@@ -215,7 +215,27 @@ pub const UnitStats = struct {
 
     // update 18: nothing can aim at it (shadow skeletons, the lumberjack's ghost); spells and splash still reach it
     shadow: u8 = 0,
+
+    // update 19: the id of the mechanic of a spell that is more than one blow (SP_* below, 0 = a plain area hit)
+    spell: u8 = 0,
 };
+
+// update 19: the rest of the wiki's spells (numbers are level 11)
+pub const SP_NONE: u8 = 0;
+pub const SP_VOLLEYS: u8 = 1; // arrows: 3 volleys
+pub const SP_POISON: u8 = 2; // 8 pulses, slows a little
+pub const SP_QUAKE: u8 = 3; // earthquake: 3 pulses, ground only, slows, 3.5 times the damage on buildings
+pub const SP_TORNADO: u8 = 4; // pulls the enemy to its centre
+pub const SP_CURSE: u8 = 5; // goblin curse: what dies in it comes back as a goblin
+pub const SP_VINES: u8 = 6; // the 3 strongest are held and hurt
+pub const SP_VOID: u8 = 7; // the fewer there are in it, the harder it hits
+pub const SP_GRAVEYARD: u8 = 8; // a skeleton every 0.5 s
+pub const SP_DELIVERY: u8 = 9; // royal delivery: a box that hurts and brings a recruit (own side only)
+pub const SP_LIGHTNING: u8 = 10; // the 3 strongest are hit and stunned
+pub const SP_CLONE: u8 = 11; // duplicates the friendly troops in it (1 hp each)
+pub const SP_MIRROR: u8 = 12; // plays the card that was played last, for 1 more elixir
+pub const SP_LOG: u8 = 13; // a rolling log: hurts and shoves the ground troops on its way (own side only)
+pub const SP_FX: u8 = 14; // only a picture on the ground (the zone does nothing)
 
 // update 12: evolution mechanics (the numbers are the wiki's, level 11)
 pub const EVO_BARBARIANS: u8 = 1;
@@ -2376,6 +2396,47 @@ pub const goblinstein = UnitStats{
 // it into 2 goblins
 pub const goblin_banner = UnitStats{ .cost = 0, .hp = 100, .size = 480, .is_building = 1, .life_sec = 5, .stealth = 1, .hero = HERO_GOBLINS, .icon = &goblins_hero };
 
+// ---------------------------------------------------------------- update 19: the spells of the wiki (level 11)
+// A spell that flies (projectile > 0) leaves the king tower and comes down where it was put; the rest go off at once.
+// damage / tower_damage are per pulse, splash is the radius.
+
+// Common - Arrows, 3 elixir: 3 volleys of 122 (towers 31), radius 3.5 tiles
+pub const arrows_spell = UnitStats{ .cost = 3, .damage = 122, .tower_damage = 31, .splash = 5600, .projectile = 1100, .is_spell = 1, .spell = SP_VOLLEYS };
+// Rare - Fireball, 4 elixir: 688 (towers 159), radius 2.5 tiles, pushes light troops back
+pub const fireball_spell = UnitStats{ .cost = 4, .damage = 688, .tower_damage = 159, .splash = 4000, .knockback = 1600, .projectile = 600, .is_spell = 1 };
+// Rare - Rocket, 6 elixir: 1484 (towers 371), radius 2 tiles, slow flight, pushes light troops back
+pub const rocket_spell = UnitStats{ .cost = 6, .damage = 1484, .tower_damage = 371, .splash = 3200, .knockback = 1600, .projectile = 350, .is_spell = 1 };
+// Common - Giant Snowball, 2 elixir: 179 (towers 45), radius 2.5 tiles, slows for 3 s and pushes back
+pub const giant_snowball_spell = UnitStats{ .cost = 2, .damage = 179, .tower_damage = 45, .splash = 4000, .slow = 60, .knockback = 1600, .projectile = 700, .is_spell = 1 };
+// Epic - Freeze, 4 elixir: 115 (towers 35), radius 3 tiles, everything in it is frozen for 4 s
+pub const freeze_spell = UnitStats{ .cost = 4, .damage = 115, .tower_damage = 35, .splash = 4800, .stun = 80, .is_spell = 1 };
+// Epic - Lightning, 6 elixir: the 3 strongest (troops, buildings, towers) in a radius of 3.5 tiles take 1057 (towers 286) and are stunned 0.5 s
+pub const lightning_spell = UnitStats{ .cost = 6, .damage = 1057, .tower_damage = 286, .splash = 5600, .stun = 10, .is_spell = 1, .spell = SP_LIGHTNING };
+// Epic - Poison, 4 elixir: 8 pulses of 92 (towers 22), one a second, radius 3.5 tiles, slows by 15%
+pub const poison_spell = UnitStats{ .cost = 4, .damage = 92, .tower_damage = 22, .splash = 5600, .is_spell = 1, .spell = SP_POISON };
+// Rare - Earthquake, 3 elixir: 3 pulses of 84 on the ground (towers 53, buildings 3.5 times 84), radius 3.5 tiles, slows by 50%
+pub const earthquake_spell = UnitStats{ .cost = 3, .damage = 84, .tower_damage = 53, .splash = 5600, .is_spell = 1, .spell = SP_QUAKE };
+// Epic - Tornado, 3 elixir: pulls the enemy to its middle for 1.05 s, 84 every 0.55 s (towers 29), radius 5.5 tiles
+pub const tornado_spell = UnitStats{ .cost = 3, .damage = 84, .tower_damage = 29, .splash = 8800, .is_spell = 1, .spell = SP_TORNADO };
+// Epic - Goblin Curse, 2 elixir: 6 pulses of 35 (towers 10), radius 3 tiles; what dies in it comes back as a goblin
+pub const goblin_curse_spell = UnitStats{ .cost = 2, .damage = 35, .tower_damage = 10, .splash = 4800, .is_spell = 1, .spell = SP_CURSE };
+// Epic - Vines, 3 elixir: after 0.9 s the 3 strongest in a radius of 2.5 tiles are held for 2.5 s and take 2 times 153
+pub const vines_spell = UnitStats{ .cost = 3, .damage = 153, .tower_damage = 39, .splash = 4000, .stun = 50, .is_spell = 1, .spell = SP_VINES };
+// Epic - Void, 5 elixir: 3 pulses over 4 s in a radius of 2.5 tiles: 696 on one target, 307 on 2 - 4, 153 on 5 or more
+pub const void_card = UnitStats{ .cost = 5, .damage = 696, .tower_damage = 97, .splash = 4000, .is_spell = 1, .spell = SP_VOID };
+// Legendary - Graveyard, 5 elixir: after 2.2 s a skeleton every 0.5 s for 9 s on the rim of a ring of 4 tiles
+pub const graveyard_spell = UnitStats{ .cost = 5, .splash = 6400, .is_spell = 1, .spell = SP_GRAVEYARD };
+// Epic - Goblin Barrel, 3 elixir: lands and 3 goblins come out of it, anywhere in the arena
+pub const goblin_barrel_spell = UnitStats{ .cost = 3, .projectile = 700, .is_spell = 1, .companion = &goblins, .companion_count = 3 };
+// Common - Royal Delivery, 3 elixir (own side only): the box lands after a moment, 437 in a radius of 3 tiles, and a royal recruit comes out
+pub const royal_delivery_spell = UnitStats{ .cost = 3, .damage = 437, .splash = 4800, .tower_damage = 0, .is_spell = 1, .spell = SP_DELIVERY, .companion = &royal_recruits, .companion_count = 1 };
+// Legendary - The Log, 2 elixir (own side only): rolls 10.1 tiles, 3.9 tiles wide, 268 (towers 35) and pushes the ground troops on its way
+pub const log_spell = UnitStats{ .cost = 2, .damage = 268, .tower_damage = 35, .splash = 3120, .roll = 16160, .knockback = 1600, .is_spell = 1, .spell = SP_LOG };
+// Epic - Clone, 3 elixir: duplicates the friendly troops in a radius of 3 tiles, each copy has 1 hp
+pub const clone_spell = UnitStats{ .cost = 3, .splash = 4800, .is_spell = 1, .spell = SP_CLONE };
+// Epic - Mirror: plays the card played last for 1 more elixir (the cost here is only the least it can be)
+pub const mirror_spell = UnitStats{ .cost = 2, .is_spell = 1, .spell = SP_MIRROR };
+
 pub const Kind = enum(u8) {
     hog_rider = 0x00,
     knight = 0x01,
@@ -2541,6 +2602,24 @@ pub const Kind = enum(u8) {
     boss_bandit = 0xA1,
     little_prince = 0xA2,
     goblinstein = 0xA3,
+    arrows = 0xA4,
+    fireball = 0xA5,
+    rocket = 0xA6,
+    giant_snowball = 0xA7,
+    freeze = 0xA8,
+    lightning = 0xA9,
+    poison = 0xAA,
+    earthquake = 0xAB,
+    tornado = 0xAC,
+    goblin_curse = 0xAD,
+    vines = 0xAE,
+    void_card = 0xAF,
+    graveyard = 0xB0,
+    goblin_barrel = 0xB1,
+    royal_delivery = 0xB2,
+    the_log = 0xB3,
+    clone = 0xB4,
+    mirror = 0xB5,
 };
 
 pub const UnitDef = struct { name: []const u8, alias: []const u8, stats: *const UnitStats };
@@ -2710,6 +2789,24 @@ pub const unit_defs = [_]UnitDef{
     .{ .name = "boss_bandit", .alias = "bb", .stats = &boss_bandit },
     .{ .name = "little_prince", .alias = "lp", .stats = &little_prince },
     .{ .name = "goblinstein", .alias = "gs", .stats = &goblinstein },
+    .{ .name = "arrows", .alias = "ar", .stats = &arrows_spell },
+    .{ .name = "fireball", .alias = "fb", .stats = &fireball_spell },
+    .{ .name = "rocket", .alias = "rk", .stats = &rocket_spell },
+    .{ .name = "giant_snowball", .alias = "gsn", .stats = &giant_snowball_spell },
+    .{ .name = "freeze", .alias = "fz", .stats = &freeze_spell },
+    .{ .name = "lightning", .alias = "li", .stats = &lightning_spell },
+    .{ .name = "poison", .alias = "po", .stats = &poison_spell },
+    .{ .name = "earthquake", .alias = "eq", .stats = &earthquake_spell },
+    .{ .name = "tornado", .alias = "tor", .stats = &tornado_spell },
+    .{ .name = "goblin_curse", .alias = "gcu", .stats = &goblin_curse_spell },
+    .{ .name = "vines", .alias = "vi", .stats = &vines_spell },
+    .{ .name = "void", .alias = "vo", .stats = &void_card },
+    .{ .name = "graveyard", .alias = "gy", .stats = &graveyard_spell },
+    .{ .name = "goblin_barrel", .alias = "gba", .stats = &goblin_barrel_spell },
+    .{ .name = "royal_delivery", .alias = "rd", .stats = &royal_delivery_spell },
+    .{ .name = "the_log", .alias = "log", .stats = &log_spell },
+    .{ .name = "clone", .alias = "cl", .stats = &clone_spell },
+    .{ .name = "mirror", .alias = "mi2", .stats = &mirror_spell },
 };
 
 pub var queue = [2][8]Kind{
@@ -2770,6 +2867,14 @@ pub const Unit = struct {
     // knockback still to travel (world units), it is spent smoothly over several ticks
     kb_x: i32,
     kb_y: i32,
+    // units per tick of the slide above (0 = the normal 400 of a knockback); a shove that replaces a jump is faster
+    kb_rate: u16 = 0,
+    // slowed by this percent instead of the usual 30 (poison 15, earthquake 50), 0 = the usual
+    slow_pct: u8 = 0,
+    // a goblin curse (not a mother witch's) is on this troop: it comes back as a goblin
+    curse_goblin: bool = false,
+    // a copy made by the Clone spell (it is not cloned again)
+    clone: bool = false,
     rage: bool,
     // id of the unit this one has started hitting: it stays on it until it dies or leaves the aggro zone
     lock_id: u32,
@@ -3137,7 +3242,7 @@ fn moveToward(u: *Unit, gx: u32, gy: u32) void {
     var s: i64 = u.stats.speed;
     if (u.stats.charge_range > 0 and u.charge_dist >= u.stats.charge_range) s = u.stats.charge_speed;
     s = @divTrunc(s * speed_num, speed_den);
-    if (u.slow_ticks > 0) s = @divTrunc(s * 7, 10);
+    if (u.slow_ticks > 0) s = @divTrunc(s * (if (u.slow_pct > 0) 100 - @as(i64, u.slow_pct) else 70), 100);
     if (u.rage) s = @divTrunc(s * 13, 10);
     if (u.stats.fly == 1) s = @divTrunc(s * fly_speed_num, fly_speed_den);
     const moved: u32 = @intCast(@min(d, s));
@@ -3440,6 +3545,7 @@ fn areaEffect(cx: i64, cy: i64, team: u8, a: Area, filter: ?*const UnitStats) vo
             const total = @divTrunc(a.knock, 400) * 400;
             o.kb_x = @intCast(@divTrunc(dx * total, d));
             o.kb_y = @intCast(@divTrunc(dy * total, d));
+            o.kb_rate = 0;
             o.state = .walk;
             o.has_tgt = false;
         }
@@ -3490,8 +3596,61 @@ fn knockAlong(o: *Unit, dx: i64, dy: i64, len: i64, amount: u16) void {
     const total: i64 = @divTrunc(@as(i64, amount), 400) * 400;
     o.kb_x = @intCast(@divTrunc(dx * total, len));
     o.kb_y = @intCast(@divTrunc(dy * total, len));
+    o.kb_rate = 0;
     o.state = .walk;
     o.has_tgt = false;
+}
+
+// a shove that replaces a jump: the body is slid to (tx, ty) over `ticks` ticks (never slower than a knockback's 400 per
+// tick), the way a knockback goes, instead of appearing there at once
+// A shove carries the body over what is in its way (it is thrown, dug under, flung through the air): only the place
+// where it comes down has to be walkable, so a target that is not is pulled back along the line until it is.
+fn shoveTo(u: *Unit, tx_in: i64, ty_in: i64, ticks: i64) void {
+    const fx = tx_in - @as(i64, u.x);
+    const fy = ty_in - @as(i64, u.y);
+    var k: i64 = 24;
+    while (k > 0) : (k -= 1) {
+        if (walkable(u, @as(i64, u.x) + @divTrunc(fx * k, 24), @as(i64, u.y) + @divTrunc(fy * k, 24))) break;
+    }
+    if (k == 0) return;
+    const dx = @divTrunc(fx * k, 24);
+    const dy = @divTrunc(fy * k, 24);
+    if (dx == 0 and dy == 0) return;
+    const len: i64 = @intCast(isqrt(@intCast(dx * dx + dy * dy)));
+    u.kb_x = @intCast(dx);
+    u.kb_y = @intCast(dy);
+    u.kb_rate = @intCast(@min(@as(i64, 6000), @max(@as(i64, 400), @divTrunc(len + ticks - 1, @max(@as(i64, 1), ticks)))));
+    u.has_tgt = false;
+}
+
+// one step of a shove: straight on, whatever the ground is, but not out of the arena
+fn slide(u: *Unit, dx: i64, dy: i64) void {
+    u.x = @intCast(std.math.clamp(@as(i64, u.x) + dx, 0, 18 * units_tile - 1));
+    u.y = @intCast(std.math.clamp(@as(i64, u.y) + dy, 0, 32 * units_tile - 1));
+}
+
+// the slide of a knockback / shove: kb_rate units per tick (400 for a plain knockback). true while it goes on
+fn stepKnock(u: *Unit) bool {
+    if (u.kb_x == 0 and u.kb_y == 0) return false;
+    const rate: i64 = if (u.kb_rate > 0) u.kb_rate else 400;
+    const kx: i64 = u.kb_x;
+    const ky: i64 = u.kb_y;
+    const kl: i64 = @intCast(isqrt(@intCast(kx * kx + ky * ky)));
+    const shove = u.kb_rate > 0;
+    if (kl <= rate) {
+        if (shove) slide(u, kx, ky) else nudge(u, kx, ky);
+        u.kb_x = 0;
+        u.kb_y = 0;
+        u.kb_rate = 0;
+    } else {
+        const sx = @divTrunc(kx * rate, kl);
+        const sy = @divTrunc(ky * rate, kl);
+        if (shove) slide(u, sx, sy) else nudge(u, sx, sy);
+        u.kb_x -= @as(i32, @intCast(sx));
+        u.kb_y -= @as(i32, @intCast(sy));
+    }
+    u.state = .walk;
+    return true;
 }
 
 // ---------------------------------------------------------------- the executioner's axe
@@ -3664,6 +3823,7 @@ fn applyCurse(o: *Unit, secs: u8, team: u8) void {
     if (secs == 0 or o.stats.is_building == 1 or o.stats.death_spawn != null) return;
     o.curse_ticks = @as(u16, secs) * 20;
     o.curse_team = team;
+    o.curse_goblin = false;
 }
 
 // shotgun: how many of the pellets reach a target `d` away
@@ -4297,7 +4457,10 @@ fn handleDeaths() void {
             // the opponent is paid in elixir for the elixir golem and its parts
             if (s.elixir_on_death > 0) elixir[1 - u.team] = @min(elixir_max, elixir[1 - u.team] +| s.elixir_on_death);
             // cursed by the mother witch: it comes back as a cursed hog of the team that cursed it
-            if (u.curse_ticks > 0 and s.is_building == 0 and s.death_spawn == null) spawnGroup(&cursed_hog, 1, u.x, u.y, u.curse_team, 10, 0);
+            if (u.curse_ticks > 0 and s.is_building == 0 and s.death_spawn == null) {
+                // the goblin curse spell turns it into a goblin, the mother witch into a cursed hog
+                if (u.curse_goblin) spawnGroup(&goblins, 1, u.x, u.y, u.curse_team, 10, 0) else spawnGroup(&cursed_hog, 1, u.x, u.y, u.curse_team, 10, 0);
+            }
             if (s.death_rage > 0 and rage_count < rages.len) {
                 rages[rage_count] = .{ .x = u.x, .y = u.y, .team = u.team, .left = s.death_rage, .total = s.death_rage };
                 rage_count += 1;
@@ -4944,15 +5107,12 @@ fn evoTick(u: *Unit) void {
                         const fy = if (a_first) ay else by;
                         const sx = if (a_first) bx else ax;
                         const sy = if (a_first) by else ay;
+                        // it is shoved along under the ground to the new place instead of appearing there
                         if (walkable(u, fx, fy)) {
-                            u.x = @intCast(fx);
-                            u.y = @intCast(fy);
+                            shoveTo(u, fx, fy, 16);
                         } else if (walkable(u, sx, sy)) {
-                            u.x = @intCast(sx);
-                            u.y = @intCast(sy);
+                            shoveTo(u, sx, sy, 16);
                         }
-                        u.prev_x = u.x;
-                        u.prev_y = u.y;
                     }
                 }
                 // under the ground for a moment: nothing can hit it (the digging state of the card)
@@ -5038,8 +5198,12 @@ fn goldDash(u: *Unit) bool {
     if (u.dash_n >= u.dash_hit.len) return false;
     u.dash_hit[u.dash_n] = o.id;
     u.dash_n += 1;
-    u.x = o.x;
-    u.y = o.y;
+    // he lunges at it and stops against its body (a shove that ends before the next dash, not a jump onto it)
+    const gdx = @as(i64, o.x) - @as(i64, u.x);
+    const gdy = @as(i64, o.y) - @as(i64, u.y);
+    const gd: i64 = @intCast(isqrt(@intCast(gdx * gdx + gdy * gdy)));
+    const stay: i64 = @as(i64, u.stats.size) + @as(i64, o.stats.size);
+    if (gd > stay) shoveTo(u, @as(i64, o.x) - @divTrunc(gdx * stay, gd), @as(i64, o.y) - @divTrunc(gdy * stay, gd), @as(i64, gold_dash_ticks) - 1);
     dealDamage(o, gold_dash_dmg);
     return true;
 }
@@ -5054,8 +5218,16 @@ fn champStart(u: *Unit) void {
                 blast_count += 1;
             }
             u.ab_left = miner_dig_ticks;
+            // the blast of his own bomb throws him to the mirror place across the arena (a shove, not a jump)
+            shoveTo(u, 28800 - @as(i64, u.x), @as(i64, u.y), @as(i64, miner_dig_ticks) - 2);
         },
-        CH_BOSS => u.ab_left = boss_hide_ticks,
+        CH_BOSS => {
+            u.ab_left = boss_hide_ticks;
+            // the grenade throws her 6 tiles back towards her own side while she is hidden
+            const back: i64 = if (u.team == 0) -9600 else 9600;
+            const by = @max(@as(i64, 800), @min(@as(i64, 50400), @as(i64, u.y) + back));
+            shoveTo(u, @as(i64, u.x), by, @as(i64, boss_hide_ticks) - 2);
+        },
         CH_PRINCE => royalRescue(u),
         CH_GOBLINSTEIN => {
             u.ab_left = link_ticks;
@@ -5134,18 +5306,11 @@ fn linkPulse(u: *Unit) void {
     }
 }
 
+// the end of the miner's / boss's hiding: the shove has carried them, they pick a new target
 fn champJump(u: *Unit) void {
-    var nx: i64 = u.x;
-    var ny: i64 = u.y;
     switch (u.stats.champ) {
-        CH_MINER => nx = 28800 - @as(i64, u.x),
-        CH_BOSS => ny = @as(i64, u.y) + (if (u.team == 0) @as(i64, -9600) else 9600),
+        CH_MINER, CH_BOSS => {},
         else => return,
-    }
-    ny = @max(800, @min(50400, ny));
-    if (walkable(u, nx, ny)) {
-        u.x = @intCast(nx);
-        u.y = @intCast(ny);
     }
     u.lock_id = 0;
     u.ramp_ticks = 0;
@@ -5172,7 +5337,7 @@ fn champTick(u: *Unit) void {
         return;
     }
     if (u.ab_left > 0) {
-        // the jump of the miner (to the mirror place) and of the boss (6 tiles back) at the end of their hiding
+        // the end of the hiding of the miner and of the boss (they were shoved at its start)
         if (u.ab_left == 1) champJump(u);
         if (u.stats.champ == CH_GOLD and u.ab_left % gold_dash_ticks == 0 and !goldDash(u)) {
             u.ab_left = 0;
@@ -5337,8 +5502,9 @@ fn heroFire(u: *Unit) void {
                 if (best == null or o.hp > best.?.hp) best = o;
             }
             if (best) |o| {
+                // thrown across the arena: a shove through the air over half a second, not a jump
                 const ny: i64 = 51200 - @as(i64, o.y);
-                if (walkable(o, @as(i64, o.x), ny)) o.y = @intCast(ny);
+                if (walkable(o, @as(i64, o.x), ny)) shoveTo(o, @as(i64, o.x), ny, 10);
                 if (o.stats.fly == 0) dealDamage(o, 250);
                 o.has_tgt = false;
                 o.lock_id = 0;
@@ -5362,8 +5528,12 @@ fn heroFire(u: *Unit) void {
                 if (best == null or o.hp < best.?.hp) best = o;
             }
             if (best) |o| {
-                u.x = o.x;
-                u.y = o.y;
+                // it is flung at the target and stops against it (a shove over 4 ticks, not a warp)
+                const mdx = @as(i64, o.x) - @as(i64, u.x);
+                const mdy = @as(i64, o.y) - @as(i64, u.y);
+                const md: i64 = @intCast(isqrt(@intCast(mdx * mdx + mdy * mdy)));
+                const mstay: i64 = @as(i64, u.stats.size) + @as(i64, o.stats.size);
+                if (md > mstay) shoveTo(u, @as(i64, o.x) - @divTrunc(mdx * mstay, md), @as(i64, o.y) - @divTrunc(mdy * mstay, md), 4);
                 dealDamage(o, 320);
             }
         },
@@ -5415,7 +5585,10 @@ fn tickUnit(u: *Unit) void {
     heroTick(u);
     champTick(u);
     // dashing / digging / hiding: he does nothing else
-    if ((u.stats.champ == CH_GOLD or u.stats.champ == CH_MINER or u.stats.champ == CH_BOSS) and u.ab_left > 0) return;
+    if ((u.stats.champ == CH_GOLD or u.stats.champ == CH_MINER or u.stats.champ == CH_BOSS) and u.ab_left > 0) {
+        _ = stepKnock(u);
+        return;
+    }
     evoTick(u);
     u.has_tgt = false; // set again below by a unit that burns a beam (inferno dragon)
 
@@ -5451,6 +5624,7 @@ fn tickUnit(u: *Unit) void {
 
     if (u.deploy > 0) {
         u.deploy -= 1;
+        if (u.kb_rate > 0) _ = stepKnock(u); // a shove (not a plain knockback) goes on under the ground
         // a miner digs instead of the normal wait: underground nothing can hit it and it pushes nobody
         u.state = if (u.stats.dig_ticks > 0 and u.deploy > 0) .invulnerable else if (u.stats.stealth == 1) .invisible else .walk;
         if (u.deploy == 0 and u.stats.spawn_damage > 0) {
@@ -5469,23 +5643,8 @@ fn tickUnit(u: *Unit) void {
         return;
     }
 
-    // knocked back: slides 400 units per tick and cannot act meanwhile
-    if (u.kb_x != 0 or u.kb_y != 0) {
-        const kx: i64 = u.kb_x;
-        const ky: i64 = u.kb_y;
-        const kl: i64 = @intCast(isqrt(@intCast(kx * kx + ky * ky)));
-        if (kl <= 400) {
-            nudge(u, kx, ky);
-            u.kb_x = 0;
-            u.kb_y = 0;
-        } else {
-            nudge(u, @divTrunc(kx * 400, kl), @divTrunc(ky * 400, kl));
-            u.kb_x -= @as(i32, @intCast(@divTrunc(kx * 400, kl)));
-            u.kb_y -= @as(i32, @intCast(@divTrunc(ky * 400, kl)));
-        }
-        u.state = .walk;
-        return;
-    }
+    // knocked back: slides 400 units per tick (a shove: its own rate) and cannot act meanwhile
+    if (stepKnock(u)) return;
 
     // spirit mid-jump: invulnerable until it lands and explodes
     if (u.state == .invulnerable) {
@@ -5536,6 +5695,7 @@ fn tickUnit(u: *Unit) void {
     u.fly_dy = 0;
 
     if (u.slow_ticks > 0) u.slow_ticks -= 1;
+    if (u.slow_ticks == 0) u.slow_pct = 0;
     if (u.cool > 0) u.cool -= 1;
 
     if (u.stats.life_sec != 0 and tick_no % 20 == 0) {
@@ -6077,7 +6237,416 @@ fn rollBarrel(stats: *const UnitStats, wx: u32, wy: u32, team: u8) void {
     if (stats.companion) |c| spawnGroup(c, stats.companion_count, wx, @intCast(ey), team, 5, 0);
 }
 
+// ---------------------------------------------------------------- update 19: the spells that last
+// A zone is a spell that is still at work on the ground: it waits `wait` ticks, then pulses `pulses` times, one pulse
+// every `period` ticks (the first one when `phase` has run down). Part of the snapshot, so the rollback sees it.
+pub const Zone = struct {
+    x: i64,
+    y: i64,
+    team: u8,
+    // the card (index in unit_defs) whose picture the client draws
+    card: u8,
+    spell: u8,
+    wait: u8,
+    phase: u8,
+    period: u8,
+    pulses: u8,
+    left: u16,
+    total: u16,
+    r: i64,
+    stats: *const UnitStats,
+    // vines: the three that were chosen (unit ids, 0 = none)
+    chosen: bool = false,
+    ids: [3]u32 = .{ 0, 0, 0 },
+};
+pub var zones: [24]Zone = undefined;
+pub var zone_count: usize = 0;
+
+// the card played last by each team: what a Mirror plays
+pub var last_card: [2]?*const UnitStats = .{ null, null };
+
+fn kindOf(stats: *const UnitStats) u8 {
+    for (unit_defs, 0..) |d, i| {
+        if (d.stats == stats) return @intCast(i);
+    }
+    return 0;
+}
+
+fn kindFromStats(stats: *const UnitStats) Kind {
+    const k: Kind = @fromBackingInt(kindOf(stats));
+    return k;
+}
+
+fn addZone(stats: *const UnitStats, wx: u32, wy: u32, team: u8, wait: u8, phase: u8, period: u8, pulses: u8) void {
+    if (zone_count >= zones.len) return;
+    const total: u16 = @as(u16, wait) + @as(u16, phase) + @as(u16, period) * @as(u16, pulses -| 1) + 2;
+    zones[zone_count] = .{
+        .x = wx,
+        .y = wy,
+        .team = team,
+        .card = kindOf(stats),
+        .spell = stats.spell,
+        .wait = wait,
+        .phase = phase,
+        .period = period,
+        .pulses = pulses,
+        .left = total,
+        .total = total,
+        .r = stats.splash,
+        .stats = stats,
+    };
+    zone_count += 1;
+}
+
+// only a picture on the ground for `ticks` ticks (the lightning, the log, a spell that goes off at once)
+fn addFx(stats: *const UnitStats, wx: u32, wy: u32, team: u8, ticks: u8) void {
+    if (zone_count >= zones.len) return;
+    zones[zone_count] = .{
+        .x = wx,
+        .y = wy,
+        .team = team,
+        .card = kindOf(stats),
+        .spell = SP_FX,
+        .wait = 0,
+        .phase = 0,
+        .period = 1,
+        .pulses = ticks,
+        .left = ticks,
+        .total = ticks,
+        .r = stats.splash,
+        .stats = stats,
+    };
+    zone_count += 1;
+}
+
+fn inZone(z: *const Zone, x: u32, y: u32) bool {
+    const dx = @as(i64, x) - z.x;
+    const dy = @as(i64, y) - z.y;
+    return dx * dx + dy * dy <= z.r * z.r;
+}
+
+fn zoneHitTowers(z: *const Zone, tdmg: u16) void {
+    for (&towers) |*t| {
+        if (t.hp == 0 or t.team == z.team) continue;
+        if (distSqToTower(@intCast(z.x), @intCast(z.y), t) > z.r * z.r) continue;
+        t.hp -|= tdmg;
+    }
+}
+
+// damage to every enemy in the zone; bld_x10 = what buildings take in tenths of the damage (10 = the same)
+fn zoneHit(z: *const Zone, ground_only: bool, bld_x10: u32, dmg: u16, tdmg: u16) void {
+    for (units[0..unit_count]) |*o| {
+        if (o.hp == 0 or o.team == z.team or o.state == .invulnerable) continue;
+        if (ground_only and o.stats.fly == 1) continue;
+        if (!inZone(z, o.x, o.y)) continue;
+        var d: u16 = dmg;
+        if (o.stats.is_building == 1 and bld_x10 != 10) d = @intCast(@min(@as(u32, 65535), @divTrunc(@as(u32, dmg) * bld_x10, 10)));
+        dealDamage(o, d);
+    }
+    zoneHitTowers(z, tdmg);
+}
+
+// slows the troops in the zone by `pct` percent for `ticks` ticks
+fn zoneSlow(z: *const Zone, ground_only: bool, ticks: u8, pct: u8) void {
+    for (units[0..unit_count]) |*o| {
+        if (o.hp == 0 or o.team == z.team or o.state == .invulnerable or o.stats.is_building == 1) continue;
+        if (ground_only and o.stats.fly == 1) continue;
+        if (!inZone(z, o.x, o.y)) continue;
+        // a plain slow (30%) that is already on is not made weaker
+        if (o.slow_ticks == 0 or o.slow_pct != 0) o.slow_pct = pct;
+        if (ticks > o.slow_ticks) o.slow_ticks = ticks;
+    }
+    if (ground_only) return;
+    for (&towers) |*t| {
+        if (t.hp == 0 or t.team == z.team) continue;
+        if (distSqToTower(@intCast(z.x), @intCast(z.y), t) > z.r * z.r) continue;
+        if (ticks > t.slow) t.slow = ticks;
+    }
+}
+
+// goblin curse: whatever is in it and does not spawn anything when it dies comes back as a goblin of the caster
+fn zoneCurse(z: *const Zone) void {
+    for (units[0..unit_count]) |*o| {
+        if (o.hp == 0 or o.team == z.team or o.state == .invulnerable or o.stats.is_building == 1 or o.stats.death_spawn != null) continue;
+        if (!inZone(z, o.x, o.y)) continue;
+        if (o.curse_ticks < 30) o.curse_ticks = 30;
+        o.curse_team = z.team;
+        o.curse_goblin = true;
+    }
+}
+
+// vines: the first pulse picks the three with the most hp, every pulse hurts them and keeps them held
+fn zoneVines(z: *Zone) void {
+    const st = z.stats;
+    if (!z.chosen) {
+        z.chosen = true;
+        var n: usize = 0;
+        while (n < 3) : (n += 1) {
+            var best: u32 = 0;
+            var best_hp: u16 = 0;
+            for (units[0..unit_count]) |*o| {
+                if (o.hp == 0 or o.team == z.team or o.state == .invulnerable) continue;
+                if (!inZone(z, o.x, o.y)) continue;
+                var taken = false;
+                for (z.ids) |id| {
+                    if (id == o.id) taken = true;
+                }
+                if (taken) continue;
+                if (best == 0 or o.hp > best_hp) {
+                    best = o.id;
+                    best_hp = o.hp;
+                }
+            }
+            z.ids[n] = best;
+        }
+    }
+    for (z.ids) |id| {
+        if (id == 0) continue;
+        for (units[0..unit_count]) |*o| {
+            if (o.id != id or o.hp == 0) continue;
+            dealDamage(o, st.damage);
+            if (o.stats.is_building == 0 and o.stun_ticks < st.stun) o.stun_ticks = st.stun;
+        }
+    }
+}
+
+// void: every pulse the damage depends on how many enemies are in it
+fn zoneVoid(z: *const Zone) void {
+    var n: u32 = 0;
+    for (units[0..unit_count]) |*o| {
+        if (o.hp == 0 or o.team == z.team or o.state == .invulnerable) continue;
+        if (inZone(z, o.x, o.y)) n += 1;
+    }
+    for (&towers) |*t| {
+        if (t.hp == 0 or t.team == z.team) continue;
+        if (distSqToTower(@intCast(z.x), @intCast(z.y), t) <= z.r * z.r) n += 1;
+    }
+    const dmg: u16 = if (n <= 1) 696 else if (n <= 4) 307 else 153;
+    const tdmg: u16 = if (n <= 1) 97 else if (n <= 4) 51 else 35;
+    zoneHit(z, false, 10, dmg, tdmg);
+}
+
+// graveyard: twelve places on the rim of the ring; the skeleton comes up on the first one that can be walked on
+const ring12 = [12][2]i64{
+    .{ 1024, 0 },    .{ 887, 512 },   .{ 512, 887 },   .{ 0, 1024 },
+    .{ -512, 887 },  .{ -887, 512 },  .{ -1024, 0 },   .{ -887, -512 },
+    .{ -512, -887 }, .{ 0, -1024 },   .{ 512, -887 },  .{ 887, -512 },
+};
+
+fn zoneGraveyard(z: *const Zone) void {
+    if (unit_count >= units.len) return;
+    const probe = Unit.init(&skeletons, 0, 0, z.team);
+    var k: usize = 0;
+    while (k < 12) : (k += 1) {
+        const idx = (@as(usize, z.pulses) * 5 + k) % 12;
+        const px = std.math.clamp(z.x + @divTrunc(ring12[idx][0] * z.r, 1024), 800, 18 * units_tile - 800);
+        const py = std.math.clamp(z.y + @divTrunc(ring12[idx][1] * z.r, 1024), 800, 32 * units_tile - 800);
+        if (walkable(&probe, px, py)) {
+            spawnGroup(&skeletons, 1, @intCast(px), @intCast(py), z.team, 5, 0);
+            return;
+        }
+    }
+}
+
+fn zonePulse(z: *Zone) void {
+    const st = z.stats;
+    switch (z.spell) {
+        SP_VOLLEYS => zoneHit(z, false, 10, st.damage, st.tower_damage),
+        SP_POISON => {
+            zoneSlow(z, false, 25, 15);
+            zoneHit(z, false, 10, st.damage, st.tower_damage);
+        },
+        SP_QUAKE => {
+            zoneSlow(z, true, 25, 50);
+            zoneHit(z, true, 35, st.damage, st.tower_damage);
+        },
+        SP_TORNADO => zoneHit(z, false, 10, st.damage, st.tower_damage),
+        SP_CURSE => {
+            zoneCurse(z);
+            zoneHit(z, false, 10, st.damage, st.tower_damage);
+        },
+        SP_VINES => zoneVines(z),
+        SP_VOID => zoneVoid(z),
+        SP_GRAVEYARD => zoneGraveyard(z),
+        SP_DELIVERY => {
+            zoneHit(z, false, 10, st.damage, st.tower_damage);
+            if (st.companion) |c| spawnGroup(c, st.companion_count, @intCast(z.x), @intCast(z.y), z.team, 6, 0);
+        },
+        else => {},
+    }
+}
+
+// tornado: every tick the troops in it are drawn towards the middle (heavy ones slower), buildings stay
+fn zoneTornadoPull(z: *const Zone) void {
+    for (units[0..unit_count]) |*o| {
+        if (o.hp == 0 or o.team == z.team or o.state == .invulnerable or o.stats.is_building == 1 or isDigging(o)) continue;
+        const dx = z.x - @as(i64, o.x);
+        const dy = z.y - @as(i64, o.y);
+        const d2 = dx * dx + dy * dy;
+        if (d2 > z.r * z.r or d2 <= 400 * 400) continue;
+        const d: i64 = @intCast(isqrt(@intCast(d2)));
+        const pull: i64 = @min(@as(i64, if (o.stats.weight >= 3) 100 else 220), d - 400);
+        nudge(o, @divTrunc(dx * pull, d), @divTrunc(dy * pull, d));
+    }
+}
+
+fn stepZones() void {
+    var i: usize = 0;
+    while (i < zone_count) {
+        const z = &zones[i];
+        var done = false;
+        if (z.spell == SP_TORNADO and z.wait == 0) zoneTornadoPull(z);
+        if (z.wait > 0) {
+            z.wait -= 1;
+        } else if (z.spell == SP_FX) {
+            if (z.pulses > 0) z.pulses -= 1;
+            if (z.pulses == 0) done = true;
+        } else if (z.phase == 0) {
+            zonePulse(z);
+            z.pulses -|= 1;
+            z.phase = z.period -| 1;
+            if (z.pulses == 0) done = true;
+        } else {
+            z.phase -= 1;
+        }
+        if (z.left > 0) z.left -= 1;
+        if (done) {
+            zone_count -= 1;
+            zones[i] = zones[zone_count];
+        } else {
+            i += 1;
+        }
+    }
+}
+
+// lightning: the three with the most hp (troops, buildings and crown towers alike) in the radius
+fn lightning(stats: *const UnitStats, wx: u32, wy: u32, team: u8) void {
+    const r: i64 = stats.splash;
+    var taken_u: [3]usize = .{ units.len, units.len, units.len };
+    var taken_t: [3]usize = .{ towers.len, towers.len, towers.len };
+    var n: usize = 0;
+    while (n < 3) : (n += 1) {
+        var best_hp: u32 = 0;
+        var best_u: usize = units.len;
+        var best_t: usize = towers.len;
+        for (units[0..unit_count], 0..) |*o, i| {
+            if (o.hp == 0 or o.team == team or o.state == .invulnerable) continue;
+            const dx = @as(i64, o.x) - @as(i64, wx);
+            const dy = @as(i64, o.y) - @as(i64, wy);
+            if (dx * dx + dy * dy > r * r) continue;
+            var skip = false;
+            for (taken_u[0..n]) |q| {
+                if (q == i) skip = true;
+            }
+            if (skip) continue;
+            if (best_u == units.len and best_t == towers.len or o.hp > best_hp) {
+                best_hp = o.hp;
+                best_u = i;
+                best_t = towers.len;
+            }
+        }
+        for (&towers, 0..) |*t, i| {
+            if (t.hp == 0 or t.team == team) continue;
+            if (distSqToTower(wx, wy, t) > r * r) continue;
+            var skip = false;
+            for (taken_t[0..n]) |q| {
+                if (q == i) skip = true;
+            }
+            if (skip) continue;
+            if (best_u == units.len and best_t == towers.len or t.hp > best_hp) {
+                best_hp = t.hp;
+                best_t = i;
+                best_u = units.len;
+            }
+        }
+        if (best_u != units.len) {
+            taken_u[n] = best_u;
+            const o = &units[best_u];
+            dealDamage(o, stats.damage);
+            if (o.stun_ticks < stats.stun) o.stun_ticks = stats.stun;
+        } else if (best_t != towers.len) {
+            taken_t[n] = best_t;
+            const t = &towers[best_t];
+            t.hp -|= stats.tower_damage;
+            if (t.stun < stats.stun) t.stun = stats.stun;
+        } else break;
+    }
+    addFx(stats, wx, wy, team, 10);
+}
+
+// clone: every friendly troop in the radius gets a copy behind it with 1 hp (a copy is not cloned again)
+fn cloneTroops(stats: *const UnitStats, wx: u32, wy: u32, team: u8) void {
+    const r: i64 = stats.splash;
+    const n = unit_count;
+    var i: usize = 0;
+    while (i < n) : (i += 1) {
+        const o = &units[i];
+        if (o.hp == 0 or o.team != team or o.clone or o.stats.is_building == 1 or o.stats.champ != 0 or isDigging(o)) continue;
+        const dx = @as(i64, o.x) - @as(i64, wx);
+        const dy = @as(i64, o.y) - @as(i64, wy);
+        if (dx * dx + dy * dy > r * r) continue;
+        const before = unit_count;
+        const back: i64 = if (team == 0) -800 else 800;
+        spawnGroup(o.stats, 1, o.x, o.y, team, 1, back);
+        if (unit_count > before) {
+            const c = &units[before];
+            c.hp = 1;
+            c.shield = if (o.stats.shield > 0) 1 else 0;
+            c.clone = true;
+        }
+    }
+    addFx(stats, wx, wy, team, 12);
+}
+
+// the log: hurts and shoves what is on the ground along its way
+fn rollLog(stats: *const UnitStats, wx: u32, wy: u32, team: u8) void {
+    const f: i64 = if (team == 0) 1 else -1;
+    const len: i64 = stats.roll;
+    const hw: i64 = stats.splash;
+    _ = rollDamage(team, @as(i64, wx), @as(i64, wy), f, len, hw, stats.damage, stats.tower_damage);
+    for (units[0..unit_count]) |*o| {
+        if (o.hp == 0 or o.team == team or o.state == .invulnerable or hidden(o) or o.stats.fly == 1) continue;
+        const sz: i64 = o.stats.size;
+        const dx = @as(i64, o.x) - @as(i64, wx);
+        const dy = (@as(i64, o.y) - @as(i64, wy)) * f;
+        if (dx > hw + sz or dx < -(hw + sz) or dy < -sz or dy > len + sz) continue;
+        knockAlong(o, 0, f * 1000, 1000, stats.knockback);
+    }
+    addFx(stats, wx, wy, team, 14);
+}
+
+// the spells that are not one blow
+fn applyTimedSpell(stats: *const UnitStats, wx: u32, wy: u32, team: u8) void {
+    switch (stats.spell) {
+        SP_VOLLEYS => addZone(stats, wx, wy, team, 0, 0, 4, 3),
+        SP_POISON => addZone(stats, wx, wy, team, 0, 0, 20, 8),
+        SP_QUAKE => addZone(stats, wx, wy, team, 0, 0, 20, 3),
+        SP_TORNADO => addZone(stats, wx, wy, team, 0, 10, 10, 2),
+        SP_CURSE => addZone(stats, wx, wy, team, 0, 0, 20, 6),
+        SP_VINES => addZone(stats, wx, wy, team, 18, 0, 20, 2),
+        SP_VOID => addZone(stats, wx, wy, team, 10, 0, 30, 3),
+        SP_GRAVEYARD => addZone(stats, wx, wy, team, 44, 0, 10, 18),
+        SP_DELIVERY => addZone(stats, wx, wy, team, 20, 0, 1, 1),
+        SP_LIGHTNING => lightning(stats, wx, wy, team),
+        SP_CLONE => cloneTroops(stats, wx, wy, team),
+        else => {},
+    }
+}
+
 fn applySpell(stats: *const UnitStats, wx: u32, wy: u32, team: u8) void {
+    switch (stats.spell) {
+        SP_NONE => {},
+        SP_LOG => {
+            rollLog(stats, wx, wy, team);
+            return;
+        },
+        else => {
+            applyTimedSpell(stats, wx, wy, team);
+            return;
+        },
+    }
+    // a spell that goes off at once shows a ring on the ground for a moment
+    if (stats.projectile == 0 and stats.roll == 0 and stats.rage_zone == 0 and stats.damage > 0) addFx(stats, wx, wy, team, 10);
     if (stats.roll > 0) {
         rollBarrel(stats, wx, wy, team);
         return;
@@ -6100,6 +6669,8 @@ fn applySpell(stats: *const UnitStats, wx: u32, wy: u32, team: u8) void {
         if (stats.stun > t.stun) t.stun = stats.stun;
         if (stats.slow > t.slow) t.slow = stats.slow;
     }
+    // the goblin barrel: what is inside comes out where it landed
+    if (stats.companion) |c| spawnGroup(c, stats.companion_count, wx, wy, team, 6, 0);
 }
 
 // a flying spell that comes down within 2 tiles of a guarding monk goes back, from him to the closest crown tower of
@@ -6211,13 +6782,15 @@ pub fn check(kind: Kind, x: u32, y: u32, team: u8) PlaceResult {
         if (k == kind) in_hand = true;
     }
     if (!in_hand) return .not_in_hand;
-    const stats = unit_defs[@backingInt(kind)].stats;
+    var stats = unit_defs[@backingInt(kind)].stats;
+    // a Mirror is the card that was played last (nothing played yet: it cannot be used)
+    if (stats.spell == SP_MIRROR) stats = last_card[team] orelse return .bad_position;
     if (stats.is_spell == 0) {
         if (stats.dig_ticks == 0 and !canDeploy(team, @intCast(x), @intCast(y))) return .enemy_side;
         if (unit_count + stats.count + stats.companion_count > units.len) return .bad_position;
         if (!footprintFree(stats, team, @intCast(x), @intCast(y))) return .bad_position;
     }
-    if (stats.roll > 0 and !canDeploy(team, @intCast(x), @intCast(y))) return .enemy_side;
+    if ((stats.roll > 0 or stats.spell == SP_DELIVERY) and !canDeploy(team, @intCast(x), @intCast(y))) return .enemy_side;
     if (stats.projectile != 0 and projectile_count >= projectiles.len) return .bad_position;
     return .ok;
 }
@@ -6242,13 +6815,18 @@ pub fn place(kind: Kind, x: u32, y: u32, team: u8) PlaceResult {
         if (k == kind) slot = i;
     }
     var stats = unit_defs[@backingInt(kind)].stats;
+    // a Mirror plays the card that was played last, for 1 elixir more
+    const mirrored = stats.spell == SP_MIRROR;
+    if (mirrored) stats = last_card[team] orelse return .bad_position;
     // an evolution card comes out as its plain card until it has been played `evo_cycles` times, the next play is the evolved one
-    const is_evo_card = stats.evo_of != null;
+    const is_evo_card = !mirrored and stats.evo_of != null;
     const evolved_now = is_evo_card and evo_plays[team][@backingInt(kind)] >= stats.evo_cycles;
     if (is_evo_card and !evolved_now) stats = stats.evo_of.?;
     // a card with a second form (spirit empress): with enough elixir in hand it comes out in that form
-    if (stats.alt_form) |af| {
-        if (elixir[team] >= af.cost) stats = af;
+    if (!mirrored) {
+        if (stats.alt_form) |af| {
+            if (elixir[team] >= af.cost) stats = af;
+        }
     }
     // where the body ends up: a spell lands on the cell, a unit in the middle of its footprint
     var wx: u32 = x * units_tile + units_tile / 2;
@@ -6259,8 +6837,10 @@ pub fn place(kind: Kind, x: u32, y: u32, team: u8) PlaceResult {
         wx = @intCast(@divTrunc((2 * x0 + @as(i32, stats.fw)) * units_tile, 2));
         wy = @intCast(@divTrunc((2 * y0 + @as(i32, stats.fh)) * units_tile, 2));
     }
-    if (elixir[team] < stats.cost) return .no_elixir;
-    elixir[team] -= stats.cost;
+    const pay: u8 = if (mirrored) stats.cost +| 1 else stats.cost;
+    if (elixir[team] < pay) return .no_elixir;
+    elixir[team] -= pay;
+    if (!mirrored) last_card[team] = stats;
     if (is_evo_card) {
         const ep = &evo_plays[team][@backingInt(kind)];
         ep.* = if (evolved_now) 0 else ep.* + 1;
@@ -6275,7 +6855,8 @@ pub fn place(kind: Kind, x: u32, y: u32, team: u8) PlaceResult {
             const d: i64 = @intCast(isqrt(@intCast(dx * dx + dy * dy)));
             const sp: i64 = @divTrunc(@as(i64, stats.projectile) * 4, 3);
             const left: u16 = @intCast(@max(1, @divTrunc(d + sp - 1, sp)));
-            projectiles[projectile_count] = .{ .ox = k.x, .oy = k.y, .tx = wx, .ty = wy, .total = left, .left = left, .team = team, .kind = kind };
+            const proj_kind: Kind = if (mirrored) kindFromStats(stats) else kind;
+            projectiles[projectile_count] = .{ .ox = k.x, .oy = k.y, .tx = wx, .ty = wy, .total = left, .left = left, .team = team, .kind = proj_kind };
             projectile_count += 1;
         }
     } else {
@@ -6325,6 +6906,7 @@ pub fn secondsLeft() u64 {
 pub fn step() void {
     stepProjectiles();
     stepBlasts();
+    stepZones();
     var ri: usize = 0;
     while (ri < rage_count) {
         rages[ri].left -= 1;
@@ -6426,6 +7008,8 @@ pub fn reset() void {
     projectile_count = 0;
     blast_count = 0;
     rage_count = 0;
+    zone_count = 0;
+    last_card = .{ null, null };
     axe_count = 0;
     tick_no = 0;
     next_id = 1;
@@ -6454,6 +7038,9 @@ pub const Snapshot = struct {
     blast_count: usize,
     rages: [8]Rage,
     rage_count: usize,
+    zones: [24]Zone,
+    zone_count: usize,
+    last_card: [2]?*const UnitStats,
     axes: [16]Axe,
     axe_count: usize,
     projectiles: [16]Projectile,
@@ -6466,6 +7053,9 @@ pub fn save(snap: *Snapshot) void {
     @memcpy(snap.blasts[0..blast_count], blasts[0..blast_count]);
     @memcpy(snap.rages[0..rage_count], rages[0..rage_count]);
     snap.rage_count = rage_count;
+    @memcpy(snap.zones[0..zone_count], zones[0..zone_count]);
+    snap.zone_count = zone_count;
+    snap.last_card = last_card;
     @memcpy(snap.axes[0..axe_count], axes[0..axe_count]);
     snap.axe_count = axe_count;
     @memcpy(snap.projectiles[0..projectile_count], projectiles[0..projectile_count]);
@@ -6488,6 +7078,9 @@ pub fn load(snap: *const Snapshot) void {
     shot_count = snap.shot_count;
     blast_count = snap.blast_count;
     rage_count = snap.rage_count;
+    zone_count = snap.zone_count;
+    last_card = snap.last_card;
+    @memcpy(zones[0..zone_count], snap.zones[0..zone_count]);
     axe_count = snap.axe_count;
     @memcpy(axes[0..axe_count], snap.axes[0..axe_count]);
     projectile_count = snap.projectile_count;

@@ -699,6 +699,33 @@ export fn Java_fol_royale_Native_rage(env: J, obj: J, i: i32, field: i32) i32 {
     };
 }
 
+export fn Java_fol_royale_Native_zoneCount(env: J, obj: J) i32 {
+    _ = env;
+    _ = obj;
+    return @intCast(core.zone_count);
+}
+
+// spells that are still at work on the ground (arrows, poison, tornado, graveyard ...): 0 x, 1 y, 2 team, 3 ticks left,
+// 4 ticks in total, 5 radius, 6 card (index in the card list), 7 mechanic (core SP_*), 8 ticks until it starts working
+export fn Java_fol_royale_Native_zone(env: J, obj: J, i: i32, field: i32) i32 {
+    _ = env;
+    _ = obj;
+    if (i < 0 or @as(usize, @intCast(i)) >= core.zone_count) return 0;
+    const z = &core.zones[@intCast(i)];
+    return switch (field) {
+        0 => vx(z.x),
+        1 => vy(z.y),
+        2 => vteam(z.team),
+        3 => z.left,
+        4 => z.total,
+        5 => @intCast(z.r),
+        6 => z.card,
+        7 => z.spell,
+        8 => z.wait,
+        else => 0,
+    };
+}
+
 export fn Java_fol_royale_Native_projectileCount(env: J, obj: J) i32 {
     _ = env;
     _ = obj;

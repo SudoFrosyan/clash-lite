@@ -537,6 +537,7 @@ class Battle(private val ink: Ink, private val tokenFor: (Int) -> Bitmap) {
 
     fun draw(c: Canvas) {
         drawRage(c)
+        drawZones(c)
         for (i in 0 until towerN) drawTower(c, towers[i], i)
         drawShadows(c)
         for (k in 0 until groundN) drawUnit(c, pool[ground[k]])
@@ -1069,6 +1070,56 @@ class Battle(private val ink: Ink, private val tokenFor: (Int) -> Bitmap) {
                 val a = k * 2.399f
                 val rr = r * (0.2f + 0.7f * ((k * 37 % 10) / 10f))
                 ink.disc(c, x + cos(a) * rr, y + sin(a) * rr * 0.8f - ph * tile * 0.7f, tile * 0.07f * (1f - ph), Pal.alpha(0xFFE2D3EE.toInt(), 0.8f * fade * (1f - ph)))
+            }
+        }
+    }
+
+    // spells that last (arrows, poison, tornado, graveyard, vines ...): a tinted disc with a ring, pulsing while it works
+    private fun zoneColor(spell: Int, card: Int): Int = when (spell) {
+        1 -> 0xFFD8C08A.toInt() // arrows
+        2 -> 0xFF6FBF4A.toInt() // poison
+        3 -> 0xFF9A7448.toInt() // earthquake
+        4 -> 0xFFA9C4D6.toInt() // tornado
+        5 -> 0xFF8BA64F.toInt() // goblin curse
+        6 -> 0xFF4E9A3E.toInt() // vines
+        7 -> 0xFF6A3FA0.toInt() // void
+        8 -> 0xFFB9C2B0.toInt() // graveyard
+        9 -> 0xFF5F8FD0.toInt() // royal delivery
+        10 -> 0xFFF2DD6A.toInt() // lightning
+        11 -> 0xFF7FD6E0.toInt() // clone
+        else -> when (idOf(card)) {
+            "freeze" -> 0xFF8DD3F0.toInt()
+            "the_log" -> 0xFFA0724A.toInt()
+            "zap" -> 0xFF9FE0FF.toInt()
+            else -> 0xFFE3E3E3.toInt()
+        }
+    }
+
+    private fun drawZones(c: Canvas) {
+        for (i in 0 until Native.zoneCount()) {
+            val x = wx(Native.zone(i, 0))
+            val y = wy(Native.zone(i, 1))
+            val left = Native.zone(i, 3)
+            val total = max(1, Native.zone(i, 4))
+            val full = Native.zone(i, 5) / 1600f * tile
+            val wait = Native.zone(i, 8)
+            val spell = Native.zone(i, 7)
+            val col = zoneColor(spell, Native.zone(i, 6))
+            val fade = if (left < 10) left / 10f else 1f
+            val pulse = 0.5f + 0.5f * sin(now * 0.008f)
+            val wake = if (wait > 0) 0.5f else 1f // before it works: only a faint mark
+            val r = if (spell == 14) full * (1.2f - 0.4f * left / total) else full
+            ink.disc(c, x, y, r, Pal.alpha(col, (0.14f + 0.08f * pulse) * fade * wake))
+            ink.ring(c, x, y, r, dp(2.2f), Pal.alpha(col, 0.85f * fade * wake))
+            if (spell == 14) continue
+            ink.ring(c, x, y, r * (0.45f + 0.15f * pulse), dp(1.3f), Pal.alpha(col, 0.4f * fade * wake))
+            if (spell == 4) {
+                // the tornado turns
+                for (k in 0 until 8) {
+                    val a = now * 0.012f + k * 0.785f
+                    val rr = r * (0.2f + 0.8f * (k / 8f))
+                    ink.disc(c, x + cos(a) * rr, y + sin(a) * rr * 0.8f, tile * 0.09f, Pal.alpha(0xFFFFFFFF.toInt(), 0.6f * fade))
+                }
             }
         }
     }

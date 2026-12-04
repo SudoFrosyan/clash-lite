@@ -126,6 +126,9 @@ object Native {
     /** rage zones left by dead lumberjacks: 0 x, 1 y, 2 team, 3 ticks left, 4 ticks in total, 5 radius (world units) */
     external fun rageCount(): Int
     external fun rage(i: Int, field: Int): Int
+    /** spells at work on the ground (arrows, poison, tornado ...): 0 x, 1 y, 2 team, 3 ticks left, 4 ticks in total, 5 radius (world units), 6 card, 7 mechanic, 8 ticks before it starts */
+    external fun zoneCount(): Int
+    external fun zone(i: Int, field: Int): Int
     external fun projectileCount(): Int
     /** spell on its way: 0 x, 1 y, 2 team, 3 card, 4 / 5 start x / y, 6 / 7 landing x / y */
     external fun projectile(i: Int, field: Int): Int

@@ -158,6 +158,19 @@ object Pal {
         "little_prince" -> 0xFFC9A14A.toInt()
         "goblinstein" -> 0xFF86A04E.toInt()
         "rage" -> RAGE
+        "arrows" -> 0xFFD8C08A.toInt()
+        "fireball", "rocket" -> EMBER
+        "giant_snowball", "freeze" -> ICE
+        "lightning" -> SPARK
+        "poison", "vines" -> 0xFF5FAF45.toInt()
+        "earthquake", "the_log" -> 0xFF9A7448.toInt()
+        "tornado" -> 0xFFA9C4D6.toInt()
+        "goblin_curse", "goblin_barrel" -> 0xFF8BA64F.toInt()
+        "void" -> 0xFF6A3FA0.toInt()
+        "graveyard" -> 0xFFB9C2B0.toInt()
+        "royal_delivery" -> 0xFF5F8FD0.toInt()
+        "clone" -> 0xFF7FD6E0.toInt()
+        "mirror" -> 0xFFC9D2DA.toInt()
         else -> 0xFF9AA39C.toInt()
     }
 

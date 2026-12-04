@@ -41,7 +41,7 @@ fn banned(k: core.Kind) bool {
     // champions need the ability button, which the bot does not press
     if (core.unit_defs[@backingInt(k)].stats.champ != 0) return true;
     return switch (k) {
-        .elixir_collector, .goblin_cage, .rage, .suspicious_bush => true,
+        .elixir_collector, .goblin_cage, .rage, .suspicious_bush, .mirror, .clone => true,
         else => false,
     };
 }

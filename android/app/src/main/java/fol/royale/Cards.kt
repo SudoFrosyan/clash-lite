@@ -168,7 +168,25 @@ object Cards {
         "mighty_miner",
         "boss_bandit",
         "little_prince",
-        "goblinstein"
+        "goblinstein",
+        "arrows",
+        "fireball",
+        "rocket",
+        "giant_snowball",
+        "freeze",
+        "lightning",
+        "poison",
+        "earthquake",
+        "tornado",
+        "goblin_curse",
+        "vines",
+        "void",
+        "graveyard",
+        "goblin_barrel",
+        "royal_delivery",
+        "the_log",
+        "clone",
+        "mirror"
     )
 
     /** champions (update 13, 16): one ability with a button; they sit in the hero places of the deck, with the heroes */
